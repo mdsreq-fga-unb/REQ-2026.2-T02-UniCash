@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { MetaForm } from '@/components/metas/MetaForm';
 import type { MetaInput } from '@/features/metas/types';
 import { MSG_META } from '@/features/metas/validation';
+import { escolherData, dataDoCampo } from '../helpers/calendarioNativo';
 
 jest.mock('@/features/categorias/useCategoriasAtivas', () => ({
   useCategoriasAtivas: () => ({
@@ -62,7 +63,7 @@ describe('Formulário de meta (UC12)', () => {
     const { onSalvar } = await montar();
     await digitar('Objetivo', '  Viagem  ');
     await digitar('Valor alvo', '1.234,56');
-    await digitar('Prazo', '31/12/2027');
+    await escolherData('Prazo', '31/12/2027');
     await apertar('Mercado');
     await salvar();
 
@@ -76,13 +77,13 @@ describe('Formulário de meta (UC12)', () => {
     });
   });
 
-  it('permite escolher investimento com valor acumulado zero', async () => {
+  it('salva investimento com total guardado não informado ao digitar zero', async () => {
     const { onSalvar } = await montar();
     await digitar('Objetivo', 'Reserva');
     await apertar('Investimento');
     await digitar('Valor alvo', '500,00');
     await digitar('Total já guardado (opcional)', '0,00');
-    await digitar('Prazo', '01/06/2028');
+    await escolherData('Prazo', '01/06/2028');
     await salvar();
 
     expect(onSalvar).toHaveBeenCalledWith({
@@ -91,7 +92,7 @@ describe('Formulário de meta (UC12)', () => {
       valorAlvoCentavos: 50_000,
       prazo: '2028-06-01',
       categoriaId: null,
-      valorAcumuladoCentavos: 0,
+      valorAcumuladoCentavos: null,
     });
   });
 
@@ -100,7 +101,7 @@ describe('Formulário de meta (UC12)', () => {
     await digitar('Objetivo', 'Reserva');
     await apertar('Investimento');
     await digitar('Valor alvo', '500,00');
-    await digitar('Prazo', '01/06/2028');
+    await escolherData('Prazo', '01/06/2028');
     await salvar();
 
     expect(onSalvar).toHaveBeenCalledWith(
@@ -114,7 +115,7 @@ describe('Formulário de meta (UC12)', () => {
     await apertar('Investimento');
     await digitar('Valor alvo', '500,00');
     await digitar('Total já guardado (opcional)', '-10,00');
-    await digitar('Prazo', '01/06/2028');
+    await escolherData('Prazo', '01/06/2028');
     await salvar();
 
     expect(screen.getByText(MSG_META.valorAcumuladoInvalido)).toBeTruthy();
@@ -125,7 +126,7 @@ describe('Formulário de meta (UC12)', () => {
     const { onSalvar } = await montar();
     await digitar('Objetivo', 'a'.repeat(81));
     await digitar('Valor alvo', '100,00');
-    await digitar('Prazo', '31/12/2027');
+    await escolherData('Prazo', '31/12/2027');
     await apertar('Mercado');
     await salvar();
     expect(screen.getByText(MSG_META.objetivoLongo)).toBeTruthy();
@@ -134,28 +135,26 @@ describe('Formulário de meta (UC12)', () => {
 
   it.each([
     ['0', MSG_META.valorInvalido],
-    ['1,234', MSG_META.valorInvalido],
     ['1.000.000.000,00', MSG_META.valorLimite],
   ])('rejeita valor %s', async (valor, mensagem) => {
     const { onSalvar } = await montar();
     await digitar('Objetivo', 'Viagem');
     await digitar('Valor alvo', valor);
-    await digitar('Prazo', '31/12/2027');
+    await escolherData('Prazo', '31/12/2027');
     await apertar('Mercado');
     await salvar();
     expect(screen.getByText(mensagem)).toBeTruthy();
     expect(onSalvar).not.toHaveBeenCalled();
   });
 
-  it('rejeita prazo inexistente e preserva o texto digitado', async () => {
+  it('rejeita o envio quando nenhum prazo foi escolhido', async () => {
     const { onSalvar } = await montar();
     await digitar('Objetivo', 'Viagem');
     await digitar('Valor alvo', '100,00');
-    await digitar('Prazo', '31/02/2027');
     await apertar('Mercado');
     await salvar();
-    expect(screen.getByText(MSG_META.prazoInvalido)).toBeTruthy();
-    expect(screen.getByLabelText('Prazo').props.value).toBe('31/02/2027');
+    expect(screen.getByText(MSG_META.prazoVazio)).toBeTruthy();
+    expect(dataDoCampo('Prazo')).toBe('DD/MM/AAAA');
     expect(onSalvar).not.toHaveBeenCalled();
   });
 
@@ -172,10 +171,10 @@ describe('Formulário de meta (UC12)', () => {
     expect(screen.getByLabelText('Objetivo').props.value).toBe('Reserva');
     expect(screen.getByLabelText('Valor alvo').props.value).toBe('1500,00');
     expect(screen.getByLabelText('Total já guardado (opcional)').props.value).toBe('0,00');
-    expect(screen.getByLabelText('Prazo').props.value).toBe('31/01/2028');
+    expect(dataDoCampo('Prazo')).toBe('31/01/2028');
     expect(screen.getByText('O tipo não pode ser alterado após a criação.')).toBeTruthy();
     await salvar();
-    expect(onSalvar).toHaveBeenCalledWith(inicial);
+    expect(onSalvar).toHaveBeenCalledWith({ ...inicial, valorAcumuladoCentavos: null });
   });
 
   it('exibe erro geral e permite cancelar', async () => {

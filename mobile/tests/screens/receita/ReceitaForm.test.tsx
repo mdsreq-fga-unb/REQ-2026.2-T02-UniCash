@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ReceitaForm } from '@/components/receitas/ReceitaForm';
 import { formatarBR, hojeISO } from '@/features/receitas/dates';
 import { MSG } from '@/features/receitas/validation';
+import { escolherData, dataDoCampo } from '../../helpers/calendarioNativo';
 
 async function montar(props: Partial<React.ComponentProps<typeof ReceitaForm>> = {}) {
   const onSalvar = jest.fn();
@@ -25,7 +26,7 @@ const salvar = () => fireEvent.press(screen.getByText('Salvar receita'));
 async function preencherValido() {
   await digitar('Título', 'Freela de design');
   await digitar('Valor', '150,00');
-  await digitar('Data', '16102026');
+  await escolherData('Data', '16102026');
 }
 
 describe('Formulário de receita (registrar e editar)', () => {
@@ -84,7 +85,7 @@ describe('Formulário de receita (registrar e editar)', () => {
       await salvar();
       expect(screen.getByLabelText('Título').props.value).toBe('Freela');
       expect(screen.getByLabelText('Descrição (opcional)').props.value).toBe('Minha descrição');
-      expect(screen.getByLabelText('Valor').props.value).toBe('0');
+      expect(screen.getByLabelText('Valor').props.value).toBe('0,00');
     });
 
     it('a mensagem some quando o campo é corrigido e salvo', async () => {
@@ -111,16 +112,16 @@ describe('Formulário de receita (registrar e editar)', () => {
     });
   });
 
-  it('aplica a máscara na data', async () => {
+  it('mostra a data escolhida no calendário nativo', async () => {
     await montar();
-    await digitar('Data', '16102026');
-    expect(screen.getByLabelText('Data').props.value).toBe('16/10/2026');
+    await escolherData('Data', '16102026');
+    expect(dataDoCampo('Data')).toBe('16/10/2026');
   });
 
   it('"Hoje" preenche a data atual', async () => {
     await montar();
     await fireEvent.press(screen.getByText('Hoje'));
-    expect(screen.getByLabelText('Data').props.value).toBe(formatarBR(hojeISO()));
+    expect(dataDoCampo('Data')).toBe(formatarBR(hojeISO()));
   });
 
   it('exibe a falha de gravação (EX03) mantendo o formulário preenchido', async () => {
@@ -157,7 +158,7 @@ describe('Formulário de receita (registrar e editar)', () => {
       await fireEvent.press(screen.getByText('Repete'));
       await digitar('Repetir a cada', '2');
       await fireEvent.press(screen.getByText('Meses'));
-      await digitar('Data de término (opcional)', '16102027');
+      await escolherData('Data de término (opcional)', '16102027');
       await fireEvent.press(screen.getByText('Concluir'));
       expect(screen.getByText('A cada 2 meses · até 16/10/2027')).toBeTruthy();
     });
@@ -179,7 +180,7 @@ describe('Formulário de receita (registrar e editar)', () => {
       await preencherValido();
       await abrirRepeticao();
       await fireEvent.press(screen.getByText('Repete'));
-      await digitar('Data de término (opcional)', '15102026');
+      await escolherData('Data de término (opcional)', '15102026');
       await fireEvent.press(screen.getByText('Concluir'));
       await salvar();
       expect(screen.getByText('A data de término deve ser igual ou posterior à data de início.')).toBeTruthy();

@@ -13,11 +13,10 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { IconePrototipo } from '@/components/IconePrototipo';
 import { cores, raio } from '@/lib/theme';
-import { Campo } from '../receitas/Campo';
+import { CampoData } from '../receitas/CampoData';
 import { Segmentado } from '../receitas/Segmentado';
 import {
   formatarBR,
-  mascararData,
   mesAnterior,
   nomeMes,
   parseBR,
@@ -181,37 +180,29 @@ export function FiltroDespesas({ filtro, onChange, titulo = 'Filtrar despesas' }
                   <Text style={estilos.tudoTexto}>Mostra os registros de qualquer data.</Text>
                 ) : null}
                 {modo === 'dia' ? (
-                  <Campo
+                  <CampoData
                     rotulo="Data"
                     value={dia}
-                    onChangeText={(t) => setDia(mascararData(t))}
-                    placeholder="DD/MM/AAAA"
-                    keyboardType="number-pad"
+                    onChangeText={(t) => setDia(t)}
                   />
                 ) : null}
 
                 {modo === 'personalizado' ? (
                   <View style={estilos.datas}>
                     <View style={estilos.data}>
-                      <Campo
+                      <CampoData
                         compacto
                         rotulo="De"
                         value={de}
-                        onChangeText={(t) => setDe(mascararData(t))}
-                        placeholder="DD/MM/AAAA"
-                        keyboardType="number-pad"
-                        acao={<IconePrototipo nome="calendario" tamanho={14} />}
+                        onChangeText={(t) => setDe(t)}
                       />
                     </View>
                     <View style={estilos.data}>
-                      <Campo
+                      <CampoData
                         compacto
                         rotulo="Até"
                         value={ate}
-                        onChangeText={(t) => setAte(mascararData(t))}
-                        placeholder="DD/MM/AAAA"
-                        keyboardType="number-pad"
-                        acao={<IconePrototipo nome="calendario" tamanho={14} />}
+                        onChangeText={(t) => setAte(t)}
                       />
                     </View>
                   </View>

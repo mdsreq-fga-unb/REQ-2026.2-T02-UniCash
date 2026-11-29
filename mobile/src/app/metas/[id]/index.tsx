@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { IconePrototipo } from '@/components/IconePrototipo';
 import { cores, raio } from '@/lib/theme';
-import { Campo } from '@/components/receitas/Campo';
+import { CampoDinheiro } from '@/components/receitas/CampoDinheiro';
 import { OpcoesModal } from '@/components/receitas/OpcoesModal';
 import { useMeta, type ReferenciaMes } from '@/features/metas/useMetas';
 import { adicionarValorGuardado, excluirMeta } from '@/features/metas/service';
@@ -306,7 +306,7 @@ export default function DetalheMeta() {
             <View style={estilos.secao}>
               <Text style={estilos.secaoTitulo}>Adicionar valor guardado</Text>
               <Text style={estilos.textoSuave}>Informe apenas o novo valor. Ele será somado ao total da meta.</Text>
-              <Campo rotulo="Novo valor guardado" prefixo="R$" placeholder="0,00" keyboardType="decimal-pad"
+              <CampoDinheiro rotulo="Novo valor guardado" prefixo="R$"
                 value={novoValor} onChangeText={setNovoValor} erro={erroValor} editable={!salvandoValor} />
               <Pressable accessibilityRole="button" disabled={salvandoValor}
                 onPress={() => void salvarValorGuardado()} style={estilos.botao}>

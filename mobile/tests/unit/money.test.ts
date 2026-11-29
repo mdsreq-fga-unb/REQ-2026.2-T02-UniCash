@@ -1,6 +1,7 @@
 import {
   VALOR_MAXIMO_CENTAVOS,
   centavosParaTexto,
+  editarValorMonetario,
   formatarBRL,
   mascararValor,
   parseValor,
@@ -80,5 +81,24 @@ describe('formatação', () => {
   it('ida e volta: texto -> centavos -> texto', () => {
     const r = parseValor(centavosParaTexto(987654));
     expect(r).toEqual({ ok: true, centavos: 987654 });
+  });
+});
+
+
+describe('digitação monetária com cursor', () => {
+  it('digita a partir dos centavos ao editar depois da vírgula', () => {
+    expect(editarValorMonetario('0,00', '0,001', { start: 4, end: 4 })).toEqual({ texto: '0,01', cursor: 4 });
+    expect(editarValorMonetario('0,01', '0,012', { start: 4, end: 4 })).toEqual({ texto: '0,12', cursor: 4 });
+  });
+
+  it('edita os reais e conserva os centavos ao tocar antes da vírgula', () => {
+    expect(editarValorMonetario('9,42', '99,42', { start: 1, end: 1 })).toEqual({ texto: '99,42', cursor: 2 });
+    expect(editarValorMonetario('999,42', '9999,42', { start: 3, end: 3 })).toEqual({ texto: '9.999,42', cursor: 5 });
+  });
+
+  it('preserva o sinal de um valor colado para que a validação possa rejeitá-lo', () => {
+    const { texto } = editarValorMonetario('0,00', 'R$ -150,00', null);
+    expect(texto).toBe('-150,00');
+    expect(parseValor(texto).ok).toBe(false);
   });
 });

@@ -13,6 +13,7 @@ import { MSG_DESPESA } from '@/features/despesas/validation';
 import { router } from '../helpers/expoRouterMock';
 import { despesaLinha } from '../helpers/dados';
 import { categoriaLinha } from '../helpers/categorias';
+import { dataDoCampo } from '../helpers/calendarioNativo';
 
 jest.mock('expo-router', () => require('../helpers/expoRouterMock'));
 jest.mock('react-native-safe-area-context', () =>
@@ -101,7 +102,7 @@ describe('Editar despesa', () => {
     expect(await screen.findByText('Editar despesa')).toBeTruthy();
     expect(screen.getByLabelText('Título').props.value).toBe('Aluguel');
     expect(screen.getByLabelText('Valor').props.value).toBe('1500,00');
-    expect(screen.getByLabelText('Data').props.value).toBe('16/10/2026');
+    expect(dataDoCampo('Data')).toBe('16/10/2026');
     expect(screen.getByLabelText('Descrição (opcional)').props.value).toBe(
       'Aluguel do apartamento',
     );

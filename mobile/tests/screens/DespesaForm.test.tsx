@@ -7,6 +7,7 @@ import { formatarBR, hojeISO } from '@/features/receitas/dates';
 import { fixarHoje, restaurarTempo } from '../helpers/tempo';
 import type { FormValoresDespesa } from '@/features/despesas/types';
 import { MSG_DESPESA } from '@/features/despesas/validation';
+import { escolherData, dataDoCampo } from '../helpers/calendarioNativo';
 
 jest.mock('@/features/categorias/useCategoriasAtivas', () => ({
   useCategoriasAtivas: jest.fn(),
@@ -109,7 +110,7 @@ const salvar = () => fireEvent.press(screen.getByText('Salvar despesa'));
 async function preencherValido() {
   await digitar('Título', 'Conta de energia');
   await digitar('Valor', '150,00');
-  await digitar('Data', '16102026');
+  await escolherData('Data', '16102026');
   await fireEvent.press(screen.getByText('Fixa'));
   await fireEvent.press(screen.getByText('Essencial'));
 }
@@ -440,12 +441,12 @@ describe('Formulário de despesa', () => {
     );
   });
 
-  it('aplica a máscara na data digitada', async () => {
+  it('mostra a data escolhida no calendário nativo', async () => {
     await montar();
 
-    await digitar('Data', '16102026');
+    await escolherData('Data', '16102026');
 
-    expect(screen.getByLabelText('Data').props.value).toBe('16/10/2026');
+    expect(dataDoCampo('Data')).toBe('16/10/2026');
   });
 
   it('"Hoje" preenche a data atual', async () => {
@@ -453,7 +454,7 @@ describe('Formulário de despesa', () => {
 
     await fireEvent.press(screen.getByText('Hoje'));
 
-    expect(screen.getByLabelText('Data').props.value).toBe(
+    expect(dataDoCampo('Data')).toBe(
       formatarBR(hojeISO()),
     );
   });
@@ -591,7 +592,7 @@ describe('Formulário de despesa', () => {
       await fireEvent.press(screen.getByText('Meses'));
       await fireEvent.press(screen.getByText('Concluir'));
       await fireEvent.press(screen.getByRole('button', { name: 'Término (opcional)' }));
-      await digitar('Data de término (opcional)', '16102027');
+      await escolherData('Data de término (opcional)', '16102027');
       await fireEvent.press(screen.getByText('Concluir'));
 
       expect(
@@ -698,7 +699,7 @@ it('preenche a data do dia em que o formulário é aberto', async () => {
   try {
     await montar();
 
-    expect(screen.getByLabelText('Data').props.value).toBe('01/01/2027');
+    expect(dataDoCampo('Data')).toBe('01/01/2027');
   } finally {
     restaurarTempo();
   }

@@ -90,7 +90,7 @@ describe('Resumo financeiro', () => {
     await render(<Home />);
     await fireEvent.press(await screen.findByText('Informar saldo inicial'));
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
-    expect(await screen.findByText('Informe um valor válido.')).toBeTruthy();
+    expect(await screen.findByText('Informe um saldo válido e diferente de zero.')).toBeTruthy();
     await fireEvent.changeText(screen.getByLabelText('Saldo inicial do mês selecionado'), '25,50');
     banco.falharNaOperacao(1);
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
@@ -99,13 +99,16 @@ describe('Resumo financeiro', () => {
     expect(await screen.findByText('Saldo do mês anterior · R$ 25,50')).toBeTruthy();
   });
 
-  it('preserva zero e preenche o saldo inicial gravado ao abrir a edição', async () => {
+  it('bloqueia zero e preenche o saldo inicial gravado ao abrir a edição', async () => {
     await render(<Home />);
     await fireEvent.press(await screen.findByText('Informar saldo inicial'));
-    await fireEvent.changeText(screen.getByLabelText('Saldo inicial do mês selecionado'), '0,00');
+    expect(screen.getByLabelText('Saldo inicial do mês selecionado').props.value).toBe('0,00');
+    await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
+    expect(await screen.findByText('Informe um saldo válido e diferente de zero.')).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText('Saldo inicial do mês selecionado'), '25,50');
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
     await fireEvent.press(await screen.findByText('Alterar saldo inicial'));
-    expect(screen.getByLabelText('Saldo inicial do mês selecionado').props.value).toBe('0,00');
+    expect(screen.getByLabelText('Saldo inicial do mês selecionado').props.value).toBe('25,50');
   });
 
   it.each([false, true])('ignora uma consulta antiga depois da troca de mês (falha: %s)', async (falha) => {
