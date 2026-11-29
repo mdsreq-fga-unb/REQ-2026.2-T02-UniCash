@@ -81,7 +81,7 @@ describe('Formulário de meta (UC12)', () => {
     await digitar('Objetivo', 'Reserva');
     await apertar('Investimento');
     await digitar('Valor alvo', '500,00');
-    await digitar('Valor acumulado (opcional)', '0,00');
+    await digitar('Total já guardado (opcional)', '0,00');
     await digitar('Prazo', '01/06/2028');
     await salvar();
 
@@ -113,7 +113,7 @@ describe('Formulário de meta (UC12)', () => {
     await digitar('Objetivo', 'Reserva');
     await apertar('Investimento');
     await digitar('Valor alvo', '500,00');
-    await digitar('Valor acumulado (opcional)', '-10,00');
+    await digitar('Total já guardado (opcional)', '-10,00');
     await digitar('Prazo', '01/06/2028');
     await salvar();
 
@@ -171,7 +171,7 @@ describe('Formulário de meta (UC12)', () => {
     const { onSalvar } = await montar({ inicial, titulo: 'Editar meta', tipoImutavel: true });
     expect(screen.getByLabelText('Objetivo').props.value).toBe('Reserva');
     expect(screen.getByLabelText('Valor alvo').props.value).toBe('1500,00');
-    expect(screen.getByLabelText('Valor acumulado (opcional)').props.value).toBe('0,00');
+    expect(screen.getByLabelText('Total já guardado (opcional)').props.value).toBe('0,00');
     expect(screen.getByLabelText('Prazo').props.value).toBe('31/01/2028');
     expect(screen.getByText('O tipo não pode ser alterado após a criação.')).toBeTruthy();
     await salvar();
