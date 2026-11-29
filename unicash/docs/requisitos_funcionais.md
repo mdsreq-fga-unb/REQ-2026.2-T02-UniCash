@@ -51,7 +51,7 @@ A tabela está ordenada por Característica de Produto.
 | <span id="rf33"></span>**RF33** | **Editar ocorrência de lançamento recorrente:** Permitir alterar apenas o lançamento de um mês específico sem modificar as demais ocorrências da série. | CP1 | [R03](atas/posts/r03.md) | Vigente |
 | <span id="rf48"></span>**RF48** | **Identificar lançamento duplicado:** Comparar cada registro importado com os lançamentos já registrados e considerar possível duplicidade quando o valor for idêntico e a data diferir em até 1 dia; para cada possível duplicidade, exibir os dois registros lado a lado e pedir ao usuário que escolha entre descartar o importado ou mantê-lo como lançamento distinto, antes de consolidar. | CP1 | [R03](atas/posts/r03.md), [D23](decisoes.md#d23) | Retirado |
 | <span id="rf50"></span>**RF50** | **Registrar despesa por comprovante:** Permitir fotografar ou selecionar um comprovante, anexá-lo ao lançamento e confirmar ou informar os dados da despesa antes de salvar. | CP1 | [R03](atas/posts/r03.md), [D23](decisoes.md#d23) | Retirado |
-| <span id="rf59"></span>**RF59** | **Registrar lançamento sem conexão:** Permitir registrar receita ou despesa na base local sem conexão à internet; quando o usuário possuir conta e a sincronização em nuvem estiver habilitada, registrar a pendência e enviar os dados ao Cloud Firestore assim que a conexão for restabelecida. | CP1 | [R07](atas/posts/r07.md), [D07](decisoes.md#d07), [D10](decisoes.md#d10), [D20](decisoes.md#d20), [D21](decisoes.md#d21) | Vigente |
+| <span id="rf59"></span>**RF59** | **Registrar lançamento sem conexão:** Permitir registrar receita ou despesa na base local independentemente de conta, sessão ou conexão. Registros elegíveis da conta permanecem pendentes até a confirmação pelo servidor. O envio manual e automático segue as condições da RN06, do RF62 e do UC16. | CP1 | [R07](atas/posts/r07.md), [D07](decisoes.md#d07), [D10](decisoes.md#d10), [D20](decisoes.md#d20), [D21](decisoes.md#d21) | Vigente |
 | <span id="rf60"></span>**RF60** | **Extrair dados de comprovante:** Ler a imagem do comprovante indicado no RF50 e sugerir valor, data e descrição da despesa para confirmação ou correção pelo usuário. | CP1 | [R03](atas/posts/r03.md), [D07](decisoes.md#d07), [D23](decisoes.md#d23) | Retirado |
 | <span id="rf19"></span>**RF19** | **Criar categoria de despesas:** Permitir cadastrar uma categoria para classificar despesas e, quando aplicável, definir seu limite de gasto. | CP2 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md) | Vigente |
 | <span id="rf47"></span>**RF47** | **Classificar lançamentos importados:** Sugerir a categoria de cada registro importado a partir de palavras-chave da descrição associadas às categorias do usuário e de lançamentos anteriores com a mesma descrição, permitindo revisão antes da confirmação; quando não houver correspondência, deixar o registro sem categoria sugerida. | CP2 | [R03](atas/posts/r03.md), [D23](decisoes.md#d23) | Retirado |
@@ -85,7 +85,7 @@ A tabela está ordenada por Característica de Produto.
 | <span id="rf55"></span>**RF55** | **Apresentar tutorial inicial:** No primeiro acesso, oferecer tutorial interativo que informe o que o aplicativo faz e o que não faz (organiza e apresenta as informações financeiras, sem aumentar a renda nem garantir a redução de dívidas) e guie o usuário por registrar receita (RF07), registrar despesa (RF15), criar meta financeira (RF12) e ler o resumo inicial (RF40), explicando em linguagem simples os termos financeiros usados e com opção de avançar ou encerrar a qualquer etapa; permitir reabrir o tutorial pelo menu de ajuda. | CP6 | [R04](atas/posts/r04.md) | Vigente |
 | <span id="rf56"></span>**RF56** | **Avisar manutenção programada:** Exibir aos usuários, ao abrir o aplicativo, aviso prévio com período e impacto previsto de uma manutenção programada, informada pela equipe de operação por configuração do sistema, sem tela de cadastro no produto. | CP6 | [R04](atas/posts/r04.md) | Vigente |
 | <span id="rf58"></span>**RF58** | **Configurar notificações:** Permitir ao usuário ativar ou desativar cada tipo de alerta (limite, que abrange a aproximação e a ultrapassagem da RN03, e conquistas) e alterar a escolha a qualquer momento. Os dois tipos começam desativados. | CP6 | [D07](decisoes.md#d07), [D25](decisoes.md#d25) | Vigente |
-| <span id="rf62"></span>**RF62** | **Acompanhar sincronização:** Exibir o estado (sincronizado, pendente, sem conexão, erro), a última sincronização e as alterações pendentes, com opção de sincronizar na hora, quando o usuário possuir conta e a sincronização em nuvem estiver habilitada; a mesclagem de alterações em campos diferentes e a resolução de conflitos no mesmo registro seguem a RN07; generaliza o “estado de envio” do RF59. | CP6 | [R07](atas/posts/r07.md), [D10](decisoes.md#d10), [D20](decisoes.md#d20) | Vigente |
+| <span id="rf62"></span>**RF62** | **Acompanhar sincronização:** Exibir o estado (sincronizado, pendente, sem conexão, erro), a última sincronização e as alterações pendentes. Permitir envio manual quando houver conta vinculada, e-mail confirmado, sessão válida e conexão disponível. O envio automático exige também sua habilitação. Respeitar a RN06 e o UC16; a mesclagem de alterações e a resolução de conflitos seguem a RN07; generaliza o estado de envio do RF59. | CP6 | [R07](atas/posts/r07.md), [D10](decisoes.md#d10), [D20](decisoes.md#d20) | Vigente |
 | <span id="rf63"></span>**RF63** | **Gerar backup:** Criar um arquivo completo e restaurável dos dados do usuário, sem exigir conexão, e permitir salvá-lo fora do aplicativo. | CP6 | [R07](atas/posts/r07.md), [D10](decisoes.md#d10), [D20](decisoes.md#d20), [D21](decisoes.md#d21), [D23](decisoes.md#d23) | Retirado |
 | <span id="rf64"></span>**RF64** | **Restaurar backup:** Validar o arquivo, mostrar prévia e permitir substituir ou mesclar com os dados atuais. | CP6 | [R07](atas/posts/r07.md), [D10](decisoes.md#d10), [D20](decisoes.md#d20), [D23](decisoes.md#d23) | Retirado |
 | <span id="rf22"></span>**RF22** | **Criar grupo de amigos ou família:** Permitir ao usuário criar um grupo, definir seu nome e assumir o papel inicial de administração. | CP7 | [R03](atas/posts/r03.md) | Vigente |
@@ -172,6 +172,27 @@ A importação de extratos está fora do escopo atual do produto (Won't have now
 ### RN06: Princípio offline-first e disponibilidade
 
 A base local é a cópia principal dos dados; o servidor serve à sincronização e aos grupos. Funcionam offline: CP1 a CP4, categorias, metas, conquistas e pontos pessoais. Exigem conexão: cadastro e recuperação de senha (RF01, RF31), solicitação de exclusão de conta (RF05) e operações de grupo (RF22 a RF25, RF51). A limpeza dos dados do modo sem conta funciona offline (RF05). Dados de outros membros (RF27, RF29, RF30, RF52, RF53) aparecem offline com a data da última atualização. Uma operação é concluída ao ser gravada na base local (RNF35); a aceitação pelo Cloud Firestore é exibida como estado de sincronização (RF62).
+
+
+**Condições de sincronização e vinculação de dados**
+
+| Situação | Persistência e sincronização |
+| --- | --- |
+| Uso sem conta | Dados exclusivamente locais, mesmo com internet. Não integram a fila de envio de uma conta. |
+| Conta sem sessão válida | A última base local permanece disponível. Alterações elegíveis ficam pendentes no respectivo UID, sem envio remoto. |
+| Sessão ativa sem conexão | Alterações elegíveis permanecem pendentes. |
+| Sessão ativa com conexão e envio automático habilitado | Registros elegíveis são encaminhados para sincronização. |
+| Envio automático pausado ou desabilitado | Registros elegíveis permanecem pendentes. O envio manual pode ocorrer sem reativar o envio automático. |
+| Falha ou interrupção | Dados locais preservados; registros não aceitos permanecem pendentes ou com erro. |
+
+- **Elegibilidade:** somente registros sincronizáveis pertencentes ao UID autorizado podem ser enviados. A conexão isoladamente não autoriza a sincronização.
+- **Estado pendente:** criações, edições e exclusões elegíveis ficam pendentes desde a gravação local até a confirmação do servidor.
+- **Dados anteriores ao cadastro:** permanecem na base sem conta e somente são incorporados à conta mediante autorização expressa. A adoção preserva a origem e evita duplicidades e transferências indevidas.
+- **Dados posteriores à vinculação:** são gravados na base da conta autenticada. Se a adoção inicial for recusada, o envio automático permanece pausado e os novos registros elegíveis ficam pendentes.
+- **Envio manual:** Sincronizar agora envia somente registros elegíveis da conta atual, preservando a pausa automática. Não autoriza a importação dos dados anteriores.
+- **Retomada automática:** exige sessão válida, e-mail confirmado, conexão e envio automático habilitado.
+- **Isolamento:** encerrar a sessão não transfere nem exclui dados locais. Entrar em outra conta utiliza a base do respectivo UID.
+- **Conclusão local:** a indisponibilidade da sincronização não invalida uma operação local concluída.
 
 ### RN07: Resolução de conflitos
 
@@ -330,3 +351,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.25 | 17/11/2026 | Complementa o RF62 com referência à RN07 e registra pendência sobre contas diferentes no mesmo aparelho (issue #20) | Leonardo Alves |
 | 1.26 | 26/11/2026 | Ajusta o RF58 ao protótipo: um tipo "limite" para aproximação e ultrapassagem e estado inicial desativado (D25) | Bruno Duarte |
 | 1.27 | 27/11/2026 | Alinha RF05, RN04 e RN06 à exclusão de conta e à limpeza local da D29 | Equipe UniCash |
+| 1.28 | 29/11/2026 | Harmoniza RF59, RF62 e RN06 quanto a persistencia local, elegibilidade, vinculacao e sincronizacao (issue #111) | Evellyn Rocha |

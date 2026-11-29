@@ -111,6 +111,8 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 ### Pós-condições
 
+- **Condições de sincronização:** a gravação local independe de conta, sessão ou conexão. O envio remoto segue a RN06, o RF62 e o UC16. Somente registros elegíveis do UID autorizado integram a fila de envio. Sem sessão válida, sem conexão ou com envio automático pausado, as alterações elegíveis permanecem pendentes. Dados da base sem conta não são enviados sem adoção autorizada.
+
 - **Registro (A):** a receita e suas ocorrências, quando recorrente, ficam gravadas na base local. Os totais, saldos e indicadores afetados são recalculados.
 - **Consulta (B):** nenhum dado financeiro é alterado. O sistema apresenta os registros correspondentes ao filtro ou informa que não existem resultados.
 - **Edição (C):** os dados alterados ficam gravados na base local, respeitando o alcance selecionado quando houver recorrência. Os totais, saldos e indicadores dos períodos afetados são recalculados.
@@ -135,7 +137,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 4. O sistema valida no aparelho, antes da gravação na base local: data, título e valor são obrigatórios (RN08); o valor respeita a RN09; título e descrição respeitam a RN10. Se houver recorrência, o intervalo deve ser maior que zero e a data de término, quando informada, deve ser igual ou posterior à data de início (RN19). Caso existam dados inválidos, segue a EX01.
 5. O sistema persiste a receita na base local. Se houver recorrência, as ocorrências são geradas conforme a periodicidade e cada uma é registrada individualmente (RN19, regras de funcionamento da recorrência). Em caso de falha na gravação, segue a EX03.
 6. Na mesma operação, o sistema recalcula totais, saldo e indicadores afetados, considerando o mês correspondente à data da receita, inclusive quando futura (RN12). O registro só é confirmado após a conclusão bem-sucedida da gravação e do recálculo (RNF35). Em caso de falha, segue a EX03.
-7. O sistema encaminha a receita para sincronização conforme as condições do UC16 (RN06, RF62). Caso a sincronização esteja habilitada e não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX04. Os conflitos são tratados conforme a regra de funcionamento EX05 e o UC16.
+7. O sistema encaminha a receita para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX04. Os conflitos são tratados conforme a regra de funcionamento EX05 e o UC16.
 8. O sistema atualiza a lista de receitas, apresentando o novo registro quando sua data pertence ao período exibido. A operação de registro é concluída.
 
 #### B - Filtrar e detalhar (RF08)
@@ -151,7 +153,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 3. O usuário altera um ou mais campos, qualquer um deles (RN20), inclusive a recorrência, e solicita o salvamento. Se a receita pertence a uma série recorrente, segue o FA08 para definir o alcance da alteração. Caso desista da edição, segue o FA05.
 4. O sistema valida os dados (RN08, RN09, RN10) e, se houver recorrência, o intervalo e a data de término (RN19). Em caso de dados inválidos, segue a EX01.
 5. O sistema persiste a alteração localmente e recalcula, na mesma operação, todos os totais, saldos e indicadores afetados, inclusive os meses de origem e de destino quando a data muda de mês (RN07, RN12). Em caso de falha na gravação ou no recálculo, segue a EX03.
-6. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62). Caso a sincronização esteja habilitada e não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX04. Os conflitos são tratados conforme a regra de funcionamento EX05 e o UC16.
+6. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX04. Os conflitos são tratados conforme a regra de funcionamento EX05 e o UC16.
 7. O sistema confirma a edição local e atualiza a lista de receitas. A operação é concluída.
 
 #### D - Excluir receita (RF10)
@@ -160,7 +162,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 2. Se a receita pertence a uma série recorrente, segue o FA08 para definir o alcance da exclusão. O sistema solicita confirmação explícita, informando o alcance escolhido, quando aplicável (RN11).
 3. O usuário confirma a exclusão. Caso não confirme, segue o FA05.
 4. O sistema exclui a receita ou as ocorrências abrangidas pela operação, preserva os marcadores de exclusão e, na mesma operação, recalcula totais, saldo, indicadores e alertas afetados (RN07, RN11). Em caso de falha, segue a EX03.
-5. O sistema encaminha a exclusão para sincronização conforme as condições do UC16 (RN06, RF62). Caso a sincronização esteja habilitada e não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX04. Os conflitos são tratados conforme a regra de funcionamento EX05 e o UC16.
+5. O sistema encaminha a exclusão para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX04. Os conflitos são tratados conforme a regra de funcionamento EX05 e o UC16.
 6. O sistema informa que a receita foi excluída e atualiza a lista. A exclusão é definitiva (RN11). A operação é concluída.
 
 ### Fluxos alternativos
@@ -169,7 +171,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Origem:** A7, C6 ou D5.
 
-**Condição:** a operação local foi concluída, a sincronização está habilitada e não há conexão disponível.
+**Condição:** a operação local foi concluída, existem registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não há conexão disponível.
 
 1. O sistema preserva a operação realizada na base local (RN06).
 2. O sistema mantém a alteração pendente de sincronização conforme as condições do UC16 (RF62).
@@ -416,6 +418,8 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 ### Pós-condições
 
+- **Condições de sincronização:** a gravação local independe de conta, sessão ou conexão. O envio remoto segue a RN06, o RF62 e o UC16. Somente registros elegíveis do UID autorizado integram a fila de envio. Sem sessão válida, sem conexão ou com envio automático pausado, as alterações elegíveis permanecem pendentes. Dados da base sem conta não são enviados sem adoção autorizada.
+
 - **Registro (A):** a despesa e suas ocorrências, quando recorrente, ficam gravadas na base local. Os saldos, totais, indicadores de limite e alertas afetados são recalculados.
 - **Consulta (B):** nenhum dado financeiro é alterado. O sistema apresenta os registros correspondentes aos filtros ou informa que não existem resultados.
 - **Edição (C):** os dados alterados ficam gravados na base local, respeitando o alcance selecionado quando houver recorrência. Os saldos, totais, limites e alertas dos meses e categorias afetados são recalculados.
@@ -440,7 +444,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 4. O sistema valida no aparelho, antes da gravação na base local, os dados conforme a RN08, a RN09 e a RN10. Se houver recorrência, valida o intervalo, que deve ser maior que zero, e a data de término, quando informada, que deve ser igual ou posterior à data de início (RN19). Em caso de dados inválidos, segue a EX01.
 5. O sistema persiste a despesa localmente. Se houver recorrência, as ocorrências são geradas conforme a periodicidade e cada uma é registrada individualmente (RN19, regras de funcionamento da recorrência). Em caso de falha na gravação, segue a EX02.
 6. Na mesma operação, o sistema recalcula totais, saldo, indicadores de limite e alertas afetados (UC04, UC05 e UC09), considerando o mês correspondente à data da despesa, inclusive quando futura (RN12). O registro só é confirmado após a conclusão bem-sucedida da gravação e do recálculo (RNF35). Em caso de falha, segue a EX02.
-7. O sistema encaminha a despesa para sincronização conforme as condições do UC16 (RN06, RF62). Caso a sincronização esteja habilitada e não haja conexão, segue o FA02. Em caso de falha na sincronização, segue a EX03. Conflitos e categorias excluídas são tratados conforme a RN07, a RN13 e o UC16, observando as regras de funcionamento EX04 e EX08.
+7. O sistema encaminha a despesa para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA02. Em caso de falha na sincronização, segue a EX03. Conflitos e categorias excluídas são tratados conforme a RN07, a RN13 e o UC16, observando as regras de funcionamento EX04 e EX08.
 8. O sistema atualiza a lista de despesas, apresentando o novo registro quando corresponder ao período e aos filtros exibidos. A operação de registro é concluída.
 
 #### B - Filtrar e detalhar (RF16)
@@ -454,14 +458,14 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 1. O usuário seleciona a despesa e aciona "Editar". Se a despesa estiver indisponível, segue a EX05. Se pertencer a outro usuário, segue a EX06.
 2. O sistema apresenta o formulário preenchido com os dados atuais. Em caso de falha na leitura, segue a EX09. O usuário altera os campos desejados, podendo alterar qualquer um deles (RN20), e solicita o salvamento. Caso deixe a despesa sem categoria, segue o FA01. Se a despesa pertence a uma série recorrente, segue o FA08 para definir o alcance da alteração. Caso desista da edição, segue o FA05.
 3. O sistema valida os dados no cliente (RN08, RN09, RN10, RNF04) e, se houver recorrência, o intervalo e a data de término (RN19). Em caso de dados inválidos, segue a EX01. O sistema persiste a alteração localmente e recalcula, na mesma operação, saldo, totais, limites e alertas dos meses e categorias de origem e destino (RN07, RN12). Em caso de falha na gravação ou no recálculo, segue a EX02.
-4. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62), com validação nas Security Rules (RNF04). Caso a sincronização esteja habilitada e não haja conexão, segue o FA02. Em caso de falha na sincronização, segue a EX03. Conflitos e categorias excluídas são tratados conforme a RN07, a RN13 e o UC16, observando as regras de funcionamento EX04 e EX08. O sistema confirma a edição local e atualiza a lista. A operação é concluída.
+4. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62), com validação nas Security Rules (RNF04). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA02. Em caso de falha na sincronização, segue a EX03. Conflitos e categorias excluídas são tratados conforme a RN07, a RN13 e o UC16, observando as regras de funcionamento EX04 e EX08. O sistema confirma a edição local e atualiza a lista. A operação é concluída.
 
 #### D - Excluir despesa (RF18)
 
 1. O usuário seleciona a despesa e aciona "Excluir". Se a despesa estiver indisponível, segue a EX05. Se pertencer a outro usuário, segue a EX06.
 2. Se a despesa pertence a uma série recorrente, segue o FA08 para definir o alcance da exclusão. O sistema solicita confirmação explícita, informando o alcance escolhido, quando aplicável (RN11). O usuário confirma a exclusão. Caso não confirme, segue o FA05.
 3. O sistema exclui a despesa ou as ocorrências abrangidas pela operação, preserva os marcadores de exclusão e recalcula, na mesma operação, saldo, totais, indicadores e alertas afetados (RN07, RN11). Em caso de falha, segue a EX02.
-4. O sistema encaminha a exclusão para sincronização conforme as condições do UC16 (RN06, RF62). Caso a sincronização esteja habilitada e não haja conexão, segue o FA02. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16. O sistema informa que a despesa foi excluída e atualiza a lista. A exclusão é definitiva (RN11). A operação é concluída.
+4. O sistema encaminha a exclusão para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA02. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16. O sistema informa que a despesa foi excluída e atualiza a lista. A exclusão é definitiva (RN11). A operação é concluída.
 
 ### Fluxos alternativos
 
@@ -481,7 +485,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Origem:** A7, C4 ou D4.
 
-**Condição:** a operação local foi concluída, a sincronização está habilitada e não há conexão disponível.
+**Condição:** a operação local foi concluída, existem registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não há conexão disponível.
 
 1. O sistema preserva a operação realizada na base local (RN06).
 2. O sistema mantém a alteração pendente de sincronização conforme as condições do UC16 (RF62).
@@ -1149,6 +1153,8 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 ### Pós-condições
 
+- **Condições de sincronização:** a gravação local independe de conta, sessão ou conexão. O envio remoto segue a RN06, o RF62 e o UC16. Somente registros elegíveis do UID autorizado integram a fila de envio. Sem sessão válida, sem conexão ou com envio automático pausado, as alterações elegíveis permanecem pendentes. Dados da base sem conta não são enviados sem adoção autorizada.
+
 - **Consulta (A):** nenhum dado financeiro é alterado. O sistema apresenta as despesas vinculadas à categoria ou informa que não existem registros (FA02).
 - **Criação (B):** a nova categoria própria e seu limite, quando informado, ficam gravados na base local.
 - **Edição (C):** as alterações permitidas ficam gravadas localmente. Os indicadores e alertas afetados são recalculados, quando aplicável (RN14, FA04).
@@ -1175,7 +1181,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 1. O usuário aciona "Nova categoria" e informa o nome e, opcionalmente, um limite de gasto (valor em R$ ou percentual da renda mensal, RN14).
 2. O sistema valida o nome (único por usuário, sem diferenciar maiúsculas e minúsculas, com 1 a 30 caracteres, RN13) e, se informado, o limite: em R$, conforme a RN09; em percentual, de 1% a 100%, com até duas casas decimais (RN14). Caso o nome seja duplicado, segue a EX01; caso o nome seja inválido, segue a EX07; caso o limite seja inválido, segue a EX03. Após a validação, o sistema persiste a categoria na base local e confirma a criação. Em caso de falha na gravação, segue a EX04.
-3. O sistema encaminha a categoria para sincronização conforme as condições do UC16 (RN06, RF62). Caso a sincronização esteja habilitada e não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX05. Os conflitos são tratados conforme a regra de funcionamento EX08 e o UC16.
+3. O sistema encaminha a categoria para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX05. Os conflitos são tratados conforme a regra de funcionamento EX08 e o UC16.
 4. O sistema atualiza a lista de categorias, apresentando a nova categoria. A operação de criação é concluída.
 
 #### C - Editar categoria (RF66)
@@ -1183,7 +1189,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 1. O usuário seleciona uma categoria e altera o limite; em categoria própria, também pode alterar o nome. Em categoria padrão, o nome não pode ser alterado; o limite pode ser definido, alterado ou removido (RN13, RN14). Caso a categoria esteja indisponível, segue a EX06. Caso pertença a outro usuário, segue a EX09. Caso seja solicitada uma alteração não permitida em categoria padrão, segue a EX02. Caso o usuário desista da edição, segue o FA05.
 2. O sistema valida o nome, se alterado (único por usuário, sem diferenciar maiúsculas e minúsculas, com 1 a 30 caracteres, RN13), e o limite, nas mesmas condições do passo B2. Caso o nome seja duplicado, segue a EX01; caso o nome seja inválido, segue a EX07; caso o limite seja inválido, segue a EX03. Após a validação, o sistema persiste a alteração. Em caso de falha na gravação, segue a EX04.
 3. O sistema recalcula, na mesma operação, os indicadores de consumo e os alertas de limite afetados (RN14, UC05 e UC09), quando aplicável, conforme a regra de funcionamento FA04. Em caso de falha no recálculo, segue a EX04.
-4. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62). Caso a sincronização esteja habilitada e não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX05. Os conflitos são tratados conforme a regra de funcionamento EX08 e o UC16.
+4. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX05. Os conflitos são tratados conforme a regra de funcionamento EX08 e o UC16.
 5. O sistema confirma a edição local após a conclusão bem-sucedida da gravação e dos recálculos aplicáveis e atualiza a lista de categorias. A operação é concluída.
 
 #### D - Excluir categoria própria (RF67)
@@ -1193,7 +1199,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 3. O usuário confirma a exclusão. Caso não confirme, segue o FA05.
 4. O sistema exclui a categoria com todo o seu histórico (limite, indicadores e alertas), preservando o marcador de exclusão para sincronização (RN07). As despesas associadas não são excluídas e passam a constar como "Sem categoria", conforme a regra de funcionamento FA03. Em caso de falha na gravação, segue a EX04.
 5. O sistema recalcula, na mesma operação, os indicadores e alertas dependentes (RN13, RN14, UC05 e UC09), quando aplicável, conforme a regra de funcionamento FA04. Em caso de falha no recálculo, segue a EX04.
-6. O sistema encaminha a exclusão para sincronização conforme as condições do UC16 (RN06, RF62). Caso a sincronização esteja habilitada e não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX05. Os conflitos são tratados conforme a regra de funcionamento EX08 e o UC16. Após a conclusão bem-sucedida da operação local, o sistema informa a exclusão, que é definitiva (RN11), e atualiza a lista de categorias. A operação é concluída.
+6. O sistema encaminha a exclusão para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX05. Os conflitos são tratados conforme a regra de funcionamento EX08 e o UC16. Após a conclusão bem-sucedida da operação local, o sistema informa a exclusão, que é definitiva (RN11), e atualiza a lista de categorias. A operação é concluída.
 
 ### Fluxos alternativos
 
@@ -1201,7 +1207,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Origem:** B3, C4 ou D6.
 
-**Condição:** a operação local foi concluída, a sincronização está habilitada e não há conexão disponível.
+**Condição:** a operação local foi concluída, existem registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não há conexão disponível.
 
 1. O sistema preserva a operação realizada na base local (RN06).
 2. O sistema mantém a alteração pendente de sincronização conforme as condições do UC16 (RF62).
@@ -1524,6 +1530,8 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 
 ### Pós-condições
 
+- **Condições de sincronização:** a gravação local independe de conta, sessão ou conexão. O envio remoto segue a RN06, o RF62 e o UC16. Somente registros elegíveis do UID autorizado integram a fila de envio. Sem sessão válida, sem conexão ou com envio automático pausado, as alterações elegíveis permanecem pendentes. Dados da base sem conta não são enviados sem adoção autorizada.
+
 - **Consulta:** o sistema apresenta o saldo inicial atual, quando existente, sem alterar os dados financeiros.
 - **Registro:** o valor e o mês de referência ficam gravados na base local, e os saldos afetados são recalculados conforme a RN16.
 - **Alteração:** o registro anterior é substituído e os saldos afetados são recalculados (FA02, RN16).
@@ -1540,7 +1548,7 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 5. O sistema valida o valor e o mês de referência (RN16). Caso algum dado seja inválido, segue a EX01.
 6. O sistema persiste o saldo inicial localmente e recalcula, na mesma operação, os saldos afetados conforme a RN16. Em caso de falha na gravação ou no recálculo, segue a EX02.
 7. O sistema confirma o registro ou a alteração somente após a conclusão bem-sucedida da gravação local e dos recálculos aplicáveis (RNF05).
-8. O sistema encaminha o registro para sincronização conforme as condições do UC16 (RN06, RF62). Caso a sincronização esteja habilitada e não haja conexão, segue o FA03. As falhas de sincronização são tratadas conforme o UC16, preservando a operação concluída localmente.
+8. O sistema encaminha o registro para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA03. As falhas de sincronização são tratadas conforme o UC16, preservando a operação concluída localmente.
 9. O sistema apresenta o saldo inicial registrado e seu mês de referência. A operação é concluída.
 
 ### Fluxos alternativos
@@ -1562,7 +1570,7 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 
 **Origem:** passo 8 do fluxo principal.
 
-**Condição:** o registro ou a alteração foi concluído localmente, a sincronização está habilitada e não há conexão disponível.
+**Condição:** o registro ou a alteração foi concluído localmente, existem registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não há conexão disponível.
 
 1. O sistema preserva o saldo inicial e o mês de referência gravados na base local (RN06).
 2. O sistema mantém o registro pendente de sincronização, conforme as condições do UC16 (RF62).
@@ -1864,7 +1872,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 3. O sistema verifica a confirmação no serviço de autenticação (RNF02). Caso não haja conexão, segue a EX03. Caso o e-mail ainda não esteja confirmado, segue a EX11.
 4. O sistema confirma o cadastro e inicia a sessão.
 5. O sistema pergunta se o usuário quer enviar os dados que já estão no aparelho. Caso o usuário recuse o envio, segue o FA01.
-6. Caso o usuário aceite, o sistema marca os registros existentes como pendentes e inicia a sincronização conforme as condições do UC16 (RF62, RNF26, RNF36). Em caso de falha na sincronização inicial, segue a EX08.
+6. Caso o usuário aceite, o sistema adota os registros locais autorizados na base do UID autenticado, preserva a origem, marca os registros elegíveis como pendentes e inicia a sincronização conforme as condições do UC16 (RF62, RNF26, RNF36). Em caso de falha na sincronização inicial, segue a EX08.
 7. O sistema mantém a sessão iniciada, respeita a escolha do usuário sobre o envio dos dados locais e permite a continuidade do uso do aplicativo. A operação de confirmação é concluída.
 
 ### Fluxos alternativos
@@ -1876,12 +1884,12 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 **Condição:** o usuário não deseja enviar os dados existentes no aparelho para a conta.
 
 1. O usuário recusa o envio dos dados locais.
-2. O sistema respeita a escolha e não envia os registros existentes.
+2. O sistema respeita a escolha, não adota nem envia os registros anteriores e mantém o envio automático pausado.
 3. O sistema mantém os dados existentes no aparelho e preserva a sessão iniciada.
 
 **Continuidade:** E7.
 
-**Pendência de validação:** permanece indefinido se os registros realizados após o cadastro passam a ser sincronizados.
+**Regra de funcionamento (RN06):** os novos registros pertencem à base do UID autenticado e ficam pendentes enquanto o envio automático estiver pausado. O envio manual da conta não implica autorização para importar os dados anteriores ao cadastro.
 
 #### FA02 - Aparelho novo ou reinstalado
 
@@ -2151,13 +2159,13 @@ As condições abaixo representam regras de disponibilidade, autenticação e fu
 - **Prazo de 5 minutos (RF01, RF31):** o prazo de 5 minutos foi definido para as ligações de confirmação do e-mail e de redefinição de senha. Até onde sei, o Firebase Authentication não permite configurar esse prazo nos e-mails que envia; cumprir os 5 minutos pode exigir outra solução técnica, a avaliar antes da implementação. O prazo ainda não consta no RF01 nem no RF31.
 - **Autenticação sem conexão (RF02):** o RNF34 não retira o RF02 da operação sem conexão, mas validar credenciais depende do serviço de autenticação. O texto assume que a primeira entrada exige conexão (EX05) e que uma sessão já iniciada continua válida no aparelho.
 - **Dados locais ao encerrar a sessão (RF06):** não há regra sobre manter ou apagar a base local. O texto assume que ela permanece (D20).
-- **Recusa do envio de dados no cadastro (FA01):** falta definir se os registros feitos depois do cadastro passam a sincronizar.
+- **Recusa do envio de dados no cadastro (FA01):** os dados anteriores permanecem na base sem conta. Os novos registros elegíveis pertencem ao UID autenticado e ficam pendentes enquanto o envio automático estiver pausado, conforme a RN06. Regra alinhada à implementação existente, sujeita à validação da equipe e da cliente.
 - **Tentativas de acesso:** não há regra para limitar tentativas de autenticação.
 
 ### Dependências planejadas (DoR)
 
 - **Projeto Firebase (acessos e ambientes):** o desenvolvimento e os testes usam o Firebase Emulator Suite (RNF30); nenhuma tarefa depende do projeto de produção.
-- **Sincronização (RF62), sem caso de uso próprio:** o contrato é o estado de sincronização (sincronizado, pendente, sem conexão, erro). Os passos E6 e B4 usam um serviço de sincronização simulado; o envio real dos dados fica como **integração posterior**.
+- **Sincronização (UC16, RF62, RN06):** o contrato é o estado de sincronização (sincronizado, pendente, sem conexão, erro). Os passos E6 e B4 usam um serviço de sincronização simulado; o envio real dos dados fica como **integração posterior**.
 - **Modelo de dados dos registros (UC01 a UC06):** o contrato é o campo de estado de sincronização de cada registro, usado para marcar os dados do aparelho como pendentes (E6). Os testes usam registros de exemplo.
 - **Envio dos e-mails de confirmação e de redefinição (RF01, RF31):** usa o envio do próprio Firebase Authentication; em desenvolvimento e testes, o Emulator Suite, sem enviar e-mails reais.
 - **Prazo de 5 minutos das ligações:** sem solução técnica definida; registrado como pendência com decisão a registrar em `decisoes.md`. O prazo fica em uma constante única, e o teste de expiração usa tempo simulado; a verificação com o serviço real fica como **integração posterior**.
@@ -2645,6 +2653,8 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 ### Pós-condições
 
+- **Condições de sincronização:** a gravação local independe de conta, sessão ou conexão. O envio remoto segue a RN06, o RF62 e o UC16. Somente registros elegíveis do UID autorizado integram a fila de envio. Sem sessão válida, sem conexão ou com envio automático pausado, as alterações elegíveis permanecem pendentes. Dados da base sem conta não são enviados sem adoção autorizada.
+
 - **Registro (A):** a nova meta fica gravada na base local. Seu valor realizado e sua situação são calculados conforme as regras vigentes, incluindo indicadores e alertas quando aplicáveis.
 - **Consulta (B):** o sistema apresenta o progresso, o valor realizado, o valor restante, o prazo e a situação da meta, sem alterar os dados financeiros.
 - **Ausência de metas:** o sistema apresenta o estado vazio e oferece a ação "Nova meta" (FA02).
@@ -2670,7 +2680,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 4. O sistema valida no aparelho, antes da gravação na base local (RNF04): todos os campos preenchidos; objetivo com 1 a 80 caracteres após remover espaços das pontas (RN10); valor alvo conforme a RN09. Caso algum dado seja inválido, segue a EX01.
 5. O sistema persiste a meta na base local (RN06). Em caso de falha na gravação, segue a EX02.
 6. Na mesma operação, o sistema calcula o valor realizado e a situação da meta. Se for meta de gasto, recalcula também os indicadores e os alertas de limite (UC05, UC09), conforme as regras de funcionamento FA04 e FA05. O registro só é confirmado após a conclusão bem-sucedida da gravação e dos cálculos aplicáveis. Em caso de falha no cálculo, segue a EX02.
-7. O sistema encaminha a meta para sincronização conforme as condições do UC16 (RN06, RF62). Caso a sincronização esteja habilitada e não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
+7. O sistema encaminha a meta para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
 8. O sistema atualiza a lista de metas, apresentando a nova meta. A operação de registro é concluída.
 
 #### B - Acompanhar progresso (RF36)
@@ -2686,7 +2696,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 3. O usuário altera um ou mais parâmetros e solicita o salvamento. Caso desista antes da efetivação da operação, segue o FA03.
 4. O sistema valida os dados (RNF04, RN09, RN10). Caso algum dado seja inválido, segue a EX01.
 5. O sistema persiste a alteração localmente e recalcula, na mesma operação, valor realizado, progresso, situação e, se for meta de gasto, indicadores e alertas (UC05, UC09; RN03). Aplica as regras de funcionamento FA04 e FA05. Em caso de falha na gravação ou no recálculo, segue a EX02.
-6. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62). Caso a sincronização esteja habilitada e não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
+6. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
 7. O sistema confirma a edição após a conclusão bem-sucedida da gravação local e dos recálculos aplicáveis. A operação é concluída.
 
 #### D - Excluir meta (RF14)
@@ -2695,7 +2705,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 2. O sistema solicita confirmação explícita e informa que os lançamentos associados serão mantidos (RN11).
 3. O usuário confirma a exclusão. Caso desista ou não confirme, segue o FA03.
 4. O sistema exclui a meta e, na mesma operação, recalcula indicadores e alertas que dependiam dela (RN11). O sistema mantém os lançamentos associados e preserva o marcador de exclusão para sincronização (RN07). Em caso de falha na gravação ou no recálculo, segue a EX02.
-5. O sistema encaminha a exclusão para sincronização conforme as condições do UC16 (RN06, RF62). Caso a sincronização esteja habilitada e não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
+5. O sistema encaminha a exclusão para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
 6. O sistema informa que a meta foi excluída após a conclusão bem-sucedida da operação local. A exclusão é definitiva (RN11). A operação é concluída.
 
 ### Fluxos alternativos
@@ -2704,7 +2714,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Origem:** A7, C6 ou D5.
 
-**Condição:** a operação local foi concluída, a sincronização está habilitada e não há conexão disponível.
+**Condição:** a operação local foi concluída, existem registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não há conexão disponível.
 
 1. O sistema preserva a operação realizada na base local (RN06).
 2. O sistema mantém a alteração pendente de sincronização conforme as condições do UC16 (RF62).
@@ -2865,7 +2875,7 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 - **Valor realizado e conclusão:** sem solução definida; registrados como pendência com decisão a registrar em `decisoes.md`. O cálculo fica atrás da interface `ValorRealizadoCalculator`, por tipo de meta, com uma versão simulada.
 - **Lançamentos (UC01 e UC02):** o contrato é o modelo de lançamento (valor em centavos, data, categoria). Os testes usam lançamentos de exemplo; a integração com os registros reais é verificada depois que o UC01 e o UC02 estiverem prontos.
 - **Alertas e indicadores (UC05, UC09):** o recálculo dos passos A6 e C5 chama a função de recálculo de limites desses casos de uso; até lá, usa-se uma versão simulada, e a integração real fica como **integração posterior**.
-- **Sincronização (RF62), sem caso de uso próprio:** o contrato é o estado de sincronização do registro (sincronizado, pendente, erro), com serviço simulado.
+- **Sincronização (UC16, RF62, RN06):** o contrato é o estado de sincronização do registro (sincronizado, pendente, erro), com serviço simulado.
 
 ### Requisitos e regras associados
 
@@ -3102,9 +3112,11 @@ As condições abaixo representam regras de concessão, cálculo, notificação,
 - **Consultar:** utiliza as preferências disponíveis na base local.
 - **Alterar:** o usuário seleciona um dos tipos configuráveis de alerta.
 - **Solicitar permissão:** o usuário ativa um tipo de alerta e a permissão do aparelho ainda não foi solicitada.
-- **Sincronizar:** exige conta vinculada, sessão ativa, conexão e sincronização habilitada (UC16, RF62).
+- **Sincronizar:** exige as condições da RN06, distinguindo envio manual e automático (UC16, RF62).
 
 ### Pós-condições
+
+- **Condições de sincronização:** a gravação local independe de conta, sessão ou conexão. O envio remoto segue a RN06, o RF62 e o UC16. Somente registros elegíveis do UID autorizado integram a fila de envio. Sem sessão válida, sem conexão ou com envio automático pausado, as alterações elegíveis permanecem pendentes. Dados da base sem conta não são enviados sem adoção autorizada.
 
 - **Consulta:** o sistema apresenta as preferências atuais, sem alterar os registros.
 - **Alteração concluída:** a escolha fica gravada na base local e vale a partir da próxima avaliação de alertas.
@@ -3131,7 +3143,7 @@ As condições abaixo representam regras de concessão, cálculo, notificação,
 3. O usuário consulta as preferências apresentadas. Caso deseje alterá-las, liga ou desliga um tipo de alerta. Caso deseje apenas consultar as configurações e sair sem realizar alterações, segue o FA08.
 4. Se o usuário ativar um tipo e a permissão de notificações do aparelho ainda não tiver sido solicitada, o sistema solicita essa permissão e o usuário responde à solicitação. Caso a permissão seja negada, segue o FA06. Caso a permissão já tenha sido decidida, aplica-se a regra de funcionamento FA07.
 5. O sistema grava a preferência na base local, independentemente da concessão da permissão do aparelho, e informa: "Preferência salva com sucesso." Em caso de falha na gravação, segue a EX01. Quando houver permissão negada e algum tipo ativado, apresenta a mensagem prevista no FA06 após a gravação bem-sucedida.
-6. Se houver conta vinculada, sessão ativa, conexão e sincronização habilitada, o sistema sincroniza a preferência (RF62). Caso não estejam presentes as condições necessárias para a sincronização, aplica as regras de funcionamento FA05 e FA11. Em caso de falha na sincronização, segue a EX03. Caso sejam identificadas alterações conflitantes, aplica-se a regra de funcionamento EX04, conforme a RN07 e o UC16.
+6. Se a preferência for elegível conforme a proposta D27 e as condições de envio automático da RN06 e do UC16 forem atendidas, o sistema sincroniza a preferência (RF62). Caso não estejam presentes as condições necessárias para a sincronização, aplica as regras de funcionamento FA05 e FA11. Em caso de falha na sincronização, segue a EX03. Caso sejam identificadas alterações conflitantes, aplica-se a regra de funcionamento EX04, conforme a RN07 e o UC16.
 7. O sistema passa a respeitar a nova escolha nas próximas avaliações de alertas (UC05, UC13), conforme as regras de funcionamento FA02 e FA03.
 8. O sistema apresenta as preferências atualizadas. A exibição de notificações pelo sistema operacional depende tanto da preferência ativada no aplicativo quanto da permissão concedida no aparelho (FA06, FA07, FA10).
 9. O usuário pode concluir a configuração ou alterar outro tipo de alerta, conforme o FA01. Os indicadores financeiros, os saldos e as conquistas continuam disponíveis nas respectivas telas, independentemente das preferências e das permissões de notificações.
@@ -3250,7 +3262,7 @@ As condições abaixo representam regras de configuração, emissão de notifica
 - **FA02 - Tipo desativado (reclassificado como regra de funcionamento):** o consumo do limite continua sendo calculado (UC09) e os selos continuam sendo concedidos (UC13). Os indicadores e as informações permanecem disponíveis nas telas do aplicativo; apenas a emissão de notificações do tipo desativado é suspensa. Aplica-se aos passos 7 e 9 do fluxo principal.
 - **FA03 - Tipo reativado (reclassificado como regra de funcionamento):** o alerta volta a ser emitido na próxima avaliação, se a condição ainda existir e a emissão não estiver registrada no período (RN03, UC05). Para as conquistas, permanecem aplicáveis os critérios de emissão do UC13. Aplica-se ao passo 7 do fluxo principal.
 - **FA04 - Alerta de saldo negativo (reclassificado como regra de funcionamento):** permanece ativo e não aparece entre os tipos configuráveis, conforme a RN18. O aviso de saldo negativo dentro do aplicativo independe da permissão de notificações do aparelho. A possibilidade de desativar esse alerta permanece pendente de validação com a cliente. Aplica-se aos passos 2, 7 e 9 do fluxo principal.
-- **FA05 - Operação sem sincronização disponível (reclassificado como regra de funcionamento):** a escolha é gravada localmente e vale a partir da próxima avaliação de alertas. Sem conta ou com sincronização desabilitada, permanece apenas no aparelho. Com conta vinculada e sincronização habilitada, a alteração fica pendente de envio quando não houver sessão ativa ou conexão (RN06, RF62). Aplica-se aos passos 5, 6 e 7 do fluxo principal.
+- **FA05 - Operação sem sincronização disponível (reclassificado como regra de funcionamento):** a preferência permanece gravada localmente e vale a partir da próxima avaliação de alertas. Sem conta, permanece exclusivamente local. Quando elegível conforme a proposta D27, permanece pendente até a confirmação do servidor, respeitando a RN06, o RF62 e o UC16. Aplica-se aos passos 5, 6 e 7 do fluxo principal.
 - **FA07 - Permissão já decidida (reclassificado como regra de funcionamento):** se o usuário já concedeu ou negou a permissão antes, o sistema não volta a solicitá-la no passo 4. Com permissão negada, segue o FA06.
 - **FA09 - Restauração das preferências (reclassificado como regra de funcionamento):** ao restaurar os dados da conta em um aparelho novo ou reinstalado (UC16), o sistema recupera as preferências anteriormente sincronizadas. Caso não existam preferências salvas, aplica os valores iniciais definidos na D25. Aplica-se à restauração realizada pelo UC16 e à apresentação das preferências no passo 2 do fluxo principal, conforme a proposta D27.
 - **FA10 - Permissão em outro aparelho (reclassificado como regra de funcionamento):** a permissão de notificações do sistema operacional não é sincronizada nem restaurada. Cada aparelho possui sua própria permissão, que deve ser verificada independentemente das preferências recuperadas. Aplica-se aos passos 2, 4 e 8 do fluxo principal e à restauração realizada pelo UC16.
@@ -3554,6 +3566,29 @@ Os criterios acima representam resultados esperados, nao evidencias de testes ex
 - **Valor:** saber se os dados registrados no aparelho já estão guardados na nuvem e enviá-los na hora, quando quiser.
 - **Requisitos funcionais:** RF62, RF59.
 
+### Critérios de aceitação da sincronização (issue #111)
+
+| ID | Cenário | Resultado esperado |
+| --- | --- | --- |
+| CA-S01 | Uso sem conta com internet | Grava localmente sem envio remoto. |
+| CA-S02 | Conta sem sessão válida | Preserva a base local e suspende o envio. |
+| CA-S03 | Sessão ativa sem internet | Mantém alterações elegíveis pendentes. |
+| CA-S04 | Conta vinculada, e-mail confirmado, sessão válida, internet e envio automático habilitado | Encaminha registros elegíveis para envio. |
+| CA-S05 | E-mail não confirmado | Impede sincronização remota. |
+| CA-S06 | Envio automático pausado | Preserva pendências sem envio automático. |
+| CA-S07 | Envio manual com envio automático pausado | Envia registros elegíveis da conta sem alterar a pausa. |
+| CA-S08 | Autorizar adoção inicial | Copia os dados autorizados para o UID, sem duplicidade. |
+| CA-S09 | Recusar adoção inicial | Preserva os dados anteriores na base sem conta. |
+| CA-S10 | Criar registro após recusar adoção | Grava na base da conta e mantém pendente enquanto o envio estiver pausado. |
+| CA-S11 | Encerrar sessão com pendências | Preserva dados e pendências do UID, sem envio remoto. |
+| CA-S12 | Entrar em outra conta | Utiliza exclusivamente a base do novo UID. |
+| CA-S13 | Falha ou interrupção de envio | Preserva registros locais e permite nova tentativa. |
+| CA-S14 | Confirmação pelo servidor | Atualiza o estado dos registros aceitos. |
+| CA-S15 | Alterar registro durante envio | Mantém a nova alteração pendente. |
+| CA-S16 | Repetir adoção autorizada | Não duplica registros já adotados. |
+| CA-S17 | Tentar adotar origem reservada a outro UID | Impede a transferência indevida. |
+| CA-S18 | Consultar dados sem conexão | Permite consulta local sem exigir sincronização. |
+
 ### Pré-condições
 
 - A base local está disponível (RN06).
@@ -3561,9 +3596,9 @@ Os criterios acima representam resultados esperados, nao evidencias de testes ex
 
 #### Condições específicas por operação
 
-- **Sincronizar agora (A):** exige conta, sessão válida, sincronização habilitada e conexão com a internet (UC10, RNF02, RF62).
+- **Sincronizar agora (A):** exige conta vinculada, e-mail confirmado, sessão válida e conexão com a internet, independentemente da preferência de envio automático (UC10, RNF02, RF62).
 - **Consultar alterações pendentes (B):** utiliza as informações disponíveis na base local.
-- **Envio automático (C):** exige sincronização ativa, sessão válida, conexão disponível e registros pendentes.
+- **Envio automático (C):** exige conta vinculada, e-mail confirmado, sessão válida, conexão disponível, envio automático habilitado e registros elegíveis pendentes.
 
 ### Pós-condições
 
@@ -3586,12 +3621,12 @@ Os criterios acima representam resultados esperados, nao evidencias de testes ex
 3. O usuário consulta as informações apresentadas e pode concluir a interação sem realizar alterações ou escolher uma das operações disponíveis: **sincronizar agora** (A) ou **ver as alterações pendentes** (B).
 4. Caso o usuário escolha uma operação, o sistema inicia o fluxo correspondente, respeitando as condições de sincronização.
 
-O envio automático quando a conexão volta (C) não depende de uma ação do usuário nem da abertura da área "Sincronização".
+O envio automático quando as condições da RN06 forem atendidas (C) não depende de uma ação do usuário nem da abertura da área "Sincronização".
 
 #### A - Sincronizar agora (RF62)
 
 1. O usuário aciona "Sincronizar agora", quando a ação estiver disponível.
-2. O sistema confirma que há conta vinculada, sincronização habilitada, sessão válida e conexão (RNF02, RF62). Caso não exista conta ou sessão ativa, segue o FA03. Caso a sessão esteja inválida ou expirada, segue a EX02. Caso não haja conexão, segue a EX01.
+2. O sistema confirma que há conta vinculada, e-mail confirmado, sessão válida e conexão (RNF02, RF62). Caso não exista conta ou sessão ativa, segue o FA03. Caso a sessão esteja inválida ou expirada, segue a EX02. Caso não haja conexão, segue a EX01.
 3. O sistema envia as alterações pendentes ao Cloud Firestore, pelo SDK oficial e com conexão protegida (RNF19, RNF30), e aplica cada alteração de forma idempotente (RNF36). Durante o envio, aplica a regra de funcionamento FA06. Caso ocorra uma falha no envio, segue a EX03. Caso um registro seja recusado pelo servidor, segue a EX04. Caso o envio seja interrompido, segue a EX05. Caso seja identificado acesso a dados de outro usuário, segue a EX08.
 4. O sistema combina as alterações recebidas com as locais conforme a RN07 e recalcula saldos, totais, progresso, pontos e selos válidos. Para o UC13, combina também o histórico de desbloqueio da conta e preserva a data conhecida mais antiga por selo. A retirada de selos e pontos é refletida após aplicar as alterações nos lançamentos e nas metas. Caso sejam identificadas alterações conflitantes, aplica a regra de funcionamento EX06. Caso seja identificado acesso a dados de outro usuário, segue a EX08.
 5. O sistema atualiza o estado de envio dos registros e o estado geral da sincronização conforme o resultado da operação, registrando a data e a hora da sincronização concluída. Caso novas alterações tenham sido realizadas durante o envio, aplica a regra de funcionamento FA05.
@@ -3606,10 +3641,10 @@ Durante o envio, caso o usuário saia da área "Sincronização", segue o FA07.
 2. O sistema lista as alterações ainda não aceitas pelo servidor, com o tipo de registro (lançamento, categoria, meta e outros), a operação (criação, edição ou exclusão) e o estado de envio de cada uma (RF59). Caso não existam alterações pendentes nem registros com erro, aplica a regra de funcionamento FA02. Em caso de falha na leitura local, segue a EX07. Caso seja identificado acesso a dados de outro usuário, segue a EX08.
 3. O usuário consulta a lista de alterações pendentes. Caso deseje consultar o motivo de um erro ou realizar uma nova tentativa de envio, segue o FA08. Caso contrário, a consulta é concluída sem alteração dos dados financeiros.
 
-#### C - Enviar automaticamente quando a conexão volta (RF59)
+#### C - Enviar automaticamente quando as condições forem atendidas (RF59, RF62)
 
-1. O sistema identifica que existem registros pendentes guardados no aparelho, decorrentes de operações locais realizadas sem conexão (UC01, UC02).
-2. Quando a conexão volta e a sincronização está ativa, o sistema verifica as condições necessárias para o envio, incluindo a existência de sessão válida. Caso as condições não sejam atendidas, aplica as regras de funcionamento FA01 e FA03 ou o tratamento da EX02, conforme a situação. Quando as condições forem atendidas, o sistema envia os registros pendentes ao Cloud Firestore, sem perda nem duplicidade (RNF26, RNF36). Em caso de falha no envio, segue a EX03. Caso um registro seja recusado pelo servidor, segue a EX04. Caso o envio seja interrompido, segue a EX05. Caso seja identificado acesso a dados de outro usuário, segue a EX08.
+1. O sistema identifica que existem registros pendentes guardados no aparelho, pertencentes ao UID autorizado, decorrentes de operações locais ainda não confirmadas pelo servidor, conforme a RN06.
+2. Quando as condições de envio automático da RN06 forem restabelecidas, o sistema verifica as condições necessárias para o envio, incluindo a existência de sessão válida. Caso as condições não sejam atendidas, aplica as regras de funcionamento FA01 e FA03 ou o tratamento da EX02, conforme a situação. Quando as condições forem atendidas, o sistema envia os registros pendentes ao Cloud Firestore, sem perda nem duplicidade (RNF26, RNF36). Em caso de falha no envio, segue a EX03. Caso um registro seja recusado pelo servidor, segue a EX04. Caso o envio seja interrompido, segue a EX05. Caso seja identificado acesso a dados de outro usuário, segue a EX08.
 3. O sistema trata as alterações recebidas e os conflitos conforme as regras do passo A4, incluindo os recálculos aplicáveis e a regra de funcionamento EX06.
 4. O sistema atualiza o estado de envio de cada registro e o estado geral da sincronização, conforme as regras dos passos A5 e A6. Caso novas alterações tenham sido realizadas durante o envio, aplica a regra de funcionamento FA05.
 5. O sistema disponibiliza as informações atualizadas para consulta na área "Sincronização". A operação automática é concluída sem exigir uma ação adicional do usuário.
@@ -3688,7 +3723,7 @@ Durante o envio, caso o usuário saia da área "Sincronização", segue o FA07.
 1. O sistema identifica a ausência de conexão.
 2. O sistema não inicia o envio dos registros.
 3. O sistema preserva as alterações guardadas no aparelho.
-4. O sistema informa: "Sem conexão. Suas alterações continuam guardadas no aparelho e serão enviadas quando a conexão voltar."
+4. O sistema informa: "Sem conexão. Suas alterações continuam guardadas no aparelho. O envio depende das condições de sincronização."
 5. O sistema apresenta o estado "sem conexão".
 
 **Resultado:** a sincronização solicitada não é iniciada e os dados locais permanecem disponíveis.
@@ -3797,7 +3832,7 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 - **FA05 - Alteração feita durante a sincronização (reclassificado como regra de funcionamento):** o sistema inclui a alteração na próxima sincronização e mantém seu estado "pendente" até que seja processada. Aplica-se aos passos A5, A6 e C4.
 - **FA06 - Operação em andamento (reclassificado como regra de funcionamento):** durante o envio, o sistema mostra um indicador de progresso e desativa a ação "Sincronizar agora" até terminar. Aplica-se ao passo 2 do fluxo principal e durante a execução dos fluxos A e C.
 - **EX06 - Conflito de sincronização (reclassificado como regra de funcionamento):** o sistema aplica a RN07 para combinar alterações. Alterações em campos diferentes são combinadas; no mesmo campo, prevalece a alteração mais recente por ordem lógica; em edição contra exclusão, a exclusão prevalece. Os valores derivados são recalculados com os dados resultantes. Aplica-se aos passos A4 e C3. A resolução de um conflito conforme a RN07 não representa, por si só, uma falha que impeça a conclusão da sincronização.
-- **Condições de envio:** a sincronização depende de conta vinculada, sessão válida, conexão disponível e sincronização habilitada (UC10, RF62). A consulta dos dados locais não depende dessas condições. Aplica-se aos fluxos A, B e C.
+- **Condições de envio:** seguir a RN06 e o RF62. O envio manual exige conta vinculada, e-mail confirmado, sessão válida e conexão. O envio automático exige adicionalmente sua habilitação. A consulta local independe dessas condições. Aplica-se aos fluxos A, B e C.
 - **Integridade e idempotência:** a sincronização deve preservar os dados locais e evitar perda ou duplicidade de registros, inclusive em caso de falha, interrupção ou nova tentativa (RNF26, RNF36). Aplica-se aos passos A3 e C2 e às EX03 e EX05.
 - **Resultado da sincronização:** o sistema apresenta "Tudo sincronizado" somente quando não houver alterações pendentes nem registros com erro. Os registros não aceitos pelo servidor mantêm o estado correspondente. Aplica-se aos passos A5, A6 e C4.
 - **Recálculo dos valores derivados:** saldos, totais, progresso, pontos e selos válidos são recalculados com os dados resultantes da sincronização, conforme a RN07 e as regras dos casos de uso correspondentes. Aplica-se aos passos A4 e C3.
@@ -3859,3 +3894,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.23 | 29/11/2026 | Revisa o diagrama dos 16 casos de uso, delimita seu escopo, identifica a notação Mermaid e justifica os relacionamentos (issue #99) | Evellyn Rocha |
 | 1.24 | 29/11/2026 | Revisa a delimitacao e justifica o agrupamento dos UC01, UC02, UC06, UC10, UC11 e UC12 (issue #100) | Evellyn Rocha |
 | 1.25 | 29/11/2026 | Completa a especificacao do tutorial inicial e seus criterios de aceitacao (issue #115) | Evellyn Rocha |
+| 1.26 | 29/11/2026 | Uniformiza as condicoes de sincronizacao dos casos de uso e inclui criterios de aceitacao (issue #111) | Evellyn Rocha |
