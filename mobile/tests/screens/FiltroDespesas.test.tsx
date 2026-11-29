@@ -29,6 +29,16 @@ const aplicar = async () => {
 };
 
 describe('Filtro de despesas', () => {
+  it('volta do filtro sem aplicar as alterações', async () => {
+    const onChange = jest.fn();
+    await render(<FiltroDespesas filtro={{ modo: 'mes', ano: 2026, mes: 11 }} onChange={onChange} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Filtrar despesas' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Voltar' }));
+
+    expect(screen.queryByRole('header', { name: 'Filtrar despesas' })).toBeNull();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('mostra o mês aplicado no chip', async () => {
     await montar();
     expect(screen.getByText('Outubro/2026')).toBeTruthy();
@@ -200,7 +210,7 @@ describe('Filtro de despesas', () => {
       const { onChange } = await montar();
       await abrir();
       await fireEvent.press(screen.getByRole('button', { name: 'Tudo' }));
-      expect(screen.getByText('Mostra todas as despesas, de qualquer data.')).toBeTruthy();
+      expect(screen.getByText('Mostra os registros de qualquer data.')).toBeTruthy();
       await aplicar();
       expect(onChange).toHaveBeenCalledWith({ modo: 'tudo' });
     });
