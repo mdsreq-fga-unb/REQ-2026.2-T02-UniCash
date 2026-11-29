@@ -1,5 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import Home from '@/app/index';
+import Perfil from '@/app/perfil';
+import { MenuInferior } from '@/components/navegacao/MenuInferior';
 import { definirSessao } from '@/features/conta/sessao';
 import { resetarContinuidadeSemConta, salvarContinuidadeSemConta } from '@/features/conta/onboarding';
 import { calcularResumo } from '@/features/resumo/service';
@@ -30,7 +32,7 @@ jest.mock('@/features/resumo/service', () => ({
   calcularResumo: jest.fn(),
 }));
 
-const hoje = new Date();
+
 
 describe('Home (navegação da UC06)', () => {
   beforeEach(() => {
@@ -57,25 +59,25 @@ describe('Home (navegação da UC06)', () => {
 
   it('oferece acesso a Metas e navega para /metas', async () => {
     await salvarContinuidadeSemConta();
-    await render(<Home />);
+    await render(<MenuInferior />);
 
-    expect(await screen.findByRole('button', { name: 'Metas' })).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: 'Metas' }));
+    expect(await screen.findByRole('tab', { name: 'Metas' })).toBeTruthy();
+    await fireEvent.press(screen.getByRole('tab', { name: 'Metas' }));
     expect(router.push).toHaveBeenCalledWith('/metas');
   });
 
   it('oferece acesso ao Perfil e navega para /perfil (UC14)', async () => {
     await salvarContinuidadeSemConta();
-    await render(<Home />);
+    await render(<MenuInferior />);
 
-    expect(await screen.findByRole('button', { name: 'Perfil' })).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: 'Perfil' }));
+    expect(await screen.findByRole('tab', { name: 'Perfil' })).toBeTruthy();
+    await fireEvent.press(screen.getByRole('tab', { name: 'Perfil' }));
     expect(router.push).toHaveBeenCalledWith('/perfil');
   });
 
   it('abre as preferências de alertas de limite da UC05', async () => {
     await salvarContinuidadeSemConta();
-    await render(<Home />);
+    await render(<Perfil />);
 
     await fireEvent.press(await screen.findByRole('button', { name: 'Preferências de alertas' }));
     expect(router.push).toHaveBeenCalledWith('/preferencias-alertas');
@@ -85,8 +87,8 @@ describe('Home (navegação da UC06)', () => {
     await salvarContinuidadeSemConta();
     await render(<Home />);
 
-    expect(await screen.findByRole('button', { name: 'Receitas' })).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: 'Receitas' }));
-    expect(router.push).toHaveBeenCalledWith({ pathname: '/receitas', params: { ano: String(hoje.getFullYear()), mes: String(hoje.getMonth() + 1) } });
+    expect(await screen.findByRole('button', { name: 'Nova receita' })).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Nova receita' }));
+    expect(router.push).toHaveBeenCalledWith('/receitas/nova');
   });
 });
