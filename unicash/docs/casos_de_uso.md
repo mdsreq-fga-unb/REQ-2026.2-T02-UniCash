@@ -53,16 +53,29 @@ flowchart LR
 - **Valor:** manter o registro fiel das entradas de dinheiro, para que totais, saldo e indicadores reflitam a realidade.
 - **Requisitos funcionais:** RF07, RF08 , RF09, RF10.
  
+
 ### Pré-condições
- 
+
 - A base local está disponível (RN06).
 - O usuário abriu o aplicativo. A conexão só é necessária para sincronizar, não para operar localmente.
-- Para editar ou excluir, existe ao menos uma receita registrada.
+
+#### Condições específicas por operação
+
+- **Registrar (A):** não exige a existência de receitas anteriores.
+- **Filtrar (B):** pode ser realizado mesmo quando não existem receitas registradas ou resultados para o período selecionado (FA04).
+- **Detalhar (B), editar (C) ou excluir (D):** exige a seleção de uma receita existente e pertencente ao usuário.
+
 ### Pós-condições
- 
-- **Sucesso:** a receita (com todas as suas ocorrências, quando há recorrência) fica gravada na base local; totais, saldo e indicadores refletem a alteração; sem conexão, o registro fica marcado como pendente de sincronização (RN06, RF62). Na exclusão, a receita deixa de aparecer e um marcador de exclusão é guardado para ser sincronizado (RN07).
-- **Falha:** nenhum registro nem saldo é alterado (RN11, RNF05).
-- **Consulta (B):** nenhum dado é alterado.
+
+- **Registro (A):** a receita e suas ocorrências, quando recorrente, ficam gravadas na base local. Os totais, saldos e indicadores afetados são recalculados.
+- **Consulta (B):** nenhum dado financeiro é alterado. O sistema apresenta os registros correspondentes ao filtro ou informa que não existem resultados.
+- **Edição (C):** os dados alterados ficam gravados na base local, respeitando o alcance selecionado quando houver recorrência. Os totais, saldos e indicadores dos períodos afetados são recalculados.
+- **Exclusão (D):** a receita ou as ocorrências abrangidas pela operação deixam de aparecer na lista. Os totais, saldos, indicadores e alertas afetados são recalculados, e os marcadores de exclusão são preservados para sincronização (RN07, RN11).
+- **Operação offline:** as alterações são preservadas localmente e seguem as condições de sincronização do UC16 (RN06, RF62).
+- **Cancelamento:** a edição descartada ou a exclusão não confirmada não altera os registros (FA05, FA08).
+- **Falha na validação, persistência local ou recálculo:** nenhuma alteração parcial permanece nos registros ou saldos afetados (EX01, EX03, RN11, RNF05).
+- **Falha na sincronização:** a operação concluída localmente é preservada e o registro permanece pendente de sincronização (EX04).
+
 ### Fluxo principal
  
 1. O usuário acessa a área de receitas.
@@ -144,16 +157,29 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 - **Valor:** registrar e classificar os gastos, base de todos os totais, limites e alertas.
 - **Requisitos funcionais:** RF15, RF16, RF17, RF18.
  
+
 ### Pré-condições
- 
+
 - A base local está disponível (RN06).
 - As categorias padrão existem: Casa, Alimentação, Mobilidade, Estudos, Saúde, Lazer e Reserva financeira (RN13). As categorias são gerenciadas no UC06.
-- Para editar ou excluir uma despesa, existe ao menos uma despesa registrada.
+
+#### Condições específicas por operação
+
+- **Registrar (A):** não exige a existência de despesas anteriores. A associação a uma categoria é opcional (FA01, RN13).
+- **Filtrar (B):** pode ser realizado mesmo quando não existem despesas registradas ou resultados para os filtros selecionados (FA04).
+- **Detalhar (B), editar (C) ou excluir (D):** exige a seleção de uma despesa existente e pertencente ao usuário.
+
 ### Pós-condições
- 
-- **Sucesso:** a despesa (com todas as ocorrências, quando há recorrência) fica gravada na base local; saldo, totais, limites, indicadores e alertas refletem a alteração; sem conexão, o registro fica pendente de sincronização (RN06, RF62). Na exclusão, um marcador de exclusão é guardado para ser sincronizado (RN07).
-- **Falha:** nenhum registro, saldo, limite ou alerta é alterado (RN11, RNF05).
-- **Consulta (B):** nenhum dado é alterado.
+
+- **Registro (A):** a despesa e suas ocorrências, quando recorrente, ficam gravadas na base local. Os saldos, totais, indicadores de limite e alertas afetados são recalculados.
+- **Consulta (B):** nenhum dado financeiro é alterado. O sistema apresenta os registros correspondentes aos filtros ou informa que não existem resultados.
+- **Edição (C):** os dados alterados ficam gravados na base local, respeitando o alcance selecionado quando houver recorrência. Os saldos, totais, limites e alertas dos meses e categorias afetados são recalculados.
+- **Exclusão (D):** a despesa ou as ocorrências abrangidas pela operação deixam de aparecer na lista. Os saldos, totais, indicadores e alertas afetados são recalculados, e os marcadores de exclusão são preservados para sincronização (RN07, RN11).
+- **Operação offline:** as alterações são preservadas localmente e seguem as condições de sincronização do UC16 (RN06, RF62).
+- **Cancelamento:** a edição descartada ou a exclusão não confirmada não altera os registros (FA05, FA08).
+- **Falha na validação, persistência local ou recálculo:** nenhuma alteração parcial permanece nas despesas, saldos, indicadores ou alertas afetados (EX01, EX02, RN11, RNF05).
+- **Falha na sincronização:** a operação concluída localmente é preservada e o registro permanece pendente de sincronização (EX03).
+
 ### Fluxo principal
  
 1. O usuário acessa a área de despesas.
@@ -246,13 +272,24 @@ A prova manual de persistência local, precisão e encerramento forçado segue p
 - **Valor:** dar uma visão rápida de quanto entrou e saiu em cada dia e mês.
 - **Requisitos funcionais:** RF11, RF40.
  
+
 ### Pré-condições
- 
+
 - A base local está disponível (RN06).
 - O usuário abriu o aplicativo.
+- A consulta não exige a existência de receitas, despesas ou outros lançamentos financeiros (FA01, FA02).
+
 ### Pós-condições
- 
-- **Consulta:** nenhum dado é alterado; a tela apresenta os totais do mês selecionado.
+
+- **Consulta:** o sistema apresenta o saldo, os totais de receitas e despesas, as receitas por dia e o progresso das metas do período selecionado, sem alterar os dados financeiros.
+- **Mês sem receitas:** o total de receitas apresentado é igual a zero (FA01).
+- **Ausência de lançamentos:** o sistema apresenta o estado vazio com atalho para o tutorial (FA02).
+- **Consulta offline:** os valores são calculados a partir dos dados locais (FA03).
+- **Alteração do período:** os valores apresentados correspondem ao mês selecionado, incluindo lançamentos futuros quando aplicável (FA04).
+- **Recálculo:** o resumo é atualizado ao reabrir ou retornar à tela após alterações nos lançamentos (FA05).
+- **Falha na leitura ou no cálculo:** o sistema informa a falha e oferece nova tentativa, sem alterar os dados financeiros (EX01).
+
+
 ### Fluxo principal
  
 1. O usuário abre o aplicativo ou acessa o resumo financeiro.
@@ -286,10 +323,23 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 - **Valor:** saber quanto dinheiro sobra em cada mês.
 - **Requisitos funcionais:** RF34, RF35 (exibição do saldo anterior).
  
+
 ### Pré-condições
- 
+
 - O usuário abriu a área de resumo.
-- Para o saldo do mês: existem lançamentos e/ou um saldo inicial (UC08).
+- A base local está disponível (RN06).
+- A consulta não exige a existência de lançamentos ou de saldo inicial (FA01, FA02, FA03).
+
+### Pós-condições
+
+- **Consulta:** o sistema apresenta o saldo do mês selecionado, o saldo anterior como referência, quando disponível, e o indicador correspondente (RN15, RN16, RN17).
+- **Mês sem lançamentos:** o saldo do mês é apresentado como R$ 0,00 (FA01).
+- **Ausência de saldo anterior:** o sistema informa que não há dados disponíveis para essa referência (FA02, FA03).
+- **Recálculo:** após a criação, edição ou exclusão de lançamentos, o saldo é atualizado conforme as regras vigentes (FA05).
+- **Alerta de saldo negativo:** quando atendidas as condições da RN18, o sistema apresenta o alerta dentro do aplicativo.
+- **Falha no cálculo:** o sistema informa que não foi possível calcular o saldo (EX01).
+- **Falha na emissão do alerta:** os lançamentos e o saldo não são corrompidos (EX03).
+
 ### Fluxo principal
  
 1. O usuário acessa o resumo financeiro.
@@ -355,10 +405,27 @@ Os dois vídeos foram gravados no iPhone com Expo Go e estão registrados no [co
 **Valor:** o usuário é avisado antes e depois de estourar o limite de uma categoria ou de uma meta de gasto.
 **Requisitos funcionais:** RF37, RF38.
  
+
 ### Pré-condições
- 
-- Existe uma categoria com limite definido (UC06), própria ou padrão (RN13, RN14), ou uma meta de gasto com valor alvo (RF12, definida fora deste UC).
-- Para limite percentual, existe renda mensal no mês consultado (RN14).
+
+- A base local está disponível (RN06).
+
+#### Condições específicas por operação
+
+- **Avaliação de consumo:** existe uma categoria com limite definido (UC06), própria ou padrão (RN13, RN14), ou uma meta de gasto com valor alvo (RF12).
+- **Cálculo de limite percentual:** o limite efetivo deve permitir o cálculo do consumo. A ausência de receitas é tratada na EX01.
+- **Emissão de notificação:** são atendidas as condições da RN03, das preferências do aplicativo e da permissão de notificações do aparelho (UC14).
+
+### Pós-condições
+
+- **Avaliação concluída:** o consumo é calculado e as condições de emissão dos alertas são verificadas conforme a RN03.
+- **Alerta emitido:** a notificação é apresentada e sua emissão é registrada no período.
+- **Alerta não emitido:** quando não forem atendidas as condições de emissão, nenhuma nova notificação é apresentada.
+- **Categoria sem limite:** nenhum alerta de limite é emitido para a categoria (FA01).
+- **Limite efetivo igual a zero:** o consumo não é calculado e o alerta não é avaliado (EX01).
+- **Falha no cálculo:** o alerta não é avaliado (EX02).
+- **Falha na emissão:** a emissão não é registrada, permitindo nova tentativa, sem corromper lançamentos ou saldo (EX03).
+
 ### Fluxo principal
  
 1. O usuário registra, edita ou exclui uma despesa ou uma categoria (UC02, UC06), altera um limite ou muda a renda do mês.
@@ -399,16 +466,30 @@ Os dois vídeos foram gravados no iPhone com Expo Go e estão registrados no [co
 - **Valor:** organizar os gastos em categorias, próprias ou padrão, e definir os limites que alimentam os indicadores e os alertas.
 - **Requisitos funcionais:** RF19, RF65, RF66, RF67.
  
+
 ### Pré-condições
- 
+
 - A base local está disponível (RN06).
 - As categorias padrão existem: Casa, Alimentação, Mobilidade, Estudos, Saúde, Lazer e Reserva financeira (RN13).
-- Para renomear ou excluir uma categoria, existe ao menos uma categoria própria. As padrão não podem ser renomeadas nem excluídas, mas permitem definir, alterar e remover o limite (RN13, RN14).
+
+#### Condições específicas por operação
+
+- **Consultar (A):** exige a seleção de uma categoria existente, mas não exige despesas vinculadas (FA02).
+- **Criar (B):** não exige a existência de categorias próprias anteriores.
+- **Editar (C):** exige a seleção de uma categoria existente. Nas categorias padrão, somente o limite pode ser definido, alterado ou removido (RN13, RN14).
+- **Excluir (D):** exige a seleção de uma categoria própria. As categorias padrão não podem ser excluídas (RN13).
+
 ### Pós-condições
- 
-- **Sucesso:** a categoria fica gravada na base local; indicadores e alertas de limite refletem a alteração; sem conexão, o registro fica pendente de sincronização (RN06, RF62). Na exclusão, um marcador de exclusão é guardado para ser sincronizado (RN07) e as despesas da categoria passam a "Sem categoria" (RN13).
-- **Falha:** nenhuma categoria, despesa, limite ou alerta é alterado (RN11, RNF05).
-- **Consulta (A):** nenhum dado é alterado.
+
+- **Consulta (A):** nenhum dado financeiro é alterado. O sistema apresenta as despesas vinculadas à categoria ou informa que não existem registros (FA02).
+- **Criação (B):** a nova categoria própria e seu limite, quando informado, ficam gravados na base local.
+- **Edição (C):** as alterações permitidas ficam gravadas localmente. Os indicadores e alertas afetados são recalculados, quando aplicável (RN14, FA04).
+- **Exclusão (D):** a categoria deixa de aparecer na lista, seu histórico de limites, indicadores e alertas é removido e as despesas vinculadas são mantidas como "Sem categoria". O marcador de exclusão é preservado para sincronização (RN07, RN13).
+- **Operação offline:** as alterações são preservadas localmente e seguem as condições de sincronização do UC16 (RN06, RF62).
+- **Cancelamento:** nenhuma alteração correspondente à operação cancelada é realizada (FA05).
+- **Falha na validação, gravação local ou recálculo:** nenhuma alteração parcial permanece na categoria, nas despesas, nos indicadores ou nos alertas afetados (EX01, EX03, EX04, EX07).
+- **Falha na sincronização:** a operação concluída localmente é preservada e o registro permanece pendente de sincronização (EX05).
+
 ### Fluxo principal
  
 1. O usuário acessa a lista de categorias.
@@ -472,13 +553,24 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 - **Valor:** dar uma visão rápida de como os meses se comparam, em receitas e despesas.
 - **Requisitos funcionais:** RF68.
  
+
 ### Pré-condições
- 
+
 - A base local está disponível (RN06).
 - O usuário abriu o aplicativo.
+- A consulta não exige a existência de receitas ou despesas registradas (FA01, FA02).
+
 ### Pós-condições
- 
-- **Consulta:** nenhum dado é alterado; a tela apresenta o gráfico do mês selecionado.
+
+- **Consulta:** o sistema apresenta o gráfico de receitas e despesas do mês selecionado e dos cinco meses anteriores, sem alterar os dados financeiros (RN12, RF68).
+- **Mês sem receitas ou despesas:** a barra correspondente apresenta valor igual a zero (FA01).
+- **Ausência de lançamentos:** o sistema apresenta o estado vazio com atalho para o tutorial (FA02).
+- **Consulta offline:** o gráfico é calculado a partir dos dados locais (FA03).
+- **Alteração do período:** o mês selecionado permanece alinhado ao resumo financeiro (UC03), e a janela do gráfico é atualizada quando necessário (FA05).
+- **Recálculo:** o gráfico é atualizado ao reabrir ou retornar à tela após alterações nos lançamentos (FA06).
+- **Falha na leitura ou no cálculo:** o sistema informa a falha e oferece nova tentativa, sem alterar os dados financeiros (EX01).
+
+
 ### Fluxo principal
  
 1. O usuário acessa a evolução mensal, na tela do resumo financeiro (UC03).
@@ -513,9 +605,30 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 - **Valor:** corrigir o ponto de partida do cálculo do saldo.
 - **Requisitos funcionais:** RF35 (definição do saldo inicial).
  
+
 ### Pré-condições
- 
+
+- A base local está disponível (RN06).
 - O usuário abriu a área de configurações financeiras.
+- O acesso à configuração não exige a existência de um saldo inicial previamente registrado.
+
+#### Condições específicas por operação
+
+- **Consultar:** não exige a existência de saldo inicial.
+- **Registrar:** não exige um registro anterior de saldo inicial.
+- **Alterar:** existe um saldo inicial previamente registrado.
+- **Concluir o registro ou a alteração:** o valor e o mês de referência atendem às condições da RN16. O valor pode ser negativo (FA01).
+
+### Pós-condições
+
+- **Consulta:** o sistema apresenta o saldo inicial atual, quando existente, sem alterar os dados financeiros.
+- **Registro:** o valor e o mês de referência ficam gravados na base local, e os saldos afetados são recalculados conforme a RN16.
+- **Alteração:** o registro anterior é substituído e os saldos afetados são recalculados (FA02, RN16).
+- **Operação offline:** o saldo inicial é preservado localmente e segue as condições aplicáveis de sincronização do UC16 (FA03, RN06).
+- **Falha na validação:** o valor ou o mês de referência é rejeitado, e o motivo é informado ao usuário (EX01).
+- **Falha na gravação:** a operação não é confirmada e nenhum saldo permanece parcialmente atualizado (EX02, RNF05).
+
+
 ### Fluxo principal
  
 1. O usuário acessa "Saldo inicial".
@@ -546,10 +659,27 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 **Valor:** o usuário enxerga quanto já gastou de cada limite.
 **Requisitos funcionais:** RF39.
  
+
 ### Pré-condições
- 
-- Existe uma categoria com limite definido (UC06), própria ou padrão (RN13, RN14), ou uma meta de gasto com valor alvo (RF12, definida fora deste UC).
-- Para limite percentual, existe renda mensal no mês consultado (RN14).
+
+- A base local está disponível (RN06).
+- A consulta não exige a existência de despesas ou de categorias com limites definidos (FA01, FA02).
+
+#### Condições específicas por operação
+
+- **Cálculo de consumo:** existe uma categoria com limite definido (UC06), própria ou padrão (RN13, RN14), ou uma meta de gasto com valor alvo (RF12).
+- **Cálculo de limite percentual:** o limite efetivo deve permitir o cálculo do consumo. A ausência de receitas é tratada na EX01.
+
+### Pós-condições
+
+- **Consulta:** o sistema apresenta os indicadores disponíveis para o período selecionado, sem alterar os lançamentos financeiros.
+- **Cálculo concluído:** o consumo é calculado e o indicador correspondente é atualizado conforme a RN02.
+- **Categoria sem limite:** nenhum indicador de consumo de limite é apresentado para a categoria (FA01).
+- **Categoria sem despesas:** quando existe limite definido e o cálculo é possível, o indicador apresenta consumo zero (FA02).
+- **Recálculo:** os indicadores são atualizados após alterações nos dados que afetam o consumo (FA05, FA06, FA08).
+- **Limite efetivo igual a zero:** o consumo não é calculado (EX01).
+- **Falha no cálculo:** o sistema informa que o indicador não pôde ser atualizado (EX02).
+
 ### Fluxo principal
  
 1. O usuário acessa o resumo ou a lista de categorias, ou registra, edita ou exclui uma despesa ou uma categoria (UC02, UC06), altera um limite ou muda a renda do mês.
@@ -587,21 +717,32 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 - **Valor:** proteger os dados do usuário em uma conta própria, para que ele possa sincronizar o que registrou e recuperar os dados em outro aparelho.
 - **Requisitos funcionais:** RF01, RF02, RF06, RF31.
 
+
 ### Pré-condições
 
-- O usuário escolheu usar conta e sincronização; quem não escolheu continua usando o aplicativo apenas no aparelho (RN06).
-- Para cadastrar (A), confirmar o e-mail (E) e recuperar a senha (C), há conexão com a internet (RN06).
-- Para entrar (B), existe uma conta cadastrada.
-- Para encerrar a sessão (D), existe uma sessão ativa.
+- O usuário escolheu usar conta e sincronização. O uso financeiro local não depende de uma conta (RN06).
+
+#### Condições específicas por operação
+
+- **Cadastrar (A):** exige conexão com a internet para criar a conta e o perfil.
+- **Entrar (B):** exige uma conta cadastrada, e-mail confirmado, credenciais válidas e conexão com a internet para iniciar a sessão.
+- **Recuperar senha (C):** exige conexão com a internet para solicitar e concluir a redefinição.
+- **Encerrar sessão (D):** exige uma sessão ativa, mas não exige conexão com a internet (FA04).
+- **Confirmar e-mail (E):** exige conexão com a internet para verificar a confirmação.
 
 ### Pós-condições
 
-- **Sucesso (A):** a conta e o perfil estão criados e a ligação de confirmação foi enviada ao e-mail; a conta só vale depois da confirmação (E).
-- **Sucesso (E):** o e-mail está confirmado, a sessão está iniciada e o usuário decidiu se os dados do aparelho vão para a nuvem.
-- **Sucesso (B):** a sessão está iniciada e a sincronização está retomada (RNF02).
-- **Sucesso (C):** a nova senha está gravada, protegida (RNF01), e a ligação temporária deixa de valer.
-- **Sucesso (D):** a sessão está invalidada, a sincronização está suspensa (RNF02) e os dados locais continuam disponíveis (RN06).
-- **Falha:** nenhuma conta, senha ou sessão fica parcialmente alterada.
+- **Cadastro (A):** a conta e o perfil estão criados e a ligação de confirmação foi enviada ao e-mail. A ativação depende da confirmação (E).
+- **Confirmação de e-mail (E):** o e-mail está confirmado, a sessão está iniciada e a escolha do usuário sobre o envio dos dados locais é respeitada.
+- **Entrada (B):** a sessão está iniciada e a sincronização é retomada conforme as condições aplicáveis (RNF02, RF62).
+- **Recuperação de senha (C):** a nova senha está gravada e protegida (RNF01), e a ligação temporária deixa de valer.
+- **Encerramento de sessão (D):** a sessão está invalidada, a sincronização está suspensa e os dados locais continuam disponíveis (RN06).
+- **Recusa do envio dos dados locais:** os dados existentes permanecem no aparelho (FA01).
+- **Falha na criação da conta ou do perfil:** nenhuma conta ou perfil permanece parcialmente criado, conforme a garantia da EX07.
+- **Falha na autenticação:** nenhuma nova sessão é iniciada (EX04, EX05, EX11).
+- **Falha na sincronização inicial:** a conta e a sessão válidas são preservadas, e os registros não enviados permanecem pendentes (EX08).
+- **Falha no encerramento da sessão:** a sessão permanece ativa e o sistema informa a falha (EX09).
+
 
 ### Fluxo principal
 
@@ -715,11 +856,21 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 - **Valor:** manter os dados da conta corretos e permitir que o usuário exerça o controle sobre os próprios dados pessoais, inclusive a exclusão.
 - **Requisitos funcionais:** RF03, RF04, RF05.
 
+
 ### Pré-condições
 
-- Para operações de conta, o usuário tem sessão ativa e e-mail confirmado (UC10, RNF02). No modo sem conta, aplica-se o FA08.
 - A base local está disponível (RN06).
-- Para editar o perfil (A e B) e solicitar a exclusão de uma conta (C), há conexão com a internet.
+- O acesso ao Perfil não exige necessariamente uma conta vinculada (D20, proposta D29).
+
+#### Condições específicas por operação
+
+- **Visualizar dados da conta:** exige sessão ativa e e-mail confirmado (UC10, RNF02), mas permite a consulta dos dados locais sem conexão (FA07).
+- **Editar e-mail ou senha (A):** exige sessão ativa, e-mail confirmado e conexão com a internet.
+- **Confirmar novo e-mail (B):** exige sessão ativa e conexão com a internet.
+- **Concluir a solicitação de exclusão de conta (C):** exige sessão ativa, e-mail confirmado, conexão com a internet, confirmação explícita e reautenticação com a senha atual, conforme a proposta D29.
+- **Limpar dados no modo sem conta (FA08):** exige confirmação do usuário, mas não exige conta, sessão ativa ou conexão com a internet.
+
+
 
 ### Pós-condições
 
@@ -727,8 +878,18 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 - **Sucesso (alterar senha, A):** a nova senha é atualizada no serviço de autenticação e permanece protegida (RNF01), sem alterar o e-mail da conta.
 - **Sucesso (solicitar alteração de e-mail, A):** a ligação de confirmação é enviada ao novo e-mail. O e-mail atual permanece válido até a confirmação, sem alterar a senha da conta.
 - **Sucesso (confirmar novo e-mail, B):** o novo e-mail passa a ser o e-mail da conta.
-- **Sucesso (solicitar a exclusão, C):** o servidor confirma o recebimento do pedido e bloqueia novas gravações do UID. O sistema encerra a sessão e limpa a base local da conta no aparelho solicitante. A exclusão remota é processada conforme a RN04.
-- **Sucesso (limpar dados sem conta, FA08):** a base do modo sem conta é apagada no aparelho. As bases vinculadas a contas são preservadas.
+
+- **Solicitação de exclusão recebida (C):** conforme a proposta D29, o servidor confirma o recebimento do pedido e bloqueia novas gravações do UID, inclusive de outros aparelhos.
+- **Limpeza local após a confirmação (C):** a sessão é encerrada e a base local da conta é apagada no aparelho solicitante.
+- **Exclusão remota concluída (C):** os dados e as subcoleções do UID são removidos do Cloud Firestore, o cadastro é excluído do Firebase Authentication e o pedido é marcado como concluído, conforme a RN04.
+- **Limpeza no modo sem conta (FA08):** a base do modo sem conta é apagada após confirmação, inclusive offline. As bases vinculadas a contas são preservadas.
+- **Solicitação de exclusão sem conexão (C):** nenhum pedido é criado, e a sessão e os dados locais são preservados (FA01).
+- **Falha na reautenticação (C):** a solicitação é recusada, e a sessão e os dados locais são preservados (EX11).
+- **Falha ou interrupção na limpeza local após o recebimento do pedido (C):** o pedido registrado permanece válido, e a limpeza local é retomada ao reabrir o aplicativo (EX07).
+- **Falha na limpeza no modo sem conta:** o sistema informa a falha e permite nova tentativa (FA08, EX07).
+- **Falha antes da confirmação do pedido remoto:** o sistema informa a falha e permite repetir o envio sem duplicar o pedido (EX08).
+- **Falha no processamento remoto após o recebimento do pedido:** o processamento é retomado pela fila, sem exigir nova solicitação do usuário (EX08, RN04).
+
 - **Falha na edição:** quando uma operação falha sem ser concluída, os dados correspondentes permanecem inalterados. Alterações concluídas anteriormente em operações independentes são preservadas, conforme a proposta D26.
 
 ### Fluxo principal
@@ -865,17 +1026,35 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 - **Valor:** definir objetivos de gasto ou de investimento e acompanhar quanto falta para alcançá-los.
 - **Requisitos funcionais:** RF12, RF13, RF14, RF20, RF36.
 
+
+
+
 ### Pré-condições
 
 - A base local está disponível (RN06).
 - O usuário abriu o aplicativo. A conexão só é necessária para sincronizar, não para operar localmente.
-- Para acompanhar, editar ou excluir, existe ao menos uma meta registrada.
+- O acesso à área de metas não exige a existência de metas registradas (FA02).
+
+#### Condições específicas por operação
+
+- **Registrar (A):** não exige a existência de metas anteriores.
+- **Acompanhar (B), editar (C) ou excluir (D):** exige a seleção de uma meta existente e pertencente ao usuário.
+- **Acompanhar o progresso (B):** a ausência de lançamentos ou a existência de prazo vencido não impede a consulta (FA08).
+
+
 
 ### Pós-condições
 
-- **Sucesso:** a meta fica gravada na base local; progresso, situação, indicadores e alertas de meta de gasto refletem a alteração; sem conexão, o registro fica pendente de sincronização (RN06, RF62). Na exclusão, a meta deixa de aparecer, os lançamentos associados são mantidos e um marcador de exclusão é guardado para ser sincronizado (RN07).
-- **Falha:** nenhuma meta, indicador ou alerta é alterado (RN11, RNF05).
-- **Consulta (B):** nenhum dado é alterado.
+- **Registro (A):** a nova meta fica gravada na base local. Seu valor realizado e sua situação são calculados conforme as regras vigentes, incluindo indicadores e alertas quando aplicáveis.
+- **Consulta (B):** o sistema apresenta o progresso, o valor realizado, o valor restante, o prazo e a situação da meta, sem alterar os dados financeiros.
+- **Ausência de metas:** o sistema apresenta o estado vazio e oferece a ação "Nova meta" (FA02).
+- **Edição (C):** as alterações ficam gravadas localmente e o valor realizado, o progresso, a situação, os indicadores e os alertas aplicáveis são recalculados.
+- **Exclusão (D):** a meta deixa de aparecer na lista, os lançamentos associados são mantidos e os indicadores e alertas dependentes são recalculados. O marcador de exclusão é preservado para sincronização (RN07, RN11).
+- **Operação offline:** as alterações são preservadas localmente e seguem as condições de sincronização do UC16 (RN06, RF62).
+- **Cancelamento:** os dados correspondentes à operação cancelada permanecem inalterados (FA03).
+- **Falha na validação, gravação local ou recálculo:** nenhuma alteração parcial permanece na meta, nos indicadores ou nos alertas afetados (EX01, EX02).
+- **Falha na sincronização:** a operação concluída localmente é preservada e o registro permanece pendente de sincronização (EX03).
+
 
 ### Fluxo principal
 
@@ -978,11 +1157,21 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 - **Valor:** reconhecer o progresso financeiro do usuário com selos e pontos, para incentivar a continuidade da organização das finanças.
 - **Requisitos funcionais:** RF44, RF45, RF46.
 
+
 ### Pré-condições
 
 - A base local está disponível (RN06).
-- Os marcos e os pontos estão definidos na configuração do sistema, conforme a proposta abaixo.
-- Para conceder pontos, existe ao menos uma meta concluída (UC12).
+
+- A consulta não exige a existência de metas concluídas, selos ou pontos (FA01).
+
+#### Condições específicas por operação
+
+- **Avaliar conquistas e pontuação (A):** os critérios de concessão estão definidos na configuração do sistema, conforme a proposta D28 apresentada abaixo, pendente de validação pelas clientes.
+- **Conceder selos (A):** os dados locais atendem aos critérios do marco financeiro correspondente.
+- **Conceder pontos (A):** existe pelo menos uma meta de investimento no estado `alcancada`, conforme o UC12 e a proposta D28.
+- **Consultar conquistas (B):** não exige a existência de selos ou pontos registrados.
+- **Consultar detalhes de um selo (B):** exige a seleção de um selo válido.
+
 
 ### Marcos e pontuação propostos (D28)
 
@@ -994,9 +1183,20 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 
 ### Pós-condições
 
-- **Sucesso:** os selos válidos e o total de pontos refletem os dados locais, sem duplicidade. Quando a sincronização estiver habilitada, o histórico de desbloqueio é sincronizado. Se faltar conexão, o envio desse histórico fica pendente e o cálculo local continua disponível (RN06, RN07, RF62).
-- **Falha:** nenhum selo nem ponto fica parcialmente registrado; lançamentos, metas e saldo não são afetados.
-- **Consulta (B):** nenhum dado é alterado.
+
+- **Avaliação concluída (A):** os selos válidos e o total de pontos refletem os critérios de concessão e os dados locais, sem duplicidade, conforme a proposta D28.
+- **Consulta (B):** o sistema apresenta os selos válidos e o total de pontos, sem alterar os dados financeiros.
+- **Ausência de conquistas:** o sistema apresenta total igual a zero e a mensagem "Nenhuma conquista ainda" (FA01).
+- **Notificação de conquista:** quando atendidas as condições de emissão, o primeiro desbloqueio do selo é notificado e sua emissão é registrada (RF46, RF58, UC14).
+- **Notificação não emitida:** o cálculo e a consulta dos selos e pontos e o registro do histórico de desbloqueio permanecem disponíveis (FA04, FA09).
+- **Perda ou reconquista:** os selos e pontos são recalculados conforme os critérios vigentes. O histórico de desbloqueio é preservado, e a reconquista não gera novo alerta (FA08, D28).
+- **Sincronização do histórico:** quando a sincronização estiver habilitada, o histórico de desbloqueio é sincronizado. Os selos válidos e o total de pontos são recalculados localmente (RN07, RF62).
+- **Operação offline:** o histórico de desbloqueio permanece no aparelho. Quando a sincronização estiver habilitada, seu envio fica pendente, sem impedir o cálculo local dos selos e pontos (FA06, RN06).
+- **Falha na avaliação ou no registro:** nenhum selo nem ponto permanece parcialmente registrado, e os lançamentos, metas e saldo não são afetados (EX01).
+- **Falha na emissão da notificação:** os selos e pontos já registrados são preservados, e a notificação não é marcada como emitida (EX02).
+- **Falha na consulta:** o sistema informa que não foi possível carregar as conquistas e oferece nova tentativa (EX03).
+- **Falha na sincronização do histórico:** o histórico permanece pendente para nova tentativa, sem impedir o cálculo local dos selos e pontos (EX05).
+
 
 ### Fluxo principal
 
@@ -1066,18 +1266,36 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 - **Requisitos funcionais:** RF58.
 - **Decisões:** [D25](decisoes.md#d25), [D27](decisoes.md#d27) (proposta).
 
+
 ### Pré-condições
 
 - A base local está disponível (RN06).
 - O usuário abriu a tela de Perfil.
+- A consulta e a alteração das preferências não exigem conta vinculada, conexão com a internet ou permissão de notificações do aparelho.
+
+#### Condições específicas por operação
+
+- **Consultar:** utiliza as preferências disponíveis na base local.
+- **Alterar:** o usuário seleciona um dos tipos configuráveis de alerta.
+- **Solicitar permissão:** o usuário ativa um tipo de alerta e a permissão do aparelho ainda não foi solicitada.
+- **Sincronizar:** exige conta vinculada, sessão ativa, conexão e sincronização habilitada (UC16, RF62).
 
 ### Pós-condições
 
-- **Sucesso:** a escolha de cada tipo de alerta fica gravada na base local e vale a partir da próxima avaliação de alertas, independentemente da permissão de notificações do aparelho.
-- **Sincronização:** quando houver conta vinculada e sincronização habilitada, as preferências são enviadas ao servidor mediante sessão ativa e conexão. Na ausência dessas condições, permanecem gravadas localmente (RN06, RF62).
-- **Falha na gravação local:** nenhuma preferência do aplicativo é alterada.
-- **Falha na sincronização:** a preferência gravada localmente é preservada.
-- **Consulta (passo 2 do fluxo principal):** nenhum dado é alterado.
+- **Consulta:** o sistema apresenta as preferências atuais, sem alterar os registros.
+- **Alteração concluída:** a escolha fica gravada na base local e vale a partir da próxima avaliação de alertas.
+- **Permissão concedida:** as notificações dos tipos ativados podem ser emitidas quando atendidas as condições correspondentes.
+- **Permissão negada:** a preferência gravada é preservada, mas as notificações pelo sistema operacional permanecem bloqueadas (FA06).
+- **Tipo desativado:** as notificações correspondentes são suspensas, sem impedir o cálculo e a consulta dos indicadores e conquistas (FA02).
+- **Sincronização concluída:** as preferências são enviadas ao servidor conforme as condições aplicáveis do UC16.
+- **Operação sem sincronização disponível:** as preferências permanecem gravadas localmente, conforme FA05 e FA11.
+- **Restauração:** as preferências anteriormente sincronizadas são recuperadas, sem restaurar a permissão de notificações do aparelho (FA09, FA10, proposta D27).
+- **Cancelamento:** nenhuma preferência é alterada quando o usuário sai da tela sem modificar as escolhas (FA08).
+- **Falha na gravação local:** a preferência anterior é preservada e o interruptor retorna ao estado anterior (EX01).
+- **Falha na leitura:** o sistema informa a falha e oferece nova tentativa (EX02).
+- **Falha na sincronização:** a preferência local é preservada e o registro permanece pendente ou com erro de sincronização (EX03).
+
+
 
 ### Fluxo principal
 
@@ -1100,8 +1318,10 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 - **FA02 - Tipo desativado:** o consumo do limite continua sendo calculado (UC09) e os selos continuam sendo concedidos (UC13). Os indicadores e as informações permanecem disponíveis nas telas do aplicativo; apenas a emissão de notificações do tipo desativado é suspensa.
 - **FA03 - Tipo reativado:** o alerta volta a ser emitido na próxima avaliação, se a condição ainda existir e a emissão não estiver registrada no período (RN03, UC05).
 - **FA04 - Alerta de saldo negativo:** permanece ativo e não aparece entre os tipos configuráveis, conforme a RN18. O aviso de saldo negativo dentro do aplicativo independe da permissão de notificações do aparelho. A possibilidade de desativar esse alerta permanece pendente de validação com a cliente.
-- **- **FA05 - Operação sem sincronização disponível:** a escolha é gravada localmente e vale a partir da próxima avaliação de alertas. Sem conta ou com sincronização desabilitada, permanece apenas no aparelho. Com conta vinculada e sincronização habilitada, a alteração fica pendente de envio quando não houver sessão ativa ou conexão (RN06, RF62).:** a escolha é gravada localmente e aplicada imediatamente. Sem conta, permanece apenas no aparelho. Com conta vinculada, permanece pendente de envio enquanto não houver sessão ativa, conexão ou sincronização habilitada (RN06, RF62).
-- **- **FA06 - Permissão de notificações do aparelho negada (passo 4):** o sistema mantém a preferência selecionada pelo usuário, mas não emite notificações pelo sistema operacional enquanto a permissão estiver negada. Após a gravação local bem-sucedida no passo 5, o sistema informa: "Preferência salva. As notificações do aparelho estão bloqueadas. Para recebê-las, habilite a permissão nas configurações do aparelho." O aviso permanece visível na seção enquanto houver algum tipo ativado e a permissão estiver negada. Os indicadores e as informações internas do aplicativo continuam disponíveis. (passo 4):** o sistema mantém a preferência selecionada pelo usuário, mas não emite notificações pelo sistema operacional enquanto a permissão estiver negada. O sistema informa: "Preferência salva. As notificações do aparelho estão bloqueadas. Para recebê-las, habilite a permissão nas configurações do aparelho." O aviso permanece visível na seção enquanto houver algum tipo ativado e a permissão estiver negada. Os indicadores e as informações internas do aplicativo continuam disponíveis.
+
+- **FA05 - Operação sem sincronização disponível:** a escolha é gravada localmente e vale a partir da próxima avaliação de alertas. Sem conta ou com sincronização desabilitada, permanece apenas no aparelho. Com conta vinculada e sincronização habilitada, a alteração fica pendente de envio quando não houver sessão ativa ou conexão (RN06, RF62).
+- **FA06 - Permissão de notificações do aparelho negada (passo 4):** o sistema mantém a preferência selecionada pelo usuário, mas não emite notificações pelo sistema operacional enquanto a permissão estiver negada. Após a gravação local bem-sucedida no passo 5, o sistema informa: "Preferência salva. As notificações do aparelho estão bloqueadas. Para recebê-las, habilite a permissão nas configurações do aparelho." O aviso permanece visível na seção enquanto houver algum tipo ativado e a permissão estiver negada. Os indicadores e as informações internas do aplicativo continuam disponíveis.
+
 - **FA07 - Permissão já decidida:** se o usuário já concedeu ou negou a permissão antes, o sistema não volta a solicitá-la no passo 4; com permissão negada, segue o FA06.
 - **FA08 - Cancelamento:** se o usuário sai da tela sem alterar nada, nada é gravado.
 - **FA09 - Restauração das preferências:** ao restaurar os dados da conta em um aparelho novo ou reinstalado (UC16), o sistema recupera as preferências anteriormente sincronizadas. Caso não existam preferências salvas, aplica os valores iniciais definidos na D25.
@@ -1166,17 +1386,32 @@ Os cenários abaixo representam os resultados esperados, incluindo as propostas 
 - **Valor:** entender o que o aplicativo faz e o que não faz e aprender, passo a passo, a registrar receitas, despesas e metas e a ler o resumo, em linguagem simples.
 - **Requisitos funcionais:** RF55.
 
+
 ### Pré-condições
 
 - A base local está disponível (RN06).
-- Para a abertura automática (A), é o primeiro acesso ao aplicativo.
-- Para a reabertura (B), o usuário está no menu de ajuda ou na tela de estado vazio do resumo.
+- O tutorial não exige conta, conexão com a internet ou lançamentos financeiros anteriores (FA03, FA05).
+
+#### Condições específicas por operação
+
+- **Abertura automática (A):** corresponde ao primeiro acesso ao aplicativo.
+- **Reabertura (B):** o usuário aciona o tutorial pelo menu de ajuda ou pelo atalho do estado vazio do resumo.
 
 ### Pós-condições
 
-- **Sucesso:** o tutorial foi apresentado até o fim ou encerrado pelo usuário, e o sistema guarda no aparelho que ele já foi oferecido.
-- **Falha:** o aplicativo continua utilizável e o tutorial pode ser aberto de novo pelo menu de ajuda.
-- **Consulta:** o tutorial em si não altera dados financeiros; os registros feitos nas etapas seguem os casos de uso correspondentes.
+
+- **Conclusão do tutorial:** todas as etapas são apresentadas, o tutorial é encerrado, o usuário é direcionado ao resumo inicial e o sistema registra no aparelho que o tutorial já foi oferecido.
+
+- **Tutorial pulado:** o usuário é direcionado ao resumo inicial e o sistema registra que o tutorial já foi oferecido (FA01).
+
+- **Encerramento antecipado:** o tutorial é fechado, os registros financeiros já concluídos são preservados e o sistema registra que o tutorial já foi oferecido (FA02).
+
+- **Reabertura:** o tutorial é disponibilizado desde a primeira etapa.
+- **Consulta:** o tutorial em si não altera dados financeiros. Os registros realizados durante as etapas seguem as regras dos casos de uso correspondentes (UC01, UC02, UC12).
+- **Falha na abertura:** o aplicativo permanece utilizável e o tutorial pode ser acessado novamente (EX01).
+- **Falha ao registrar que o tutorial foi oferecido:** o uso do aplicativo não é interrompido e o tutorial pode ser oferecido novamente no próximo acesso (EX02).
+- **Falha no registro financeiro de uma etapa:** nenhuma alteração parcial da operação permanece, e o usuário pode tentar novamente ou avançar para a próxima etapa (EX03).
+
 
 ### Fluxo principal
 
@@ -1241,16 +1476,33 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 - **Valor:** saber se os dados registrados no aparelho já estão guardados na nuvem e enviá-los na hora, quando quiser.
 - **Requisitos funcionais:** RF62, RF59.
 
+
 ### Pré-condições
 
 - A base local está disponível (RN06).
-- Para sincronizar, o usuário tem uma conta com sessão ativa (UC10, RNF02, RF61); sem conta, o aplicativo continua funcionando só no aparelho.
+- A consulta do estado da sincronização não exige conexão com a internet ou sessão ativa (FA01, FA03).
+
+#### Condições específicas por operação
+
+- **Sincronizar agora (A):** exige conta, sessão válida e conexão com a internet (UC10, RNF02).
+- **Consultar alterações pendentes (B):** utiliza as informações disponíveis na base local.
+- **Envio automático (C):** exige sincronização ativa, sessão válida, conexão disponível e registros pendentes.
 
 ### Pós-condições
 
-- **Sucesso:** as alterações pendentes foram aceitas pelo Cloud Firestore e o estado e a data da última sincronização estão atualizados; saldos e totais foram recalculados a partir dos lançamentos (RN07).
-- **Falha:** nenhum lançamento é perdido nem duplicado; os registros não enviados permanecem na base local, pendentes ou com erro (RNF26, RNF36).
-- **Consulta (passo 2 do fluxo principal e B):** nenhum dado é alterado.
+- **Consulta do estado:** o sistema apresenta as informações disponíveis sobre a sincronização, sem alterar os dados financeiros.
+- **Consulta de pendências (B):** o sistema apresenta as alterações ainda não aceitas pelo servidor e os motivos de erro, quando disponíveis.
+
+- **Sincronização concluída (A e C):** os registros aceitos pelo servidor têm seu estado de envio atualizado, os dados recebidos são tratados conforme a RN07 e as informações sobre a última sincronização, incluindo sua data e hora, são atualizadas. Os registros ainda não aceitos permanecem pendentes ou com erro, conforme o resultado do envio.
+
+- **Recálculo:** os valores e indicadores afetados pelas alterações recebidas são recalculados conforme as regras vigentes.
+- **Ausência de pendências:** o sistema informa que não existem alterações pendentes (FA02).
+- **Nova alteração durante o envio:** a alteração permanece pendente para a próxima sincronização (FA05).
+- **Sem conexão ou sessão válida:** os dados locais permanecem disponíveis e nenhum novo envio é realizado enquanto as condições necessárias não forem atendidas (FA01, FA03, EX01, EX02).
+- **Falha ou interrupção no envio:** os registros não enviados permanecem na base local, pendentes ou com erro, sem perda nem duplicidade (EX03, EX05, RNF26, RNF36).
+- **Registro recusado pelo servidor:** o registro permanece na base local com erro de sincronização, sem impedir o processamento dos demais registros (EX04).
+- **Saída da área de sincronização:** o envio já iniciado continua em segundo plano (FA07).
+
 
 ### Fluxo principal
 
@@ -1348,3 +1600,4 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 | 1.17 | 27/11/2026 | Revisa o tratamento de falhas parciais na edição do perfil (UC11, issue #110) | Evellyn Rocha |
 | 1.18 | 27/11/2026 | Revisa o comportamento inicial, a abrangência, a sincronização e a restauração das preferências de notificações (issue #114) | Evellyn Rocha |
 | 1.19 | 27/11/2026 | Alinha o fluxo de exclusão e os cenários do UC11 à D29 | Equipe UniCash |
+| 1.20 | 29/11/2026 | Revisa as pré e pós-condições dos UC01 a UC16, diferenciando operações, situações sem dados, resultados esperados e garantias de falha (issue #102) | Evellyn Rocha |
