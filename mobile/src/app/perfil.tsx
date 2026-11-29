@@ -1,12 +1,14 @@
+import { useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { IconePrototipo, type NomeIcone } from '@/components/IconePrototipo';
+import { ItemInterruptor } from '@/components/perfil/ItemInterruptor';
 import { SecaoNotificacoes } from '@/components/perfil/SecaoNotificacoes';
 import { EntradaTutorial } from '@/components/tutorial/EntradaTutorial';
 import { useSessao } from '@/features/conta/sessao';
 import { mensagensSincronizacao } from '@/features/sincronizacao/contrato';
-import { syncService } from '@/features/sincronizacao/service';
+import { alterarSincronizacaoAutomatica, syncService } from '@/features/sincronizacao/service';
 import { useEstadoSincronizacao } from '@/features/sincronizacao/useEstadoSincronizacao';
 import { cores, raio } from '@/lib/theme';
 
@@ -76,7 +78,18 @@ export default function Perfil() {
 }
 
 function CartaoSincronizacao({ contaAtiva }: { contaAtiva: boolean }) {
+  const sessao = useSessao();
+  const uid = contaAtiva && sessao.status === 'ativa' ? sessao.uid : undefined;
+  return <ConteudoCartaoSincronizacao key={uid ?? 'local'} uid={uid} />;
+}
+
+function ConteudoCartaoSincronizacao({ uid }: { uid?: string }) {
   const { estado, falhou, recarregar } = useEstadoSincronizacao();
+  const [salvandoPreferencia, setSalvandoPreferencia] = useState(false);
+  const [erroPreferencia, setErroPreferencia] = useState(false);
+  const salvando = useRef(false);
+  const contaAtiva = uid !== undefined;
+  const automatica = estado?.sincronizacaoAutomatica;
   const abrirDetalhes = () => router.push('/sincronizacao');
   const status = estado?.sincronizando ? 'Sincronizando…'
     : estado?.status === 'sem-conexao' ? 'Offline'
@@ -87,14 +100,33 @@ function CartaoSincronizacao({ contaAtiva }: { contaAtiva: boolean }) {
   const ultima = estado?.ultimaSincronizacao;
   const descricao = falhou ? mensagensSincronizacao.EX07
     : !contaAtiva ? 'Seus dados continuam salvos neste dispositivo.'
-    : estado?.codigo ? mensagensSincronizacao[estado.codigo] : null;
+    : estado?.codigo === 'EX01' && automatica === false
+      ? 'Sem conexão. Suas alterações continuam guardadas no aparelho.'
+      : estado?.codigo ? mensagensSincronizacao[estado.codigo] : null;
   const tentarDeNovo = falhou || estado?.status === 'erro';
   const entrar = estado?.codigo === 'EX02' || !contaAtiva;
   const acao = tentarDeNovo ? 'Tentar novamente'
     : entrar ? 'Entrar' : estado?.sincronizando ? 'Sincronizando…' : 'Sincronizar agora';
 
+  async function alternarSincronizacaoAutomatica() {
+    if (!uid || automatica === undefined || salvando.current) return;
+    salvando.current = true;
+    setSalvandoPreferencia(true);
+    setErroPreferencia(false);
+    try {
+      await alterarSincronizacaoAutomatica(uid, !automatica);
+      await recarregar();
+    } catch {
+      setErroPreferencia(true);
+    } finally {
+      salvando.current = false;
+      setSalvandoPreferencia(false);
+    }
+  }
+
   function agir() {
-    if (falhou) recarregar();
+    if (salvando.current) return;
+    if (falhou) void recarregar();
     else if (entrar) router.push('/conta/entrar');
     else void syncService.sincronizarAgora();
   }
@@ -114,7 +146,21 @@ function CartaoSincronizacao({ contaAtiva }: { contaAtiva: boolean }) {
               Última sincronização: {ultima ? dataHora.format(new Date(ultima)) : 'ainda não realizada'}
             </Text>
           ) : null}
-          <Pressable accessibilityRole="button" disabled={estado?.sincronizando}
+          {contaAtiva && automatica !== undefined ? (
+            <ItemInterruptor
+              rotulo="Sincronização automática"
+              valor={automatica}
+              desabilitado={salvandoPreferencia}
+              onAlternar={() => void alternarSincronizacaoAutomatica()}
+              testID="perfil-sincronizacao-automatica"
+            />
+          ) : null}
+          {erroPreferencia ? (
+            <Text accessibilityRole="alert" style={estilos.erroPreferencia}>
+              Não foi possível salvar a preferência. Tente novamente.
+            </Text>
+          ) : null}
+          <Pressable accessibilityRole="button" disabled={estado?.sincronizando || salvandoPreferencia}
             onPress={agir} style={estilos.botaoSync}>
             <IconePrototipo nome="sincronizar" tamanho={15} />
             <Text style={estilos.usuario}>{acao}</Text>
@@ -168,6 +214,7 @@ const estilos = StyleSheet.create({
     color: cores.branco, backgroundColor: cores.primaria, fontSize: 11, borderRadius: raio.pilula,
     paddingVertical: 4, paddingHorizontal: 8, overflow: 'hidden',
   },
+  erroPreferencia: { color: cores.erro, fontSize: 13 },
   botaoSync: {
     flexDirection: 'row', minHeight: 44, alignItems: 'center', justifyContent: 'center', gap: 8,
     backgroundColor: cores.branco, borderWidth: 1, borderColor: cores.borda, borderRadius: raio.botao,

@@ -6,7 +6,7 @@ import { syncService } from './service';
 export function useEstadoSincronizacao(habilitado = true) {
   const [estado, setEstado] = useState<EstadoSincronizacao | null>(null);
   const [falhou, setFalhou] = useState(false);
-  const recarregar = useRef<(() => void) | null>(null);
+  const recarregar = useRef<(() => Promise<void>) | null>(null);
 
   useFocusEffect(useCallback(() => {
     if (!habilitado) return;
@@ -15,7 +15,7 @@ export function useEstadoSincronizacao(habilitado = true) {
 
     function consultar() {
       const pedido = ++ultimoPedido;
-      void syncService.consultar().then(
+      return syncService.consultar().then(
         ({ estado: atual }) => {
           if (!ativo || pedido !== ultimoPedido) return;
           setEstado(atual);
@@ -30,8 +30,8 @@ export function useEstadoSincronizacao(habilitado = true) {
     }
 
     recarregar.current = consultar;
-    const cancelar = syncService.assinar(consultar);
-    consultar();
+    const cancelar = syncService.assinar(() => { void consultar(); });
+    void consultar();
     return () => {
       ativo = false;
       recarregar.current = null;
