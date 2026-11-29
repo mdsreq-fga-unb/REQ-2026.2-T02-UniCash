@@ -1,6 +1,12 @@
 import { Image, type ImageStyle, type StyleProp } from 'react-native';
 
 const imagens = {
+  categoriaAlimentacao: require('../assets/prototipo/categoriaAlimentacao.png'),
+  categoriaMobilidade: require('../assets/prototipo/categoriaMobilidade.png'),
+  categoriaEstudos: require('../assets/prototipo/categoriaEstudos.png'),
+  categoriaSaude: require('../assets/prototipo/categoriaSaude.png'),
+  categoriaLazer: require('../assets/prototipo/categoriaLazer.png'),
+  categoriaReserva: require('../assets/prototipo/categoriaReserva.png'),
   editarAcao: require('../assets/prototipo/editarAcao.png'),
   carteiraTutorial: require('../assets/prototipo/carteiraTutorial.png'),
   listaTutorial: require('../assets/prototipo/listaTutorial.png'),
@@ -29,6 +35,7 @@ const imagens = {
   voltar: require('../assets/prototipo/voltar.png'),
   expandir: require('../assets/prototipo/expandir.png'),
   calendario: require('../assets/prototipo/calendario.png'),
+  categorias: require('../assets/prototipo/categorias.png'),
 };
 
 export type NomeIcone = keyof typeof imagens;
