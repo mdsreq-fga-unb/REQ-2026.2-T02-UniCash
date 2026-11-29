@@ -151,7 +151,7 @@ class TestQuadro(unittest.TestCase):
 
     def test_card_planejado(self):
         html = quadro_html("UC02", self.dados_api())
-        self.assertIn('<p class="uc-card__titulo">Ainda sem código</p>', html)
+        self.assertIn('<p class="uc-card__titulo">Sem PR de implementação identificado</p>', html)
         self.assertNotIn("uc-card__ci", html)
 
     def test_card_sem_issue(self):
@@ -169,7 +169,12 @@ class TestQuadro(unittest.TestCase):
         dados = self.dados_api()
         dados["casos"]["UC01"]["prs"][0]["na_main"] = True
         dados["casos"]["UC01"]["status"] = "Publicado na main"
-        self.assertIn('<p class="uc-card__titulo">Na main desde 09/11/2026</p>', quadro_html("UC01", dados))
+        self.assertIn('<p class="uc-card__titulo">Presente na main (merge original em 09/11/2026)</p>', quadro_html("UC01", dados))
+
+    def test_card_distingue_integracao_de_aceite(self):
+        html = quadro_html("UC01", self.dados_api())
+        self.assertIn("Status de integração técnica", html)
+        self.assertIn("homologação ou aceite da cliente", html)
 
     def test_card_ci_falhou(self):
         dados = self.dados_api()
@@ -220,13 +225,13 @@ class TestResumo(unittest.TestCase):
 
     def test_resumo_com_pr(self):
         self.assertEqual(resumo("UC01", self.dados_api()), {
-            "frase": "Integrado na develop em 09/11/2026",
+            "frase": "Integrado na develop em 09/11/2026 (evidência técnica, sem comprovação de aceite)",
             "url": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48",
             "rotulo": "PR #48"})
 
     def test_resumo_sem_pr_aponta_issue(self):
         self.assertEqual(resumo("UC02", self.dados_api()), {
-            "frase": "Ainda sem código",
+            "frase": "Sem PR de implementação identificado",
             "url": "https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29",
             "rotulo": "Issue #29"})
 
@@ -271,6 +276,103 @@ class TestCorrecoesDaRevisao(unittest.TestCase):
         for cod in ["UC01", "UC02", "UC03", "UC04", "UC05"]:
             quadro_html(cod, dados)
 
+
+
+
+class TestEscopoPR(unittest.TestCase):
+
+    def test_pr58_nao_comprova_uc04_ou_uc05(self):
+        pr = {
+            "numero": 58,
+            "titulo": "feat(uc06): gerenciar categorias",
+            "branch": "feat/uc06-gerenciar-categorias",
+            "base": "develop",
+        }
+        self.assertFalse(github_status._pr_pertence_ao_uc(pr, "UC04"))
+        self.assertFalse(github_status._pr_pertence_ao_uc(pr, "UC05"))
+        self.assertTrue(github_status._pr_pertence_ao_uc(pr, "UC06"))
+
+    def test_pr55_identificado_pela_branch(self):
+        pr = {
+            "titulo": "feat(despesas): implementa gerenciamento de despesas",
+            "branch": "UC02-Gerenciar-despesas",
+            "base": "develop",
+        }
+        self.assertTrue(github_status._pr_pertence_ao_uc(pr, "UC02"))
+
+    def test_pr_sem_escopo_explicito(self):
+        pr = {"titulo": "Ajustes gerais", "base": "develop"}
+        self.assertFalse(github_status._pr_pertence_ao_uc(pr, "UC04"))
+
+    def test_pr_documental_nao_conta(self):
+        pr = {"titulo": "docs: UC06", "base": "docs"}
+        self.assertFalse(github_status._pr_pertence_ao_uc(pr, "UC06"))
+
+    def test_pr_com_escopo_ambiguo(self):
+        pr = {
+            "titulo": "Integracao UC02 e UC06",
+            "base": "develop",
+        }
+        self.assertFalse(github_status._pr_pertence_ao_uc(pr, "UC02"))
+        self.assertFalse(github_status._pr_pertence_ao_uc(pr, "UC06"))
+
+    def test_cache_remove_evidencia_incorreta(self):
+        pr = {
+            "numero": 58,
+            "titulo": "feat(uc06): gerenciar categorias",
+            "url": "https://github.com/exemplo/pull/58",
+            "estado": "MERGED",
+            "base": "develop",
+        }
+        publicado = {
+            "coletado_em": "2026-11-29T10:00:00-03:00",
+            "casos": {
+                "UC04": {
+                    "status": github_status.IMPLEMENTADO,
+                    "issue": {"numero": 31},
+                    "prs": [pr],
+                }
+            },
+        }
+        dados = github_status._normalizar_publicado(
+            publicado, ["UC04"]
+        )
+        caso = dados["casos"]["UC04"]
+        self.assertEqual(caso["prs"], [])
+        self.assertEqual(caso["status"], github_status.PLANEJADO)
+
+
+    def test_pr119_prioriza_uc08_do_titulo(self):
+        pr = {
+            "titulo": "feat(uc08): gerenciar saldo inicial",
+            "branch": "feat/uc08-saldo-inicial-uc10",
+            "base": "develop",
+        }
+        self.assertTrue(github_status._pr_pertence_ao_uc(pr, "UC08"))
+        self.assertFalse(github_status._pr_pertence_ao_uc(pr, "UC10"))
+
+    def test_pr73_prioriza_escopo_explicito(self):
+        pr = {
+            "titulo": "feat(uc02): integrar despesas e categorias",
+            "branch": "integracao/uc02-uc06",
+            "base": "develop",
+        }
+        self.assertTrue(github_status._pr_pertence_ao_uc(pr, "UC02"))
+        self.assertFalse(github_status._pr_pertence_ao_uc(pr, "UC06"))
+
+    def test_documentacao_na_develop_nao_comprova_implementacao(self):
+        pr = {
+            "titulo": "docs(uc02): atualiza evidencias",
+            "base": "develop",
+        }
+        self.assertFalse(github_status._pr_pertence_ao_uc(pr, "UC02"))
+
+    def test_pr_exclusivo_de_testes_nao_comprova_implementacao(self):
+        pr = {
+            "titulo": "test(e2e): testes do UC13",
+            "base": "develop",
+        }
+        self.assertFalse(github_status._pr_pertence_ao_uc(pr, "UC13"))
 
 if __name__ == "__main__":
     unittest.main()

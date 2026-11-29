@@ -19,7 +19,7 @@ hide:
     </div>
     <ul class="ld-numeros ld-anima" aria-label="O projeto em números">
       <li><strong data-contar="66">66</strong><span>requisitos funcionais</span></li>
-      <li><strong data-contar="36">36</strong><span>no MVP</span></li>
+      <li><strong data-contar="32">32</strong><span>RFs no nucleo do MVP (+8 condicionais)</span></li>
       <li><strong data-contar="8">8</strong><span>reuniões registradas em ata</span></li>
     </ul>
   </div>
@@ -137,7 +137,7 @@ hide:
   <header class="ld-cabecalho ld-revela">
     <span class="ld-rotulo">Do papel ao app</span>
     <h2>Wireframes de baixa fidelidade</h2>
-    <p>Os primeiros esboços das telas, feitos no Figma e validados com as clientes antes do protótipo. Clique em uma tela para ampliar.</p>
+    <p>Os primeiros esboços das telas, feitos no Figma antes do protótipo, sem ata localizada que comprove a validação com as clientes. Clique em uma tela para ampliar.</p>
   </header>
   <div class="ld-wireframes ld-revela">
     <figure><a class="glightbox" href="images/wireframes/resumo.png" data-gallery="wireframes" data-title="Resumo financeiro"><img src="images/wireframes/resumo.png" alt="Wireframe do resumo financeiro" loading="lazy"></a><figcaption>Resumo financeiro</figcaption></figure>

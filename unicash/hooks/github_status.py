@@ -42,7 +42,7 @@ query($dono: String!, $nome: String!, $cursor: String) {
   }
 }
 fragment Pr on PullRequest {
-  number title url state baseRefName mergedAt
+  number title url state baseRefName headRefName mergedAt
   repository { nameWithOwner }
   mergeCommit { oid }
   commits(last: 1) { nodes { commit { statusCheckRollup { state } } } }
@@ -123,6 +123,7 @@ def _pr(no: dict) -> dict:
     return {
         "numero": no["number"],
         "titulo": no["title"],
+        "branch": no.get("headRefName", ""),
         "url": no["url"],
         "estado": no["state"],
         "base": no["baseRefName"],
@@ -131,6 +132,30 @@ def _pr(no: dict) -> dict:
         "na_main": False,
         "_oid": (no.get("mergeCommit") or {}).get("oid"),
     }
+
+
+def _pr_pertence_ao_uc(pr: dict, codigo: str) -> bool:
+    """Identifica o escopo tecnico sem confundir dependencias."""
+    if pr.get("base") not in ("develop", "main"):
+        return False
+
+    titulo = pr.get("titulo") or ""
+    branch = pr.get("branch") or ""
+
+    if re.match(r"^\s*(docs|test|ci|chore)(?:\b|\()", titulo, re.I):
+        return False
+
+    explicito = re.match(
+        r"^\s*(?:feat|fix|refactor)\(uc-?(\d{2})\):",
+        titulo, re.I,
+    )
+    if explicito:
+        return codigo == "UC" + explicito.group(1)
+
+    padrao = r"(?<![A-Za-z0-9])UC-?(\d{2})(?![A-Za-z0-9])"
+    codigos = set(re.findall(padrao, titulo, re.I))
+    codigos.update(re.findall(padrao, branch, re.I))
+    return {"UC" + c for c in codigos} == {codigo}
 
 
 def _prs_da_issue(issue: dict, repo: str) -> list[dict]:
@@ -171,7 +196,10 @@ def coletar(repo: str, token: str, codigos: list[str], timeout: float = 10.0) ->
         if not issue:
             casos[cod] = {"status": SEM_ISSUE, "issue": None, "prs": []}
             continue
-        prs = _prs_da_issue(issue, repo)
+        prs = [
+            pr for pr in _prs_da_issue(issue, repo)
+            if _pr_pertence_ao_uc(pr, cod)
+        ]
         for pr in prs:
             oid = pr.pop("_oid")
             if pr["estado"] == "MERGED" and pr["base"] != "main" and oid:
@@ -205,6 +233,14 @@ def _normalizar_publicado(publicado: dict, codigos: list[str]) -> dict:
     except ValueError:
         coletado_em = None
     casos = {cod: caso for cod, caso in publicado["casos"].items() if cod in codigos and _caso_valido(caso)}
+    for cod, caso in casos.items():
+        caso = dict(caso)
+        caso["prs"] = [
+            pr for pr in caso["prs"]
+            if _pr_pertence_ao_uc(pr, cod)
+        ]
+        caso["status"] = derivar_status(caso)
+        casos[cod] = caso
     return {"coletado_em": coletado_em, "fonte": "publicado", "casos": casos}
 
 
@@ -269,7 +305,7 @@ def _linha_pr(pr: dict) -> str:
 
 
 TITULOS = {
-    PLANEJADO: "Ainda sem código",
+    PLANEJADO: "Sem PR de implementação identificado",
     SEM_ISSUE: "Nenhuma issue criada no GitHub",
     NAO_INFORMADO: "Dados do GitHub indisponíveis neste build",
 }
@@ -284,7 +320,7 @@ def _pr_principal(prs: list[dict]) -> dict | None:
 
 def _titulo(status: str, pr: dict | None) -> str:
     if status == PUBLICADO and pr:
-        return f"Na main desde {_data(pr.get('integrado_em'))}"
+        return f"Presente na main (merge original em {_data(pr.get('integrado_em'))})"
     if status == IMPLEMENTADO and pr:
         return f"Integrado na develop em {_data(pr.get('integrado_em'))}"
     if status == EM_DESENVOLVIMENTO and pr:
@@ -335,6 +371,11 @@ def quadro_html(cod: str, dados: dict) -> str:
     if len(prs) > 1:
         partes.append(f'<details class="uc-card__detalhes"><summary>Todos os PRs ({len(prs)})</summary>'
                       f'<ul>{"".join(_linha_pr(pr) for pr in prs)}</ul></details>')
+    partes.append(
+        '<p class="uc-card__rodape">Status de integração técnica. '
+        'Não comprova implementação integral, testes completos, '
+        'homologação ou aceite da cliente.</p>'
+    )
     partes.append("</div>")
     return "".join(partes)
 
@@ -351,4 +392,7 @@ def resumo(cod: str, dados: dict) -> dict:
         url, rotulo = issue["url"], f"Issue #{issue.get('numero', '?')}"
     else:
         url, rotulo = None, None
-    return {"frase": _titulo(status, principal), "url": url, "rotulo": rotulo}
+    frase = _titulo(status, principal)
+    if principal:
+        frase += " (evidência técnica, sem comprovação de aceite)"
+    return {"frase": frase, "url": url, "rotulo": rotulo}
