@@ -87,8 +87,10 @@ flowchart LR
 2. O sistema apresenta o formulário com valor, data, título, descrição (opcional) e a opção de recorrência (RN19). Se o usuário indica recorrência, o sistema abre um formulário para informar o intervalo (um número) e a unidade (dias, meses ou anos) e, opcionalmente, a data de término (RN19).
 3. O usuário preenche os campos e solicita o registro.
 4. O sistema valida no aparelho, antes da gravação na base local: data, título e valor são obrigatórios (RN08); o valor respeita a RN09; título e descrição respeitam a RN10. Se houver recorrência, o intervalo deve ser maior que zero e a data de término, quando informada, deve ser igual ou posterior à data de início (RN19).
-5. O sistema persiste a receita na base local e só então confirma o registro (RNF35). Se houver recorrência, as ocorrências são geradas conforme a periodicidade e cada uma é registrada individualmente (RN19).
-6. O sistema recalcula totais, saldo e indicadores afetados.
+
+5. O sistema persiste a receita na base local. Se houver recorrência, as ocorrências são geradas conforme a periodicidade e cada uma é registrada individualmente (RN19).
+6. Na mesma operação, o sistema recalcula totais, saldo e indicadores afetados. O registro só é confirmado após a conclusão bem-sucedida da gravação e do recálculo (RNF35, EX03).
+
 7. Se houver conexão, o sistema sincroniza a receita com o servidor.
 8. A nova receita aparece na lista.
 #### B - Filtrar e detalhar (RF08)
@@ -191,8 +193,8 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 2. O sistema apresenta o formulário com valor, data, título, descrição (opcional), categoria (opcional) e classificações opcionais (fixa ou variável, essencial ou não essencial, RN13) e a opção de recorrência. Se o usuário indica recorrência, o sistema abre um formulário para informar o intervalo (um número) e a unidade (dias, meses ou anos) e, opcionalmente, a data de término (RN19).
 3. O usuário preenche os campos e solicita o registro.
 4. O sistema valida no aparelho, antes da gravação na base local (RN08, RN09, RN10) e, se houver recorrência, o intervalo (maior que zero) e a data de término (igual ou posterior ao início, RN19).
-5. O sistema persiste a despesa localmente e só então confirma (RNF35). Se houver recorrência, as ocorrências são geradas conforme a periodicidade e cada uma é registrada individualmente (RN19).
-6. O sistema recalcula totais, saldo, indicadores de limite e alertas afetados (UC04, UC05 e UC09).
+5. O sistema persiste a despesa localmente. Se houver recorrência, as ocorrências são geradas conforme a periodicidade e cada uma é registrada individualmente (RN19).
+6. Na mesma operação, o sistema recalcula totais, saldo, indicadores de limite e alertas afetados (UC04, UC05 e UC09). O registro só é confirmado após a conclusão bem-sucedida da gravação e do recálculo (RNF35, EX02).
 7. Se houver conexão, o sistema sincroniza a despesa.
 8. A nova despesa aparece na lista.
 #### B - Filtrar e detalhar (RF16)
@@ -1068,8 +1070,8 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 2. O sistema apresenta o formulário com objetivo, valor alvo, prazo e tipo (gasto ou investimento).
 3. O usuário preenche os campos e solicita o registro.
 4. O sistema valida no aparelho, antes da gravação na base local (RNF04): todos os campos preenchidos; objetivo com 1 a 80 caracteres após remover espaços das pontas (RN10); valor alvo conforme a RN09.
-5. O sistema persiste a meta na base local e só então confirma o registro (RN06).
-6. O sistema calcula o valor realizado e a situação da meta. Se for meta de gasto, recalcula também os indicadores e os alertas de limite (UC05, UC09).
+5. O sistema persiste a meta na base local (RN06).
+6. Na mesma operação, o sistema calcula o valor realizado e a situação da meta. Se for meta de gasto, recalcula também os indicadores e os alertas de limite (UC05, UC09). O registro só é confirmado após a conclusão bem-sucedida da gravação e dos cálculos aplicáveis (EX02).
 7. Se houver conexão, o sistema sincroniza a meta.
 8. A nova meta aparece na lista.
 
@@ -1516,8 +1518,8 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 2. O sistema confirma que há sessão válida e conexão (RNF02).
 3. O sistema envia as alterações pendentes ao Cloud Firestore, pelo SDK oficial e com conexão protegida (RNF19, RNF30), e aplica cada alteração de forma idempotente (RNF36).
 4. O sistema combina as alterações recebidas com as locais conforme a RN07 e recalcula saldos, totais, progresso, pontos e selos válidos. Para o UC13, combina também o histórico de desbloqueio da conta e preserva a data conhecida mais antiga por selo. A retirada de selos e pontos é refletida após aplicar as alterações nos lançamentos e nas metas.
-5. O sistema atualiza o estado para "sincronizado" e registra a data e a hora da sincronização.
-6. O sistema informa o resultado: "Tudo sincronizado."
+5. O sistema atualiza o estado de envio dos registros e o estado geral da sincronização conforme o resultado da operação, registrando a data e a hora da sincronização concluída.
+6. O sistema informa "Tudo sincronizado" somente quando não houver alterações pendentes nem registros com erro. Caso existam alterações pendentes ou registros recusados, mantém o estado correspondente e apresenta as informações previstas no FA05 e na EX04.
 
 #### B - Ver alterações pendentes (RF62, RF59)
 
@@ -1601,3 +1603,4 @@ Cada exceção indica o passo em que ocorre e o ponto de retorno.
 | 1.18 | 27/11/2026 | Revisa o comportamento inicial, a abrangência, a sincronização e a restauração das preferências de notificações (issue #114) | Evellyn Rocha |
 | 1.19 | 27/11/2026 | Alinha o fluxo de exclusão e os cenários do UC11 à D29 | Equipe UniCash |
 | 1.20 | 29/11/2026 | Revisa as pré e pós-condições dos UC01 a UC16, diferenciando operações, situações sem dados, resultados esperados e garantias de falha (issue #102) | Evellyn Rocha |
+| 1.21 | 29/11/2026 | Compatibiliza os fluxos principais dos UC01, UC02, UC12 e UC16 com as garantias de falha e os resultados das operações (issue #102) | Evellyn Rocha |
