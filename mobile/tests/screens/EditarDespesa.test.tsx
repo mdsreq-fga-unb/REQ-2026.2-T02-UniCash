@@ -70,6 +70,9 @@ const emSerie = () => ({
   },
 });
 
+const abrirSubcategoria = () =>
+  fireEvent.press(screen.getByRole('button', { name: 'Subcategoria (opcional)' }));
+
 describe('Editar despesa', () => {
   beforeEach(() => {
     jest.clearAllMocks();
@@ -111,12 +114,14 @@ describe('Editar despesa', () => {
 
       await render(<EditarDespesa />);
       await screen.findByText('Editar despesa');
+      await abrirSubcategoria();
 
       expect(
-        screen.getByRole('radio', { name: 'Casa', selected: true }),
+        screen.getByRole('button', { name: 'Casa', selected: true }),
       ).toBeTruthy();
 
       await fireEvent.changeText(screen.getByLabelText('Valor'), '2.000,00');
+      await fireEvent.press(screen.getByRole('button', { name: 'Fechar' }));
       await fireEvent.press(screen.getByText('Salvar alterações'));
 
       await waitFor(() =>
@@ -136,15 +141,17 @@ describe('Editar despesa', () => {
 
         await render(<EditarDespesa />);
         await screen.findByText('Editar despesa');
+      await abrirSubcategoria();
 
         expect(
-          screen.getByRole('radio', {
+          screen.getByRole('button', {
             name: 'Categoria atual (indisponível)',
             selected: true,
           }),
         ).toBeTruthy();
 
-        await fireEvent.press(screen.getByText('Salvar alterações'));
+        await fireEvent.press(screen.getByRole('button', { name: 'Fechar' }));
+      await fireEvent.press(screen.getByText('Salvar alterações'));
 
         await waitFor(() =>
           expect(editar).toHaveBeenCalledWith(
@@ -162,6 +169,7 @@ describe('Editar despesa', () => {
 
       await render(<EditarDespesa />);
       await screen.findByText('Editar despesa');
+      await abrirSubcategoria();
 
       await fireEvent.press(screen.getByText('Mercado'));
       await fireEvent.press(screen.getByText('Salvar alterações'));
@@ -184,6 +192,7 @@ describe('Editar despesa', () => {
 
       await render(<EditarDespesa />);
       await screen.findByText('Editar despesa');
+      await abrirSubcategoria();
 
       await fireEvent.press(screen.getByText('Sem categoria'));
       await fireEvent.press(screen.getByText('Salvar alterações'));
@@ -203,7 +212,7 @@ describe('Editar despesa', () => {
 
     await render(<EditarDespesa />);
 
-    expect(await screen.findByText('A cada 1 mês')).toBeTruthy();
+    expect(await screen.findByText('Mensal')).toBeTruthy();
     expect(screen.getByText(/Despesa de uma série/)).toBeTruthy();
   });
 
