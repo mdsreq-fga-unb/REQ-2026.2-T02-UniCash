@@ -227,7 +227,7 @@ export function MetaForm({
         ) : (
           <Campo
             compacto
-            rotulo="Valor acumulado (opcional)"
+            rotulo="Total já guardado (opcional)"
             prefixo="R$"
             value={v.valorAcumulado}
             onChangeText={(t) => set('valorAcumulado', t)}
@@ -236,7 +236,9 @@ export function MetaForm({
             erro={erros.valorAcumulado}
             abaixo={
               <Text style={estilos.dica}>
-                Valor informado pelo usuário. Deixe vazio se ainda não souber.
+                {tipoImutavel
+                  ? 'Use este campo para corrigir o total guardado.'
+                  : 'Informe quanto você já guardou. Depois de criar a meta, use Adicionar valor guardado para somar novos valores.'}
               </Text>
             }
           />
