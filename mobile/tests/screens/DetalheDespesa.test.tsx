@@ -149,7 +149,7 @@ describe('DetalheDespesa', () => {
     await render(<DetalheDespesa />);
 
     expect(await screen.findByText('Aluguel')).toBeTruthy();
-    expect(screen.getByText('Detalhe da despesa')).toBeTruthy();
+    expect(screen.getByText('Detalhe do lançamento')).toBeTruthy();
     expect(screen.getByText('Aluguel do apartamento')).toBeTruthy();
     expect(screen.getByText('Casa')).toBeTruthy();
     expect(screen.getByText('Fixa')).toBeTruthy();
