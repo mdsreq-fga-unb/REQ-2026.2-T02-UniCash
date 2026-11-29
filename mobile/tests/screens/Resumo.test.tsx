@@ -3,6 +3,7 @@ import { definirSessao } from '@/features/conta/sessao';
 import { criarSincronizacaoDoApp } from '@/features/conta/sync.app';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { salvarContinuidadeSemConta } from '@/features/conta/onboarding';
+import Perfil from '@/app/perfil';
 import ResumoFinanceiro from '@/app/index';
 import ResumoNoTutorial from '@/app/tutorial/resumo';
 import { BancoPronto } from '@/db/Preparacao';
@@ -213,9 +214,9 @@ describe('Tela de resumo financeiro (UC03)', () => {
       pathname: '/tutorial', params: { origem: 'manual', tentativa: expect.any(String) },
     });
     await act(() => confirmarAberturaTutorial(router.push.mock.lastCall![0].params.tentativa));
-    await fireEvent.press(screen.getByText('Registrar receita'));
+    await fireEvent.press(screen.getByText('Nova receita'));
     expect(router.push).toHaveBeenCalledWith('/receitas/nova');
-    await fireEvent.press(screen.getByText('Registrar despesa'));
+    await fireEvent.press(screen.getByText('Nova despesa'));
     expect(router.push).toHaveBeenCalledWith('/despesas/nova');
   });
 
@@ -234,7 +235,7 @@ describe('Tela de resumo financeiro (UC03)', () => {
     expect(calcular).toHaveBeenLastCalledWith(atual.ano, atual.mes);
   });
 
-  it('atalhos abrem as listas no mês selecionado no resumo', async () => {
+  it('mantém os atalhos de cadastro após trocar o mês', async () => {
     calcular.mockImplementation(async (ano: number, mes: number) => resumo({ ano, mes }));
     await render(<ResumoFinanceiro />);
     await screen.findByTestId('saldo');
@@ -244,21 +245,20 @@ describe('Tela de resumo financeiro (UC03)', () => {
     await waitFor(() => expect(screen.getByTestId('mes-selecionado')).toHaveTextContent(nomeMes(anterior.ano, anterior.mes)));
     await screen.findByTestId('saldo');
 
-    const params = { ano: String(anterior.ano), mes: String(anterior.mes) };
-    await fireEvent.press(screen.getByRole('button', { name: 'Receitas' }));
-    expect(router.push).toHaveBeenLastCalledWith({ pathname: '/receitas', params });
-    await fireEvent.press(screen.getByRole('button', { name: 'Despesas' }));
-    expect(router.push).toHaveBeenLastCalledWith({ pathname: '/despesas', params });
+    await fireEvent.press(screen.getByRole('button', { name: 'Nova receita' }));
+    expect(router.push).toHaveBeenLastCalledWith('/receitas/nova');
+    await fireEvent.press(screen.getByRole('button', { name: 'Nova despesa' }));
+    expect(router.push).toHaveBeenLastCalledWith('/despesas/nova');
   });
 
-  it('atalhos levam às listas de receitas, despesas e categorias', async () => {
+  it('atalhos levam ao cadastro de receitas e despesas e à lista de categorias', async () => {
     calcular.mockResolvedValue(resumo());
     await render(<ResumoFinanceiro />);
     await screen.findByTestId('saldo');
-    await fireEvent.press(screen.getByRole('button', { name: 'Receitas' }));
-    expect(router.push).toHaveBeenCalledWith({ pathname: '/receitas', params: { ano: String(atual.ano), mes: String(atual.mes) } });
-    await fireEvent.press(screen.getByRole('button', { name: 'Despesas' }));
-    expect(router.push).toHaveBeenCalledWith({ pathname: '/despesas', params: { ano: String(atual.ano), mes: String(atual.mes) } });
+    await fireEvent.press(screen.getByRole('button', { name: 'Nova receita' }));
+    expect(router.push).toHaveBeenCalledWith('/receitas/nova');
+    await fireEvent.press(screen.getByRole('button', { name: 'Nova despesa' }));
+    expect(router.push).toHaveBeenCalledWith('/despesas/nova');
     await fireEvent.press(screen.getByRole('button', { name: 'Categorias' }));
     expect(router.push).toHaveBeenCalledWith('/categorias');
   });
@@ -281,12 +281,9 @@ describe('Tela de resumo financeiro (UC03)', () => {
       await render(<ResumoFinanceiro />);
       expect(await screen.findByText(MSG_FALHA_CALCULO)).toBeTruthy();
 
-      await fireEvent.press(screen.getByRole('button', { name: 'Receitas' }));
-      expect(router.push).toHaveBeenCalledWith({
-        pathname: '/receitas',
-        params: { ano: String(atual.ano), mes: String(atual.mes) },
-      });
-      expect(screen.getByRole('button', { name: 'Despesas' })).toBeTruthy();
+      await fireEvent.press(screen.getByRole('button', { name: 'Nova receita' }));
+      expect(router.push).toHaveBeenCalledWith('/receitas/nova');
+      expect(screen.getByRole('button', { name: 'Nova despesa' })).toBeTruthy();
       expect(screen.getByRole('button', { name: 'Categorias' })).toBeTruthy();
     });
 
@@ -386,14 +383,14 @@ describe('Tela de resumo financeiro (UC03)', () => {
       expect(screen.getByRole('button', { name: 'Nova despesa' })).toBeTruthy();
     });
 
-    it('no estado vazio (FA02) ficam escondidos, porque "Registrar receita" e "Registrar despesa" já aparecem', async () => {
+    it('no estado vazio (FA02) mantém atalhos de lançamento sem duplicar', async () => {
       calcular.mockResolvedValue(
         resumo({ totalReceitasCentavos: 0, totalDespesasCentavos: 0, saldoCentavos: 0, receitasPorDia: [], semLancamentos: true }),
       );
       await render(<ResumoFinanceiro />);
       expect(await screen.findByText('Nenhum lançamento ainda')).toBeTruthy();
-      expect(screen.queryByRole('button', { name: 'Nova receita' })).toBeNull();
-      expect(screen.getByRole('button', { name: 'Registrar receita' })).toBeTruthy();
+      expect(screen.getAllByRole('button', { name: 'Nova receita' })).toHaveLength(1);
+      expect(screen.getAllByRole('button', { name: 'Nova despesa' })).toHaveLength(1);
     });
   });
 });
@@ -447,9 +444,9 @@ describe('Resumo aberto pela etapa do tutorial (UC15)', () => {
     expect(router.back).toHaveBeenCalledTimes(1);
   });
 
-  it('abre o menu de ajuda a partir do resumo financeiro', async () => {
+  it('abre o menu de ajuda a partir do perfil', async () => {
     calcular.mockResolvedValue(resumo());
-    await render(<ResumoFinanceiro />);
+    await render(<Perfil />);
 
     await fireEvent.press(screen.getByRole('button', { name: 'Ajuda' }));
 
