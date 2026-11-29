@@ -48,6 +48,13 @@ describe('Home (navegação da UC06)', () => {
     expect(await screen.findByText('redirect:/conta/cadastro')).toBeTruthy();
   });
 
+  it('abre a tela de Conquistas pelo atalho do Resumo', async () => {
+    await salvarContinuidadeSemConta();
+    await render(<Home />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Conquistas' }));
+    expect(router.push).toHaveBeenCalledWith('/conquistas');
+  });
+
   it('oferece acesso a Categorias e navega para /categorias', async () => {
     await salvarContinuidadeSemConta();
     await render(<Home />);

@@ -371,15 +371,23 @@ function Atalhos({ onRelatorios }: { onRelatorios?: () => void }) {
       <View style={estilos.atalhosLinha}>
         {onRelatorios && <Atalho rotulo="Relatórios" icone="relatorios" onPress={onRelatorios} />}
         <Atalho rotulo="Categorias" icone="categorias" onPress={() => router.push('/categorias')} />
+        {!onRelatorios && <Atalho rotulo="Conquistas" onPress={() => router.push('/conquistas')} />}
       </View>
+      {onRelatorios && (
+        <View style={estilos.atalhosLinha}>
+          <Atalho rotulo="Conquistas" onPress={() => router.push('/conquistas')} />
+        </View>
+      )}
     </View>
   );
 }
 
-function Atalho({ rotulo, icone, onPress }: { rotulo: string; icone: NomeIcone; onPress: () => void }) {
+function Atalho({ rotulo, icone, onPress }: { rotulo: string; icone?: NomeIcone; onPress: () => void }) {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={rotulo} onPress={onPress} style={estilos.atalho}>
-      <IconePrototipo nome={icone} tamanho={22} />
+      {icone ? <IconePrototipo nome={icone} tamanho={22} /> : (
+        <Text accessible={false} style={estilos.atalhoSelo}>★</Text>
+      )}
       <Text style={estilos.atalhoTexto}>{rotulo}</Text>
     </Pressable>
   );
@@ -434,6 +442,7 @@ const estilos = StyleSheet.create({
     flexGrow: 1, flexBasis: 0, minHeight: 68, padding: 8, alignItems: 'center', justifyContent: 'center', gap: 6,
     borderWidth: 1, borderColor: cores.borda, borderRadius: raio.botao,
   },
+  atalhoSelo: { color: cores.marinho, fontSize: 22, lineHeight: 22 },
   atalhoTexto: { color: cores.marinho, textAlign: 'center', fontSize: 12, fontWeight: '500' },
   linha: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 12 },
   cartao: {
