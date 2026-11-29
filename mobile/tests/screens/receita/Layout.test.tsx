@@ -25,6 +25,8 @@ const ROTAS_COM_BANCO = [
   'despesas/[id]/index',
   'despesas/[id]/editar',
   'sincronizacao',
+  'perfil',
+  'movimentacoes',
   'metas/index',
   'metas/nova',
   'metas/[id]/index',
@@ -90,7 +92,7 @@ jest.mock('expo-router', () => {
 
   Stack.Screen = Screen;
   Stack.Protected = Protected;
-  return { Stack, __estadoMock: estado };
+  return { Stack, __estadoMock: estado, usePathname: () => '/' };
 });
 
 const estadoNavegador = (
