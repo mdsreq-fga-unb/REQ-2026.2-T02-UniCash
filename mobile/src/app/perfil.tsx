@@ -51,7 +51,6 @@ export default function Perfil() {
 
         <View>
           <Text style={estilos.tituloSecao} accessibilityRole="header">Geral</Text>
-          <Linha rotulo="Ajuda" icone="ajuda" onPress={() => router.push('/ajuda')} />
           <EntradaTutorial texto="Ver tutorial novamente"
             renderAcao={({ texto, desabilitada, onPress }) => (
               <Linha rotulo={texto} icone="tutorial" desabilitada={desabilitada} onPress={onPress} />
@@ -61,7 +60,7 @@ export default function Perfil() {
 
         <View>
           <Text style={estilos.tituloSecao} accessibilityRole="header">Conta</Text>
-          <Linha rotulo={ativa ? 'Gerenciar conta' : 'Entrar ou criar conta'} onPress={abrirConta} />
+          {!ativa && <Linha rotulo="Entrar ou criar conta" onPress={abrirConta} />}
           <Linha rotulo="Conquistas" testID="abrir-conquistas" onPress={() => router.push('/conquistas')} />
         </View>
 

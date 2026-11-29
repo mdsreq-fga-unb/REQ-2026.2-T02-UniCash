@@ -3,7 +3,6 @@ import { definirSessao } from '@/features/conta/sessao';
 import { criarSincronizacaoDoApp } from '@/features/conta/sync.app';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { salvarContinuidadeSemConta } from '@/features/conta/onboarding';
-import Perfil from '@/app/perfil';
 import ResumoFinanceiro from '@/app/index';
 import ResumoNoTutorial from '@/app/tutorial/resumo';
 import { BancoPronto } from '@/db/Preparacao';
@@ -442,15 +441,6 @@ describe('Resumo aberto pela etapa do tutorial (UC15)', () => {
     expect(deveOferecerTutorial).not.toHaveBeenCalled();
     await fireEvent.press(screen.getByRole('button', { name: 'Voltar ao tutorial' }));
     expect(router.back).toHaveBeenCalledTimes(1);
-  });
-
-  it('abre o menu de ajuda a partir do perfil', async () => {
-    calcular.mockResolvedValue(resumo());
-    await render(<Perfil />);
-
-    await fireEvent.press(screen.getByRole('button', { name: 'Ajuda' }));
-
-    expect(router.push).toHaveBeenCalledWith('/ajuda');
   });
 
   it('mantém o resumo acessível se a oferta inicial não abrir e permite tentar de novo (EX01)', async () => {
