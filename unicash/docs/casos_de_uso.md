@@ -2,13 +2,16 @@
 
 ## Visão geral
 
-O diagrama a seguir apresenta o ator principal, os casos de uso do UniCash e os relacionamentos de inclusão e extensão entre eles.
+O diagrama representa o escopo funcional documentado do UniCash, abrangendo os 16 casos de uso especificados, incluindo funcionalidades locais e funcionalidades condicionadas ao uso de conta.
 
+A representação utiliza uma adaptação da notação de casos de uso da UML em Mermaid. Os elementos arredondados representam casos de uso, o elemento externo representa o ator principal e o agrupamento representa a fronteira do sistema.
+
+As linhas contínuas representam associações entre o ator e os casos de uso. A relação de inclusão indica comportamento obrigatório incorporado ao caso de uso de origem.
 
 ```mermaid
 flowchart LR
     U(("👤<br/>Usuário"))
- 
+
     subgraph UniCash["Sistema UniCash"]
         UC01([UC01<br/>Gerenciar receitas])
         UC02([UC02<br/>Gerenciar despesas])
@@ -21,8 +24,13 @@ flowchart LR
         UC09([UC09<br/>Monitorar consumo por categoria])
         UC10([UC10<br/>Autenticar usuário])
         UC11([UC11<br/>Gerenciar perfil])
+        UC12([UC12<br/>Gerenciar metas financeiras])
+        UC13([UC13<br/>Acompanhar conquistas e pontuação])
+        UC14([UC14<br/>Configurar notificações])
+        UC15([UC15<br/>Consultar tutorial inicial])
+        UC16([UC16<br/>Acompanhar sincronização])
     end
- 
+
     U --- UC01
     U --- UC02
     U --- UC03
@@ -34,17 +42,36 @@ flowchart LR
     U --- UC09
     U --- UC10
     U --- UC11
- 
-    UC04 -.->|"«include»"| UC01
-    UC04 -.->|"«include»"| UC02
+    U --- UC12
+    U --- UC13
+    U --- UC14
+    U --- UC15
+    U --- UC16
+
     UC03 -.->|"«include»"| UC04
-    UC05 -.->|"«include»"| UC09
-    UC07 -.->|"«extend»"| UC03
-    UC08 -.->|"«extend»"| UC04
-    UC05 -.->|"«extend»"| UC02
-    UC05 -.->|"«extend»"| UC06
-    UC11 -.->|"«include»"| UC10
 ```
+
+### Revisão dos relacionamentos
+
+Os relacionamentos foram avaliados considerando os objetivos, os fluxos e as condições de execução das especificações.
+
+| Casos de uso | Decisão | Justificativa |
+| --- | --- | --- |
+| UC04 e UC01 | Remover inclusão | O cálculo do saldo utiliza receitas existentes, sem exigir a execução das operações de gerenciamento de receitas. |
+| UC04 e UC02 | Remover inclusão | O cálculo do saldo utiliza despesas existentes, sem exigir a execução das operações de gerenciamento de despesas. |
+| UC03 e UC04 | Manter inclusão | A obtenção e apresentação do saldo integra o fluxo obrigatório de consulta do resumo financeiro. |
+| UC05 e UC09 | Remover inclusão | O cálculo de consumo é compartilhado, mas a emissão de alertas não exige a execução completa da consulta de consumo pelo usuário. |
+| UC07 e UC03 | Remover extensão | A localização da evolução mensal na tela de resumo representa organização da interface, não uma extensão obrigatoriamente caracterizada. |
+| UC08 e UC04 | Remover extensão | O saldo inicial fornece uma referência para os saldos afetados, caracterizando dependência de dados e regras de cálculo. |
+| UC05 e UC02 | Remover extensão | Alterações de despesas podem disparar a avaliação automática dos limites, sem caracterizar necessariamente uma extensão do caso de uso. |
+| UC05 e UC06 | Remover extensão | As categorias e seus limites fornecem dados para o monitoramento. |
+| UC11 e UC10 | Remover inclusão | A sessão ativa é uma condição de acesso às operações vinculadas à conta, não uma execução obrigatória do fluxo de autenticação. |
+
+As dependências de dados, os disparos automáticos, as condições de acesso e a navegação entre telas permanecem descritos nas especificações individuais, sem serem representados indevidamente como relações de inclusão ou extensão.
+
+O uso financeiro local não exige autenticação. As operações dependentes de conta, conexão ou sincronização seguem as condições estabelecidas nas respectivas especificações.
+
+A presença de um caso de uso no diagrama indica que ele pertence ao escopo documentado, não que esteja implementado, testado ou homologado.
 
 <div class="pagina-casos-de-uso" markdown="1">
 
@@ -3675,3 +3702,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.20 | 29/11/2026 | Revisa as pré e pós-condições dos UC01 a UC16, diferenciando operações, situações sem dados, resultados esperados e garantias de falha (issue #102) | Evellyn Rocha |
 | 1.21 | 29/11/2026 | Compatibiliza os fluxos principais dos UC01, UC02, UC12 e UC16 com as garantias de falha e os resultados das operações (issue #102) | Evellyn Rocha |
 | 1.22 | 29/11/2026 | Reestrutura os fluxos principais, alternativos e de excecao dos UC01 a UC16, indicando origens, condicoes, continuidades e resultados, e diferenciando regras de funcionamento de fluxos de interacao (issue #101) | Evellyn Rocha |
+| 1.23 | 29/11/2026 | Revisa o diagrama dos 16 casos de uso, delimita seu escopo, identifica a notação Mermaid e justifica os relacionamentos (issue #99) | Evellyn Rocha |

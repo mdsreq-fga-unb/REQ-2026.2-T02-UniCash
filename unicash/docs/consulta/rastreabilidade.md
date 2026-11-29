@@ -34,7 +34,7 @@ O grafo mostra as relações registradas entre características de produto, caso
 flowchart LR
     OE[Objetivos específicos<br/>OE1–OE4] --> CP[Características de produto<br/>CP1–CP8]
     CP --> RF[Requisitos funcionais]
-    UC[Casos de uso<br/>UC01–UC05] --> RF
+    UC[Casos de uso<br/>UC01–UC16] --> RF
     RN[Regras de negócio] -. condicionam .-> RF
     RNF[Requisitos não funcionais] -. qualificam .-> RF
     RF --> MVP{{Escopo do MVP}}
