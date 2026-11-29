@@ -3390,31 +3390,29 @@ O tutorial permanece disponível sem conta ou conexão com a internet, conforme 
 1. O usuário solicita o encerramento do tutorial.
 2. O sistema interrompe a apresentação das etapas restantes.
 3. O sistema preserva os registros financeiros já concluídos durante as etapas, conforme as regras dos casos de uso correspondentes (UC01, UC02, UC12).
-4. O sistema fecha o tutorial.
+4. O sistema fecha o tutorial e direciona o usuario ao resumo inicial.
 5. O sistema guarda no aparelho que o tutorial já foi oferecido. Em caso de falha nessa gravação, segue a EX02.
 
 **Continuidade:** a interação com o tutorial é encerrada e o usuário pode continuar utilizando o aplicativo. Caso deseje consultar o tutorial novamente, pode acionar o fluxo B.
 
-#### FA04 - Etapa que pede um registro
+#### FA04 - Etapa que orienta um registro
 
 **Origem:** passo 4 do fluxo principal.
 
-**Condição:** a etapa apresentada orienta o usuário a registrar uma receita, uma despesa ou uma meta financeira.
+**Condicao:** a etapa orienta o registro de receita, despesa ou meta.
 
-1. O sistema apresenta as orientações correspondentes à etapa.
-2. O sistema direciona o usuário à tela do caso de uso correspondente:
-   - Registro de receita: UC01.
-   - Registro de despesa: UC02.
-   - Registro de meta financeira: UC12.
-3. O usuário interage com o formulário correspondente, seguindo as condições, validações e regras do respectivo caso de uso.
-4. Caso o usuário confirme o registro e a operação seja concluída com sucesso, o sistema preserva o registro realizado.
-5. Caso o usuário não confirme o registro, nenhuma alteração financeira decorrente dessa operação é efetivada.
-6. Em caso de falha no registro, segue a EX03.
-7. O sistema permite que o usuário prossiga com a consulta do tutorial.
+1. O sistema explica a finalidade do registro e informa se a atividade utiliza dados reais ou apenas um exemplo.
+2. Antes de abrir um formulario real, o sistema informa que o salvamento confirmado altera os dados financeiros do usuario.
+3. O usuario pode abrir o formulario correspondente ou avancar sem registrar dados.
+4. O registro de receita segue o UC01; o registro de despesa segue o UC02; o registro de meta, quando integrado, segue o UC12.
+5. O salvamento confirmado segue as validacoes, regras de persistencia e sincronizacao do caso de uso correspondente.
+6. Ao salvar com sucesso ou voltar sem salvar, o usuario retorna a mesma etapa do tutorial.
+7. Se ocorrer falha no registro, aplica-se a EX03.
+8. O usuario pode repetir a atividade, avancar ou encerrar o tutorial.
 
-**Continuidade:** passo 5 do fluxo principal, permitindo avançar ou encerrar o tutorial.
+**Continuidade:** passo 5 do fluxo principal.
 
-**Pendência de validação:** o catálogo ainda não define se os registros realizados durante o tutorial devem ser reais ou apenas de exemplo. Este fluxo mantém a hipótese original de utilização dos formulários existentes, com gravação somente mediante confirmação do usuário.
+**Exemplo guiado:** quando uma etapa for apenas demonstrativa, os valores apresentados nao sao gravados como lancamentos financeiros e nao alteram saldo, metas ou indicadores.
 
 ### Exceções
 
@@ -3459,7 +3457,7 @@ O tutorial permanece disponível sem conta ou conexão com a internet, conforme 
 1. O caso de uso correspondente identifica e trata a falha conforme suas próprias validações e exceções (UC01, UC02, UC12).
 2. O sistema garante que nenhuma alteração parcial da operação afetada permaneça gravada.
 3. O sistema preserva os registros financeiros concluídos anteriormente.
-4. O sistema permite que o usuário tente realizar novamente o registro da etapa atual ou avance para a próxima etapa.
+4. O sistema permite tentar novamente o registro ou retornar a etapa de origem e avancar sem registrar.
 
 **Resultado:** o registro financeiro afetado não é concluído, sem comprometer os registros anteriores nem impedir a continuidade do tutorial.
 
@@ -3476,11 +3474,62 @@ As condições abaixo representam regras de disponibilidade, apresentação e pe
 - **Preservação dos registros financeiros:** o tutorial em si não altera dados financeiros. Os registros realizados durante as etapas seguem as validações, regras e garantias dos casos de uso correspondentes (UC01, UC02, UC12). O encerramento do tutorial não desfaz registros anteriormente concluídos. Aplica-se aos FA02, FA04 e à EX03.
 - **Linguagem simples:** o tutorial explica os termos financeiros e os limites das funcionalidades do aplicativo em linguagem simples, conforme o RF55. Aplica-se aos passos 3 e 4 do fluxo principal.
 
-### Pontos para validação
+### Politica proposta para os dados do tutorial
 
-- **Registros do tutorial (RF55):** o catálogo não diz se os registros feitos nas etapas são reais ou apenas de exemplo. O texto assume que são os formulários de sempre, gravados só se o usuário confirmar.
-- **Conteúdo do tutorial:** os textos das etapas e a lista dos termos financeiros explicados precisam ser validados com as clientes e as representantes, em linguagem simples.
-- **Retomada:** o texto reabre o tutorial desde o início; não há regra para retomar da etapa em que o usuário parou.
+A especificacao adota uma abordagem mista, sujeita a validacao com as clientes e representantes:
+
+| Etapa | Tipo de dado | Efeito esperado |
+|---|---|---|
+| Apresentacao | Informativo | Nenhuma alteracao financeira |
+| Receita | Real, mediante confirmacao | Registro e recalculo conforme UC01 |
+| Despesa | Real, mediante confirmacao | Registro e recalculo conforme UC02 |
+| Meta | Exemplo guiado ou formulario real integrado | Exemplo sem persistencia; registro real conforme UC12 |
+| Resumo | Consulta aos dados existentes | Apresentacao dos indicadores sem criar lancamentos |
+
+O PR #117 documenta a reutilizacao dos formularios de receita e despesa e o uso de exemplo guiado de meta enquanto o UC12 estava pendente. A integracao posterior da etapa de metas deve ser verificada antes de ser considerada concluida.
+
+### Textos propostos para validacao
+
+| Contexto | Texto apresentado |
+|---|---|
+| Receita | Receita e o dinheiro que voce recebe. Se salvar, o valor sera registrado nas suas financas. |
+| Despesa | Despesa e o dinheiro que voce gasta. Se salvar, o valor sera registrado nas suas financas. |
+| Meta real | Uma meta ajuda a acompanhar um objetivo financeiro. Se salvar, ela sera criada no aplicativo. |
+| Meta demonstrativa | Este e apenas um exemplo. Nenhuma meta sera criada. |
+| Saldo | O saldo mostra a diferenca entre os valores recebidos e gastos, conforme as regras do resumo. |
+| Avancar | Voce pode continuar sem registrar nenhum valor. |
+| Encerrar | Os registros que voce ja salvou serao mantidos. |
+
+### Criterios de aceitacao
+
+| ID | Cenario | Resultado esperado |
+|---|---|---|
+| UC15-CA01 | Primeiro acesso | Tutorial oferecido antes do resumo |
+| UC15-CA02 | Pular tutorial | Abre o resumo sem criar registros e guarda a oferta |
+| UC15-CA03 | Avancar sem registrar | Proxima etapa apresentada sem alterar dados |
+| UC15-CA04 | Salvar receita real | Registro conforme UC01 e retorno a etapa de receita |
+| UC15-CA05 | Salvar despesa real | Registro conforme UC02 e retorno a etapa de despesa |
+| UC15-CA06 | Consultar exemplo de meta | Nenhuma meta ou lancamento criado |
+| UC15-CA07 | Salvar meta real, quando integrada | Registro conforme UC12 e retorno a etapa de meta |
+| UC15-CA08 | Voltar do formulario sem salvar | Retorno a etapa de origem sem novo registro |
+| UC15-CA09 | Falha no registro | Sem gravacao parcial; permite tentar novamente ou avancar |
+| UC15-CA10 | Encerrar antecipadamente | Preserva registros confirmados e abre o resumo |
+| UC15-CA11 | Concluir tutorial | Abre o resumo e guarda a oferta localmente |
+| UC15-CA12 | Reabrir tutorial | Inicia na primeira etapa sem duplicar registros |
+| UC15-CA13 | Usar sem conta e sem internet | Tutorial permanece disponivel |
+| UC15-CA14 | Consultar resumo vazio | Explica os indicadores sem criar dados de exemplo |
+| UC15-CA15 | Falha ao guardar a oferta | Aplicativo permanece utilizavel conforme EX02 |
+| UC15-CA16 | Abrir formulario real | Informa previamente o efeito financeiro do salvamento |
+
+### Pontos para validacao
+
+- Confirmar a politica mista de dados reais e demonstrativos com as clientes e representantes.
+- Validar os textos propostos e os termos receita, despesa, saldo e meta.
+- Confirmar a integracao da etapa de metas com o UC12.
+- Verificar em dispositivo real o retorno a etapa de origem apos salvar ou cancelar.
+- Confirmar a reabertura desde a primeira etapa, sem retomada automatica.
+
+Os criterios acima representam resultados esperados, nao evidencias de testes executados. A homologacao permanece pendente.
 
 ### Dependências planejadas (DoR)
 
@@ -3809,3 +3858,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.22 | 29/11/2026 | Reestrutura os fluxos principais, alternativos e de excecao dos UC01 a UC16, indicando origens, condicoes, continuidades e resultados, e diferenciando regras de funcionamento de fluxos de interacao (issue #101) | Evellyn Rocha |
 | 1.23 | 29/11/2026 | Revisa o diagrama dos 16 casos de uso, delimita seu escopo, identifica a notação Mermaid e justifica os relacionamentos (issue #99) | Evellyn Rocha |
 | 1.24 | 29/11/2026 | Revisa a delimitacao e justifica o agrupamento dos UC01, UC02, UC06, UC10, UC11 e UC12 (issue #100) | Evellyn Rocha |
+| 1.25 | 29/11/2026 | Completa a especificacao do tutorial inicial e seus criterios de aceitacao (issue #115) | Evellyn Rocha |
