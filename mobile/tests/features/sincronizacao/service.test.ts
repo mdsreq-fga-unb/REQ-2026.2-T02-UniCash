@@ -126,7 +126,7 @@ it('preserva a fila offline e retoma sem sair do app após reconectar', async ()
     await concluido;
     expect(enviar).toHaveBeenCalledTimes(1);
     expect(enviar).toHaveBeenCalledWith(expect.objectContaining({ manual: false }));
-    expect(restaurar).toHaveBeenCalledWith({ servidor: true, uidEsperado: 'uc16' });
+    expect(restaurar).toHaveBeenCalledWith({ servidor: true, uidEsperado: 'uc16', automatica: true });
     const [, data] = jest.mocked(AsyncStorage.setItem).mock.calls[0];
     jest.mocked(AsyncStorage.getItem).mockResolvedValue(data);
     const consulta = await syncService.consultar();
