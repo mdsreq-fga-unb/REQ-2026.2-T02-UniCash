@@ -81,6 +81,23 @@ A presença de um caso de uso no diagrama indica que ele pertence ao escopo docu
 - **Valor:** manter o registro fiel das entradas de dinheiro, para que totais, saldo e indicadores reflitam a realidade.
 - **Requisitos funcionais:** RF07, RF08, RF09, RF10.
 
+### Delimitação e objetivos do ator
+
+**Objetivo geral:** Manter o registro das receitas pessoais.
+
+As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
+
+| Objetivo especifico do ator | Fluxo | Condicao de entrada | Resultado esperado |
+|---|---|---|---|
+| Registrar receita | A | Dados validos | Receita registrada e valores recalculados |
+| Consultar receitas | B | Base local disponivel | Receitas apresentadas sem alterar dados |
+| Editar receita | C | Receita existente do usuario | Receita atualizada e valores recalculados |
+| Excluir receita | D | Receita existente e confirmacao | Receita excluida e valores recalculados |
+
+**Justificativa do agrupamento:** As operacoes compartilham a mesma entidade financeira e suas regras de integridade.
+
+Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
+
 ### Pré-condições
 
 - A base local está disponível (RN06).
@@ -368,6 +385,23 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 - **Ator principal:** Usuário.
 - **Valor:** registrar e classificar os gastos, base de todos os totais, limites e alertas.
 - **Requisitos funcionais:** RF15, RF16, RF17, RF18.
+
+### Delimitação e objetivos do ator
+
+**Objetivo geral:** Manter o registro das despesas pessoais.
+
+As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
+
+| Objetivo especifico do ator | Fluxo | Condicao de entrada | Resultado esperado |
+|---|---|---|---|
+| Registrar despesa | A | Dados validos | Despesa registrada e indicadores recalculados |
+| Consultar despesas | B | Base local disponivel | Despesas apresentadas sem alterar dados |
+| Editar despesa | C | Despesa existente do usuario | Despesa atualizada e indicadores recalculados |
+| Excluir despesa | D | Despesa existente e confirmacao | Despesa excluida e indicadores recalculados |
+
+**Justificativa do agrupamento:** As operacoes compartilham a entidade despesa, suas categorias e regras de integridade.
+
+Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
 
 ### Pré-condições
 
@@ -1084,6 +1118,23 @@ As condições abaixo representam regras de cálculo, emissão de alertas ou fun
 - **Valor:** organizar os gastos em categorias, próprias ou padrão, e definir os limites que alimentam os indicadores e os alertas.
 - **Requisitos funcionais:** RF19, RF65, RF66, RF67.
 
+### Delimitação e objetivos do ator
+
+**Objetivo geral:** Organizar despesas por categorias.
+
+As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
+
+| Objetivo especifico do ator | Fluxo | Condicao de entrada | Resultado esperado |
+|---|---|---|---|
+| Consultar categoria | A | Categoria disponivel | Categoria e lancamentos apresentados |
+| Criar categoria | B | Nome e dados validos | Categoria propria registrada |
+| Editar categoria | C | Categoria existente e operacao permitida | Dados permitidos atualizados |
+| Excluir categoria | D | Categoria propria e confirmacao | Categoria excluida conforme as regras de integridade |
+
+**Justificativa do agrupamento:** O agrupamento representa o ciclo de vida das categorias, preservando as restricoes das categorias padrao.
+
+Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
+
 ### Pré-condições
 
 - A base local está disponível (RN06).
@@ -1722,6 +1773,24 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 - **Valor:** proteger os dados do usuário em uma conta própria, para que ele possa sincronizar o que registrou e recuperar os dados em outro aparelho.
 - **Requisitos funcionais:** RF01, RF02, RF06, RF31.
 
+### Delimitação e objetivos do ator
+
+**Objetivo geral:** Gerenciar o acesso a uma conta opcional.
+
+As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
+
+| Objetivo especifico do ator | Fluxo | Condicao de entrada | Resultado esperado |
+|---|---|---|---|
+| Cadastrar conta | A | Dados validos e conexao | Conta criada, sujeita a confirmacao do e-mail |
+| Entrar na conta | B | Credenciais validas, e-mail confirmado e conexao | Sessao autenticada |
+| Recuperar senha | C | Conta existente e conexao | Senha redefinida apos validacao |
+| Encerrar sessao | D | Sessao ativa | Sessao encerrada e sincronizacao suspensa |
+| Confirmar e-mail | E | Conta cadastrada, ligacao valida e conexao | E-mail confirmado e continuidade conforme fluxo E |
+
+**Justificativa do agrupamento:** As operacoes possuem objetivos independentes e poderiam ser especificadas como casos de uso separados. O agrupamento foi mantido por representar o ciclo de acesso a conta opcional, com entradas, condicoes e resultados distintos. O cadastro nao equivale a autenticacao concluida, e recuperar senha nao exige sessao ativa.
+
+Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
+
 ### Pré-condições
 
 - O usuário escolheu usar conta e sincronização. O uso financeiro local não depende de uma conta (RN06).
@@ -2112,6 +2181,25 @@ As condições abaixo representam regras de disponibilidade, autenticação e fu
 - **Classificação:** visualizar e editar o perfil ou excluir uma conta exige sessão ativa (UC10). No modo sem conta, está disponível a limpeza dos dados locais (D20, D29).
 - **Valor:** manter os dados da conta corretos e permitir que o usuário exerça o controle sobre os próprios dados pessoais, inclusive a exclusão.
 - **Requisitos funcionais:** RF03, RF04, RF05.
+
+### Delimitação e objetivos do ator
+
+**Objetivo geral:** Consultar e administrar os dados do perfil e da conta.
+
+As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
+
+| Objetivo especifico do ator | Fluxo | Condicao de entrada | Resultado esperado |
+|---|---|---|---|
+| Consultar perfil | Principal | Dados locais disponiveis | Perfil apresentado sem alteracoes |
+| Alterar senha | A | Sessao ativa e conexao | Senha atualizada independentemente do e-mail |
+| Solicitar alteracao de e-mail | A | Sessao ativa, dados validos e conexao | Solicitacao de alteracao registrada |
+| Confirmar novo e-mail | B | Ligacao valida e conexao | Novo e-mail efetivado |
+| Excluir conta | C | Sessao ativa, conexao, confirmacao e reautenticacao | Pedido remoto registrado e limpeza conforme RN04 e D29 |
+| Limpar dados sem conta | FA08 | Modo sem conta e confirmacao | Base local sem conta limpa, preservando bases vinculadas |
+
+**Justificativa do agrupamento:** As operacoes poderiam ser separadas, especialmente a exclusao de conta, por seus efeitos irreversiveis. O agrupamento foi mantido como organizacao documental da area Perfil e Conta. A edicao de senha, a alteracao de e-mail, a exclusao remota e a limpeza local nao constituem uma unica transacao.
+
+Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
 
 ### Pré-condições
 
@@ -2525,6 +2613,23 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 - **Ator principal:** Usuário.
 - **Valor:** definir objetivos de gasto ou de investimento e acompanhar quanto falta para alcançá-los.
 - **Requisitos funcionais:** RF12, RF13, RF14, RF20, RF36.
+
+### Delimitação e objetivos do ator
+
+**Objetivo geral:** Administrar e acompanhar metas financeiras.
+
+As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
+
+| Objetivo especifico do ator | Fluxo | Condicao de entrada | Resultado esperado |
+|---|---|---|---|
+| Registrar meta | A | Dados validos | Meta registrada e progresso calculado |
+| Acompanhar progresso | B | Meta existente | Progresso apresentado sem editar a meta |
+| Editar meta | C | Meta existente e dados validos | Meta atualizada e progresso recalculado |
+| Excluir meta | D | Meta existente e confirmacao | Meta excluida conforme as regras aplicaveis |
+
+**Justificativa do agrupamento:** O agrupamento representa o ciclo de vida da mesma meta financeira, distinguindo consulta de alteracao dos dados.
+
+Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
 
 ### Pré-condições
 
@@ -3703,3 +3808,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.21 | 29/11/2026 | Compatibiliza os fluxos principais dos UC01, UC02, UC12 e UC16 com as garantias de falha e os resultados das operações (issue #102) | Evellyn Rocha |
 | 1.22 | 29/11/2026 | Reestrutura os fluxos principais, alternativos e de excecao dos UC01 a UC16, indicando origens, condicoes, continuidades e resultados, e diferenciando regras de funcionamento de fluxos de interacao (issue #101) | Evellyn Rocha |
 | 1.23 | 29/11/2026 | Revisa o diagrama dos 16 casos de uso, delimita seu escopo, identifica a notação Mermaid e justifica os relacionamentos (issue #99) | Evellyn Rocha |
+| 1.24 | 29/11/2026 | Revisa a delimitacao e justifica o agrupamento dos UC01, UC02, UC06, UC10, UC11 e UC12 (issue #100) | Evellyn Rocha |
