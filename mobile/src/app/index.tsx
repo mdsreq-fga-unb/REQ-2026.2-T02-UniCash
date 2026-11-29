@@ -171,6 +171,19 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
           </Pressable>
         </View>
 
+        {!noTutorial && (
+          <View onLayout={(evento) => { posicaoRelatorios.current = evento.nativeEvent.layout.y; }}>
+            <SecaoEvolucao
+              evolucao={evolucao.evolucao}
+              falhou={evolucao.falhou}
+              fimJanela={fimJanela}
+              selecionado={periodo}
+              onSelecionar={escolherMes}
+              onTentarNovamente={() => void recarregarEvolucao()}
+            />
+          </View>
+        )}
+
         {resumoDoPeriodo && !falhou && (
           <PainelSaldo
             key={inicio}
@@ -203,7 +216,7 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
         )}
 
         {!noTutorial && !resumoDoPeriodo?.semLancamentos && (
-          <View onLayout={(evento) => { posicaoRelatorios.current = evento.nativeEvent.layout.y; }}>
+          <View>
             {resumoDoPeriodo && !falhou && (
               <>
                 <Text style={estilos.periodoRelatorio}>Período: {nomeMes(periodo.ano, periodo.mes)}</Text>
@@ -211,14 +224,6 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
                   onTentarNovamente={consumo.tentarNovamente} />
               </>
             )}
-            <SecaoEvolucao
-              evolucao={evolucao.evolucao}
-              falhou={evolucao.falhou}
-              fimJanela={fimJanela}
-              selecionado={periodo}
-              onSelecionar={escolherMes}
-              onTentarNovamente={() => void recarregarEvolucao()}
-            />
             <View style={estilos.secao}>
               <Text accessibilityRole="header" style={estilos.secaoTitulo}>Consumo por categoria</Text>
               <IndicadoresConsumo estado={consumo.estado} aoTentarNovamente={consumo.tentarNovamente} />
@@ -360,6 +365,10 @@ function SecaoEvolucao({
   );
 }
 
+function abrirConquistas() {
+  router.push('/conquistas');
+}
+
 function Atalhos({ onRelatorios }: { onRelatorios?: () => void }) {
   return (
     <View style={estilos.atalhos}>
@@ -371,11 +380,11 @@ function Atalhos({ onRelatorios }: { onRelatorios?: () => void }) {
       <View style={estilos.atalhosLinha}>
         {onRelatorios && <Atalho rotulo="Relatórios" icone="relatorios" onPress={onRelatorios} />}
         <Atalho rotulo="Categorias" icone="categorias" onPress={() => router.push('/categorias')} />
-        {!onRelatorios && <Atalho rotulo="Conquistas" onPress={() => router.push('/conquistas')} />}
+        {!onRelatorios && <Atalho rotulo="Conquistas" onPress={abrirConquistas} />}
       </View>
       {onRelatorios && (
         <View style={estilos.atalhosLinha}>
-          <Atalho rotulo="Conquistas" onPress={() => router.push('/conquistas')} />
+          <Atalho rotulo="Conquistas" onPress={abrirConquistas} />
         </View>
       )}
     </View>

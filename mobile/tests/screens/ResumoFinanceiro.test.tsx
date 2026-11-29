@@ -65,7 +65,7 @@ describe('Resumo financeiro', () => {
   it('grava um saldo inicial negativo para o mês escolhido', async () => {
     await render(<Home />);
     await fireEvent.press(await screen.findByLabelText('Mês anterior'));
-    await screen.findByText('Outubro/2026');
+    expect(await screen.findByTestId('mes-selecionado')).toHaveTextContent('Outubro/2026');
     await fireEvent.press(await screen.findByText('Informar saldo inicial'));
     await fireEvent.changeText(screen.getByLabelText('Saldo inicial do mês selecionado'), '-35,10');
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
@@ -83,7 +83,7 @@ describe('Resumo financeiro', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Tentar calcular o saldo novamente' }));
     expect(await screen.findByTestId('saldo')).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Próximo mês'));
-    expect(await screen.findByText('Dezembro/2026')).toBeTruthy();
+    expect(await screen.findByTestId('mes-selecionado')).toHaveTextContent('Dezembro/2026');
   });
 
   it('informa erros de validação e gravação do saldo inicial', async () => {
@@ -131,7 +131,7 @@ describe('Resumo financeiro', () => {
       if (falha) rejeitar(new Error('Consulta antiga'));
       else concluir(db);
     });
-    expect(screen.getByText('Dezembro/2026')).toBeTruthy();
+    expect(screen.getByTestId('mes-selecionado')).toHaveTextContent('Dezembro/2026');
     expect(screen.queryByText('Não foi possível calcular o saldo.')).toBeNull();
     expect(screen.queryByText('Atualizar avisos')).toBeNull();
   });
