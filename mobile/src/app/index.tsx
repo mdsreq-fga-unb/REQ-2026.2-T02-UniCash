@@ -368,7 +368,10 @@ function Atalhos({ onRelatorios }: { onRelatorios?: () => void }) {
         <Atalho rotulo="Nova despesa" icone="menos" onPress={() => router.push('/despesas/nova')} />
         <Atalho rotulo="Nova receita" icone="mais" onPress={() => router.push('/receitas/nova')} />
       </View>
-      {onRelatorios && <Atalho rotulo="Relatórios" icone="relatorios" onPress={onRelatorios} />}
+      <View style={estilos.atalhosLinha}>
+        {onRelatorios && <Atalho rotulo="Relatórios" icone="relatorios" onPress={onRelatorios} />}
+        <Atalho rotulo="Categorias" icone="categorias" onPress={() => router.push('/categorias')} />
+      </View>
     </View>
   );
 }
