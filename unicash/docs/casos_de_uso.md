@@ -699,6 +699,24 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 - **Dia inexistente no mês:** em recorrências mensais, a ocorrência cai no último dia do mês quando o dia de início não existe nele e volta ao dia original nos meses em que ele existe. Em recorrências anuais, 29 de fevereiro cai em 28 de fevereiro nos anos não bissextos (RN19). Aplica-se a A5 e C3.
 - **Edição de série com ocorrências alteradas individualmente:** a alteração de valor, título ou descrição com alcance "esta e as próximas" ou "todas" substitui esses dados nas ocorrências abrangidas, inclusive nas alteradas individualmente. A alteração da data ou da repetição refaz a série no trecho abrangido, sem preservar as alterações e exclusões individuais anteriores nesse trecho (RN19). Aplica-se a C3, após o FA08.
 
+### Efeito da exclusao de categorias nas despesas
+
+Conforme a RN13 e o UC06, a exclusao de uma categoria
+propria preserva as despesas vinculadas, inclusive
+as de meses anteriores e as previstas para meses futuros.
+
+Os valores, datas, titulos e demais atributos financeiros
+permanecem inalterados. A associacao removida passa a
+ser apresentada como "Sem categoria".
+
+As despesas continuam compondo os totais mensais e
+o saldo financeiro. Consultas historicas refletem a
+classificacao atual, e nao uma fotografia das categorias
+existentes na data original do lancamento.
+
+Detalhamento proposto na issue #105, sujeito a validacao
+com as partes interessadas.
+
 ### Requisitos e regras associados
 
 - **Funcionais:** RF15, RF16, RF17, RF18. Relacionados: RF19 (UC06), RF34, RF37, RF38, RF39, RF59, RF62.
@@ -1126,6 +1144,32 @@ As condições abaixo representam regras de cálculo, emissão de alertas ou fun
 - **Despesas previstas:** as despesas com data posterior à data atual entram no consumo do mês da sua data e podem gerar alertas antes de serem realizadas (RN12, [D32](decisoes.md#d32)). Aplica-se aos passos 3 e 4 do fluxo principal.
 - **FA09 - Categoria editada ou excluída (reclassificado como regra de funcionamento):** os alertas são recalculados na mesma operação de edição ou exclusão da categoria (RN13, RN14). Quando a categoria é excluída, seus alertas deixam de existir e as despesas passam a "Sem categoria", ficando fora do cálculo de limites por categoria (RN13). Aplica-se aos passos 1, 2 e 3 do fluxo principal, em conjunto com o UC06.
 
+### Alertas de categorias excluidas
+
+A exclusao de uma categoria propria remove os registros
+de alertas de limite associados a ela, inclusive os de
+periodos anteriores, conforme a RN13.
+
+Alertas pendentes de apresentacao devem ser invalidados.
+Nenhum novo alerta pode ser emitido para a categoria
+excluida.
+
+Notificacoes ja entregues ao dispositivo nao podem ser
+consideradas retroativamente desfeitas.
+
+Os alertas de outras categorias e os acompanhamentos
+independentes nao devem ser removidos indiscriminadamente.
+
+Se a exclusao afetar uma meta de gasto vinculada, o
+tratamento dessa dependencia deve ser definido e validado
+em conjunto com o UC12 e a D33.
+
+Falhas durante o recalculo local obrigatorio seguem
+a EX04 do UC06. Falhas posteriores de notificacao ou
+sincronizacao nao equivalem a falha da transacao local.
+
+Detalhamento proposto na issue #105.
+
 ### Requisitos e regras associados
 
 - **Funcionais:** RF37, RF38. Relacionados: RF39 (UC09), RF19 (UC06), RF12 e RF36 (UC12), RF15, RF58, RF34.
@@ -1217,7 +1261,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 #### D - Excluir categoria própria (RF67)
 
 1. O usuário seleciona uma categoria própria e aciona "Excluir". Caso a categoria esteja indisponível, segue a EX06. Caso pertença a outro usuário, segue a EX09. Caso seja solicitada a exclusão de uma categoria padrão, segue a EX02.
-2. O sistema solicita confirmação explícita (RN11) e informa que as despesas da categoria serão mantidas como "Sem categoria" e que o histórico da categoria (limite e alertas) será perdido (RN13).
+2. O sistema solicita confirmação explícita (RN11), identifica a categoria e informa as consequências sobre todos os períodos, limites, indicadores e alertas, conforme a mensagem proposta na política de exclusão e a RN13.
 3. O usuário confirma a exclusão. Caso não confirme, segue o FA05.
 4. O sistema exclui a categoria com todo o seu histórico (limite, indicadores e alertas), preservando o marcador de exclusão para sincronização (RN07). As despesas associadas não são excluídas e passam a constar como "Sem categoria", conforme a regra de funcionamento FA03. Em caso de falha na gravação, segue a EX04.
 5. O sistema recalcula, na mesma operação, os indicadores e alertas dependentes (RN13, RN14, UC05 e UC09), quando aplicável, conforme a regra de funcionamento FA04. Em caso de falha no recálculo, segue a EX04.
@@ -1413,6 +1457,128 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 - **FA04 - Categoria sem limite (reclassificado como regra de funcionamento):** a edição ou exclusão de categoria sem limite não gera recálculo de indicadores nem de alertas quando não houver limites afetados. A definição de um novo limite ou a remoção de um limite existente segue as regras de recálculo da RN14, do UC05 e do UC09. Aplica-se aos passos C3 e D5.
 - **Restrições das categorias padrão:** as ações de renomear e excluir não são disponibilizadas para categorias padrão (RN13, RF66, RF67). O limite pode ser definido, alterado ou removido (RN13, RN14). Caso uma operação não permitida seja solicitada por outro meio, aplica-se a EX02.
 - **Integridade da operação:** a edição ou exclusão da categoria e os recálculos aplicáveis são realizados na mesma operação, sem permitir alterações parciais em caso de falha (RN11, RNF05, EX04).
+
+### Politica proposta para exclusao de categorias
+
+A politica abaixo detalha a RN13 e o fluxo D,
+em resposta a issue #105.
+
+**Estado:** proposta documental pendente de validacao
+com a cliente e de verificacao integral no aplicativo.
+
+#### Consequencias sobre os periodos financeiros
+
+| Elemento | Consequencia da exclusao |
+| --- | --- |
+| Despesas anteriores | Permanecem registradas como Sem categoria |
+| Despesas atuais e futuras | Permanecem registradas como Sem categoria |
+| Valores e datas | Permanecem inalterados |
+| Total mensal de despesas | Permanece inalterado |
+| Saldo financeiro | Permanece inalterado |
+| Limites da categoria | Removidos |
+| Indicadores da categoria | Deixam de ser apresentados em todos os periodos |
+| Alertas associados | Registros removidos e pendencias invalidadas |
+| Outras categorias | Preservadas |
+| Marcador de exclusao | Preservado conforme RN07 |
+
+A consulta de meses anteriores utiliza a classificacao
+atual dos lancamentos. Portanto, a exclusao altera
+a distribuicao historica por categoria, mas nao
+os valores financeiros dos periodos.
+
+#### Confirmacao antes da exclusao
+
+No passo D2, apresentar o nome da categoria e informar
+explicitamente as consequencias da operacao.
+
+Mensagem proposta:
+
+> Excluir esta categoria?
+>
+> Todas as despesas vinculadas, inclusive as de meses
+> anteriores, passarao a aparecer como Sem categoria.
+> Os valores das despesas e seu saldo serao preservados.
+> O historico de limites, indicadores e alertas desta
+> categoria sera perdido.
+> Esta acao nao podera ser desfeita.
+
+Acoes: Cancelar e Excluir categoria.
+
+O cancelamento preserva integralmente os dados,
+conforme o FA05.
+
+#### Integridade e tratamento de falhas
+
+Os passos D4 e D5 devem constituir uma unica operacao
+logica local, com garantia de atomicidade.
+
+A operacao deve contemplar:
+
+1. Validacao da categoria, do proprietario e das dependencias.
+2. Remocao da associacao das despesas em todos os periodos.
+3. Remocao dos limites e registros de alertas afetados.
+4. Registro do marcador de exclusao e das pendencias
+   de sincronizacao elegiveis.
+5. Recalculo ou invalidacao consistente dos indicadores
+   dependentes.
+6. Confirmacao somente apos a conclusao local consistente.
+
+As gravacoes dependentes devem integrar uma transacao
+local atomica. Os calculos obrigatorios devem ser
+validados antes da confirmacao dessa transacao.
+
+Se ocorrer falha antes da confirmacao local, executar
+rollback e preservar o estado anterior, conforme EX04.
+
+Indicadores derivados nao devem apresentar resultados
+parciais ou desatualizados como se fossem validos.
+
+Se ocorrer falha de apresentacao apos a confirmacao
+local, informar a indisponibilidade e permitir atualizar
+a consulta, sem afirmar que a exclusao foi desfeita.
+
+O envio remoto ocorre apos a conclusao local.
+Uma falha de sincronizacao segue EX05 e UC16,
+sem desfazer a exclusao local.
+
+A garantia local nao implica atomicidade distribuida
+entre SQLite, Firestore e notificacoes do dispositivo.
+
+#### Criterios de aceitacao da exclusao de categorias
+
+| ID | Cenario | Resultado esperado |
+| --- | --- | --- |
+| CA105-01 | Excluir categoria com despesas antigas | Despesas preservadas como Sem categoria |
+| CA105-02 | Excluir categoria com despesas atuais e futuras | Despesas preservadas em seus periodos |
+| CA105-03 | Comparar totais antes e depois | Totais e saldo permanecem iguais |
+| CA105-04 | Consultar periodo anterior | Categoria excluida nao aparece nos indicadores |
+| CA105-05 | Excluir categoria com limite e alertas | Limite e registros associados removidos |
+| CA105-06 | Cancelar confirmacao | Nenhuma alteracao realizada |
+| CA105-07 | Tentar excluir categoria padrao | Operacao rejeitada |
+| CA105-08 | Simular falha durante a atualizacao das despesas | Rollback integral das gravacoes locais |
+| CA105-09 | Simular falha no recalculo obrigatorio | Nenhuma confirmacao ou alteracao parcial |
+| CA105-10 | Excluir sem internet | Operacao local concluida; envio elegivel pendente |
+| CA105-11 | Simular falha no envio remoto | Exclusao local preservada |
+| CA105-12 | Receber edicao remota de categoria excluida | Exclusao prevalece conforme RN07 |
+
+Os criterios acima constituem especificacao para testes,
+nao resultados de testes executados.
+
+#### Validacao pendente
+
+Confirmar com as partes interessadas:
+
+- A reclassificacao retroativa das despesas.
+- A perda do historico de limites e alertas.
+- A alteracao das consultas historicas por categoria.
+- A clareza da mensagem de confirmacao.
+- O tratamento de metas de gasto vinculadas.
+
+Verificar a implementacao da atomicidade local com
+injecao de falhas, incluindo os recalculos obrigatorios.
+
+Evidencia de acompanhamento:
+https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/105
 
 ### Requisitos e regras associados
 
@@ -1790,6 +1956,28 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 - **Despesas previstas:** as despesas com data posterior à data atual entram no gasto acumulado do mês da sua data (RN12, [D32](decisoes.md#d32)). Aplica-se ao passo 3 do fluxo principal.
 - **FA08 - Categoria editada ou excluída (reclassificado como regra de funcionamento):** os indicadores afetados são recalculados na mesma operação de edição ou exclusão da categoria (RN13, RN14). Quando a categoria é excluída, seu limite e indicador deixam de existir, e as despesas vinculadas passam a "Sem categoria", ficando fora do cálculo de limites por categoria (RN13). Aplica-se aos recálculos realizados em conjunto com o UC06.
 - **Atualização dos indicadores:** o registro, a edição ou a exclusão de despesas ou categorias, a alteração de limites e as mudanças na renda do mês acionam os recálculos aplicáveis (UC01, UC02, UC06). O sistema utiliza as regras de cálculo e apresentação dos passos 2 a 6 do fluxo principal, respeitando as garantias da operação de origem.
+
+### Consulta historica apos exclusao de categoria
+
+A consulta de qualquer periodo utiliza as associacoes
+atuais das despesas, conforme RN13 e UC06.
+
+A categoria excluida nao apresenta limite ou indicador
+em meses anteriores, atuais ou futuros.
+
+As despesas reclassificadas como Sem categoria continuam
+nos totais financeiros, mas ficam fora do calculo de
+consumo dos limites por categoria.
+
+A exclusao deve invalidar os indicadores derivados
+afetados, sem alterar os valores dos lancamentos.
+
+Falhas no recalculo obrigatorio durante a exclusao
+seguem a EX04 do UC06. Falhas em consultas posteriores
+seguem a EX02 deste caso de uso.
+
+Detalhamento proposto na issue #105, pendente de
+validacao e verificacao tecnica.
 
 ### Requisitos e regras associados
 
@@ -3984,3 +4172,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.32 | 30/11/2026 | Inclui no UC11 os estados, as mensagens e a comunicação da exclusão de conta e a situação da implementação; inclui no UC10 a EX14, conta com exclusão em andamento (issue #109) | Dante Scarpati |
 | 1.33 | 30/11/2026 | Define no UC16 os estados e as mensagens da sincronização, a diferença entre envio concluído e sincronização completa, a correção de registros recusados, as novas tentativas e a restauração em aparelho com dados locais (issue #112) | Dante Scarpati |
 | 1.34 | 30/11/2026 | Registra as evidencias de implementacao do UC03, os incrementos posteriores e as pendencias de validacao (issue #89) | Evellyn Rocha |
+| 1.35 | 30/11/2026 | Detalha exclusao de categorias, efeitos historicos, integridade e criterios de aceitacao (issue #105) | Evellyn Rocha |

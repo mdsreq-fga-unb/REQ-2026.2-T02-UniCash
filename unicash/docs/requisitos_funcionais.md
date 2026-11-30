@@ -57,7 +57,7 @@ A tabela está ordenada por Característica de Produto.
 | <span id="rf47"></span>**RF47** | **Classificar lançamentos importados:** Sugerir a categoria de cada registro importado a partir de palavras-chave da descrição associadas às categorias do usuário e de lançamentos anteriores com a mesma descrição, permitindo revisão antes da confirmação; quando não houver correspondência, deixar o registro sem categoria sugerida. | CP2 | [R03](atas/posts/r03.md), [D23](decisoes.md#d23) | Retirado |
 | <span id="rf65"></span>**RF65** | **Consultar categorias:** Exibir ao usuário a lista de categorias disponíveis (padrão e próprias), identificando as categorias padrão e o limite de gasto de cada uma, quando definido, com a opção de ver os lançamentos classificados em cada categoria. | CP2 | [D16](decisoes.md#d16) | Proposto |
 | <span id="rf66"></span>**RF66** | **Editar categoria:** Permitir alterar o nome e o limite de gasto de uma categoria própria, validar a unicidade do nome (RN13), salvar as mudanças e recalcular os indicadores e alertas de limite afetados (RF37, RF38 e RF39). Nas categorias padrão, o nome não pode ser alterado; o limite pode ser definido, alterado ou removido (RN13). | CP2 | [D16](decisoes.md#d16), [D24](decisoes.md#d24) | Proposto |
-| <span id="rf67"></span>**RF67** | **Excluir categoria:** Permitir remover uma categoria própria mediante confirmação (RN11), mantendo os lançamentos associados, que passam a constar como “Sem categoria” (RN13), e atualizar os indicadores e alertas dependentes. As categorias padrão não podem ser excluídas (RN13). | CP2 | [D16](decisoes.md#d16), [D24](decisoes.md#d24) | Proposto |
+| <span id="rf67"></span>**RF67** | **Excluir categoria:** Permitir remover uma categoria própria mediante confirmação (RN11), mantendo os lançamentos associados, que passam a constar como “Sem categoria” (RN13), e atualizar os indicadores e alertas dependentes. A confirmação deve esclarecer os efeitos sobre todos os períodos e o histórico, conforme o complemento proposto da RN13. As categorias padrão não podem ser excluídas (RN13). | CP2 | [D16](decisoes.md#d16), [D24](decisoes.md#d24) | Proposto |
 | <span id="rf12"></span>**RF12** | **Criar meta financeira:** Permitir definir objetivo, valor alvo, prazo e tipo de meta de gasto ou investimento (RN22). | CP3 | [R05](atas/posts/r05.md) | Vigente |
 | <span id="rf13"></span>**RF13** | **Editar meta financeira:** Permitir alterar os parâmetros de uma meta existente e salvar as mudanças após a validação (RN22). | CP3 | [R04](atas/posts/r04.md) | Vigente |
 | <span id="rf14"></span>**RF14** | **Excluir meta financeira:** Permitir remover uma meta mediante confirmação, sem excluir os lançamentos financeiros associados (RN22). | CP3 | [R04](atas/posts/r04.md) | Vigente |
@@ -255,6 +255,36 @@ Saldo, totais, progresso, pontos e selos válidos são recalculados localmente a
 - **Exclusão de categorias próprias:** o usuário pode excluir categorias próprias mediante confirmação (RN11). Os lançamentos associados não são excluídos e passam a aparecer como “Sem categoria”. A categoria excluída perde todo o seu histórico (limite, indicadores e alertas); criar depois uma categoria com o mesmo nome não recupera esse histórico.
 - **Efeito na edição e exclusão:** ao editar o nome ou o limite, ou ao excluir uma categoria, os indicadores de consumo e os alertas de limite são recalculados na mesma operação (RN14).
 
+
+#### Complemento da RN13 - Issue #105
+
+Detalhamento proposto, pendente de validacao com as
+partes interessadas:
+
+- **Abrangencia temporal:** a exclusao de categoria
+  propria afeta as associacoes das despesas de todos
+  os periodos, inclusive anteriores e futuros.
+- **Preservacao financeira:** as despesas passam a
+  Sem categoria, mantendo valores, datas e demais
+  atributos financeiros. Totais mensais e saldo
+  permanecem inalterados.
+- **Historico:** os limites, indicadores e registros
+  de alertas da categoria excluida deixam de existir
+  nas consultas. A distribuicao historica por
+  categoria reflete a classificacao atual.
+- **Confirmacao:** informar essas consequencias
+  antes de solicitar a confirmacao definitiva.
+- **Atomicidade local:** as gravacoes dependentes
+  devem ser atomicas. Falhas anteriores a confirmacao
+  local preservam o estado anterior.
+- **Sincronizacao:** preservar o marcador de exclusao
+  e as pendencias elegiveis, conforme RN06, RN07 e UC16.
+- **Dependencias:** validar o tratamento das metas
+  de gasto vinculadas antes de considerar a politica
+  integralmente aprovada.
+
+Consultar o UC06 e os criterios CA105-01 a CA105-12.
+
 ### RN14: Limite por categoria e renda
 
 - **Limite opcional:** definido por categoria, inclusive nas categorias padrão, em valor monetário (R$) ou percentual da renda mensal.
@@ -265,6 +295,14 @@ Saldo, totais, progresso, pontos e selos válidos são recalculados localmente a
 - **Mês sem receitas:** um limite percentual tem limite efetivo igual a zero. O consumo não é calculado, o indicador informa "Limite indisponível" e nenhum alerta é emitido. Quando houver receita no mês, o consumo é recalculado e os alertas são avaliados ([D31](decisoes.md#d31)).
 - **Limite e meta de gasto:** o limite da categoria e a meta de gasto (RF12, UC12) são acompanhamentos independentes e podem coexistir na mesma categoria. Cada um tem seu consumo e seus alertas, avaliados com as regras da RN03 ([D31](decisoes.md#d31)).
 - **Percentuais:** os percentuais de 50%, 70% e 90% citados na entrevista não são aplicados. Valem os percentuais definidos na RN02 e na RN03.
+
+
+**Exclusao de categoria:** conforme o complemento
+da RN13, os limites e indicadores da categoria
+excluida deixam de ser apresentados em todos os
+periodos. Os totais financeiros permanecem preservados.
+Os recalculos obrigatorios seguem a garantia de
+integridade local do UC06.
 
 ### RN15: Resultado do mês
 
@@ -427,3 +465,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.33 | 30/11/2026 | Inclui a RN23 sobre conta, senha e confirmação de e-mail e ajusta o RF01 e o RF31, que passam a Proposto, conforme a proposta D34 (issue #108) | Dante Scarpati |
 | 1.34 | 30/11/2026 | Inclui na RN04 os estados do pedido de exclusão e a comunicação ao usuário, conforme a proposta D35 (issue #109) | Dante Scarpati |
 | 1.35 | 30/11/2026 | Registra na RN14 e nos pontos para validação que a faixa percentual de 1% a 100% depende da homologação da cliente (issue #87) | Dante Scarpati |
+| 1.36 | 30/11/2026 | Complementa RF67, RN13 e RN14 com a politica proposta de exclusao de categorias (issue #105) | Evellyn Rocha |
