@@ -241,7 +241,7 @@ export function iniciarSincronizacaoAutomatica() {
   const retentativa = setInterval(() => {
     const uid = uidAtivo();
     if (AppState.currentState === 'active' && uid && falhas.has(uid)) tentar();
-  }, 30_000);
+  }, 5 * 60_000);
   return () => {
     ativo = false;
     conexao.remove();
