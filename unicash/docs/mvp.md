@@ -116,12 +116,14 @@ Quando a sincronização do **RF59** estiver habilitada, também são mínimos p
 
 | Classificacao | Inclui | Condicao |
 | :--- | :--- | :--- |
-| **Nucleo confirmado** | RF07 a RF20, RF32 a RF42, RF44, RF45, RF46, RF55, RF58, RF59 e RF61 | Execucao e persistencia locais, respeitando os RNFs aplicaveis; o RF59 tambem contempla o envio posterior quando a sincronizacao estiver ativa; o RF61 formaliza o uso individual sem conta, conforme a D20. |
-| **Condicional** | RF01 a RF06, RF31 e RF62 | Depende de conta e recuperacao de acesso (RF01 a RF06 e RF31) ou de sincronizacao ativa (RF62); o uso financeiro local nao depende desses fluxos. |
-| **Proposto ou posterior** | RF22 a RF30, RF51 a RF53, RF56, RF57, RF65 a RF67 | Requer priorizacao, validacao ou planejamento de release posterior. O RF57 pertence aos grupos (CP7), que ficaram fora do MVP pela D09. |
+| **Nucleo confirmado** | RF07, RF08, RF09, RF10, RF11, RF12, RF13, RF14, RF15, RF16, RF17, RF18, RF19, RF20, RF32, RF33, RF34, RF35, RF36, RF37, RF38, RF39, RF40, RF41, RF42, RF44, RF45, RF46, RF55, RF58, RF59 e RF61 | Execucao e persistencia locais, respeitando os RNFs aplicaveis; o RF59 tambem contempla o envio posterior quando a sincronizacao estiver ativa; o RF61 formaliza o uso individual sem conta, conforme a D20. |
+| **Condicional** | RF01, RF02, RF03, RF04, RF05, RF06, RF31 e RF62 | Depende de conta e recuperacao de acesso (RF01 a RF06 e RF31) ou de sincronizacao ativa (RF62); o uso financeiro local nao depende desses fluxos. |
+| **Proposto ou posterior** | RF22, RF23, RF24, RF25, RF26, RF27, RF28, RF29, RF30, RF43, RF51, RF52, RF53, RF56, RF57, RF65, RF66 e RF67 | Requer priorizacao, validacao ou planejamento de release posterior. O RF57 pertence aos grupos (CP7), que ficaram fora do MVP pela D09. O RF43 recebeu valor medio 2 na priorizacao e fica como entrega futura. O RF65, o RF66 e o RF67 foram implementados no UC06, mas continuam Proposto ate a validacao da [D16](decisoes.md#d16) e da [D24](decisoes.md#d24). |
 | **Fora do MVP (Won't have now)** | RF21, RF47, RF48, RF49, RF50, RF60, RF63 e RF64 | Importação, consolidação, extração, anexos de comprovantes e backup por arquivo foram retirados do escopo atual, conforme a [D23](decisoes.md#d23). |
 
 O agrupamento acima e uma sintese de escopo, nao altera a situacao dos requisitos no catalogo. RF58 e RF59 estao confirmados no MVP. RF37, RF38 e RF46 utilizam as preferencias configuradas no RF58.
+
+**Inclusao no recorte e validacao das regras:** estar no nucleo confirmado indica que o requisito pertence ao MVP, nao que todas as suas regras foram validadas pela cliente. Tem redacao ou regras pendentes de validacao: RF34 e RF35 ([D30](decisoes.md#d30)); RF37, RF38 e RF39 ([D31](decisoes.md#d31)); RF12, RF13, RF14, RF20 e RF36 ([D33](decisoes.md#d33)); RF44, RF45 e RF46 ([D28](decisoes.md#d28)); RF58 ([D25](decisoes.md#d25) e [D27](decisoes.md#d27)); e, entre os condicionais, RF01 e RF31 ([D34](decisoes.md#d34)) e RF05 ([D29](decisoes.md#d29) e [D35](decisoes.md#d35)). A faixa percentual dos limites de categoria (RN14) depende da homologacao da [D24](decisoes.md#d24).
 
 **Requisitos sem nota na priorização:** RF57, RF61 e RF62 não constam da planilha (seção 1.1), assim como RF58, RF59, RF63 e RF64. Sua classificação acima decorre de decisões registradas: RF61 e RF62 pelas [D10](decisoes.md#d10) e [D20](decisoes.md#d20) (uso local sem conta e sincronização opcional), RF57 pela [D09](decisoes.md#d09) (grupos fora do MVP) e RF63 e RF64 pela [D23](decisoes.md#d23). O RF54 foi fundido ao RF21 e não é classificado.
 
@@ -231,3 +233,4 @@ Cada linha contém somente os RNFs que citam aquele RF na coluna **Aplica-se a**
 | 1.15 | 10/11/2026 | Classifica importacao e exportacao como Won't have now e alinha os limites do MVP. | Equipe UniCash |
 | 1.16 | 14/11/2026 | Classifica RF57, RF61 e RF62 na tabela 1.4 e registra a base da classificação dos requisitos sem nota; corrige a recuperação de dados sem conta, que citava o RF63 retirado na D23; informa que o backlog priorizado fica nos campos do GitHub Project; ordena o histórico de versões (issue #24) | Erick Alves |
 | 1.17 | 30/11/2026 | Atualiza os nomes do RF34 e do RF35 e a descrição do núcleo financeiro conforme a proposta D30 (issue #103) | Dante Scarpati |
+| 1.18 | 30/11/2026 | Substitui os intervalos da tabela 1.4 pelos códigos explícitos, inclui o RF43 como entrega futura e indica os requisitos do recorte com regras pendentes de validação (issue #87) | Dante Scarpati |

@@ -31,7 +31,7 @@ Esta página reúne as decisões que mudaram o escopo, os requisitos, o processo
 | [D21](#d21) | 07/11/2026 | Ajuste dos RNFs ao modelo local-first | [Issue #21](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/21) | Proposta |
 | <span id="d22"></span>[D22](#d22) | 10/11/2026 | Validado com a cliente das regras de limites, retenção, uso offline e gamificação | Documento validado com Leinad e Maria | Vigente, com RF57 pendente |
 | <span id="d23"></span>[D23](#d23) | 10/11/2026 | Retirada dos fluxos de importação, extração de comprovantes, anexos e backup por arquivo do escopo atual | Atualização do catálogo de requisitos pela equipe | Vigente |
-| [D24](#d24) | 20/11/2026 | Faixa percentual de 1% a 100% e proteção das categorias padrão | Issues #71 e #72 | Vigente |
+| [D24](#d24) | 20/11/2026 | Faixa percentual de 1% a 100% e proteção das categorias padrão | Issues #71 e #72 | Proposta: aplicada na implementação, com homologação da cliente pendente na [issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71) |
 | [D25](#d25) | 26/11/2026 | Preferências de notificação alinhadas ao protótipo do Perfil | Decisão da equipe | Proposta |
 | [D26](#d26) | 27/11/2026 | Independência das operações de edição de e-mail e senha | [Issue #110](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/110) | Proposta |
 | [D27](#d27) | 27/11/2026 | Abrangência e sincronização das preferências de notificações | [Issue #114](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/114) | Proposta |
@@ -498,3 +498,4 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | 1.13 | 30/11/2026 | Registra a proposta D34 sobre e-mail na conta opcional, política de senha e validade das ligações, com substituição parcial da D12 (issue #108) | Dante Scarpati |
 | 1.14 | 30/11/2026 | Registra a proposta D35 sobre estados, mensagens e comunicação da exclusão de conta (issue #109) | Dante Scarpati |
 | 1.15 | 30/11/2026 | Registra a proposta D36 sobre estados, resultados e mensagens da sincronização (issue #112) | Dante Scarpati |
+| 1.16 | 30/11/2026 | Corrige a situação da D24 para Proposta, porque a faixa de 1% a 100% foi decidida pela equipe e a homologação da cliente está pendente (issue #87) | Dante Scarpati |

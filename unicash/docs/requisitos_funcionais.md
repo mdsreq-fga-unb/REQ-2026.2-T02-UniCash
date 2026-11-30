@@ -258,7 +258,7 @@ Saldo, totais, progresso, pontos e selos válidos são recalculados localmente a
 ### RN14: Limite por categoria e renda
 
 - **Limite opcional:** definido por categoria, inclusive nas categorias padrão, em valor monetário (R$) ou percentual da renda mensal.
-- **Percentual:** de 1% a 100%, com até duas casas decimais.
+- **Percentual:** de 1% a 100%, com até duas casas decimais. A faixa foi definida pela equipe na [D24](decisoes.md#d24), e a homologação da cliente está pendente ([issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71)).
 - **Renda mensal:** soma das receitas com data no mês consultado.
 - **Consumo:** corresponde às despesas da categoria no mês divididas pelo limite efetivo.
 - **Categorias sem limite:** não geram alertas nem indicadores de consumo.
@@ -374,6 +374,7 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 
 - RF57, incluído na revisão da avaliação cruzada para mitigar riscos ([D07](decisoes.md#d07)), ainda sem confirmação da cliente;
 - RF65, RF66 e RF67, requisitos latentes de categoria identificados pela equipe na escrita dos casos de uso ([D16](decisoes.md#d16));
+- Faixa percentual de 1% a 100% da RN14 e normalização dos limites antigos fora dela ([D24](decisoes.md#d24), [issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71));
 - Inclusão do alerta de saldo negativo (RN18) entre as preferências do RF58;
 - Significado e nomes do resultado do mês, do saldo anterior e do saldo acumulado, com a nova redação do RF34, do RF35, da RN15 e da RN16 ([D30](decisoes.md#d30));
 - Limite percentual em mês sem receitas, fronteira de 100%, reemissão de alertas e textos das faixas do indicador ([D31](decisoes.md#d31));
@@ -425,3 +426,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.32 | 30/11/2026 | Inclui a RN22, com as regras de cálculo, situações e conclusão das metas financeiras, e a referência nos RF12, RF13, RF14, RF20 e RF36, conforme a proposta D33 (issue #106) | Dante Scarpati |
 | 1.33 | 30/11/2026 | Inclui a RN23 sobre conta, senha e confirmação de e-mail e ajusta o RF01 e o RF31, que passam a Proposto, conforme a proposta D34 (issue #108) | Dante Scarpati |
 | 1.34 | 30/11/2026 | Inclui na RN04 os estados do pedido de exclusão e a comunicação ao usuário, conforme a proposta D35 (issue #109) | Dante Scarpati |
+| 1.35 | 30/11/2026 | Registra na RN14 e nos pontos para validação que a faixa percentual de 1% a 100% depende da homologação da cliente (issue #87) | Dante Scarpati |
