@@ -254,7 +254,6 @@ A matriz detalhada prevista terá uma linha por item do checklist estruturado. C
 **Pendências de rastreabilidade registradas:**
 
 - O UC07 cita o RF68, que não consta no catálogo de requisitos funcionais.
-- O UC08 usa o RF35 para a definição do saldo inicial, mas o RF35 descreve apenas a exibição do saldo do mês anterior.
 - Os checklists estruturados (UCxx-CKy) ainda não foram publicados para nenhum caso de uso.
 - Existem evidências de testes técnicos nos PRs de implementação. A homologação e o aceite da cliente devem ser comprovados separadamente.
 
@@ -338,3 +337,4 @@ A tabela relaciona cada atividade à sua evidência e à sua situação, incluin
 | 1.10 | 13/11/2026 | Atualiza a seção 5.6: inclui a legenda de situações, registra as evidências da investigação do problema e da avaliação cruzada, as perguntas à cliente em reunião de 01/09/2026 (gravação no Teams), a situação do questionário (não aplicado) e a situação e os períodos das atividades previstas (diário financeiro, entrevista contextual, análise de tarefas e teste de protótipo) (issue #18) | Erick Alves |
 | 1.11 | 14/11/2026 | Corrige a data da reunião de diagnóstico (R01, 29/08/2026), remove a referência à reunião de 01/09/2026 e retira da seção 5.6 as datas das atividades previstas, mantidas no cronograma (issue #18) | Erick Alves |
 | 1.12 | 14/11/2026 | Liga a análise de riscos à nova página de riscos do projeto nas seções 5.1 e 5.6 (issue #17) | Bruno Duarte |
+| 1.13 | 30/11/2026 | Retira a pendência de rastreabilidade do RF35 no UC08, resolvida pela nova redação do RF35 na proposta D30 (issue #103) | Dante Scarpati |

@@ -83,7 +83,7 @@ O recorte priorizado contempla:
 
 | Frente do MVP | RFs relacionados | Escopo contemplado |
 | :--- | :--- | :--- |
-| **Núcleo financeiro** | RF07, RF08, RF09, RF10, RF11, RF15, RF16, RF17, RF18, RF34, RF35 | Registrar, consultar, editar e excluir receitas e despesas; calcular totais e saldo mensal; e reportar o saldo anterior. |
+| **Núcleo financeiro** | RF07, RF08, RF09, RF10, RF11, RF15, RF16, RF17, RF18, RF34, RF35 | Registrar, consultar, editar e excluir receitas e despesas; calcular totais, o resultado do mês e o saldo acumulado; e apresentar o saldo anterior ([D30](decisoes.md#d30), proposta). |
 | **Metas e acompanhamento** | RF12, RF13, RF14, RF20, RF36 | Criar, editar, excluir e visualizar metas, além de acompanhar o progresso financeiro. |
 | **Acesso e privacidade (condicional)** | RF01, RF02, RF03, RF04, RF05, RF06, RF31 | Cadastrar e autenticar uma conta para sincronizacao, visualizar e editar o perfil, encerrar a sessao, excluir a conta e recuperar a senha por canal verificado. O uso local individual nao depende desse fluxo. |
 | **Categorias, limites e relatorios** | RF19, RF37, RF38, RF39, RF40, RF41, RF42, RF58 | Criar categorias de despesas, configurar preferencias de notificacao, notificar a aproximacao e a ultrapassagem de limites, exibir o indicador de consumo e gerar o resumo e os relatorios. |
@@ -184,8 +184,8 @@ Cada linha contém somente os RNFs que citam aquele RF na coluna **Aplica-se a**
 | **RF31** | Recuperar senha | RNF01 |
 | **RF32** | Definir lançamento recorrente | RNF05, RNF35 |
 | **RF33** | Editar ocorrência de lançamento recorrente | RNF05, RNF35 |
-| **RF34** | Calcular saldo mensal | RNF07, RNF08\*, RNF29 |
-| **RF35** | Exibir saldo do mês anterior | RNF07 |
+| **RF34** | Calcular resultado e saldo do mês | RNF07, RNF08\*, RNF29 |
+| **RF35** | Exibir saldo anterior | RNF07 |
 | **RF36** | Acompanhar progresso da meta | RNF07, RNF29 |
 | **RF37** | Notificar aproximação do limite | RNF29 |
 | **RF38** | Notificar ultrapassagem do limite | RNF29 |
@@ -230,3 +230,4 @@ Cada linha contém somente os RNFs que citam aquele RF na coluna **Aplica-se a**
 | 1.14 | 10/11/2026 | Define o MkDocs como referencia da priorizacao e corrige o RF58 como requisito vigente do nucleo do MVP. | Equipe UniCash |
 | 1.15 | 10/11/2026 | Classifica importacao e exportacao como Won't have now e alinha os limites do MVP. | Equipe UniCash |
 | 1.16 | 14/11/2026 | Classifica RF57, RF61 e RF62 na tabela 1.4 e registra a base da classificação dos requisitos sem nota; corrige a recuperação de dados sem conta, que citava o RF63 retirado na D23; informa que o backlog priorizado fica nos campos do GitHub Project; ordena o histórico de versões (issue #24) | Erick Alves |
+| 1.17 | 30/11/2026 | Atualiza os nomes do RF34 e do RF35 e a descrição do núcleo financeiro conforme a proposta D30 (issue #103) | Dante Scarpati |

@@ -730,7 +730,7 @@ A prova manual de persistência local, precisão e encerramento forçado segue p
 
 ### Pós-condições
 
-- **Consulta:** o sistema apresenta o saldo, os totais de receitas e despesas, as receitas por dia e o progresso das metas do período selecionado, sem alterar os dados financeiros.
+- **Consulta:** o sistema apresenta o resultado do mês, o saldo anterior e o saldo acumulado (UC04), os totais de receitas e despesas, as receitas por dia e o progresso das metas do período selecionado, sem alterar os dados financeiros.
 - **Mês sem receitas:** o total de receitas apresentado é igual a zero (FA01).
 - **Ausência de lançamentos:** o sistema apresenta o estado vazio com atalho para o tutorial (FA02).
 - **Consulta offline:** os valores são calculados a partir dos dados locais (FA03).
@@ -742,8 +742,8 @@ A prova manual de persistência local, precisão e encerramento forçado segue p
 
 1. O usuário abre o aplicativo ou acessa o resumo financeiro.
 2. O sistema assume o mês corrente como período padrão (RN12).
-3. O sistema calcula, a partir dos lançamentos da base local, o total de receitas por dia e do mês (RF11); o saldo (UC04), o total de despesas e o progresso das metas do período (RF40). Na ausência de receitas, aplica a regra de funcionamento FA01. Na ausência de conexão, aplica a regra de funcionamento FA03. Em caso de falha na leitura ou no cálculo, segue a EX01.
-4. O sistema apresenta o saldo, o total de receitas, o total de despesas e o progresso das metas do período selecionado (RF40) e o total de receitas de cada dia que tem lançamento (RF11). Caso não existam lançamentos no período, segue o FA02.
+3. O sistema calcula, a partir dos lançamentos da base local, o total de receitas por dia e do mês (RF11); o resultado do mês, o saldo anterior e o saldo acumulado (UC04), o total de despesas e o progresso das metas do período (RF40). Na ausência de receitas, aplica a regra de funcionamento FA01. Na ausência de conexão, aplica a regra de funcionamento FA03. Em caso de falha na leitura ou no cálculo, segue a EX01.
+4. O sistema apresenta o resultado do mês, o saldo anterior e o saldo acumulado, quando disponíveis (UC04), o total de receitas, o total de despesas e o progresso das metas do período selecionado (RF40) e o total de receitas de cada dia que tem lançamento (RF11). Caso não existam lançamentos no período, segue o FA02.
 5. O usuário consulta as informações apresentadas, concluindo o objetivo do caso de uso. Caso deseje consultar outro mês, segue o FA06.
 
 ### Fluxos alternativos
@@ -768,7 +768,7 @@ A prova manual de persistência local, precisão e encerramento forçado segue p
 
 1. O usuário seleciona outro mês pelo seletor.
 2. O sistema recalcula os valores a partir dos dados locais do mês escolhido, aplicando as regras de funcionamento FA01, FA03 e FA04, quando pertinentes. Em caso de falha na leitura ou no cálculo, segue a EX01.
-3. O sistema apresenta o saldo, os totais de receitas e despesas, as receitas por dia e o progresso das metas do mês selecionado. Caso não existam lançamentos, segue o FA02.
+3. O sistema apresenta o resultado do mês, o saldo anterior e o saldo acumulado, quando disponíveis, os totais de receitas e despesas, as receitas por dia e o progresso das metas do mês selecionado. Caso não existam lançamentos, segue o FA02.
 4. O usuário consulta as informações apresentadas.
 
 **Continuidade:** a consulta é concluída quando o usuário obtém as informações do período desejado. Caso selecione outro mês, o FA06 é executado novamente.
@@ -811,7 +811,7 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 ## UC04 - Gerenciar saldo mensal
 
 - **Ator principal:** Usuário.
-- **Valor:** saber quanto dinheiro sobra em cada mês.
+- **Valor:** saber o resultado de cada mês e quanto dinheiro se acumulou até ele.
 - **Requisitos funcionais:** RF34, RF35 (exibição do saldo anterior).
 
 ### Pré-condições
@@ -822,11 +822,11 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 
 ### Pós-condições
 
-- **Consulta:** o sistema apresenta o saldo do mês selecionado, o saldo anterior como referência, quando disponível, e o indicador correspondente (RN15, RN16, RN17).
-- **Mês sem lançamentos:** o saldo do mês é apresentado como R$ 0,00 (FA01).
+- **Consulta:** o sistema apresenta o resultado do mês selecionado com o indicador correspondente, o saldo anterior e o saldo acumulado, quando disponíveis (RN15, RN16, RN17).
+- **Mês sem lançamentos:** o resultado do mês é apresentado como R$ 0,00, e o saldo acumulado é igual ao saldo anterior, quando disponível (FA01).
 - **Ausência de saldo anterior:** o sistema informa que não há dados disponíveis para essa referência (FA02, FA03).
 - **Recálculo:** após a criação, edição ou exclusão de lançamentos, o saldo é atualizado conforme as regras vigentes (FA05).
-- **Alerta de saldo negativo:** quando atendidas as condições da RN18, o sistema apresenta o alerta dentro do aplicativo.
+- **Alerta de saldo negativo:** quando o resultado do mês atende às condições da RN18, o sistema apresenta o alerta dentro do aplicativo.
 - **Falha no cálculo:** o sistema informa que não foi possível calcular o saldo (EX01).
 - **Falha na emissão do alerta:** os lançamentos e o saldo não são corrompidos (EX03).
 
@@ -834,10 +834,10 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 
 1. O usuário acessa o resumo financeiro.
 2. O sistema identifica o mês de referência, considerando o mês corrente por padrão ou o período selecionado no UC03.
-3. O sistema obtém o **saldo anterior** (RN16): o saldo do mês anterior (RN15) ou, no mês do saldo inicial, o valor informado. Quando não houver saldo anterior disponível, aplica as regras de funcionamento FA02 e FA03, conforme a situação. Em caso de falha na leitura, segue a EX01.
+3. O sistema obtém o **saldo anterior** (RN16): o saldo acumulado no fim do mês anterior ou, no mês de referência do saldo inicial, o valor informado. Quando não houver saldo anterior disponível, aplica as regras de funcionamento FA02 e FA03, conforme a situação. Em caso de falha na leitura, segue a EX01.
 4. O sistema soma as receitas e as despesas do mês a partir dos dados locais (RN06, FA04). Em caso de dados inconsistentes, segue a EX02. Em caso de falha na leitura ou no cálculo, segue a EX01.
-5. O sistema calcula o saldo do mês: total de receitas − total de despesas (RN15). O saldo anterior não entra nesse cálculo. Caso não existam lançamentos, aplica a regra de funcionamento FA01. Em caso de falha no cálculo, segue a EX01.
-6. O sistema apresenta o saldo do mês, o saldo anterior como referência (RF35), quando disponível, e o indicador de cor com texto (RN17, RNF38). Caso não existam receitas, aplica a regra de funcionamento FA07.
+5. O sistema calcula o **resultado do mês**: total de receitas − total de despesas (RN15). O saldo anterior não entra nesse cálculo. Em seguida, calcula o **saldo acumulado**: saldo anterior + resultado do mês (RN16). Caso não existam lançamentos, aplica a regra de funcionamento FA01. Em caso de falha no cálculo, segue a EX01.
+6. O sistema apresenta o resultado do mês com o indicador de cor e texto (RF34, RN17, RNF38), o saldo anterior (RF35) e o saldo acumulado (RF34), quando disponíveis. Caso não existam receitas, aplica a regra de funcionamento FA07.
 7. O usuário consulta as informações apresentadas, concluindo o objetivo de consulta do saldo mensal.
 
 ### Fluxos alternativos
@@ -846,9 +846,9 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 
 **Origem:** após o cálculo do saldo decorrente de criação, edição ou exclusão de lançamentos, conforme a regra de funcionamento FA05.
 
-**Condição:** o saldo do mês passa de maior ou igual a zero para negativo (RN18).
+**Condição:** o resultado do mês passa de maior ou igual a zero para negativo (RN18).
 
-1. O sistema identifica a transição do saldo não negativo para negativo.
+1. O sistema identifica a transição do resultado do mês de não negativo para negativo.
 2. O sistema registra o alerta correspondente à transição, respeitando a RN18 e as garantias de persistência da operação que originou o recálculo. Em caso de falha, segue a EX03.
 3. O sistema apresenta o alerta de saldo negativo dentro do aplicativo, independentemente das preferências configuráveis do RF58 e da permissão de notificações do aparelho (FA08).
 4. O usuário visualiza o alerta e pode continuar consultando as informações financeiras.
@@ -879,7 +879,7 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 
 1. O sistema identifica a inconsistência.
 2. O sistema recalcula os valores a partir dos lançamentos e do saldo inicial, respeitando as regras de resolução e recálculo da RN07.
-3. O sistema determina novamente o saldo anterior e os totais do mês, conforme a RN15 e a RN16.
+3. O sistema determina novamente o saldo anterior, os totais, o resultado e o saldo acumulado do mês, conforme a RN15 e a RN16.
 4. Caso não seja possível concluir o recálculo, segue a EX01.
 
 **Resultado:** quando o recálculo é bem-sucedido, os valores refletem os dados financeiros válidos.
@@ -905,13 +905,14 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 
 As condições abaixo representam regras de cálculo, apresentação ou funcionamento do sistema, e não sequências alternativas de interação. Os identificadores originais são preservados para manter a rastreabilidade dos testes.
 
-- **FA01 - Mês sem lançamentos (reclassificado como regra de funcionamento):** o saldo do mês é R$ 0,00 e o saldo anterior continua exibido como referência, quando disponível (RN15). Aplica-se aos passos 5 e 6 do fluxo principal.
-- **FA02 - Mês anterior ao mês de referência do saldo inicial (reclassificado como regra de funcionamento):** o sistema informa que não há dados de saldo anterior e ignora lançamentos anteriores àquele mês, conforme a RN16. Aplica-se ao passo 3 do fluxo principal.
-- **FA03 - Sem saldo inicial e sem mês anterior com dados (reclassificado como regra de funcionamento):** o sistema informa que não há dados de saldo anterior (RN16). Aplica-se ao passo 3 do fluxo principal.
+- **FA01 - Mês sem lançamentos (reclassificado como regra de funcionamento):** o resultado do mês é R$ 0,00, e o saldo anterior e o saldo acumulado, iguais entre si, continuam exibidos, quando disponíveis (RN15, RN16). Aplica-se aos passos 5 e 6 do fluxo principal.
+- **FA02 - Mês anterior ao mês de referência do saldo inicial (reclassificado como regra de funcionamento):** o sistema apresenta o resultado do mês e informa que não há dados de saldo anterior nem de saldo acumulado. Os lançamentos desse mês não entram nos saldos dos meses seguintes, conforme a RN16. Aplica-se aos passos 3, 5 e 6 do fluxo principal.
+- **FA03 - Sem saldo inicial e sem lançamentos em meses anteriores (reclassificado como regra de funcionamento):** o sistema informa que não há dados de saldo anterior, e o saldo acumulado corresponde ao resultado do mês (RN16). Aplica-se aos passos 3 e 5 do fluxo principal.
 - **FA04 - Consulta offline (reclassificado como regra de funcionamento):** o saldo é calculado localmente, sem depender de conexão (RN06). Aplica-se aos passos 3, 4 e 5 do fluxo principal.
 - **FA05 - Lançamento criado, editado ou excluído (reclassificado como regra de funcionamento):** o saldo é recalculado após alterações nos lançamentos (UC01, UC02). O recálculo segue as regras dos passos 3, 4 e 5 do fluxo principal e, quando houver transição válida para saldo negativo, aciona o FA09.
-- **FA06 - Saldo volta a zero ou positivo e fica negativo de novo (reclassificado como regra de funcionamento):** uma nova transição de saldo não negativo para negativo permite a emissão de um novo alerta (RN18). A permanência do saldo negativo não caracteriza uma nova transição. Aplica-se ao FA09.
+- **FA06 - Resultado do mês volta a zero ou positivo e fica negativo de novo (reclassificado como regra de funcionamento):** uma nova transição do resultado do mês de não negativo para negativo permite a emissão de um novo alerta (RN18). A permanência do resultado negativo não caracteriza uma nova transição. Aplica-se ao FA09.
 - **FA07 - Mês sem receitas (reclassificado como regra de funcionamento):** o indicador de cor é preto (RN17). Aplica-se ao passo 6 do fluxo principal.
+- **Alteração do saldo inicial:** quando o UC08 registra ou altera o saldo inicial, o saldo anterior e o saldo acumulado são recalculados conforme a RN16. O resultado de cada mês, o indicador e os alertas já emitidos não são alterados ([D30](decisoes.md#d30)). Aplica-se aos passos 3 e 5 do fluxo principal.
 - **FA08 - Preferências de notificação (reclassificado como regra de funcionamento):** o alerta de saldo negativo permanece ativo dentro do aplicativo, mesmo quando os tipos configuráveis do RF58 estiverem desativados ou a permissão de notificações do aparelho estiver negada. A possibilidade de desativar esse alerta permanece pendente de validação com a cliente (RN18, UC14). Aplica-se ao passo 3 do FA09.
 
 ### Requisitos e regras associados
@@ -921,6 +922,8 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 - **Regras de negócio:** RN06, RN07, RN15, RN16, RN17, RN18.
 
 ### Implementação e verificação do UC04
+
+**Situação em relação à proposta D30:** a implementação descrita nesta seção é anterior à [D30](decisoes.md#d30). O aplicativo apresenta o resultado do mês com o rótulo "Saldo do mês", calcula o saldo anterior como o resultado do mês anterior, exceto no mês de referência do saldo inicial, e ainda não apresenta o saldo acumulado. Nos meses anteriores ao mês de referência, apresenta resultado igual a zero. O alerta de saldo negativo já usa o resultado do mês. A adequação fica pendente da validação da proposta.
 
 O painel de saldo é integrado ao resumo do UC03 e usa lançamentos do UC01 e do UC02. Os valores são calculados em centavos no SQLite. O saldo inicial local é a referência provisória para a integração com o UC08. Os limites de gasto pertencem ao UC05. A apresentação percentual segue a [RN21](requisitos_funcionais.md#rn21-precisao-dos-valores-monetarios-rnf07).
 
@@ -1512,7 +1515,7 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 ## UC08 - Gerenciar saldo inicial
 
 - **Ator principal:** Usuário.
-- **Valor:** corrigir o ponto de partida do cálculo do saldo.
+- **Valor:** definir o ponto de partida do saldo anterior e do saldo acumulado (RN16).
 - **Requisitos funcionais:** RF35 (definição do saldo inicial).
 
 ### Pré-condições
@@ -1533,8 +1536,9 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 - **Condições de sincronização:** a gravação local independe de conta, sessão ou conexão. O envio remoto segue a RN06, o RF62 e o UC16. Somente registros elegíveis do UID autorizado integram a fila de envio. Sem sessão válida, sem conexão ou com envio automático pausado, as alterações elegíveis permanecem pendentes. Dados da base sem conta não são enviados sem adoção autorizada.
 
 - **Consulta:** o sistema apresenta o saldo inicial atual, quando existente, sem alterar os dados financeiros.
-- **Registro:** o valor e o mês de referência ficam gravados na base local, e os saldos afetados são recalculados conforme a RN16.
-- **Alteração:** o registro anterior é substituído e os saldos afetados são recalculados (FA02, RN16).
+- **Registro:** o valor e o mês de referência ficam gravados na base local, e o saldo anterior e o saldo acumulado dos meses a partir do mês de referência são recalculados conforme a RN16.
+- **Alteração:** o registro anterior é substituído, e o saldo anterior e o saldo acumulado são recalculados a partir do mais antigo entre o mês de referência anterior e o novo (FA02, RN16).
+- **Resultado do mês e alertas:** o registro ou a alteração não modifica o resultado de nenhum mês, o indicador da RN17 nem os alertas de saldo negativo já emitidos (RN15, RN18).
 - **Operação offline:** o saldo inicial é preservado localmente e segue as condições aplicáveis de sincronização do UC16 (FA03, RN06).
 - **Falha na validação:** o valor ou o mês de referência é rejeitado, e o motivo é informado ao usuário (EX01).
 - **Falha na gravação ou no recálculo:** a operação não é confirmada e nenhum saldo permanece parcialmente atualizado (EX02, RNF05).
@@ -1627,7 +1631,8 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 As condições abaixo representam regras de validação, persistência e cálculo, e não sequências alternativas de interação.
 
 - **FA01 - Saldo inicial negativo (reclassificado como regra de funcionamento):** o sistema aceita valores negativos para o saldo inicial, conforme a RN16. Um valor negativo, por si só, não caracteriza erro de validação. Aplica-se aos passos 4 e 5 do fluxo principal e à alteração prevista no FA02.
-- **Substituição do registro anterior:** quando o usuário altera o saldo inicial, o registro anterior é substituído, e os saldos afetados são recalculados conforme a RN16. Aplica-se ao FA02 e ao passo 6 do fluxo principal.
+- **Substituição do registro anterior:** quando o usuário altera o saldo inicial, o registro anterior é substituído, e o saldo anterior e o saldo acumulado são recalculados a partir do mais antigo entre o mês de referência anterior e o novo, conforme a RN16. Aplica-se ao FA02 e ao passo 6 do fluxo principal.
+- **Efeito restrito aos saldos:** o saldo inicial não altera o resultado de nenhum mês, o indicador da RN17 nem os alertas da RN18 ([D30](decisoes.md#d30)). Aplica-se ao passo 6 do fluxo principal e ao FA02.
 - **Integridade da operação:** a gravação do saldo inicial e os recálculos aplicáveis devem ser concluídos sem alterações parciais. A confirmação ocorre somente após a conclusão bem-sucedida da operação local (RNF05, EX02).
 - **Sincronização:** o registro local segue as condições de sincronização do UC16, sem impedir a utilização do saldo inicial quando não houver conexão (RN06, RN07, FA03).
 
@@ -3082,7 +3087,7 @@ As condições abaixo representam regras de concessão, cálculo, notificação,
 
 - **Metas concluídas (UC12):** usar a situação calculada pelo UC12 para identificar as metas de investimento no estado `alcancada`. A data de conclusão é opcional para a integração com o UC13.
 - **Marcos e pontos:** proposta registrada na [D28](decisoes.md#d28) e na tabela deste caso de uso. Manter a pendência do DoR aberta até registrar o aceite das clientes.
-- **Lançamentos e saldo (UC01, UC02, UC04):** o contrato é o modelo de lançamento e a função de saldo mensal (RN15). Os testes usam dados de exemplo.
+- **Lançamentos e saldo (UC01, UC02, UC04):** o contrato é o modelo de lançamento e a função de resultado do mês (RN15). Os testes usam dados de exemplo.
 - **Preferências de notificação (RF58, UC14):** o contrato é `NotificationPreferences.isEnabled('conquistas')`, com versão simulada até o UC14 ficar pronto; o envio real da notificação fica como **integração posterior**.
 - **Sincronização (RF62):** sincronizar o histórico de desbloqueio quando habilitada e recalcular localmente os selos válidos e o total. Validar isolamento do histórico entre contas pelas Security Rules, retirada após sincronizar uma exclusão, reconquista com a data mais antiga sem novo alerta e concessão de selo e pontos quando a data for indeterminável. A classificação do grupo (RF30) fica fora do MVP.
 
@@ -3508,7 +3513,8 @@ O PR #117 documenta a reutilizacao dos formularios de receita e despesa e o uso 
 | Despesa | Despesa e o dinheiro que voce gasta. Se salvar, o valor sera registrado nas suas financas. |
 | Meta real | Uma meta ajuda a acompanhar um objetivo financeiro. Se salvar, ela sera criada no aplicativo. |
 | Meta demonstrativa | Este e apenas um exemplo. Nenhuma meta sera criada. |
-| Saldo | O saldo mostra a diferenca entre os valores recebidos e gastos, conforme as regras do resumo. |
+| Resultado do mês | O resultado do mês mostra a diferença entre o que você recebeu e o que gastou no mês. |
+| Saldo acumulado | O saldo acumulado mostra quanto dinheiro sobrou somando os meses, a partir do saldo inicial, quando informado. |
 | Avancar | Voce pode continuar sem registrar nenhum valor. |
 | Encerrar | Os registros que voce ja salvou serao mantidos. |
 
@@ -3536,7 +3542,7 @@ O PR #117 documenta a reutilizacao dos formularios de receita e despesa e o uso 
 ### Pontos para validacao
 
 - Confirmar a politica mista de dados reais e demonstrativos com as clientes e representantes.
-- Validar os textos propostos e os termos receita, despesa, saldo e meta.
+- Validar os textos propostos e os termos receita, despesa, resultado do mês, saldo acumulado e meta ([D30](decisoes.md#d30)).
 - Confirmar a integracao da etapa de metas com o UC12.
 - Verificar em dispositivo real o retorno a etapa de origem apos salvar ou cancelar.
 - Confirmar a reabertura desde a primeira etapa, sem retomada automatica.
@@ -3895,3 +3901,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.24 | 29/11/2026 | Revisa a delimitacao e justifica o agrupamento dos UC01, UC02, UC06, UC10, UC11 e UC12 (issue #100) | Evellyn Rocha |
 | 1.25 | 29/11/2026 | Completa a especificacao do tutorial inicial e seus criterios de aceitacao (issue #115) | Evellyn Rocha |
 | 1.26 | 29/11/2026 | Uniformiza as condicoes de sincronizacao dos casos de uso e inclui criterios de aceitacao (issue #111) | Evellyn Rocha |
+| 1.27 | 30/11/2026 | Distingue resultado do mês, saldo anterior e saldo acumulado no UC03, UC04, UC08, UC13 e UC15, conforme a proposta D30 (issue #103) | Dante Scarpati |

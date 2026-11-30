@@ -67,8 +67,8 @@ A tabela está ordenada por Característica de Produto.
 | <span id="rf38"></span>**RF38** | **Notificar ultrapassagem do limite:** Emitir alerta quando o gasto superar o limite definido na RN03 para a meta de gasto ou categoria, apresentando apenas os valores envolvidos (gasto, limite e categoria ou meta), sem termos de julgamento, e respeitando as preferências do RF58. | CP3 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md) | Vigente |
 | <span id="rf39"></span>**RF39** | **Exibir indicador de consumo do limite da categoria:** Apresentar, para cada categoria com limite definido, um indicador visual do consumo do limite no período selecionado, conforme as faixas da RN02. | CP3 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md) | Vigente |
 | <span id="rf11"></span>**RF11** | **Calcular total de receitas:** Exibir ao usuário a soma das receitas do período selecionado como valor de entrada correspondente. | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21) | Vigente |
-| <span id="rf34"></span>**RF34** | **Calcular saldo mensal:** Exibir ao usuário o saldo do mês, calculado a partir do saldo inicial, das receitas e das despesas registradas no período. | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21) | Vigente |
-| <span id="rf35"></span>**RF35** | **Exibir saldo do mês anterior:** Exibir ao usuário o saldo remanescente do mês anterior como referência na apresentação do mês atual. | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21) | Vigente |
+| <span id="rf34"></span>**RF34** | **Calcular resultado e saldo do mês:** Exibir ao usuário o resultado do mês, igual às receitas menos as despesas registradas no período, e o saldo acumulado ao fim do mês, calculado a partir do saldo inicial, quando informado, e dos resultados mensais (RN15, RN16). | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21), [D30](decisoes.md#d30) | Proposto |
+| <span id="rf35"></span>**RF35** | **Exibir saldo anterior:** Exibir ao usuário, como referência na apresentação do mês, o saldo anterior, correspondente ao saldo acumulado no fim do mês anterior, e permitir informar o saldo inicial com seu mês de referência (RN16). | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21), [D30](decisoes.md#d30) | Proposto |
 | <span id="rf40"></span>**RF40** | **Gerar resumo financeiro inicial:** Ao abrir o aplicativo, exibir ao usuário o saldo, o total de receitas, o total de despesas e o progresso das metas do período selecionado, sendo o mês corrente o período padrão; quando não houver lançamentos, exibir estado vazio com atalho para o tutorial (RF55). | CP4 | [R04](atas/posts/r04.md), [D21](decisoes.md#d21) | Vigente |
 | <span id="rf41"></span>**RF41** | **Exibir gráfico de despesas:** Exibir ao usuário um gráfico de barras com o total de despesas por categoria no período selecionado, com o valor de cada barra apresentado como rótulo e a categoria identificada na legenda. | CP4 | [R01](atas/posts/r01.md), [D21](decisoes.md#d21) | Vigente |
 | <span id="rf42"></span>**RF42** | **Exibir percentual por categoria:** Exibir ao usuário o percentual do total de despesas do período que cada categoria representa; quando não houver despesas no período, não apresentar percentual. | CP4 | [R04](atas/posts/r04.md), [D21](decisoes.md#d21) | Vigente |
@@ -251,35 +251,39 @@ Saldo, totais, progresso, pontos e selos válidos são recalculados localmente a
 - **Categorias sem limite:** não geram alertas nem indicadores de consumo.
 - **Percentuais:** os percentuais de 50%, 70% e 90% citados na entrevista não são aplicados. Valem os percentuais definidos na RN02 e na RN03.
 
-### RN15: Saldo mensal
+### RN15: Resultado do mês
 
-- **Cálculo:** saldo do mês = total de receitas do mês − total de despesas do mês.
-- **Saldo anterior:** não entra no cálculo do saldo do mês.
+- **Cálculo:** resultado do mês = total de receitas do mês − total de despesas do mês.
+- **Abrangência:** considera somente os lançamentos com data no mês. O saldo anterior e o saldo inicial não entram no cálculo.
+- **Nome anterior:** até a [D30](decisoes.md#d30), este valor era chamado de "saldo mensal".
 
-### RN16: Saldo anterior
+### RN16: Saldo anterior, saldo inicial e saldo acumulado
 
-- **Cálculo automático:** corresponde ao saldo do mês anterior (RN15). Sem dado disponível, o sistema informa que não há dados.
-- **Saldo inicial:** o usuário pode informar um saldo inicial, inclusive negativo, com mês de referência.
-- **Referência:** o saldo informado corresponde ao saldo no início do mês de referência.
-- **Meses anteriores:** não possuem saldo anterior calculado, e os lançamentos anteriores ao mês de referência não entram no cálculo.
+- **Saldo inicial:** o usuário pode informar um saldo inicial, inclusive negativo, com mês de referência. O valor corresponde ao saldo no início do mês de referência.
+- **Saldo anterior:** corresponde ao saldo acumulado no fim do mês anterior ao mês apresentado. No mês de referência, corresponde ao saldo inicial.
+- **Saldo acumulado:** saldo anterior + resultado do mês (RN15).
+- **Sem saldo inicial:** o saldo anterior é a soma dos resultados de todos os meses anteriores que possuem lançamentos. Sem lançamentos anteriores, o sistema informa que não há dados de saldo anterior, e o saldo acumulado corresponde ao resultado do mês.
+- **Meses anteriores ao mês de referência:** não apresentam saldo anterior nem saldo acumulado. Os lançamentos desses meses entram no resultado de cada mês, mas não entram no saldo anterior nem no saldo acumulado dos meses seguintes.
+- **Alteração do saldo inicial:** a alteração do valor ou do mês de referência recalcula o saldo anterior e o saldo acumulado a partir do mais antigo entre o mês de referência anterior e o novo. O resultado de cada mês, o indicador da RN17 e os alertas da RN18 já emitidos não são alterados.
 
-### RN17: Cores do saldo
+### RN17: Cores do resultado do mês
 
-| Saldo em relação às receitas do mês | Cor |
+| Resultado do mês em relação às receitas do mês | Cor |
 |---|---|
 | Acima de 90% | Verde |
 | Acima de 80% até 90% | Amarelo |
 | De 50% a 80% | Laranja |
 | Abaixo de 50% | Vermelho |
 
-O indicador é calculado pela proporção do saldo mensal em relação ao total de receitas do mês. Quando não houver receitas no mês, o indicador é preto.
+O indicador é calculado pela proporção do resultado do mês (RN15) em relação ao total de receitas do mês. Quando não houver receitas no mês, o indicador é preto. O saldo anterior e o saldo acumulado (RN16) não alteram o indicador.
 
 As faixas percentuais e as cores dos indicadores devem ser definidas na configuração do sistema, seguindo os valores estabelecidos nesta regra de negócio.
 
 ### RN18: Alerta de saldo negativo
 
-- **Disparo:** ocorre quando o saldo mensal passa de maior ou igual a zero para negativo.
-- **Frequência:** no máximo uma vez por mês para cada transição de saldo não negativo para negativo. Se o saldo voltar a zero ou a um valor positivo e ficar negativo novamente, um novo alerta será emitido.
+- **Disparo:** ocorre quando o resultado do mês (RN15) passa de maior ou igual a zero para negativo, isto é, quando as despesas do mês passam a superar as receitas do mês. O saldo acumulado (RN16) não é considerado.
+- **Nome:** o nome "alerta de saldo negativo" é mantido por constar em decisões e casos de uso anteriores, mas o alerta se refere ao resultado do mês, e não ao saldo acumulado ([D30](decisoes.md#d30)).
+- **Frequência:** no máximo uma vez por mês para cada transição de resultado não negativo para negativo. Se o resultado do mês voltar a zero ou a um valor positivo e ficar negativo novamente, um novo alerta será emitido.
 - **Conteúdo:** a mensagem apresenta apenas valores monetários, sem termos de julgamento.
 - **Preferências:** como o RF58 não prevê esse tipo de alerta nas preferências, ele permanece sempre ativo até validação.
 
@@ -312,6 +316,7 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 - RF57, incluído na revisão da avaliação cruzada para mitigar riscos ([D07](decisoes.md#d07)), ainda sem confirmação da cliente;
 - RF65, RF66 e RF67, requisitos latentes de categoria identificados pela equipe na escrita dos casos de uso ([D16](decisoes.md#d16));
 - Inclusão do alerta de saldo negativo (RN18) entre as preferências do RF58;
+- Significado e nomes do resultado do mês, do saldo anterior e do saldo acumulado, com a nova redação do RF34, do RF35, da RN15 e da RN16 ([D30](decisoes.md#d30));
 - Campos obrigatórios do cadastro (RF01), respeitando a [D12](decisoes.md#d12) (sem CPF nem e-mail) e a definição prevista para os casos de uso;
 - Contas diferentes no mesmo aparelho (RF06, RF59, RF61 e RF62): definir o isolamento dos dados locais por conta, incluindo dados criados durante o uso sem cadastro; o tratamento das alterações ainda não sincronizadas ao encerrar uma sessão ou alternar contas; e a possibilidade de associação ou mesclagem dos dados locais com a conta autenticada. A limpeza prevista no RF05 segue a separação de bases da RN04 e da D29. O tratamento de transferências e mesclagem entre contas permanece pendente de validação.
 - Distinção, no RF12, entre meta de investimento ou poupança e orientação sobre investimentos ([D01](decisoes.md#d01)), preservada a redação vigente;
@@ -352,3 +357,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.26 | 26/11/2026 | Ajusta o RF58 ao protótipo: um tipo "limite" para aproximação e ultrapassagem e estado inicial desativado (D25) | Bruno Duarte |
 | 1.27 | 27/11/2026 | Alinha RF05, RN04 e RN06 à exclusão de conta e à limpeza local da D29 | Equipe UniCash |
 | 1.28 | 29/11/2026 | Harmoniza RF59, RF62 e RN06 quanto a persistencia local, elegibilidade, vinculacao e sincronizacao (issue #111) | Evellyn Rocha |
+| 1.29 | 30/11/2026 | Distingue resultado do mês, saldo anterior, saldo acumulado e saldo inicial no RF34, no RF35 e nas RN15 a RN18, conforme a proposta D30 (issue #103) | Dante Scarpati |

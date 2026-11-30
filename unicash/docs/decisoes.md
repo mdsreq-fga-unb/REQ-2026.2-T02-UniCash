@@ -36,6 +36,7 @@ Esta página reúne as decisões que mudaram o escopo, os requisitos, o processo
 | [D26](#d26) | 27/11/2026 | Independência das operações de edição de e-mail e senha | [Issue #110](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/110) | Proposta |
 | [D27](#d27) | 27/11/2026 | Abrangência e sincronização das preferências de notificações | [Issue #114](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/114) | Proposta |
 | [D29](#d29) | 27/11/2026 | Limpeza local e exclusão de conta no plano Spark | Revisão da implementação do UC11 | Proposta |
+| [D30](#d30) | 30/11/2026 | Resultado do mês, saldo anterior, saldo acumulado e saldo inicial | [Issue #103](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/103) | Proposta |
 
 A situação **Proposta** indica uma decisão da equipe que ainda depende de confirmação da cliente.
 
@@ -360,7 +361,22 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Requisitos afetados** | UC11, RF05, RN04, RN06 e RNF34. Relacionado ao RNF17. |
 | **Comunicação** | Proposta registrada para revisão. O ZIP não contém registro de aceite da equipe ou da cliente para esta alteração. |
 
+### D30 — Resultado do mês, saldo anterior, saldo acumulado e saldo inicial { #d30 }
+
+| Campo | Registro |
+| :--- | :--- |
+| **Data** | 30/11/2026 |
+| **Origem** | [Issue #103](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/103). Proposta da equipe. |
+| **Decisão** | Propõe-se distinguir três valores. O **resultado do mês** é o total de receitas do mês menos o total de despesas do mês e não depende do saldo inicial. O **saldo anterior** é o saldo acumulado no fim do mês anterior ao mês apresentado; no mês de referência do saldo inicial, é o próprio saldo inicial. O **saldo acumulado** é o saldo anterior somado ao resultado do mês. Sem saldo inicial, o saldo anterior soma os resultados de todos os meses anteriores que possuem lançamentos; sem lançamentos anteriores, o sistema informa que não há dados de saldo anterior, e o saldo acumulado corresponde ao resultado do mês. Com saldo inicial, os meses anteriores ao mês de referência não apresentam saldo anterior nem saldo acumulado, e os lançamentos desses meses entram apenas no resultado de cada mês. O indicador de cores (RN17) e o alerta de saldo negativo (RN18) permanecem baseados no resultado do mês. A alteração do valor ou do mês de referência do saldo inicial recalcula o saldo anterior e o saldo acumulado a partir do mais antigo entre o mês de referência anterior e o novo, sem alterar o resultado de nenhum mês, o indicador nem os alertas já emitidos. |
+| **Motivo** | O UC04 tratava como saldo do mês apenas a diferença entre receitas e despesas, enquanto o UC08 apresentava o saldo inicial como ponto de partida do cálculo, com efeito nos meses seguintes. Na implementação, o saldo anterior é o resultado do mês anterior, exceto no mês de referência, em que passa a ser o saldo informado. Com isso, o mesmo valor apresenta ora um resultado mensal, ora um saldo existente, e o nome "saldo mensal" pode ser interpretado como o dinheiro total disponível. |
+| **Alternativas descartadas** | Manter o comportamento implementado e apenas descrevê-lo, preservando a mistura entre resultado e saldo; apresentar somente o resultado do mês e o do mês anterior, retirando o saldo inicial do cálculo; basear o alerta de saldo negativo no saldo acumulado, que deixaria de avisar sobre o mês em que as despesas superam as receitas. |
+| **Requisitos afetados** | RF34, RF35, RN15, RN16, RN17 e RN18; UC03, UC04, UC08, UC13 e UC15. |
+| **Situação da implementação** | O aplicativo apresenta o resultado do mês com o rótulo "Saldo do mês", calcula o saldo anterior como o resultado do mês anterior, exceto no mês de referência, e não apresenta o saldo acumulado. Nos meses anteriores ao mês de referência, apresenta resultado igual a zero, mesmo quando há lançamentos. O alerta de saldo negativo já usa o resultado do mês. A adequação do aplicativo depende da validação desta proposta. |
+| **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes, inclusive dos nomes "Resultado do mês", "Saldo anterior" e "Saldo acumulado". |
+
 ## Pendências do registro
+
+- **D30:** validar com a cliente e as representantes o significado e os nomes do resultado do mês, do saldo anterior e do saldo acumulado; depois da validação, adequar o aplicativo e os testes do UC04 e do UC08.
 
 - **D29:** validar a exigência de conexão para excluir uma conta, confirmar a execução da fila no ambiente-alvo e registrar a política e a evidência de expiração dos backups.
 
@@ -385,3 +401,4 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | 1.6 | 27/11/2026 | Registra a proposta D26 sobre operações independentes de edição do perfil (issue #110) | Evellyn Rocha |
 | 1.7 | 27/11/2026 | Registra a proposta D27 sobre abrangência e sincronização das preferências de notificações (issue #114) | Evellyn Rocha |
 | 1.8 | 27/11/2026 | Registra a D29 sobre limpeza de dados locais e exclusão de conta no plano Spark | Equipe UniCash |
+| 1.9 | 30/11/2026 | Registra a proposta D30 sobre resultado do mês, saldo anterior, saldo acumulado e saldo inicial (issue #103) | Dante Scarpati |
