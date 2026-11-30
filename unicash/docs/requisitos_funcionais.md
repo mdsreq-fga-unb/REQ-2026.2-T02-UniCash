@@ -58,11 +58,11 @@ A tabela está ordenada por Característica de Produto.
 | <span id="rf65"></span>**RF65** | **Consultar categorias:** Exibir ao usuário a lista de categorias disponíveis (padrão e próprias), identificando as categorias padrão e o limite de gasto de cada uma, quando definido, com a opção de ver os lançamentos classificados em cada categoria. | CP2 | [D16](decisoes.md#d16) | Proposto |
 | <span id="rf66"></span>**RF66** | **Editar categoria:** Permitir alterar o nome e o limite de gasto de uma categoria própria, validar a unicidade do nome (RN13), salvar as mudanças e recalcular os indicadores e alertas de limite afetados (RF37, RF38 e RF39). Nas categorias padrão, o nome não pode ser alterado; o limite pode ser definido, alterado ou removido (RN13). | CP2 | [D16](decisoes.md#d16), [D24](decisoes.md#d24) | Proposto |
 | <span id="rf67"></span>**RF67** | **Excluir categoria:** Permitir remover uma categoria própria mediante confirmação (RN11), mantendo os lançamentos associados, que passam a constar como “Sem categoria” (RN13), e atualizar os indicadores e alertas dependentes. As categorias padrão não podem ser excluídas (RN13). | CP2 | [D16](decisoes.md#d16), [D24](decisoes.md#d24) | Proposto |
-| <span id="rf12"></span>**RF12** | **Criar meta financeira:** Permitir definir objetivo, valor alvo, prazo e tipo de meta de gasto ou investimento. | CP3 | [R05](atas/posts/r05.md) | Vigente |
-| <span id="rf13"></span>**RF13** | **Editar meta financeira:** Permitir alterar os parâmetros de uma meta existente e salvar as mudanças após a validação. | CP3 | [R04](atas/posts/r04.md) | Vigente |
-| <span id="rf14"></span>**RF14** | **Excluir meta financeira:** Permitir remover uma meta mediante confirmação, sem excluir os lançamentos financeiros associados. | CP3 | [R04](atas/posts/r04.md) | Vigente |
-| <span id="rf20"></span>**RF20** | **Visualizar metas financeiras:** Exibir as metas do usuário com valor alvo, prazo, valor realizado e situação atual. | CP3 | [R04](atas/posts/r04.md) | Vigente |
-| <span id="rf36"></span>**RF36** | **Acompanhar progresso da meta:** Comparar o valor realizado com o valor alvo e apresentar progresso e valor restante da meta. | CP3 | [R05](atas/posts/r05.md) | Vigente |
+| <span id="rf12"></span>**RF12** | **Criar meta financeira:** Permitir definir objetivo, valor alvo, prazo e tipo de meta de gasto ou investimento (RN22). | CP3 | [R05](atas/posts/r05.md) | Vigente |
+| <span id="rf13"></span>**RF13** | **Editar meta financeira:** Permitir alterar os parâmetros de uma meta existente e salvar as mudanças após a validação (RN22). | CP3 | [R04](atas/posts/r04.md) | Vigente |
+| <span id="rf14"></span>**RF14** | **Excluir meta financeira:** Permitir remover uma meta mediante confirmação, sem excluir os lançamentos financeiros associados (RN22). | CP3 | [R04](atas/posts/r04.md) | Vigente |
+| <span id="rf20"></span>**RF20** | **Visualizar metas financeiras:** Exibir as metas do usuário com valor alvo, prazo, valor realizado e situação atual (RN22). | CP3 | [R04](atas/posts/r04.md) | Vigente |
+| <span id="rf36"></span>**RF36** | **Acompanhar progresso da meta:** Comparar o valor realizado com o valor alvo e apresentar progresso e valor restante da meta (RN22). | CP3 | [R05](atas/posts/r05.md) | Vigente |
 | <span id="rf37"></span>**RF37** | **Notificar aproximação do limite:** Emitir alerta quando o gasto atingir o limiar de aproximação definido na RN03 para a meta de gasto ou categoria, apresentando apenas os valores envolvidos (gasto, limite e categoria ou meta), sem termos de julgamento, e respeitando as preferências do RF58. | CP3 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md) | Vigente |
 | <span id="rf38"></span>**RF38** | **Notificar ultrapassagem do limite:** Emitir alerta quando o gasto superar o limite definido na RN03 para a meta de gasto ou categoria, apresentando apenas os valores envolvidos (gasto, limite e categoria ou meta), sem termos de julgamento, e respeitando as preferências do RF58. | CP3 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md) | Vigente |
 | <span id="rf39"></span>**RF39** | **Exibir indicador de consumo do limite da categoria:** Apresentar, para cada categoria com limite definido, um indicador visual do consumo do limite no período selecionado, conforme as faixas da RN02. | CP3 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md) | Vigente |
@@ -329,6 +329,32 @@ As faixas percentuais e as cores dos indicadores devem ser definidas na configur
 - **Percentuais:** percentuais derivados são apresentados com uma casa decimal, sem alterar o valor monetário armazenado.
 - **Soma dos percentuais:** a soma dos percentuais por categoria (RF42) não é ajustada a 100%.
 
+### RN22: Metas financeiras
+
+- **Campos:** objetivo, tipo (gasto ou investimento), valor alvo e prazo são obrigatórios. A meta de gasto exige exatamente uma categoria ativa, padrão ou própria. A meta de investimento não tem categoria e aceita um valor acumulado opcional, igual ou maior que zero, com os limites da RN09.
+- **Vigência:** começa na data de criação da meta e termina no prazo, ambos inclusivos. O prazo deve ser igual ou posterior ao início.
+- **Meta de gasto:** o valor alvo é um limite mensal. O valor realizado de cada mês é a soma das despesas da categoria vinculada com data no mês e dentro da vigência, inclusive as previstas (RN12). No primeiro e no último mês da vigência, o valor alvo não é rateado. Por padrão, apresenta-se o mês corrente, limitado ao último mês da vigência; os demais meses podem ser consultados e são calculados no momento da consulta, sem armazenamento de histórico.
+- **Meta de investimento:** o valor realizado é o valor acumulado informado pelo usuário, que pode aumentar, diminuir e superar o valor alvo. Os lançamentos não alteram esse valor. A data do último informe é registrada.
+- **Progresso:** valor realizado ÷ valor alvo, comparado sem arredondamento. O percentual é apresentado com uma casa decimal (RN21) e pode passar de 100%. O valor restante é o valor alvo menos o valor realizado, ou zero quando o valor realizado alcança ou supera o valor alvo.
+- **Situações do progresso:**
+
+| Tipo | Situação | Critério |
+|---|---|---|
+| Gasto | Dentro do limite | Valor realizado abaixo de 80% do valor alvo |
+| Gasto | Próximo do limite | De 80% até abaixo de 100% |
+| Gasto | Limite atingido | Exatamente 100% |
+| Gasto | Limite ultrapassado | Acima de 100% |
+| Investimento | Em andamento | Abaixo de 100% |
+| Investimento | Alcançada | 100% ou mais |
+| Ambos | Progresso indisponível | Meta sem data de início válida (registros anteriores à RN22), meta de gasto sem categoria ativa ou meta de investimento sem valor acumulado informado |
+
+- **Prazo:** a situação do prazo é independente da situação do progresso. A meta fica com "Prazo em vigor" até o dia do prazo, inclusive, e com "Prazo vencido" a partir do dia seguinte. A meta vencida continua consultável e não é excluída automaticamente.
+- **Conclusão:** a meta de investimento está concluída enquanto estiver na situação "Alcançada" e deixa de estar quando uma alteração do valor acumulado ou do valor alvo deixa o valor realizado abaixo do alvo. A meta de gasto não tem conclusão: é acompanhada mês a mês, o limite ultrapassado em um mês não afeta os meses seguintes, e, depois do prazo, a meta fica encerrada, com os meses da vigência ainda consultáveis.
+- **Alteração:** o tipo não pode ser alterado depois da criação. A alteração do valor alvo, do prazo, da categoria ou do valor acumulado recalcula, na mesma operação, o progresso, a situação, os alertas de limite da meta de gasto (RN03) e a pontuação da meta de investimento ([D28](decisoes.md#d28)). O prazo alterado deve continuar igual ou posterior ao início.
+- **Exclusão:** a exclusão da meta mantém os lançamentos, descarta os alertas de limite da meta ainda não apresentados e retira os pontos e o selo que dependiam dela ([D28](decisoes.md#d28)). A exclusão da categoria vinculada desvincula a meta de gasto, que fica com o progresso indisponível até a escolha de uma nova categoria.
+- **Limite da categoria:** a meta de gasto e o limite da categoria vinculada são acompanhados de forma independente (RN14).
+- **Origem:** regras propostas na [D33](decisoes.md#d33).
+
 ## Pontos para validação
 
 Os seguintes pontos ainda precisam ser confirmados com a cliente:
@@ -342,7 +368,7 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 - Campos obrigatórios do cadastro (RF01), respeitando a [D12](decisoes.md#d12) (sem CPF nem e-mail) e a definição prevista para os casos de uso;
 - Contas diferentes no mesmo aparelho (RF06, RF59, RF61 e RF62): definir o isolamento dos dados locais por conta, incluindo dados criados durante o uso sem cadastro; o tratamento das alterações ainda não sincronizadas ao encerrar uma sessão ou alternar contas; e a possibilidade de associação ou mesclagem dos dados locais com a conta autenticada. A limpeza prevista no RF05 segue a separação de bases da RN04 e da D29. O tratamento de transferências e mesclagem entre contas permanece pendente de validação.
 - Distinção, no RF12, entre meta de investimento ou poupança e orientação sobre investimentos ([D01](decisoes.md#d01)), preservada a redação vigente;
-- Regra de apuração do valor realizado e de associação de lançamentos às metas financeiras no RF36;
+- Regras de apuração do valor realizado, situações e conclusão das metas financeiras na RN22, que detalham o RF36 ([D33](decisoes.md#d33));
 - Aceite das clientes sobre os marcos de concessão de selos (RF44) e os 100 pontos por meta de investimento alcançada (RF45), conforme a proposta da [D28](decisoes.md#d28);
 - Vínculos das características CP7 e CP8 com os objetivos específicos, registrados na [Solução Proposta, seção 2.3](solucao.md#23-caracteristicas-de-produto-mapeadas-com-os-objetivos-especificos-do-produto): CP7 contribui principalmente para o OE4 e secundariamente para o OE2, e CP8 contribui da mesma forma para o OE4 e o OE2. **Estado de validação: proposto, pendente de confirmação pela cliente.** Nenhuma ata registra a confirmação; a [R07](atas/posts/r07.md) registra apenas que os grupos (CP7) ficam fora do MVP. O estado dos vínculos está detalhado na [seção 5.5 de Engenharia de requisitos](engenharia_de_requisitos.md#estado-de-validacao-dos-vinculos-com-os-objetivos).
 
@@ -382,3 +408,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.29 | 30/11/2026 | Distingue resultado do mês, saldo anterior, saldo acumulado e saldo inicial no RF34, no RF35 e nas RN15 a RN18, conforme a proposta D30 (issue #103) | Dante Scarpati |
 | 1.30 | 30/11/2026 | Define as fronteiras e os textos das faixas da RN02, a frequência e a reemissão dos alertas da RN03, o limite percentual em mês sem receitas e a relação entre limites e metas de gasto na RN14, conforme a proposta D31 (issue #113) | Dante Scarpati |
 | 1.31 | 30/11/2026 | Define os lançamentos previstos na RN12 e as datas inexistentes e a edição de séries na RN19, conforme a proposta D32 (issue #104) | Dante Scarpati |
+| 1.32 | 30/11/2026 | Inclui a RN22, com as regras de cálculo, situações e conclusão das metas financeiras, e a referência nos RF12, RF13, RF14, RF20 e RF36, conforme a proposta D33 (issue #106) | Dante Scarpati |

@@ -2670,11 +2670,11 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 - **Condições de sincronização:** a gravação local independe de conta, sessão ou conexão. O envio remoto segue a RN06, o RF62 e o UC16. Somente registros elegíveis do UID autorizado integram a fila de envio. Sem sessão válida, sem conexão ou com envio automático pausado, as alterações elegíveis permanecem pendentes. Dados da base sem conta não são enviados sem adoção autorizada.
 
-- **Registro (A):** a nova meta fica gravada na base local. Seu valor realizado e sua situação são calculados conforme as regras vigentes, incluindo indicadores e alertas quando aplicáveis.
+- **Registro (A):** a nova meta fica gravada na base local. Seu valor realizado e suas situações são calculados conforme a RN22, incluindo a avaliação dos alertas de limite, quando for meta de gasto.
 - **Consulta (B):** o sistema apresenta o progresso, o valor realizado, o valor restante, o prazo e a situação da meta, sem alterar os dados financeiros.
 - **Ausência de metas:** o sistema apresenta o estado vazio e oferece a ação "Nova meta" (FA02).
-- **Edição (C):** as alterações ficam gravadas localmente e o valor realizado, o progresso, a situação, os indicadores e os alertas aplicáveis são recalculados.
-- **Exclusão (D):** a meta deixa de aparecer na lista, os lançamentos associados são mantidos e os indicadores e alertas dependentes são recalculados. O marcador de exclusão é preservado para sincronização (RN07, RN11).
+- **Edição (C):** as alterações ficam gravadas localmente e o valor realizado, o progresso, as situações, os alertas de limite e a pontuação aplicáveis são recalculados (RN22).
+- **Exclusão (D):** a meta deixa de aparecer na lista, os lançamentos associados são mantidos, os alertas de limite da meta ainda não apresentados são descartados e a pontuação que dependia dela é retirada (RN22). O marcador de exclusão é preservado para sincronização (RN07, RN11).
 - **Operação offline:** as alterações são preservadas localmente e seguem as condições de sincronização do UC16 (RN06, RF62).
 - **Cancelamento:** os dados correspondentes à operação cancelada permanecem inalterados (FA03).
 - **Falha na validação, gravação local ou recálculo:** nenhuma alteração parcial permanece na meta, nos indicadores ou nos alertas afetados (EX01, EX02).
@@ -2690,9 +2690,9 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 #### A - Registrar meta (RF12)
 
 1. O usuário aciona "Nova meta".
-2. O sistema apresenta o formulário com objetivo, valor alvo, prazo e tipo (gasto ou investimento).
+2. O sistema apresenta o formulário com objetivo, valor alvo, prazo e tipo (gasto ou investimento). Para meta de gasto, solicita a categoria; para meta de investimento, oferece o valor acumulado opcional (RN22).
 3. O usuário preenche os campos e solicita o registro.
-4. O sistema valida no aparelho, antes da gravação na base local (RNF04): todos os campos preenchidos; objetivo com 1 a 80 caracteres após remover espaços das pontas (RN10); valor alvo conforme a RN09. Caso algum dado seja inválido, segue a EX01.
+4. O sistema valida no aparelho, antes da gravação na base local (RNF04): objetivo, tipo, valor alvo e prazo preenchidos; objetivo com 1 a 80 caracteres após remover espaços das pontas (RN10); valor alvo conforme a RN09; prazo igual ou posterior à data de criação, que é o início da vigência; categoria ativa, na meta de gasto; valor acumulado igual ou maior que zero, quando informado, na meta de investimento (RN22). Caso algum dado seja inválido, segue a EX01.
 5. O sistema persiste a meta na base local (RN06). Em caso de falha na gravação, segue a EX02.
 6. Na mesma operação, o sistema calcula o valor realizado e a situação da meta. Se for meta de gasto, avalia também os alertas de limite (UC05), conforme as regras de funcionamento FA04 e FA05. O registro só é confirmado após a conclusão bem-sucedida da gravação e dos cálculos aplicáveis. Em caso de falha no cálculo, segue a EX02.
 7. O sistema encaminha a meta para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
@@ -2701,15 +2701,15 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 #### B - Acompanhar progresso (RF36)
 
 1. O usuário seleciona uma meta. Caso a meta esteja indisponível, segue a EX05. Caso pertença a outro usuário, segue a EX06.
-2. O sistema compara o valor realizado com o valor alvo (RNF07) e apresenta o progresso em percentual com uma casa decimal (RN21), o valor realizado, o valor restante, o prazo e a situação atual. Aplica as regras de funcionamento FA06 e FA08, quando pertinentes. Em caso de falha na leitura ou no cálculo do progresso, segue a EX07.
+2. O sistema compara o valor realizado com o valor alvo (RNF07) e apresenta o progresso em percentual com uma casa decimal (RN21), o valor realizado, o valor restante, o prazo, a situação do progresso e a situação do prazo (RN22). Na meta de gasto, apresenta o mês corrente, limitado ao último mês da vigência, e permite consultar os demais meses da vigência. Aplica as regras de funcionamento FA06 e FA08, quando pertinentes. Em caso de falha na leitura ou no cálculo do progresso, segue a EX07.
 3. O usuário consulta as informações apresentadas, concluindo a operação de acompanhamento sem alterar os dados financeiros.
 
 #### C - Editar meta (RF13)
 
 1. O usuário seleciona a meta e aciona "Editar". Caso a meta esteja indisponível, segue a EX05. Caso pertença a outro usuário, segue a EX06.
 2. O sistema apresenta o formulário preenchido com os dados atuais. Em caso de falha na leitura local, segue a EX07.
-3. O usuário altera um ou mais parâmetros e solicita o salvamento. Caso desista antes da efetivação da operação, segue o FA03.
-4. O sistema valida os dados (RNF04, RN09, RN10). Caso algum dado seja inválido, segue a EX01.
+3. O usuário altera um ou mais parâmetros, exceto o tipo, que não pode ser alterado (RN22), e solicita o salvamento. Caso desista antes da efetivação da operação, segue o FA03.
+4. O sistema valida os dados (RNF04, RN09, RN10, RN22). Caso algum dado seja inválido, segue a EX01.
 5. O sistema persiste a alteração localmente e recalcula, na mesma operação, valor realizado, progresso, situação e, se for meta de gasto, a avaliação dos alertas de limite (UC05; RN03). Aplica as regras de funcionamento FA04 e FA05. Em caso de falha na gravação ou no recálculo, segue a EX02.
 6. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
 7. O sistema confirma a edição após a conclusão bem-sucedida da gravação local e dos recálculos aplicáveis. A operação é concluída.
@@ -2719,7 +2719,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 1. O usuário seleciona a meta e aciona "Excluir". Caso a meta esteja indisponível, segue a EX05. Caso pertença a outro usuário, segue a EX06.
 2. O sistema solicita confirmação explícita e informa que os lançamentos associados serão mantidos (RN11).
 3. O usuário confirma a exclusão. Caso desista ou não confirme, segue o FA03.
-4. O sistema exclui a meta e, na mesma operação, recalcula indicadores e alertas que dependiam dela (RN11). O sistema mantém os lançamentos associados e preserva o marcador de exclusão para sincronização (RN07). Em caso de falha na gravação ou no recálculo, segue a EX02.
+4. O sistema exclui a meta e, na mesma operação, descarta os alertas de limite da meta ainda não apresentados e retira a pontuação que dependia dela (RN11, RN22). O sistema mantém os lançamentos associados e preserva o marcador de exclusão para sincronização (RN07). Em caso de falha na gravação ou no recálculo, segue a EX02.
 5. O sistema encaminha a exclusão para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
 6. O sistema informa que a meta foi excluída após a conclusão bem-sucedida da operação local. A exclusão é definitiva (RN11). A operação é concluída.
 
@@ -2784,7 +2784,14 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 - Valor alvo menor ou igual a zero ou com mais de duas casas decimais: "O valor deve ser maior que zero, com no máximo duas casas decimais."
 - Valor alvo acima do limite: "O valor máximo permitido é R$ 999.999.999,99."
 - Prazo não informado: "Informe o prazo da meta."
-- Tipo não informado: "Informe o tipo da meta: gasto ou investimento."
+- Prazo em formato inválido: "Informe um prazo válido."
+- Prazo anterior ao início da meta: "O prazo deve ser igual ou posterior ao início da meta."
+- Tipo não informado: "Selecione o tipo da meta."
+- Tentativa de alterar o tipo na edição: "O tipo da meta não pode ser alterado após a criação."
+- Meta de gasto sem categoria: "Selecione uma categoria para a meta de gasto."
+- Categoria excluída ou indisponível: "A categoria selecionada não está disponível. Escolha outra categoria ativa."
+- Valor acumulado negativo ou com mais de duas casas decimais: "O valor acumulado deve ser zero ou maior, com no máximo duas casas decimais."
+- Valor acumulado acima do limite: "O valor acumulado máximo permitido é R$ 999.999.999,99."
 
 **Resultado:** nenhuma meta é criada ou alterada pela operação rejeitada.
 
@@ -2870,33 +2877,33 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 
 - **FA04 - Meta de gasto (reclassificado como regra de funcionamento):** o valor alvo é o limite usado nos alertas de aproximação (80%) e de ultrapassagem (100%), emitidos uma vez por mês, conforme as condições da RN03 e do UC05. Aplica-se aos passos A6 e C5 e aos recálculos dos indicadores e alertas aplicáveis.
 - **FA05 - Meta de investimento (reclassificado como regra de funcionamento):** metas de investimento não geram alertas de limite, pois a RN03 se aplica somente às metas de gasto. Aplica-se aos passos A6 e C5.
-- **FA06 - Valor realizado igual ou acima do valor alvo (reclassificado como regra de funcionamento):** quando o valor realizado alcança ou supera o valor alvo, o valor restante apresentado é zero. Aplica-se ao passo B2. Esta condição permanece sujeita à validação.
-- **FA07 - Lançamento alterado ou excluído (reclassificado como regra de funcionamento):** após alterações ou exclusões de lançamentos, o valor realizado, o progresso e a situação das metas afetadas são recalculados (UC01, UC02). As regras de cálculo são as mesmas utilizadas nos fluxos de registro, edição e acompanhamento.
-- **FA08 - Prazo já vencido ou sem lançamentos (reclassificado como regra de funcionamento):** o sistema apresenta o progresso com os valores existentes, sem bloquear a operação pela ausência de lançamentos ou pela existência de prazo vencido. Aplica-se ao passo B2. Os critérios de situação e conclusão permanecem sujeitos à validação.
+- **FA06 - Valor realizado igual ou acima do valor alvo (reclassificado como regra de funcionamento):** quando o valor realizado alcança ou supera o valor alvo, o valor restante apresentado é zero, e o percentual pode passar de 100%. A meta de investimento fica "Alcançada"; a meta de gasto fica com "Limite atingido" ou "Limite ultrapassado" no mês (RN22). Aplica-se ao passo B2.
+- **FA07 - Lançamento alterado ou excluído (reclassificado como regra de funcionamento):** após alterações ou exclusões de despesas, o valor realizado, o progresso e a situação das metas de gasto afetadas são recalculados (UC02). As metas de investimento não dependem dos lançamentos (RN22). As regras de cálculo são as mesmas utilizadas nos fluxos de registro, edição e acompanhamento.
+- **FA08 - Prazo já vencido ou sem lançamentos (reclassificado como regra de funcionamento):** o sistema apresenta o progresso com os valores existentes, sem bloquear a operação pela ausência de lançamentos ou pela existência de prazo vencido. A situação do prazo passa a "Prazo vencido" no dia seguinte ao prazo, independentemente da situação do progresso. A meta de gasto vencida fica encerrada e mantém os meses da vigência consultáveis (RN22). Aplica-se ao passo B2.
+- **Dados insuficientes para o cálculo:** a meta de gasto sem categoria ativa e a meta de investimento sem valor acumulado informado apresentam "Progresso indisponível", em vez de um valor zero (RN22). A exclusão da categoria vinculada leva a meta de gasto a essa situação até a escolha de uma nova categoria. Aplica-se ao passo 2 do fluxo principal e ao passo B2.
+- **Alteração de valor alvo, prazo, categoria ou valor acumulado:** a alteração recalcula progresso, situação, alertas de limite da meta de gasto e pontuação da meta de investimento na mesma operação (RN22). Aplica-se ao passo C5.
 - **Integridade da operação:** a gravação ou exclusão da meta e os recálculos aplicáveis são realizados na mesma operação, sem permitir alterações parciais em caso de falha (RN11, RNF05, EX02).
 - **Efeito na pontuação (D28, UC13):** apenas metas de investimento no estado `alcancada` contribuem para o total de pontos. A exclusão da meta ou a perda desse estado retira os pontos correspondentes no recálculo. A regra permanece vinculada à validação da D28.
 
 ### Pontos para validação
 
-- **Valor realizado (RF20, RF36):** o catálogo não define quais lançamentos compõem o valor realizado de cada tipo de meta: quais despesas contam numa meta de gasto (todas, ou de certas categorias) e o que conta numa meta de investimento (por exemplo, a categoria "Reserva financeira").
-- **Situação atual e conclusão (RF20, RF45):** não estão definidas as situações possíveis de uma meta nem o critério de conclusão de cada tipo, inclusive o tratamento de meta com prazo vencido (FA08) e de meta de gasto que ultrapassa o alvo.
-- **Campos obrigatórios e regras do formulário (RF12):** o texto trata os quatro campos como obrigatórios e aplica ao objetivo a regra de tamanho do título (RN10). Não há regra sobre prazo anterior à data atual nem sobre alterar o tipo da meta na edição.
-- **Valor restante (FA06):** o texto assume zero quando o valor realizado alcança ou supera o alvo.
+- **Regras das metas (RN22, [D33](decisoes.md#d33)):** validar com a cliente e as representantes o vínculo da meta de gasto com uma categoria, o valor acumulado informado nas metas de investimento, as situações do progresso e do prazo e a ausência de conclusão nas metas de gasto.
 - **Efeito na pontuação (RF45, UC13):** apenas metas de investimento no estado `alcancada` contribuem para o total. A exclusão da meta ou a perda desse estado retira os pontos correspondentes no recálculo (D28).
+- **Alertas das metas de gasto (RN03, [D31](decisoes.md#d31)):** a regra é mantida, mas o aplicativo ainda não emite esses alertas.
 
 ### Dependências planejadas (DoR)
 
 - **Modelo da meta:** o contrato é `Meta` (id, objetivo, valor alvo em centavos inteiros, prazo, tipo, situação) e a função compartilhada `calcularProgresso(meta, lançamentos)`, aprovados no início do timebox. UC05, UC09 e UC13 consomem esse contrato e usam metas de exemplo até o UC12 ficar pronto.
-- **Valor realizado e conclusão:** sem solução definida; registrados como pendência com decisão a registrar em `decisoes.md`. O cálculo fica atrás da interface `ValorRealizadoCalculator`, por tipo de meta, com uma versão simulada.
+- **Valor realizado e conclusão:** definidos na RN22 e na proposta [D33](decisoes.md#d33). O cálculo fica atrás da interface `ValorRealizadoCalculator`, por tipo de meta.
 - **Lançamentos (UC01 e UC02):** o contrato é o modelo de lançamento (valor em centavos, data, categoria). Os testes usam lançamentos de exemplo; a integração com os registros reais é verificada depois que o UC01 e o UC02 estiverem prontos.
-- **Alertas e indicadores (UC05, UC09):** o recálculo dos passos A6 e C5 chama a função de recálculo de limites desses casos de uso; até lá, usa-se uma versão simulada, e a integração real fica como **integração posterior**.
+- **Alertas de limite (UC05):** o recálculo dos passos A6 e C5 deve avaliar os alertas da meta de gasto. A integração com o UC05 permanece como **integração posterior**. O UC09 não apresenta metas de gasto ([D31](decisoes.md#d31)).
 - **Sincronização (UC16, RF62, RN06):** o contrato é o estado de sincronização do registro (sincronizado, pendente, erro), com serviço simulado.
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF12, RF13, RF14, RF20, RF36. Relacionados: RF37, RF38 e RF39 (UC05 e UC09), RF40 (UC03), RF44 e RF45 (UC13), RF55, RF58, RF62.
+- **Funcionais:** RF12, RF13, RF14, RF20, RF36. Relacionados: RF37 e RF38 (UC05), RF40 (UC03), RF44 e RF45 (UC13), RF55, RF58, RF62.
 - **Não funcionais específicos:** RNF03, RNF04, RNF05, RNF07, RNF14, RNF29, RNF34, RNF35, RNF38.
-- **Regras de negócio:** RN03, RN06, RN07, RN09, RN10, RN11, RN21.
+- **Regras de negócio:** RN03, RN06, RN07, RN09, RN10, RN11, RN12, RN14, RN21, RN22.
 
 ---
 
@@ -3914,3 +3921,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.27 | 30/11/2026 | Distingue resultado do mês, saldo anterior e saldo acumulado no UC03, UC04, UC08, UC13 e UC15, conforme a proposta D30 (issue #103) | Dante Scarpati |
 | 1.28 | 30/11/2026 | Define, no UC05 e no UC09, o limite percentual em mês sem receitas, a fronteira de 100%, a reemissão de alertas e os indicadores sem dependência de cores; restringe o UC09 aos limites de categoria (issue #113) | Dante Scarpati |
 | 1.29 | 30/11/2026 | Define, no UC01 e no UC02, as datas inexistentes nas recorrências e a edição de séries com ocorrências alteradas; inclui os lançamentos previstos no UC01, UC02, UC03, UC05 e UC09 (issue #104) | Dante Scarpati |
+| 1.30 | 30/11/2026 | Atualiza o UC12 com as regras de cálculo, situações e conclusão das metas da RN22, as mensagens de validação implementadas e as dependências resolvidas (issue #106) | Dante Scarpati |

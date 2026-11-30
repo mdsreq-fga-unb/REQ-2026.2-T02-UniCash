@@ -39,6 +39,7 @@ Esta página reúne as decisões que mudaram o escopo, os requisitos, o processo
 | [D30](#d30) | 30/11/2026 | Resultado do mês, saldo anterior, saldo acumulado e saldo inicial | [Issue #103](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/103) | Proposta |
 | [D31](#d31) | 30/11/2026 | Limites, indicadores de consumo e alertas de limite | [Issue #113](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/113) | Proposta |
 | [D32](#d32) | 30/11/2026 | Datas das recorrências, edição de séries e lançamentos previstos | [Issue #104](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/104) | Proposta |
+| [D33](#d33) | 30/11/2026 | Cálculo, situações e conclusão das metas financeiras | [Issue #106](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/106) | Proposta |
 
 A situação **Proposta** indica uma decisão da equipe que ainda depende de confirmação da cliente.
 
@@ -402,8 +403,22 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Situação da implementação** | O aplicativo já aplica os itens 1 e 2 e já contabiliza os lançamentos com data futura no mês da sua data. Ainda não identifica os lançamentos previstos nas listas nem no resumo. |
 | **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes, inclusive da apresentação dos lançamentos previstos. |
 
+### D33 — Cálculo, situações e conclusão das metas financeiras { #d33 }
+
+| Campo | Registro |
+| :--- | :--- |
+| **Data** | 30/11/2026 |
+| **Origem** | [Issue #106](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/106) e implementação do UC12 no [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120). Proposta da equipe. |
+| **Decisão** | Propõe-se adotar as regras da [RN22](requisitos_funcionais.md#rn22-metas-financeiras). Em resumo: a meta de gasto é um limite mensal vinculado a exatamente uma categoria ativa, e o valor realizado de cada mês é a soma das despesas dessa categoria no mês, dentro da vigência; a meta de investimento usa como valor realizado o valor acumulado informado pelo usuário, sem relação com os lançamentos; a vigência começa na data de criação e vai até o prazo, inclusive; o progresso é o valor realizado dividido pelo valor alvo; as situações são "Dentro do limite", "Próximo do limite", "Limite atingido" e "Limite ultrapassado" para metas de gasto, "Em andamento" e "Alcançada" para metas de investimento, e "Progresso indisponível" quando faltam dados para o cálculo; a situação do prazo é independente do progresso; somente a meta de investimento tem conclusão, que corresponde à situação "Alcançada"; a meta de gasto é acompanhada mês a mês e fica encerrada após o prazo; o tipo não pode ser alterado; as alterações e a exclusão recalculam progresso, situação, alertas de limite e pontuação na mesma operação. |
+| **Motivo** | O UC12 não definia os lançamentos que compõem o valor realizado, o vínculo da meta de gasto com categorias, o período de referência, as situações, a conclusão, o tratamento de metas vencidas ou ultrapassadas nem os efeitos de alteração e exclusão. A implementação do PR #120 adotou essas regras como proposta técnica, sem registro de decisão. |
+| **Alternativas descartadas** | Meta de gasto sobre todas as despesas ou sobre várias categorias; meta de investimento calculada pelas despesas da categoria "Reserva financeira", que misturaria o valor guardado com o valor gasto; ratear o valor alvo nos meses parciais; permitir a alteração do tipo, que mudaria o significado do valor realizado e da pontuação; atribuir conclusão à meta de gasto, cujo valor é um limite que pode ser respeitado ou ultrapassado a cada mês. |
+| **Requisitos afetados** | RF12, RF13, RF14, RF20, RF36, RF37, RF38, RF44 e RF45; RN03, RN14 e RN22; UC03, UC05, UC12 e UC13. |
+| **Situação da implementação** | O aplicativo já aplica a RN22, exceto os alertas de limite das metas de gasto, que ainda não são emitidos ([D31](#d31)). |
+| **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes. |
+
 ## Pendências do registro
 
+- **D33:** validar com a cliente e as representantes o vínculo da meta de gasto com uma categoria, o valor acumulado informado nas metas de investimento, as situações e a ausência de conclusão nas metas de gasto.
 - **D32:** validar com a cliente e as representantes as regras de datas, a edição de séries e o tratamento dos lançamentos previstos; implementar a identificação "Previsto" nas listas e no resumo.
 - **D31:** validar com a cliente e as representantes o tratamento do mês sem receitas, as fronteiras de 100%, a regra de reemissão e os textos das faixas; implementar os alertas de limite das metas de gasto.
 - **D30:** validar com a cliente e as representantes o significado e os nomes do resultado do mês, do saldo anterior e do saldo acumulado; depois da validação, adequar o aplicativo e os testes do UC04 e do UC08.
@@ -434,3 +449,4 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | 1.9 | 30/11/2026 | Registra a proposta D30 sobre resultado do mês, saldo anterior, saldo acumulado e saldo inicial (issue #103) | Dante Scarpati |
 | 1.10 | 30/11/2026 | Registra a proposta D31 sobre limites, indicadores de consumo e alertas de limite (issue #113) | Dante Scarpati |
 | 1.11 | 30/11/2026 | Registra a proposta D32 sobre datas das recorrências, edição de séries e lançamentos previstos (issue #104) | Dante Scarpati |
+| 1.12 | 30/11/2026 | Registra a proposta D33 sobre cálculo, situações e conclusão das metas financeiras (issue #106) | Dante Scarpati |
