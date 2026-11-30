@@ -346,6 +346,7 @@ Atualização de 23/11/2026: a seção registra as quatro decisões técnicas da
 | EX09 — falha ao invalidar a sessão | `index.tsx`, `auth.firebase.ts`, `service.firebase.ts` | `tests/screens/Conta.test.tsx`, `tests/service/conta/servico-conta.test.ts` | Implementado/testado |
 | EX10 — dados recusados pelas Security Rules | `firebase-erros.ts`, `firestore.rules` | `tests/screens/CadastroConta.test.tsx`, `tests/service/conta/auth-conta.test.ts`, `tests/unit/firebase-erros-conta.test.ts`, `tests/rules/conta.rules.test.ts` | Implementado/testado |
 | EX11 — e-mail ainda não confirmado | `entrar.tsx`, `confirmar-email.tsx`, `receitas/sync.ts` (não sincroniza) | `tests/screens/EntrarConta.test.tsx`, `tests/screens/ConfirmarEmail.test.tsx`, `tests/service/conta/auth-conta.test.ts`, `tests/service/receita/sync.test.ts` | Implementado/testado |
+| EX14 — exclusão de conta em andamento | `auth.firebase.ts` consulta o pedido do próprio UID no servidor antes de publicar a sessão; `erros.ts` exibe a mensagem da D35 | `tests/service/conta/auth-conta.test.ts`, `tests/screens/EntrarConta.test.tsx` | Implementado/testado |
 
 ### 5.3. Resultados
 
@@ -687,3 +688,56 @@ Testes de convergência em `tests/service/metas.sync.test.ts`: dois bancos/dispo
 | D28, RF44 e RF45 (data indeterminável e data mais antiga na reconquista) | `src/features/conquistas/consulta.ts`, `metas.ts`, `emissao.ts` | `tests/features/conquistas/consulta.test.ts`, `tests/features/conquistas/emissao.test.ts` | 16 |
 
 **Pendências do UC13.** O critério de conclusão de uma meta de gasto (limite mensal) ainda não está definido pela equipe; até lá, só metas de investimento alcançadas pontuam. Os valores de pontos e os marcos continuam como valores de teste do protótipo (ata R07). Falta a evidência no aparelho dos roteiros 8, 9 e 13 a 15 e as capturas dos frames CQ1 a CQ6.
+
+## UC16 — Sincronizar dados
+
+### Comandos de teste
+
+Na raiz do repositório:
+
+```sh
+cd mobile
+npm ci
+npm run typecheck
+npm run lint
+npm test -- --runInBand --coverage
+npm run test:rules
+```
+
+Use o Firebase de desenvolvimento ou o Emulator Suite com as regras desta branch. A versão que grava a exclusão lógica de receita requer as regras novas. Exclusões físicas feitas por versões antigas não deixam um marcador que outro aparelho possa receber.
+
+### Contrato e rastreabilidade
+
+| Item | Implementação |
+| --- | --- |
+| Estado e fila | `features/sincronizacao/contrato.ts`, `service.ts` e `fila.ts`. A consulta SQLite inclui receitas, despesas, categorias, recorrências, alertas e exclusões lógicas. Contagem e lista vêm da mesma consulta. |
+| Envio, repetição e retomada | `features/receitas/sync.ts` usa o SDK do Firestore e IDs estáveis. A confirmação remota precede a baixa da pendência. O envio manual aguarda o envio em curso. Login, reconexão e retorno ao primeiro plano acionam um ciclo automático. |
+| Sessão e acesso local | O ciclo exige UID e e-mail confirmado. A consulta local permanece disponível sem sessão. A última conclusão é registrada por conta no aparelho. |
+| Combinação e restauração | O ciclo lê os snapshots do servidor, reaproveita o tratamento de categorias e importa séries, lançamentos e alertas em transação SQLite. Edições mais recentes são aplicadas aos registros ativos. Marcadores de exclusão prevalecem sobre edições. Ao concluir, a atualização da base aciona o recálculo do resumo e a releitura das listas. |
+| RF59, RNF20 e RNF38 | A tela `Sincronização` fica no resumo financeiro, usa a paleta do app e apresenta a fila em uma coluna rolável. Receitas e despesas usam rótulos de estado em texto. As larguras de 320 e 430 dp fazem parte da validação em aparelho. |
+| RNF03 e RNF04 | `firestore.rules` e `tests/rules/firestore.rules.test.ts` verificam acesso por UID, campos obrigatórios e a proteção de marcadores de exclusão. |
+
+A data da tela representa o último ciclo UC16 que concluiu o envio e a leitura do servidor com a fila resolvida. O SQLite mantém os estados de envio `pendente` e `sincronizado`. O estado geral informa também falta de conexão e erros.
+
+#### Códigos do UC16
+
+| Código | Condição |
+| --- | --- |
+| EX01 | Sem conexão ao sincronizar |
+| EX02 | Sessão inválida ou expirada |
+| EX03 | Falha no envio ou na conclusão do ciclo |
+| EX04 | Registro recusado pelas regras do servidor |
+| EX05 | Envio interrompido, com reenvio na próxima tentativa |
+| EX06 | Conflito entre alterações locais e remotas |
+| EX07 | Falha na leitura local do estado ou da fila |
+| EX08 | Acesso rejeitado ou mudança de conta durante a operação |
+
+A fila diferencia criação, edição e exclusão lógica. A recusa é associada à versão do item e persistida localmente por conta. O botão de retry inicia um novo ciclo da fila. Alterações feitas durante o envio continuam pendentes para o próximo ciclo.
+
+A combinação por campo com ordem lógica (RN07/EX06) fica como integração posterior, a alinhar com o time. A versão atual mantém a escolha por registro via `atualizado_em` e a precedência da exclusão.
+
+Registre as evidências de reconexão, restauração e conferência em 320 e 430 dp conforme o [roteiro do UC16](MANUAL.md#uc16--sincronizar-dados).
+
+### Integrações pendentes
+
+A branch inclui a restauração do saldo inicial do UC08. A sincronização recalcula os totais disponíveis no Resumo e restaura os alertas de saldo. A integração com o recálculo de metas, pontos e selos permanece pendente.

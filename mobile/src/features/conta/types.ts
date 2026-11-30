@@ -8,6 +8,7 @@ export type CodigoErro =
   | 'email-em-uso'
   | 'credenciais'
   | 'email-nao-confirmado'
+  | 'exclusao-em-andamento'
   | 'ligacao-invalida'
   | 'regras-recusadas'
   | 'falha';

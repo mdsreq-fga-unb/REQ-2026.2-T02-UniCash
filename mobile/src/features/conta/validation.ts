@@ -15,6 +15,7 @@ export const MSG = {
   ligacaoInvalida: 'Esta ligação expirou ou já foi usada. Solicite uma nova.',
   falhaCriarConta: 'Não foi possível criar a conta. Nenhuma alteração foi feita. Tente novamente.',
   falhaSair: 'Não foi possível sair. Tente novamente.',
+  exclusaoEmAndamento: 'Esta conta tem uma solicitação de exclusão em andamento e não pode mais ser usada.',
   emailNaoConfirmado:
     'Este e-mail ainda não foi confirmado. Abra a ligação enviada ao seu e-mail ou peça um reenvio.',
 } as const;

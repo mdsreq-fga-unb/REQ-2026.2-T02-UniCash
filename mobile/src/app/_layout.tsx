@@ -8,6 +8,7 @@ import { MenuInferior } from '@/components/navegacao/MenuInferior';
 import { BancoPronto } from '@/db/Preparacao';
 import { getDb } from '@/db/database';
 import { iniciarConta } from '@/features/conta';
+import { encerrarSessaoComRemocaoConfirmada, retomarLimpezasDeConta } from '@/features/conta/remocao';
 import { resetarContinuidadeSemConta } from '@/features/conta/onboarding';
 import { semearCategoriasPadrao } from '@/features/categorias/service';
 import { completarRecorrencias } from '@/features/receitas/service';
@@ -100,11 +101,17 @@ export default function RootLayout() {
 
     void (async () => {
       try {
+        await encerrarSessaoComRemocaoConfirmada();
         await getDb();
         await semearCategoriasPadrao();
 
         if (montado.current) {
           setEstado('pronto');
+          void retomarLimpezasDeConta().then(baseAlterada => {
+            if (baseAlterada) avisarBaseAtualizada();
+          }).catch(() => {
+            console.warn('Não foi possível verificar as limpezas locais pendentes.');
+          });
           // A Home fica montada atrás da camada durante a preparação; ao liberar o guard e
           // depois das rotinas (recorrências, restauração, sincronização), ela recalcula.
           avisarBaseAtualizada();

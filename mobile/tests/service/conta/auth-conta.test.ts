@@ -49,6 +49,7 @@ jest.mock('firebase/auth', () => ({
 jest.mock('firebase/firestore', () => ({
   doc: jest.fn(),
   getDoc: jest.fn(),
+  getDocFromServer: jest.fn(),
   deleteDoc: jest.fn(),
   serverTimestamp: jest.fn(),
   setDoc: jest.fn(),
@@ -87,6 +88,7 @@ beforeEach(() => {
   m(fa.EmailAuthProvider.credential).mockImplementation((email: string, senha: string) => ({ email, senha }));
   m(ff.setDoc).mockResolvedValue(undefined);
   m(ff.getDoc).mockResolvedValue({ exists: () => false });
+  m(ff.getDocFromServer).mockResolvedValue({ exists: () => false });
   m(ff.deleteDoc).mockResolvedValue(undefined);
   m(ff.updateDoc).mockResolvedValue(undefined);
   m(fa.sendEmailVerification).mockResolvedValue(undefined);
@@ -200,10 +202,57 @@ describe('signUp (fluxo A)', () => {
 
 describe('signIn (fluxo B)', () => {
   it('conta confirmada inicia a sessão (B4)', async () => {
-    m(fa.signInWithEmailAndPassword).mockResolvedValue({ user: usuario({ emailVerified: true }) });
+    const u = usuario({ emailVerified: true });
+    m(fa.signInWithEmailAndPassword).mockImplementationOnce(async () => {
+      setCurrentUser(u);
+      return { user: u };
+    });
     await criarAuthFirebase().signIn(' ana@exemplo.com ', 'Abcdef1!');
     expect(m(fa.signInWithEmailAndPassword).mock.calls[0].slice(1)).toEqual(['ana@exemplo.com', 'Abcdef1!']);
+    expect(ff.getDocFromServer).toHaveBeenCalledWith({ path: 'pedidos_remocao/u1' });
     expect(obterSessao()).toEqual({ status: 'ativa', uid: 'u1', email: 'ana@exemplo.com' });
+  });
+
+  it('EX14: bloqueia a sessão provisória, inclusive eventos tardios do observador', async () => {
+    const s = criarAuthFirebase();
+    const u = usuario({ uid: 'u-ex14', emailVerified: true });
+    iniciarObservadorDeSessao();
+    const observar = m(fa.onAuthStateChanged).mock.calls[0][1] as (u: unknown) => void;
+    const sessoes: string[] = [];
+    const cancelar = aoMudarSessao((sessao) => sessoes.push(sessao.status));
+
+    try {
+      m(fa.signInWithEmailAndPassword).mockImplementationOnce(async () => {
+        setCurrentUser(u);
+        observar(u);
+        return { user: u };
+      });
+      m(ff.getDocFromServer).mockImplementationOnce(async () => {
+        expect(obterSessao().status).toBe('sem-sessao');
+        return { exists: () => true };
+      });
+      m(fa.signOut).mockRejectedValueOnce(new Error('falha ao encerrar a autenticação'));
+
+      expect(await codigoDoErro(s.signIn('ana@exemplo.com', 'Abcdef1!'))).toBe('exclusao-em-andamento');
+      expect(ff.getDocFromServer).toHaveBeenCalledWith({ path: 'pedidos_remocao/u-ex14' });
+      expect(fa.signOut).toHaveBeenCalledTimes(1);
+      observar(u);
+      expect(obterSessao().status).toBe('sem-sessao');
+      expect(sessoes).not.toContain('ativa');
+    } finally {
+      cancelar();
+    }
+  });
+
+  it('EX05: se o servidor não puder confirmar o estado do pedido, não inicia a sessão', async () => {
+    const u = usuario({ uid: 'u-ex05', emailVerified: true });
+    setCurrentUser(u);
+    m(fa.signInWithEmailAndPassword).mockResolvedValueOnce({ user: u });
+    m(ff.getDocFromServer).mockRejectedValueOnce(erroFirebase('unavailable'));
+
+    expect(await codigoDoErro(criarAuthFirebase().signIn('ana@exemplo.com', 'Abcdef1!'))).toBe('sem-conexao');
+    expect(fa.signOut).toHaveBeenCalledTimes(1);
+    expect(obterSessao().status).toBe('sem-sessao');
   });
 
   it.each(['auth/invalid-credential', 'auth/wrong-password', 'auth/user-not-found'])(

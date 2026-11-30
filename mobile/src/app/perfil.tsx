@@ -4,6 +4,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { IconePrototipo, type NomeIcone } from '@/components/IconePrototipo';
 import { ItemInterruptor } from '@/components/perfil/ItemInterruptor';
+import { Aviso } from '@/components/conta/Aviso';
+import { Botao } from '@/components/conta/Botao';
+import { DialogoConta } from '@/components/conta/DialogoConta';
+import { apagarBancoSemConta } from '@/db/database';
+import { semearCategoriasPadrao } from '@/features/categorias/service';
+import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
 import { SecaoNotificacoes } from '@/components/perfil/SecaoNotificacoes';
 import { EntradaTutorial } from '@/components/tutorial/EntradaTutorial';
 import { useSessao } from '@/features/conta/sessao';
@@ -16,6 +22,38 @@ const dataHora = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyl
 
 export default function Perfil() {
   const sessao = useSessao();
+  const ocupado = useRef(false);
+  const [confirmando, setConfirmando] = useState(false);
+  const [apagando, setApagando] = useState(false);
+  const [erro, setErro] = useState('');
+  const [versaoLocal, setVersaoLocal] = useState(0);
+
+  async function confirmarLimpeza() {
+    if (ocupado.current) return;
+    ocupado.current = true;
+    setApagando(true);
+    setErro('');
+    try {
+      await apagarBancoSemConta();
+    } catch {
+      setErro('Não foi possível apagar os dados deste aparelho. Tente novamente.');
+      return;
+    } finally {
+      ocupado.current = false;
+      setApagando(false);
+    }
+    setConfirmando(false);
+    setVersaoLocal(versao => versao + 1);
+    try {
+      await semearCategoriasPadrao();
+    } catch {
+      // A abertura da lista de categorias pode repetir a semeadura.
+    } finally {
+      avisarBaseAtualizada();
+    }
+  }
+
+  const chave = sessao.status === 'ativa' ? sessao.uid : `local:${versaoLocal}`;
   const ativa = sessao.status === 'ativa';
   const nome = ativa ? sessao.nome : undefined;
   const iniciais = nome
@@ -55,8 +93,8 @@ export default function Perfil() {
           )}
         </View>
 
-        <CartaoSincronizacao key={ativa ? `sincronizacao-${sessao.uid}` : 'sincronizacao-local'} contaAtiva={ativa} />
-        <SecaoNotificacoes key={ativa ? `notificacoes-${sessao.uid}` : 'notificacoes-local'} />
+        <CartaoSincronizacao key={`sincronizacao-${chave}`} contaAtiva={ativa} />
+        <SecaoNotificacoes key={`notificacoes-${chave}`} />
 
         <View>
           <Text style={estilos.tituloSecao} accessibilityRole="header">Geral</Text>
@@ -67,9 +105,34 @@ export default function Perfil() {
           />
         </View>
 
+        {sessao.status === 'sem-sessao' ? (
+          <>
+            {versaoLocal > 0 ? <Aviso tipo="sucesso" texto="Os dados deste aparelho foram apagados." /> : null}
+            <Botao rotulo="Apagar dados deste aparelho" tipo="contorno" onPress={() => {
+              setErro('');
+              setConfirmando(true);
+            }} />
+            <DialogoConta
+              visivel={confirmando}
+              titulo="Apagar dados deste aparelho?"
+              texto="As informações salvas no modo sem conta serão removidas deste aparelho."
+              erro={erro}
+              onFechar={() => { if (!ocupado.current) setConfirmando(false); }}
+              acoes={apagando
+                ? [{ rotulo: 'Apagar dados', tipo: 'perigo', carregando: true, onPress: confirmarLimpeza }]
+                : [
+                    { rotulo: 'Apagar dados', tipo: 'perigo', onPress: confirmarLimpeza },
+                    { rotulo: 'Cancelar', tipo: 'link', onPress: () => setConfirmando(false) },
+                  ]}
+            />
+          </>
+        ) : null}
+
         <View>
           <Text style={estilos.tituloSecao} accessibilityRole="header">Conta</Text>
-          {!ativa && <Linha rotulo="Entrar ou criar conta" onPress={abrirConta} />}
+          {ativa
+            ? <Linha rotulo="Conta e dados" onPress={abrirConta} />
+            : <Linha rotulo="Entrar ou criar conta" onPress={abrirConta} />}
           <Linha rotulo="Conquistas" testID="abrir-conquistas" onPress={() => router.push('/conquistas')} />
         </View>
 

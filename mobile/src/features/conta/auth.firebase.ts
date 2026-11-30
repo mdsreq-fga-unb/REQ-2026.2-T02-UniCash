@@ -15,7 +15,7 @@ import {
   type ActionCodeSettings,
   type User,
 } from 'firebase/auth';
-import { deleteDoc, doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
+import { deleteDoc, doc, getDoc, getDocFromServer, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import { auth, db, firebaseConfigurado } from '@/lib/firebase';
 import { comTimeout, traduzirErroFirebase } from './firebase-erros';
 import { limparEmailParaReconciliar, marcarEmailParaReconciliar } from './perfil';
@@ -34,11 +34,19 @@ function sessaoDe(u: User | null): SessionState {
     : { status: 'sem-sessao' };
 }
 
+// O Firebase precisa autenticar para ler o pedido do próprio UID. Essa autenticação
+// é provisória até o servidor liberar a entrada.
+let entradaEmValidacao = false;
+let uidEntradaRecusada: string | null = null;
+
 /** Mantém SessionState em dia com o Firebase (restaura a sessão ao abrir o app). Retorna o cancelamento. */
 export function iniciarObservadorDeSessao(): () => void {
   // Sem as variáveis EXPO_PUBLIC_FIREBASE_*, `auth` é um stub offline sem observador: a sessão fica "sem-sessao".
   if (!firebaseConfigurado) return () => {};
-  return onAuthStateChanged(auth, (u) => definirSessao(sessaoDe(u)));
+  return onAuthStateChanged(auth, (u) => {
+    if (entradaEmValidacao || (u && u.uid === uidEntradaRecusada)) return;
+    definirSessao(sessaoDe(u));
+  });
 }
 
 /** Usuário do Firebase atual, mesmo sem e-mail confirmado (necessário para reenviar e verificar a ligação). */
@@ -48,7 +56,7 @@ function usuarioAtual(): User {
   return u;
 }
 
-async function reautenticar(u: User, senhaAtual: string) {
+export async function reautenticar(u: User, senhaAtual: string) {
   if (!u.email) throw new ErroConta('falha');
   await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, senhaAtual));
 }
@@ -76,12 +84,19 @@ export function criarAuthFirebase(): AuthService {
           throw traduzirErroFirebase(e);
         }
         // Retomada somente com prova de posse das credenciais e conta não confirmada.
+        if (entradaEmValidacao) throw new ErroConta('email-em-uso');
+        entradaEmValidacao = true;
         try {
           u = (await signInWithEmailAndPassword(auth, email.trim(), senha)).user;
-          if (u.emailVerified) throw new ErroConta('email-em-uso');
+          if (u.emailVerified) {
+            uidEntradaRecusada = u.uid;
+            throw new ErroConta('email-em-uso');
+          }
         } catch {
           await fbSignOut(auth).catch(() => {});
           throw new ErroConta('email-em-uso');
+        } finally {
+          entradaEmValidacao = false;
         }
       }
             let etapa = 'ler perfil';
@@ -116,16 +131,34 @@ export function criarAuthFirebase(): AuthService {
       // O usuário continua autenticado internamente só para o fluxo E; SessionState segue "sem-sessao".
     },
 
-    /** B3: se o e-mail não estiver confirmado não há sessão (EX11), mas o usuário fica à mão para reenviar. */
+    /** B3: publica a sessão após verificar o e-mail (EX11) e o pedido de exclusão (EX14). */
     async signIn(email, senha) {
-      let u: User;
+      if (entradaEmValidacao) throw new ErroConta('falha');
+      entradaEmValidacao = true;
+      let usuario: User | undefined;
       try {
-        u = (await signInWithEmailAndPassword(auth, email.trim(), senha)).user;
+        usuario = (await signInWithEmailAndPassword(auth, email.trim(), senha)).user;
+        if (!usuario.emailVerified) throw new ErroConta('email-nao-confirmado');
+
+        const pedido = await comTimeout(getDocFromServer(doc(db, 'pedidos_remocao', usuario.uid)));
+        if (auth.currentUser?.uid !== usuario.uid) throw new ErroConta('falha');
+        // A presença de um pedido bloqueia a entrada enquanto existir autenticação para o UID.
+        if (pedido.exists()) throw new ErroConta('exclusao-em-andamento');
+
+        uidEntradaRecusada = null;
+        definirSessao(sessaoDe(usuario));
       } catch (e) {
-        throw traduzirErroFirebase(e); // EX04, EX05
+        if (usuario?.emailVerified) {
+          uidEntradaRecusada = usuario.uid;
+          if (auth.currentUser?.uid === usuario.uid) {
+            definirSessao({ status: 'sem-sessao' });
+            await fbSignOut(auth).catch(() => {});
+          }
+        }
+        throw traduzirErroFirebase(e);
+      } finally {
+        entradaEmValidacao = false;
       }
-      if (!u.emailVerified) throw new ErroConta('email-nao-confirmado'); // EX11
-      definirSessao(sessaoDe(u));
     },
 
     /** C2: resposta neutra. Conta inexistente não é erro (não revela se o e-mail existe). */
@@ -151,6 +184,7 @@ export function criarAuthFirebase(): AuthService {
     /** E3-E4 */
     async checkEmailVerified() {
       const u = usuarioAtual();
+      if (entradaEmValidacao || u.uid === uidEntradaRecusada) throw new ErroConta('falha');
       try {
         await u.reload();
         if (!u.emailVerified) return false;
