@@ -11,6 +11,8 @@ export function mensagemDoErro(e: unknown, opts: { entrando?: boolean } = {}): s
       return MSG.emailEmUso;
     case 'credenciais':
       return MSG.credenciaisRejeitadas;
+    case 'exclusao-em-andamento':
+      return MSG.exclusaoEmAndamento;
     case 'email-nao-confirmado':
       return MSG.emailNaoConfirmado;
     case 'ligacao-invalida':

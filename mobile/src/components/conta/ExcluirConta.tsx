@@ -24,10 +24,10 @@ export function ExcluirConta({ voltar }: { voltar: () => void }) {
     } catch (falha) {
       const codigo = falha instanceof ErroConta ? falha.codigo : null;
       setErro(codigo === 'credenciais'
-        ? 'A senha atual está incorreta.'
+        ? 'Senha atual incorreta. A solicitação de exclusão não foi enviada.'
         : codigo === 'sem-conexao'
-          ? 'Conecte-se à internet para confirmar o pedido.'
-          : 'Não foi possível concluir a operação. Tente novamente.');
+          ? 'Conecte-se à internet para solicitar a exclusão da conta. Nenhum dado foi removido.'
+          : 'Não foi possível enviar a solicitação de exclusão. Nenhum dado foi removido. Tente novamente.');
     } finally {
       setEnviando(false);
       setSenha('');
@@ -38,8 +38,9 @@ export function ExcluirConta({ voltar }: { voltar: () => void }) {
   if (recebido) {
     return (
       <TelaConta titulo="Solicitação de exclusão recebida"
-        subtitulo="A exclusão na nuvem está pendente de processamento.">
-        {erro ? <Aviso tipo="erro" texto="A limpeza local será retomada ao reabrir o app." /> : null}
+        subtitulo={erro ? undefined : 'Os dados desta conta foram apagados deste aparelho.'}>
+        <Aviso tipo="sucesso" texto="Prazos previstos: até 30 dias para remover os dados do servidor e até 60 dias para que deixem de constar nas cópias de segurança." />
+        {erro ? <Aviso tipo="erro" texto="A limpeza dos dados deste aparelho será concluída quando o aplicativo for aberto novamente." /> : null}
         <Botao rotulo="Voltar à entrada" desabilitado={enviando}
           onPress={() => router.replace('/conta/entrar')} />
       </TelaConta>

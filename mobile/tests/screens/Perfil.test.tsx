@@ -4,6 +4,7 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-
 import { AppState } from 'react-native';
 import { router } from 'expo-router';
 import Perfil from '@/app/perfil';
+import { definirSessao } from '@/features/conta/sessao';
 import { SecaoNotificacoes } from '@/components/perfil/SecaoNotificacoes';
 import { MSG_NOTIFICACOES, ROTULOS_ALERTA } from '@/features/notificacoes/mensagens';
 import { criarPermissaoSimulada } from '@/features/notificacoes/permissao.simulada';
@@ -211,7 +212,7 @@ describe('UC11 - apagar dados no modo sem conta', () => {
     expect(apagarBancoSemConta).not.toHaveBeenCalled();
     await abrir();
     await fireEvent.press(screen.getByRole('button', { name: 'Apagar dados' }));
-    expect(await screen.findByText('Dados locais apagados.')).toBeTruthy();
+    expect(await screen.findByText('Os dados deste aparelho foram apagados.')).toBeTruthy();
     expect(apagarBancoSemConta).toHaveBeenCalledTimes(1);
     expect(semearCategoriasPadrao).toHaveBeenCalled();
   });
@@ -221,7 +222,19 @@ describe('UC11 - apagar dados no modo sem conta', () => {
     await render(<Perfil />);
     await fireEvent.press(screen.getByRole('button', { name: 'Apagar dados deste aparelho' }));
     await fireEvent.press(screen.getByRole('button', { name: 'Apagar dados' }));
-    expect(await screen.findByText('Não foi possível concluir a limpeza. Tente novamente.')).toBeTruthy();
+    expect(await screen.findByText('Não foi possível apagar os dados deste aparelho. Tente novamente.')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Apagar dados' })).toBeTruthy();
   });
+});
+
+
+it('permite abrir Conta e dados pelo Perfil com sessão ativa', async () => {
+  definirSessao({ status: 'ativa', uid: 'uc11', email: 'teste@example.com' });
+  try {
+    await render(<Perfil />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Conta e dados' }));
+    expect(router.push).toHaveBeenCalledWith('/conta');
+  } finally {
+    await act(() => definirSessao({ status: 'sem-sessao' }));
+  }
 });

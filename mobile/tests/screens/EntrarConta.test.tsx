@@ -60,6 +60,20 @@ describe('Entrada (fluxo B)', () => {
     expect(screen.queryByText(MSG.semConexaoContinuar)).toBeNull();
   });
 
+  it('EX14: mostra a mensagem de exclusão e permanece na entrada', async () => {
+    servico.entrar.mockRejectedValueOnce(new ErroConta('exclusao-em-andamento'));
+    await render(<Entrar />);
+    await fireEvent.changeText(email(), 'ana@exemplo.com');
+    await fireEvent.changeText(senha(), 'Abcdef1!');
+    await entrar();
+
+    expect(await screen.findByText(MSG.exclusaoEmAndamento)).toBeTruthy();
+    expect(email().props.value).toBe('ana@exemplo.com');
+    expect(senha().props.value).toBe('');
+    expect(router.replace).not.toHaveBeenCalled();
+    expect(router.push).not.toHaveBeenCalled();
+  });
+
   it('EX11: e-mail não confirmado leva à confirmação, com aviso e o e-mail', async () => {
     servico.entrar.mockRejectedValue(new ErroConta('email-nao-confirmado'));
     await render(<Entrar />);

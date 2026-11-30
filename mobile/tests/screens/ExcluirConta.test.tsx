@@ -28,9 +28,9 @@ it('permite cancelar e exige a senha antes de confirmar', async () => {
 });
 
 it.each([
-  ['sem-conexao', 'Conecte-se à internet para confirmar o pedido.'],
-  ['credenciais', 'A senha atual está incorreta.'],
-  ['falha', 'Não foi possível concluir a operação. Tente novamente.'],
+  ['sem-conexao', 'Conecte-se à internet para solicitar a exclusão da conta. Nenhum dado foi removido.'],
+  ['credenciais', 'Senha atual incorreta. A solicitação de exclusão não foi enviada.'],
+  ['falha', 'Não foi possível enviar a solicitação de exclusão. Nenhum dado foi removido. Tente novamente.'],
 ] as const)('informa %s e libera nova tentativa', async (codigo, mensagem) => {
   solicitar.mockRejectedValueOnce(new ErroConta(codigo));
   await render(<ExcluirConta voltar={jest.fn()} />);
@@ -47,7 +47,14 @@ it.each([false, true])('mostra a confirmação do servidor com falha local = %s'
   await render(<ExcluirConta voltar={jest.fn()} />);
   await confirmar();
   expect(await screen.findByText('Solicitação de exclusão recebida')).toBeTruthy();
-  if (falha) expect(await screen.findByText('A limpeza local será retomada ao reabrir o app.')).toBeTruthy();
+  expect(await screen.findByText(/até 30 dias.*até 60 dias/)).toBeTruthy();
+  const limpezaConcluida = 'Os dados desta conta foram apagados deste aparelho.';
+  if (falha) {
+    expect(await screen.findByText('A limpeza dos dados deste aparelho será concluída quando o aplicativo for aberto novamente.')).toBeTruthy();
+    expect(screen.queryByText(limpezaConcluida)).toBeNull();
+  } else {
+    expect(screen.getByText(limpezaConcluida)).toBeTruthy();
+  }
   const voltar = await screen.findByRole('button', { name: 'Voltar à entrada' });
   await fireEvent.press(voltar);
   expect(router.replace).toHaveBeenCalledWith('/conta/entrar');
