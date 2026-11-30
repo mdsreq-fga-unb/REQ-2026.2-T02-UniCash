@@ -308,7 +308,7 @@ As decisões das atividades de ER são registradas em atas com os seguintes camp
 
 A seção 5.1 descreve o processo planejado, organizado pelas fases do DSDM. A coluna "Fase" da tabela abaixo indica quando cada atividade foi de fato executada, conforme os registros. Por isso, atividades previstas para Viabilidade e Fundamentos (como a análise de soluções existentes, a classificação dos requisitos e a priorização do MVP) aparecem aqui nos Timeboxes 1 e 2 do Desenvolvimento Evolutivo.
 
-A tabela relaciona cada atividade à sua evidência e à sua situação, incluindo as atividades previstas que ainda não foram executadas. Os registros R01 a R08 estão na página [Registros de Engenharia de Requisitos](atas/index.md). As decisões que mudaram o escopo, os requisitos, o processo ou a arquitetura estão consolidadas no [Registro de decisões](decisoes.md), com origem, motivo, requisitos afetados e comunicação.
+A tabela relaciona cada atividade à sua evidência e à sua situação, incluindo as atividades previstas que ainda não foram executadas. Os registros R01 a R09 estão na página [Registros de Engenharia de Requisitos](atas/index.md). As decisões que mudaram o escopo, os requisitos, o processo ou a arquitetura estão consolidadas no [Registro de decisões](decisoes.md), com origem, motivo, requisitos afetados e comunicação.
 
 | Situação | Significado |
 | :--- | :--- |
@@ -335,15 +335,17 @@ A tabela relaciona cada atividade à sua evidência e à sua situação, incluin
 | 02/10/2026 | Desenvolvimento Evolutivo — Timebox 2 | Validação do escopo do MVP com a cliente e as representantes | [R07](atas/posts/r07.md) | Registrada |
 | 05/10/2026 | Desenvolvimento Evolutivo — Timebox 2 | Adoção de casos de uso, com checklist estruturado, como forma de declaração | [R08](atas/posts/r08.md) | Registrada |
 | 29/10/2026 e 30/10/2026 | Desenvolvimento Evolutivo — Timeboxes 3 e 4 | Decisão da stack e da sincronização | [D18](decisoes.md#d18), [D19](decisoes.md#d19) e [PR #34](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/34) | Registrada; comunicação à cliente sem registro |
-| 27/10/2026 a 01/11/2026 | Desenvolvimento Evolutivo — Timeboxes 3 e 4 | Casos de uso | UC01 a UC09 em [Casos de uso](casos_de_uso.md); UC06 a UC09 sem data no histórico de versões | Registrada |
-| 04/11/2026 | Desenvolvimento Evolutivo — Timebox 4 | Matriz de rastreabilidade (versão inicial) | Matriz RF–RNF resumida no [Escopo do MVP](mvp.md#2-matriz-de-rastreabilidade-resumida); matriz detalhada por caso de uso na seção 5.5, ainda sem checklist, incremento, testes e validação | Parcial |
+| 27/10/2026 a 01/11/2026 | Desenvolvimento Evolutivo — Timeboxes 3 e 4 | Casos de uso | UC01 a UC09 na etapa inicial em [Casos de uso](casos_de_uso.md); UC06 a UC09 sem data no histórico de versões | Registrada |
+| 04/11/2026 | Desenvolvimento Evolutivo — Timebox 4 | Matriz de rastreabilidade (versão inicial) | Matriz resumida do MVP e matriz detalhada da seção 5.5, posteriormente ampliada para UC01 a UC16 | Parcial: consolidação dos checklists, testes e validação pendente |
 | — | Desenvolvimento Evolutivo — Timebox 4 | Confirmação com a cliente dos vínculos CP7 e CP8 com os objetivos | Seção 5.5, "Estado de validação dos vínculos com os objetivos" | Sem registro |
 | Até 31/10/2026 | Não identificada | Prototipação de baixa fidelidade | Wireframes no Figma, publicados na [página inicial](index.md#wireframes), que ganharam seção própria em 31/10/2026; sem ata de validação com a cliente | Registrada |
 | — | Desenvolvimento Evolutivo | Questionário | Nenhum questionário estruturado foi aplicado; as dúvidas foram esclarecidas na reunião de diagnóstico (R01, 29/08/2026), portanto não há respostas consolidadas a registrar. Data prevista: ver [cronograma](cronograma.md) | Não aplicada |
-| — | Desenvolvimento Evolutivo | Diário financeiro | Ver [cronograma](cronograma.md); atividade pendente, sem execução registrada | Prevista |
+| — | Desenvolvimento Evolutivo | Diário financeiro | Ver [cronograma](cronograma.md); recrutamento e execução sem evidência localizada; reprogramação proposta na #97 | Sem registro |
 | — | Desenvolvimento Evolutivo | Entrevista contextual | Ver [cronograma](cronograma.md); atividade pendente, sem execução registrada | Prevista |
 | — | Desenvolvimento Evolutivo | Análise de tarefas | Ver [cronograma](cronograma.md); atividade pendente, sem execução registrada | Prevista |
 | — | Desenvolvimento Evolutivo | Teste de protótipo com tarefas | Ver [cronograma](cronograma.md); atividade pendente, sem execução registrada | Prevista |
+| 30/11/2026 | Desenvolvimento Evolutivo | Consolidação dos casos de uso | UC01 a UC16 publicados em [Casos de uso](casos_de_uso.md) e relacionados na seção 5.5 | Registrada; validação parcial |
+| 29/11/2026 | Desenvolvimento Evolutivo — Timebox 5 | Demonstração do aplicativo e coleta de feedback | [R09](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8530988/docs/atas/posts/r09.md) | Registrada; não equivale a teste estruturado de protótipo nem a aceite integral |
 
 ### Evidências de representação e validação dos wireframes
 
@@ -381,6 +383,109 @@ Qualquer reducao da amostra ou substituicao de tecnica
 deve ser justificada e registrada como decisao,
 sem declarar validacao integral sem evidencia.
 
+### Resultados das tecnicas de ER e evolucao do MVP
+
+Levantamento documental de 30/11/2026, em resposta
+a [#85](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/85). Complementa os registros
+das issues #89, #91 e #97, sem substituir suas evidencias.
+
+#### Escopo validado e mudancas posteriores
+
+A [R07](atas/posts/r07.md), de 02/10/2026,
+registra a participacao de Leinad Santos Franca,
+Maria Vitoria e Alana Franca, com Natan na conducao,
+Dante e Leonardo.
+
+As participantes concordaram com o recorte apresentado
+a partir da priorizacao da R05. Essa concordancia
+se refere ao escopo discutido naquela reuniao,
+e nao a todas as alteracoes realizadas posteriormente.
+
+| Decisao ou mudanca | Origem | Requisitos afetados | Estado da validacao |
+| --- | --- | --- | --- |
+| Escopo original, sem grupos e automacao de relatorios | [R07](atas/posts/r07.md) e [D09](decisoes.md#d09) | CP7 e escopo original do MVP | Validado na R07 |
+| Funcionamento sem internet e dados no aparelho | [R07](atas/posts/r07.md) e [D10](decisoes.md#d10) | RF59 e RNF26 | Concordancia registrada na R07 |
+| Cadastro com dados minimos | [D12](decisoes.md#d12) | RF01 e RNF32 | Entendimento registrado na R07; detalhes ainda seriam definidos |
+| Conta opcional e sincronizacao | [D20](decisoes.md#d20) | RF59, RF61, RF62 e RNF40 | Decisao posterior; aceite especifico a comprovar |
+| Retirada de importacao, comprovantes e backup por arquivo | [D23](decisoes.md#d23) | RF21, RF47, RF48, RF49, RF50, RF60, RF63 e RF64 | Mudanca posterior; comunicacao e aceite a comprovar |
+| Novos requisitos de categorias | [D16](decisoes.md#d16) e [D24](decisoes.md#d24) | RF65, RF66 e RF67 | Propostos, ainda que exista implementacao |
+| Revisao dos dados de cadastro | [D34](decisoes.md#d34) | RF01 e RNF32 | Proposta de substituicao parcial da D12; validacao pendente |
+
+A planilha original de priorizacao contempla RF01 a RF56.
+Os requisitos acrescentados posteriormente devem ter sua
+origem, prioridade e justificativa registradas no
+[Escopo do MVP](mvp.md) e no Registro de decisoes.
+
+A preferencia pelo armazenamento local registrada na R07
+nao comprova que as participantes tenham aceitado a
+impossibilidade de recuperar dados locais em caso de
+perda, roubo, dano ou desinstalacao do aplicativo.
+
+#### Resultados das tecnicas e influencia nos requisitos
+
+| Tecnica | Evidencia | Resultado documentado | Influencia nos artefatos |
+| --- | --- | --- | --- |
+| Entrevista de diagnostico | [R01](atas/posts/r01.md) | Delimitacao do problema e publico-alvo | Cenario, objetivos e escopo |
+| Workshop e priorizacao | [R05](atas/posts/r05.md) | Avaliacao de valor e esforco | Matriz de priorizacao e MVP |
+| Avaliacao cruzada | [R06](atas/posts/r06.md) e [R08](atas/posts/r08.md) | Feedback, decisoes e justificativas | Catalogos de RFs e RNFs |
+| Validacao do escopo | [R07](atas/posts/r07.md) | Concordancia com o recorte original | D09 a D12 |
+| Prototipacao | [Wireframes](index.md#wireframes) | Representacao das telas e fluxos | Casos de uso e interface; validacao a comprovar |
+| Questionario | Secao 5.6 | Nao aplicado | Sem resultados proprios |
+| Diario financeiro | [Cronograma](cronograma.md) | Sem execucao comprovada | Sem novos requisitos atribuiveis a tecnica |
+| Entrevista contextual | [Cronograma](cronograma.md) | Reprogramacao proposta | Resultados pendentes |
+| Analise de tarefas | [Cronograma](cronograma.md) | Reprogramacao proposta | Resultados pendentes |
+| Teste de prototipo com tarefas | [Cronograma](cronograma.md) | Sem sessao estruturada comprovada | Resultados pendentes |
+| Demonstracao e coleta de feedback | [R09](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8530988/docs/atas/posts/r09.md) | Observacoes sobre tutorial, metas, interface e autenticacao | UC03, UC06, UC09, UC10, UC12 e UC15 |
+
+A demonstracao da R09 constitui uma alternativa de
+interacao com participantes, mas nao substitui
+automaticamente as tecnicas planejadas.
+
+#### Feedback da R09 e encaminhamentos
+
+A R09, realizada em 29/11/2026, identifica Leinad
+Santos Franca, Maria Vitoria, Natan Franca e Dante
+Fernandes Scarpati. A versao exata do aplicativo
+demonstrado nao foi identificada no registro consultado.
+
+| Feedback ou observacao | Vinculo documental | Encaminhamento |
+| --- | --- | --- |
+| Avaliacao positiva do tutorial opcional | UC15, RF55 e [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) | Preservar a possibilidade de ignorar o tutorial; aceite integral a comprovar |
+| Representacao das metas de investimento | UC12, RF12, RF13, RF14 e RF20; [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120) | Verificar o ajuste do fluxo de valores guardados e revalidar |
+| Diferenciacao das cores e dos icones das categorias | UC03, UC06 e UC09; RF19 e RF39 | Conferir as alteracoes visuais e registrar a versao reavaliada |
+| Falhas de cadastro e entrada | UC10, RF01 e RF02; [PR #81](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/81) | Corrigir ou confirmar a correcao e repetir os cenarios de autenticacao |
+
+Os PRs indicados identificam incrementos relacionados,
+nao necessariamente os commits que corrigiram o feedback
+posterior a demonstracao.
+
+A equipe deve vincular os ajustes resultantes aos
+respectivos requisitos, casos de uso, prototipos,
+issues, commits e evidencias de revalidacao.
+
+#### Contribuicoes individuais e controle das evidencias
+
+| Atividade | Participacao identificada | Evidencia |
+| --- | --- | --- |
+| Validacao do escopo original | Natan, Dante e Leonardo, com cliente e representantes | R07 |
+| Conducao prevista do consenso sobre as telas | Dante | R07; execucao ainda a comprovar |
+| Demonstracao e coleta de feedback | Natan e Dante, com cliente e representante dos estudantes | R09 |
+| Conciliacao documental dos wireframes | Evellyn Rocha | Issue #89 e historico de versoes |
+| Conciliacao dos incrementos e checklists | Evellyn Rocha | Issue #91 e historico de versoes |
+| Reprogramacao documental das tecnicas | Evellyn Rocha | Issue #97 e historico de versoes |
+
+A participacao em uma reuniao nao comprova, por si so,
+a execucao individual de todas as tecnicas previstas.
+
+Para as proximas atividades, registrar data, tecnica,
+responsavel, participantes, artefato e versao,
+resultados, requisitos afetados, alteracoes realizadas
+e evidencias de verificacao ou validacao.
+
+Quando uma tecnica nao for executada, registrar o motivo,
+a reprogramacao ou a alternativa proposta, sem atribuir
+resultados inexistentes a atividade.
+
 ## Histórico de versões
 
 | Versão | Data | Descrição | Autor |
@@ -402,3 +507,4 @@ sem declarar validacao integral sem evidencia.
 | 1.14 | 30/11/2026 | Registra as evidencias dos wireframes e distingue a prototipacao da validacao pela cliente (issue #89) | Evellyn Rocha |
 | 1.15 | 30/11/2026 | Concilia evidencias do UC02 e UC06, checklists e feedback da R09 (issue #91) | Evellyn Rocha |
 | 1.16 | 30/11/2026 | Registra a reprogramacao das tecnicas de ER e suas dependencias (issue #97) | Evellyn Rocha |
+| 1.17 | 30/11/2026 | Concilia a validacao original do MVP, as mudancas posteriores, os resultados das tecnicas de ER, o feedback da R09 e as contribuicoes individuais (issue #85) | Evellyn Rocha |
