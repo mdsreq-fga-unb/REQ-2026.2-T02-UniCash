@@ -20,6 +20,7 @@ export function useCategorias() {
   const [conflitosSemeadura, setConflitosSemeadura] = useState<string[]>([]);
 
   // Sem atualizações de estado após a desmontagem.
+  const leuLista = useRef(false);
   const montado = useRef(true);
   useEffect(() => {
     montado.current = true;
@@ -37,7 +38,7 @@ export function useCategorias() {
     if (emAndamento.current) return emAndamento.current;
 
     const tarefa = (async () => {
-      setCarregando(true);
+      if (!leuLista.current) setCarregando(true);
       setErroLeitura(false);
       setErroSemeadura(false);
 
@@ -63,7 +64,10 @@ export function useCategorias() {
 
       try {
         const lista = await listarCategorias();
-        if (montado.current) setItens(lista);
+        if (montado.current) {
+          leuLista.current = true;
+          setItens(lista);
+        }
       } catch {
         if (montado.current) setErroLeitura(true);
       } finally {
