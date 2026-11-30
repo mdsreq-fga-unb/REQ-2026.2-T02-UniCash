@@ -440,7 +440,7 @@ Mesma cadeia: **requisito → fluxo → código → teste → resultado.** Camin
 | Atalhos Receitas, Despesas e Categorias em todos os estados | `src/app/index.tsx` (`Atalhos`; Receitas e Despesas abrem no mês selecionado) | `tests/screens/Resumo.test.tsx` (bloco "atalhos em todos os estados", "atalhos abrem as listas no mês selecionado…"), `tests/screens/Home.test.tsx`, `tests/screens/HomeDespesas.test.tsx` | 4.1 (passo 1) |
 | Registro direto da tela inicial ("+ Nova receita" e "+ Nova despesa", RNF27) | `src/app/index.tsx` (`Atalhos`; escondidos no estado vazio, que já tem "Registrar receita" e "Registrar despesa") | `tests/screens/Resumo.test.tsx` (bloco "registro direto da tela inicial") | – |
 
-**Placeholder de metas (RF12):** `progressoMetasDoMes` retorna vazio enquanto o caso de uso de metas estiver pendente.
+**Integração de metas (RF12/RF40):** `progressoMetasDoMes` lê as metas ativas e calcula o progresso real no período, usando o mesmo contrato da UC12. Metas futuras não exibem progresso artificial. A cobertura da UC12 está na seção 8 deste documento.
 A visão por dia está em lista, provisória até a escolha entre lista e calendário com a cliente.
 
 ### 6.3. Resultados de validação
