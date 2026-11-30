@@ -5,9 +5,15 @@ import { criarAuthFirebase } from '@/features/conta/auth.firebase';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { router } from 'expo-router';
 import Conta from '@/app/conta';
+import { atualizarNomeDoPerfil } from '@/features/conta/perfil';
 import { definirSessao } from '@/features/conta/sessao';
 import { MSG } from '@/features/conta/validation';
 import { ErroConta } from '@/features/conta/types';
+
+jest.mock('@/features/conta/perfil', () => ({
+  consultarNomeDoPerfil: jest.fn().mockResolvedValue('Ana'),
+  atualizarNomeDoPerfil: jest.fn().mockResolvedValue(undefined),
+}));
 
 jest.mock('@/features/conta/auth.firebase', () => ({ criarAuthFirebase: jest.fn() }));
 
@@ -154,6 +160,18 @@ describe('Perfil (UC11)', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Editar perfil' }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Salvar' })).toBeEnabled());
   }
+
+  it('carrega e permite editar o nome sem pedir a senha atual', async () => {
+    await editar();
+    expect(screen.getByLabelText('Nome')).toHaveDisplayValue('Ana');
+    await fireEvent.changeText(screen.getByLabelText('Nome'), '  Ana Souza  ');
+    await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
+
+    expect(await screen.findByText('Nome atualizado.')).toBeTruthy();
+    expect(atualizarNomeDoPerfil).toHaveBeenCalledWith('u1', 'Ana Souza');
+    await fireEvent.press(screen.getByRole('button', { name: 'Cancelar' }));
+    expect(screen.getByText('Ana Souza')).toBeTruthy();
+  });
 
   it.each([
     ['Abcde1!', false],

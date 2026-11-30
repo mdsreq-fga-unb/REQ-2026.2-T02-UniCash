@@ -6,7 +6,8 @@ import { CampoSenha } from '@/components/conta/CampoSenha';
 import { TelaConta } from '@/components/conta/TelaConta';
 import { Campo } from '@/components/receitas/Campo';
 import { criarAuthFirebase } from '@/features/conta/auth.firebase';
-import { obterSessao } from '@/features/conta/sessao';
+import { atualizarNomeDoPerfil } from '@/features/conta/perfil';
+import { definirSessao, obterSessao } from '@/features/conta/sessao';
 import { ErroConta, type SessionState } from '@/features/conta/types';
 import { MSG, validarEmail, validarSenhaNova } from '@/features/conta/validation';
 
@@ -14,6 +15,8 @@ type Perfil = Extract<SessionState, { status: 'ativa' }>;
 
 export function EditarPerfil({ perfil, voltar }: { perfil: Perfil; voltar: () => void }) {
   const chave = `@unicash/email-pendente:${perfil.uid}`;
+  const [nomeEditado, setNomeEditado] = useState<string>();
+  const [erroNome, setErroNome] = useState<string>();
   const [email, setEmail] = useState(perfil.email);
   const [pendente, setPendente] = useState<string | null>(null);
   const [senhaAtual, setSenhaAtual] = useState('');
@@ -56,22 +59,28 @@ export function EditarPerfil({ perfil, voltar }: { perfil: Perfil; voltar: () =>
     const destino = acao === 'salvar' ? email.trim() : pendente;
     const trocarEmail = acao === 'reenviar' ||
       (acao === 'salvar' && destino?.toLowerCase() !== perfil.email.toLowerCase());
+    const nome = nomeEditado?.trim();
+    const trocarNome = acao === 'salvar' && nome !== undefined && nome !== (perfil.nome ?? '');
+    const nomeInvalido = trocarNome && (!nome || nome.length > 80)
+      ? 'Informe um nome de até 80 caracteres.'
+      : undefined;
     const senha = acao === 'salvar' ? novaSenha : '';
     const emailInvalido = acao === 'salvar' ? validarEmail(email) : undefined;
     const senhaInvalida = senha ? validarSenhaNova(senha) : undefined;
     const atualInvalida = (trocarEmail || senha) && !senhaAtual ? MSG.senhaVazia : undefined;
 
+    setErroNome(nomeInvalido);
     setErroEmail(emailInvalido);
     setErroSenha(senhaInvalida);
     setErroAtual(atualInvalida);
     setErro(undefined);
     setAviso(undefined);
-    if (emailInvalido || senhaInvalida || atualInvalida) {
+    if (nomeInvalido || emailInvalido || senhaInvalida || atualInvalida) {
       // Só a nova senha fora da política é apagada; um erro no e-mail não obriga a redigitar as senhas.
       if (senhaInvalida) setNovaSenha('');
       return;
     }
-    if (acao === 'salvar' && !trocarEmail && !senha) {
+    if (acao === 'salvar' && !trocarEmail && !senha && !trocarNome) {
       voltar();
       return;
     }
@@ -79,6 +88,7 @@ export function EditarPerfil({ perfil, voltar }: { perfil: Perfil; voltar: () =>
     executando.current = true;
     setCarregando(true);
     let enviou = false;
+    let alterouSenha = false;
     const auth = criarAuthFirebase();
     try {
       if (acao === 'confirmar' && destino) {
@@ -104,9 +114,22 @@ export function EditarPerfil({ perfil, voltar }: { perfil: Perfil; voltar: () =>
       }
       if (senha) {
         await auth.changePassword({ senhaAtual, novaSenha: senha });
+        alterouSenha = true;
         setAviso(enviou
           ? 'Senha alterada. A ligação foi enviada ao novo e-mail, que ainda aguarda confirmação.'
           : 'Senha alterada.');
+      }
+      if (trocarNome && nome) {
+        try {
+          await atualizarNomeDoPerfil(perfil.uid, nome);
+        } catch {
+          setErroNome('Não foi possível salvar o nome. Tente novamente.');
+          return;
+        }
+        const atual = obterSessao();
+        if (atual.status !== 'ativa' || atual.uid !== perfil.uid) return;
+        definirSessao({ ...atual, nome });
+        if (!enviou && !alterouSenha) setAviso('Nome atualizado.');
       }
     } catch (falha) {
       const codigo = falha instanceof ErroConta ? falha.codigo : undefined;
@@ -136,6 +159,8 @@ export function EditarPerfil({ perfil, voltar }: { perfil: Perfil; voltar: () =>
           <Botao rotulo="Tentar novamente" tipo="contorno" onPress={tentarLerDeNovo} />
         </>
       )}
+      <Campo rotulo="Nome" value={nomeEditado ?? perfil.nome ?? ''} onChangeText={setNomeEditado}
+        erro={erroNome} maxLength={80} autoCapitalize="words" editable={!carregando} />
       <Campo rotulo="E-mail" value={email} onChangeText={setEmail} erro={erroEmail}
         keyboardType="email-address" autoCapitalize="none" autoCorrect={false} editable={!carregando} />
       <CampoSenha rotulo="Senha atual" value={senhaAtual} onChangeText={setSenhaAtual}

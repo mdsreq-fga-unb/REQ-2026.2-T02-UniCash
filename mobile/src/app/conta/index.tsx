@@ -7,6 +7,7 @@ import { Botao } from '@/components/conta/Botao';
 import { DialogoConta } from '@/components/conta/DialogoConta';
 import { EditarPerfil } from '@/components/conta/EditarPerfil';
 import { TelaConta } from '@/components/conta/TelaConta';
+import { consultarNomeDoPerfil } from '@/features/conta/perfil';
 import { obterServicoConta } from '@/features/conta/service';
 import { useSessao } from '@/features/conta/sessao';
 import { MSG } from '@/features/conta/validation';
@@ -21,6 +22,7 @@ export default function Conta() {
   const { editar, sair: abrirSaida } = useLocalSearchParams<{ editar?: string; sair?: string }>();
   const uid = sessao.status === 'ativa' ? sessao.uid : null;
   const [excluindo, setExcluindo] = useState(false);
+  const [perfilLido, setPerfilLido] = useState<{ uid: string; nome?: string }>();
   const [editando, setEditando] = useState(false);
   const [encerrada, setEncerrada] = useState(false);
   const [saindo, setSaindo] = useState(false);
@@ -37,6 +39,15 @@ export default function Conta() {
     });
     return () => { ativa = false; };
   }, [abrirSaida, editar, uid]);
+
+  useEffect(() => {
+    if (!uid) return;
+    let ativo = true;
+    void consultarNomeDoPerfil(uid).then((nome) => {
+      if (ativo) setPerfilLido({ uid, nome });
+    }).catch(() => {});
+    return () => { ativo = false; };
+  }, [uid]);
 
   async function sair() {
     setErro(null);
@@ -88,9 +99,11 @@ export default function Conta() {
 
   if (sessao.status === 'sem-sessao') return <Redirect href="/conta/entrar" />;
 
+  const nome = sessao.nome ?? (perfilLido?.uid === sessao.uid ? perfilLido.nome : undefined);
+
   if (editando || editar === '1') {
     return (
-      <EditarPerfil key={sessao.uid} perfil={sessao} voltar={() => {
+      <EditarPerfil key={sessao.uid} perfil={{ ...sessao, nome }} voltar={() => {
         if (editar === '1') router.back();
         else setEditando(false);
       }} />
@@ -100,13 +113,19 @@ export default function Conta() {
   return (
     <TelaConta titulo="Perfil" subtitulo="Sincronização ativa neste aparelho." onVoltar={() => router.back()}>
       <View style={estilos.cartao}>
+        {nome ? (
+          <View style={estilos.dadoNome}>
+            <Text style={estilos.rotulo}>Nome</Text>
+            <Text style={estilos.email}>{nome}</Text>
+          </View>
+        ) : null}
         <Text style={estilos.rotulo}>E-mail</Text>
         <Text style={estilos.email}>{sessao.email}</Text>
       </View>
 
       {erro ? <Aviso tipo="erro" texto={erro} /> : null}
 
-      <Botao rotulo="Excluir conta" tipo="link" onPress={() => setExcluindo(true)} />
+      <Botao rotulo="Excluir conta" tipo="contorno" onPress={() => setExcluindo(true)} />
       <Botao rotulo="Editar perfil" onPress={() => setEditando(true)} />
       <Botao rotulo="Sair" tipo="contorno" onPress={aoAcionarSair} carregando={saindo} testID="sair" />
 
@@ -140,6 +159,7 @@ const estilos = StyleSheet.create({
     padding: 14,
     marginBottom: 20,
   },
+  dadoNome: { marginBottom: 12 },
   rotulo: { fontSize: 12, fontWeight: '600', color: cores.primaria },
   email: { fontSize: 15, fontWeight: '600', color: cores.marinho, marginTop: 2 },
 });
