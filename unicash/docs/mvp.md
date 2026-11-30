@@ -152,6 +152,82 @@ A ordem de execução segue as dependências de dados entre os casos de uso: a b
 
 ---
 
+### 1.6 Evolução do MVP e evidências da Unidade 3
+
+Levantamento realizado em 30/11/2026 para a issue #95. O escopo planejado, a integração técnica, a verificação, a demonstração e o aceite são estados distintos.
+
+#### 1.6.1 Primeiro incremento funcional
+
+O primeiro incremento do Timebox 4 foi o UC01, integrado em 09/11/2026 pelo [PR #48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48), commit de merge `1bc4f741`.
+
+A jornada disponível compreendia:
+
+- Registrar receitas com título, valor e data.
+- Consultar receitas por mês, dia ou período.
+- Visualizar detalhes e totais.
+- Editar e excluir receitas com confirmação.
+- Gerenciar recorrências e o alcance das alterações.
+- Persistir os registros localmente em SQLite, sem depender de conta ou conexão.
+
+O PR #48 registra testes unitários, de serviço e de interface, além de teste relatado no Expo Go. Em 16/11, o [PR #57](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/57), commit `6fd59d41`, complementou os testes, corrigiu a configuração das Security Rules e implementou a restauração de receitas, ainda sem acionamento pela interface de autenticação.
+
+O PR #57 relata cobertura de 100% no escopo de arquivos selecionado, com exclusões expressamente declaradas. Esse percentual não representa cobertura integral de todos os requisitos ou de todo o aplicativo.
+
+O [checklist de DoD do UC01](evidencias_dod.md) registra a avaliação da equipe em 16/11/2026. Os roteiros manuais, a demonstração à cliente e o aceite devem ser comprovados separadamente.
+
+Não foi localizada uma tag ou versão identificada como aquela efetivamente apresentada na Unidade 3. Os commits acima identificam os incrementos integrados, não comprovam a versão demonstrada.
+
+#### 1.6.2 Incrementos posteriores
+
+| Data de integração | Caso de uso | Parcela integrada e evidência | Limitações |
+| --- | --- | --- | --- |
+| 19/11/2026 | UC02 | [PR #55](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/55): cadastro, consulta, edição, exclusão e recorrência de despesas; 574 testes relatados na última rodada. | Evidências manuais e integrações dependentes ainda pendentes naquele momento. |
+| 20/11/2026 | UC06 e UC02 | [PR #58](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/58) e [PR #73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73): categorias, limites, migrações e integração com despesas. PR #73 relata 1153 testes e 57 testes de Rules. | Validação manual da migração 005 e smoke test nativo pendentes no PR #73. |
+| 22/11/2026 | UC06 | [PR #76](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/76): sincronização, restauração e proteção de categorias; 1242 testes em 68 suítes e 70 testes de Rules relatados. | Sincronização no Firestore real e homologação da faixa percentual pendentes. |
+| 24/11/2026 | UC03 | [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69): resumo financeiro, totais e lista por dia; 1325 testes em 74 suítes relatados. | Metas e tutorial eram placeholders; escolha entre lista e calendário pendente. |
+| 26/11/2026 | UC04 e UC05 | [PR #68](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/68) e [PR #118](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/118): saldo mensal e alertas de limites. | Adequação às propostas D30 e D31 e validação das regras completas. |
+| 26 a 27/11/2026 | UC15 e UC12 | [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) e [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120): tutorial e metas, complementando o resumo. | Validação das regras, textos e comportamento completo conforme a seção 1.5. |
+
+As datas representam integrações na develop. Os resultados de testes são os relatados nos respectivos PRs e não devem ser somados como se fossem testes distintos. Esses incrementos não são atribuídos retroativamente à apresentação da Unidade 3.
+
+#### 1.6.3 Indicadores de progresso
+
+O PR #58 pertence ao UC06 e não constitui evidência de implementação do UC04 ou UC05. As referências corretas são os PRs #68 e #118, respectivamente.
+
+A correção dos indicadores automáticos foi encaminhada na [issue #98](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/98), commit `f09e74f`. Os indicadores representam integração técnica e não substituem evidências de verificação, demonstração ou aceite.
+
+#### 1.6.4 Limites da recuperação de dados
+
+O núcleo local funciona sem conta, conforme a D20. Entretanto, persistência local não equivale a backup.
+
+| Situação | Consequência |
+| --- | --- |
+| Uso exclusivamente local | Os registros permanecem no aparelho. |
+| Perda, roubo ou dano ao aparelho | Os dados exclusivamente locais podem ser perdidos definitivamente. |
+| Desinstalação ou limpeza dos dados do aplicativo | Não há mecanismo de recuperação previsto no núcleo local. |
+| Conta com sincronização | A recuperação depende dos registros efetivamente enviados ao servidor. |
+| Registros ainda pendentes de envio | Não há garantia de recuperação em outro aparelho. |
+
+O backup por arquivo permanece fora do MVP pela D23. A conta e a sincronização continuam opcionais.
+
+**Mensagem proposta para validação:** Seus dados ficam neste aparelho. Sem sincronização, eles podem ser perdidos se você desinstalar o aplicativo, limpar seus dados ou perder o aparelho.
+
+A mensagem e a compreensão desse risco devem ser avaliadas com a cliente. Não há registro localizado de aceite específico dessa limitação.
+
+#### 1.6.5 Situação da entrega
+
+| Dimensão | Situação documentada |
+| --- | --- |
+| Escopo assumido | Recorte definido nas seções 1.3 e 1.4. |
+| Implementação | Incrementos identificados pelos PRs e datas das seções 1.5 e 1.6. |
+| Verificação | Testes relatados nos PRs e checklist do UC01, com ressalvas. |
+| Demonstração | Versão, data e participantes da apresentação ainda sem comprovação localizada. |
+| Aceite | Homologação pela cliente pendente de registro. |
+
+As pendências técnicas permanecem vinculadas ao backlog da seção 1.5. O encerramento da avaliação depende da identificação das evidências de demonstração e aceite, sem exigir a implementação integral do MVP na Unidade 3.
+
+---
+
 ## 2. Matriz de Rastreabilidade Resumida
 
 Esta matriz relaciona os RFs selecionados na seção 1.3 aos RNFs do [catálogo de requisitos não funcionais](requisitos_nao_funcionais.md). Os nomes dos RFs seguem o [catálogo de requisitos funcionais](requisitos_funcionais.md). A matriz distingue os requisitos transversais das associações específicas, evitando atribuir a todas as funções de um grupo uma relação que só existe para algumas delas.
@@ -259,3 +335,4 @@ Cada linha contém somente os RNFs que citam aquele RF na coluna **Aplica-se a**
 | 1.18 | 30/11/2026 | Substitui os intervalos da tabela 1.4 pelos códigos explícitos, inclui o RF43 como entrega futura e indica os requisitos do recorte com regras pendentes de validação (issue #87) | Dante Scarpati |
 | 1.19 | 30/11/2026 | Inclui a seção 1.5, com a ordem de execução, as dependências entre casos de uso, a fatia integrada de cada um e as pendências do comportamento completo (issue #94) | Dante Scarpati |
 | 1.20 | 30/11/2026 | Vincula as pendências da seção 1.5 aos itens criados no backlog (issues #140 a #152) | Dante Scarpati |
+| 1.21 | 30/11/2026 | Documenta a evolucao do MVP, os incrementos integrados, as evidencias e os limites da recuperacao local (issue #95) | Evellyn Rocha |
