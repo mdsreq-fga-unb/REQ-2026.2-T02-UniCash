@@ -19,7 +19,7 @@ Esta página reúne as decisões que mudaram o escopo, os requisitos, o processo
 | [D09](#d09) | 02/10/2026 | Validação do MVP, com grupos e automação de relatórios fora dele | [R07](atas/posts/r07.md) | Vigente |
 | [D10](#d10) | 02/10/2026 | Funcionamento sem internet, com dados no aparelho | [R07](atas/posts/r07.md) | Vigente |
 | [D11](#d11) | 02/10/2026 | Código aberto | [R07](atas/posts/r07.md) | Vigente |
-| [D12](#d12) | 02/10/2026 | Cadastro com dados mínimos | [R07](atas/posts/r07.md) | Vigente |
+| [D12](#d12) | 02/10/2026 | Cadastro com dados mínimos | [R07](atas/posts/r07.md) | Vigente, com substituição parcial proposta na [D34](#d34) |
 | [D13](#d13) | 05/10/2026 | Casos de uso no lugar de histórias de usuário | [R08](atas/posts/r08.md) | Vigente |
 | [D14](#d14) | 05/10/2026 | Backlog de requisitos separado do Kanban | [R08](atas/posts/r08.md) | Vigente |
 | [D15](#d15) | 26/10/2026 | Faixas do indicador e dos alertas de limite | Equipe | Vigente, validada pela [D22](#d22) |
@@ -40,6 +40,7 @@ Esta página reúne as decisões que mudaram o escopo, os requisitos, o processo
 | [D31](#d31) | 30/11/2026 | Limites, indicadores de consumo e alertas de limite | [Issue #113](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/113) | Proposta |
 | [D32](#d32) | 30/11/2026 | Datas das recorrências, edição de séries e lançamentos previstos | [Issue #104](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/104) | Proposta |
 | [D33](#d33) | 30/11/2026 | Cálculo, situações e conclusão das metas financeiras | [Issue #106](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/106) | Proposta |
+| [D34](#d34) | 30/11/2026 | E-mail na conta opcional, política de senha e validade das ligações | [Issue #108](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/108) | Proposta |
 
 A situação **Proposta** indica uma decisão da equipe que ainda depende de confirmação da cliente.
 
@@ -416,8 +417,22 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Situação da implementação** | O aplicativo já aplica a RN22, exceto os alertas de limite das metas de gasto, que ainda não são emitidos ([D31](#d31)). |
 | **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes. |
 
+### D34 — E-mail na conta opcional, política de senha e validade das ligações { #d34 }
+
+| Campo | Registro |
+| :--- | :--- |
+| **Data** | 30/11/2026 |
+| **Origem** | [Issue #108](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/108) e implementação do UC10. Proposta da equipe. |
+| **Decisão** | Propõe-se substituir parcialmente a [D12](#d12): o uso do aplicativo continua sem cadastro e sem nenhum dado pessoal, mas a criação da conta opcional, usada para sincronizar e restaurar os dados, passa a exigir e-mail e senha. O CPF continua fora do cadastro. As demais regras estão na [RN23](requisitos_funcionais.md#rn23-conta-senha-e-confirmacao-de-e-mail): política de senha com no mínimo 8 caracteres, letra maiúscula, letra minúscula e caractere especial; início da sessão somente após a confirmação do e-mail; ligações de confirmação e de redefinição de senha temporárias, com prazo definido pelo serviço de autenticação, no lugar do prazo fixo de 5 minutos; tratamento da falha parcial na criação da conta; e preservação dos dados locais quando o usuário recusa o envio ou encerra a sessão, conforme a RN06. |
+| **Motivo** | A D12 foi registrada antes da arquitetura local-first ([D20](#d20)), quando o cadastro era a porta de entrada do aplicativo. Com o uso sem conta, o cadastro passou a servir apenas à sincronização e à restauração, que exigem um identificador próprio da pessoa e um canal verificado para recuperar a senha (RF31). Na implementação do UC10, não foi encontrada forma de configurar o prazo de 5 minutos nas ligações enviadas pelo Firebase Authentication ([D19](#d19)), e o aplicativo informa apenas que a ligação tem prazo de validade. |
+| **Alternativas descartadas** | Nome de usuário e senha, sem canal para recuperar a senha; telefone, que também é dado pessoal e exigiria envio de SMS; conta anônima, que não permite restaurar os dados em outro aparelho; serviço próprio para impor 5 minutos às ligações, sem previsão no plano gratuito do Firebase. |
+| **Requisitos afetados** | RF01, RF31 e RNF32; RN06 e RN23; D12; UC10 e UC11. |
+| **Situação da implementação** | O aplicativo já aplica as regras propostas: cadastro com e-mail e senha, política de senha, sessão somente após a confirmação, ligações com prazo de validade sem duração informada e retomada da conta não confirmada após falha parcial. |
+| **Comunicação** | Proposta registrada na documentação. Como a D12 foi definida com as representantes na [R07](atas/posts/r07.md), a substituição depende da validação da cliente e das representantes, com o registro da justificativa. |
+
 ## Pendências do registro
 
+- **D34:** validar com a cliente e as representantes a exigência de e-mail na conta opcional, que substitui parcialmente a D12; confirmar a política de senha e a validade das ligações sem prazo fixo.
 - **D33:** validar com a cliente e as representantes o vínculo da meta de gasto com uma categoria, o valor acumulado informado nas metas de investimento, as situações e a ausência de conclusão nas metas de gasto.
 - **D32:** validar com a cliente e as representantes as regras de datas, a edição de séries e o tratamento dos lançamentos previstos; implementar a identificação "Previsto" nas listas e no resumo.
 - **D31:** validar com a cliente e as representantes o tratamento do mês sem receitas, as fronteiras de 100%, a regra de reemissão e os textos das faixas; implementar os alertas de limite das metas de gasto.
@@ -450,3 +465,4 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | 1.10 | 30/11/2026 | Registra a proposta D31 sobre limites, indicadores de consumo e alertas de limite (issue #113) | Dante Scarpati |
 | 1.11 | 30/11/2026 | Registra a proposta D32 sobre datas das recorrências, edição de séries e lançamentos previstos (issue #104) | Dante Scarpati |
 | 1.12 | 30/11/2026 | Registra a proposta D33 sobre cálculo, situações e conclusão das metas financeiras (issue #106) | Dante Scarpati |
+| 1.13 | 30/11/2026 | Registra a proposta D34 sobre e-mail na conta opcional, política de senha e validade das ligações, com substituição parcial da D12 (issue #108) | Dante Scarpati |

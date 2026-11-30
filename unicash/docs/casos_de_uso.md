@@ -1836,7 +1836,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 - **Recusa do envio dos dados locais:** os dados existentes permanecem no aparelho (FA01).
 - **Restauração dos dados:** em aparelho novo ou reinstalado, os dados da conta são restaurados conforme as condições aplicáveis (FA02).
 - **Cancelamento:** a operação cancelada antes de sua efetivação não cria nem altera dados da conta (FA05).
-- **Falha na criação da conta ou do perfil:** nenhuma conta ou perfil permanece parcialmente criado, conforme a garantia da EX07.
+- **Falha na criação da conta ou do perfil:** a conta e o perfil são desfeitos; se o desfazimento falhar, a conta permanece sem confirmação e pode ser retomada por uma nova tentativa com as mesmas credenciais (EX07, RN23).
 - **Falha na autenticação:** nenhuma nova sessão é iniciada (EX04, EX05, EX11).
 - **Falha na sincronização inicial:** a conta e a sessão válidas são preservadas, e os registros não enviados permanecem pendentes (EX08).
 - **Falha no encerramento da sessão:** a sessão permanece ativa e o sistema informa a falha (EX09).
@@ -1851,11 +1851,11 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 #### A - Cadastrar usuário (RF01)
 
 1. O usuário aciona "Criar conta".
-2. O sistema informa a finalidade do tratamento dos dados pessoais (RNF32) e apresenta o formulário com e-mail e senha. O cadastro não pede CPF.
+2. O sistema informa a finalidade do tratamento dos dados pessoais (RNF32) e apresenta o formulário com e-mail e senha. O cadastro não pede CPF (RN23).
 3. O usuário preenche os campos e solicita a criação. Caso desista antes da efetivação do cadastro, segue o FA05.
-4. O sistema valida no aparelho, antes de enviar (RNF04): e-mail e senha preenchidos, e-mail em formato válido, senha com no mínimo 8 caracteres, com letra maiúscula, letra minúscula e ao menos um caractere especial (política de senha) e e-mail ainda não utilizado em outra conta. Caso os dados sejam inválidos, segue a EX01. Caso o e-mail já esteja em uso, segue a EX02.
-5. O sistema cria a conta, com a senha protegida (RNF01), e registra o perfil. O cadastro só é confirmado se as duas etapas forem concluídas; o servidor valida os dados de novo nas Firebase Security Rules (RNF04). Caso não haja conexão, segue a EX03. Caso o e-mail já esteja em uso, segue a EX02. Em caso de falha na criação da conta ou do perfil, segue a EX07. Caso os dados sejam recusados pelas Security Rules, segue a EX10.
-6. O sistema envia a ligação de confirmação para o e-mail informado e informa: "Enviamos uma ligação de confirmação para <e-mail>. Confirme o e-mail para ativar a conta. A ligação vale por 5 minutos." A sessão só é iniciada depois da confirmação.
+4. O sistema valida no aparelho, antes de enviar (RNF04): e-mail e senha preenchidos, e-mail em formato válido, senha conforme a política da RN23 e e-mail ainda não utilizado em outra conta. Caso os dados sejam inválidos, segue a EX01. Caso o e-mail já esteja em uso, segue a EX02.
+5. O sistema cria a conta, com a senha protegida (RNF01), e registra o perfil. O cadastro só é concluído se as duas etapas e o envio da ligação de confirmação forem concluídos; o servidor valida os dados de novo nas Firebase Security Rules (RNF04). Caso não haja conexão, segue a EX03. Caso o e-mail já esteja em uso, segue a EX02. Em caso de falha na criação da conta ou do perfil, segue a EX07. Caso os dados sejam recusados pelas Security Rules, segue a EX10.
+6. O sistema envia a ligação de confirmação para o e-mail informado e informa: "Enviamos uma ligação de confirmação para <e-mail>. Confirme o e-mail para ativar a conta. A ligação tem prazo de validade." A sessão só é iniciada depois da confirmação (RN23).
 7. O usuário pode prosseguir para o fluxo E ou realizar posteriormente a confirmação do e-mail. Caso não receba a ligação, segue o FA07.
 
 #### B - Autenticar (RF02)
@@ -1869,7 +1869,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 #### C - Recuperar senha (RF31)
 
 1. O usuário aciona "Esqueci minha senha" e informa o e-mail da conta. Caso desista antes de solicitar a recuperação, segue o FA05.
-2. O sistema envia a ligação temporária de uso único, válida por 5 minutos, para o e-mail informado e informa que, se existir uma conta com esse e-mail, a ligação foi enviada. Caso não haja conexão, segue a EX03.
+2. O sistema envia a ligação temporária de uso único, com prazo de validade definido pelo serviço de autenticação, para o e-mail informado e informa que, se existir uma conta com esse e-mail, a ligação foi enviada e tem prazo de validade (RN23). Caso não haja conexão, segue a EX03.
 3. O usuário abre a ligação e informa a nova senha. Caso a ligação esteja inválida, segue a EX06. Caso desista antes da efetivação da redefinição, segue o FA05.
 4. O sistema valida a nova senha conforme a política de senha (fluxo A, passo 4), grava a nova senha protegida (RNF01) e invalida a ligação. Caso a senha não atenda à política, segue a EX13. Caso não haja conexão, segue a EX03.
 5. O sistema confirma a redefinição e leva o usuário à tela de entrada (fluxo B). A recuperação da senha é concluída.
@@ -2044,7 +2044,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Origem:** C3 ou E1.
 
-**Condição:** a ligação enviada ao e-mail, válida por 5 minutos, expirou ou já foi usada.
+**Condição:** a ligação temporária enviada ao e-mail expirou ou, no caso da redefinição de senha, já foi usada (RN23).
 
 1. O sistema rejeita a utilização da ligação inválida.
 2. O sistema informa: "Esta ligação expirou ou já foi usada. Solicite uma nova."
@@ -2061,11 +2061,12 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 **Condição:** ocorre uma falha durante a criação da conta ou do perfil.
 
 1. O sistema interrompe o cadastro.
-2. O sistema garante que nenhuma conta ou perfil permaneça parcialmente criado.
-3. O sistema informa: "Não foi possível criar a conta. Nenhuma alteração foi feita. Tente novamente."
-4. O sistema preserva os dados digitados, exceto a senha.
+2. O sistema desfaz a conta e o perfil já criados nessa tentativa (RN23).
+3. Caso o desfazimento também falhe, a conta permanece sem confirmação e sem sessão; uma nova tentativa de cadastro com o mesmo e-mail e a mesma senha retoma essa conta, sem criar outra.
+4. O sistema informa: "Não foi possível criar a conta. Nenhuma alteração foi feita. Tente novamente."
+5. O sistema preserva os dados digitados, exceto a senha.
 
-**Resultado:** o cadastro não é confirmado e nenhuma conta ou perfil permanece parcialmente criado.
+**Resultado:** o cadastro não é concluído, nenhuma sessão é iniciada e não surge uma segunda conta para o mesmo e-mail.
 
 **Continuidade:** A3.
 
@@ -2161,19 +2162,18 @@ As condições abaixo representam regras de disponibilidade, autenticação e fu
 
 - **FA04 - Operação sem conexão (reclassificado como regra de funcionamento):** encerrar a sessão não exige conexão com a internet (RNF34). Os dados locais permanecem disponíveis (RN06). Aplica-se ao fluxo D e ao FA03.
 - **FA06 - Conta já com sessão ativa (reclassificado como regra de funcionamento):** quando existe uma sessão ativa, as opções A, B e C não são oferecidas; apenas D. Aplica-se ao passo 2 do fluxo principal.
-- **Política de senha:** a senha deve ter no mínimo 8 caracteres, com letra maiúscula, letra minúscula e ao menos um caractere especial. Aplica-se aos passos A4 e C4. A formalização da política no catálogo de regras de negócio permanece pendente.
+- **Política de senha:** a senha deve ter no mínimo 8 caracteres, com letra maiúscula, letra minúscula e ao menos um caractere especial, entendido como qualquer caractere que não seja letra nem número (RN23). Aplica-se aos passos A4 e C4.
 - **Confirmação de e-mail:** a sessão somente pode ser iniciada após a confirmação do e-mail. Aplica-se aos passos A6, B3 e E3.
-- **Validade das ligações temporárias:** as ligações de confirmação e redefinição de senha possuem validade prevista de 5 minutos, conforme as condições descritas neste caso de uso. A viabilidade técnica e a formalização desse prazo permanecem pendentes de validação.
+- **Validade das ligações temporárias:** as ligações de confirmação e de redefinição de senha têm prazo de validade definido pelo serviço de autenticação, e a de redefinição só pode ser usada uma vez. O aplicativo não informa uma duração (RN23, [D34](decisoes.md#d34)). Aplica-se aos passos A6, C2 e C3 e à EX06.
+- **Dados locais:** ao recusar o envio dos dados do aparelho, eles permanecem na base sem conta; ao encerrar a sessão, a base da conta permanece no aparelho (RN06, RN23). Aplica-se ao FA01 e ao fluxo D.
 - **Uso financeiro local:** o uso financeiro individual não depende de conta, internet ou Firebase (D20, RN06, RF61).
 - **Sincronização:** as operações de envio e restauração seguem as condições aplicáveis do UC16. Uma falha de sincronização inicial não invalida uma conta ou sessão já válida (EX08).
 
 ### Pontos para validação
 
-- **Mudança em relação à D12:** a D12 e a R07 registram que o cadastro não pede CPF nem e-mail (recomendação de uma representante, com objeção prevalecendo sobre a maioria, R07). Este caso de uso adota e-mail e senha por decisão da equipe. É preciso registrar uma nova decisão em `decisoes.md`, confirmar com a cliente e as representantes e ajustar o RF01, o RF31 e o RNF32. A política de senha e a exigência de confirmar o e-mail também precisam entrar no catálogo como regra de negócio.
-- **Caractere especial:** a política de senha exige um caractere especial, mas não define quais caracteres contam; o texto assume qualquer caractere que não seja letra nem número.
-- **Prazo de 5 minutos (RF01, RF31):** o prazo de 5 minutos foi definido para as ligações de confirmação do e-mail e de redefinição de senha. Até onde sei, o Firebase Authentication não permite configurar esse prazo nos e-mails que envia; cumprir os 5 minutos pode exigir outra solução técnica, a avaliar antes da implementação. O prazo ainda não consta no RF01 nem no RF31.
+- **Mudança em relação à D12 ([D34](decisoes.md#d34)):** a D12 e a R07 registram que o cadastro não pede CPF nem e-mail, por recomendação de uma representante, com a objeção prevalecendo sobre a maioria. A proposta D34 mantém o uso sem cadastro e sem dados pessoais e passa a exigir e-mail e senha apenas na conta opcional. A substituição depende da validação da cliente e das representantes.
+- **Política de senha e validade das ligações (RN23):** validar a política de senha, inclusive o conceito de caractere especial, e a substituição do prazo fixo de 5 minutos pelo prazo do serviço de autenticação.
 - **Autenticação sem conexão (RF02):** o RNF34 não retira o RF02 da operação sem conexão, mas validar credenciais depende do serviço de autenticação. O texto assume que a primeira entrada exige conexão (EX05) e que uma sessão já iniciada continua válida no aparelho.
-- **Dados locais ao encerrar a sessão (RF06):** não há regra sobre manter ou apagar a base local. O texto assume que ela permanece (D20).
 - **Recusa do envio de dados no cadastro (FA01):** os dados anteriores permanecem na base sem conta. Os novos registros elegíveis pertencem ao UID autenticado e ficam pendentes enquanto o envio automático estiver pausado, conforme a RN06. Regra alinhada à implementação existente, sujeita à validação da equipe e da cliente.
 - **Tentativas de acesso:** não há regra para limitar tentativas de autenticação.
 
@@ -2183,16 +2183,16 @@ As condições abaixo representam regras de disponibilidade, autenticação e fu
 - **Sincronização (UC16, RF62, RN06):** o contrato é o estado de sincronização (sincronizado, pendente, sem conexão, erro). Os passos E6 e B4 usam um serviço de sincronização simulado; o envio real dos dados fica como **integração posterior**.
 - **Modelo de dados dos registros (UC01 a UC06):** o contrato é o campo de estado de sincronização de cada registro, usado para marcar os dados do aparelho como pendentes (E6). Os testes usam registros de exemplo.
 - **Envio dos e-mails de confirmação e de redefinição (RF01, RF31):** usa o envio do próprio Firebase Authentication; em desenvolvimento e testes, o Emulator Suite, sem enviar e-mails reais.
-- **Prazo de 5 minutos das ligações:** sem solução técnica definida; registrado como pendência com decisão a registrar em `decisoes.md`. O prazo fica em uma constante única, e o teste de expiração usa tempo simulado; a verificação com o serviço real fica como **integração posterior**.
-- **Mudança em relação à D12:** pendência registrada acima, com a nova decisão a registrar em `decisoes.md`. O texto do cadastro já usa e-mail e senha; a cliente pode pedir ajuste depois sem mudar o contrato.
-- **Política de senha e confirmação do e-mail:** ainda sem regra de negócio no catálogo; o texto do caso de uso as define (A4 e E), e a validação fica em uma função única, fácil de ajustar se a cliente pedir mudança.
+- **Validade das ligações:** a proposta [D34](decisoes.md#d34) adota o prazo definido pelo serviço de autenticação, sem prazo fixo no aplicativo.
+- **Mudança em relação à D12:** registrada na proposta [D34](decisoes.md#d34). O texto do cadastro já usa e-mail e senha; a cliente pode pedir ajuste depois sem mudar o contrato.
+- **Política de senha e confirmação do e-mail:** registradas na RN23; a validação fica em uma função única, fácil de ajustar se a cliente pedir mudança.
 - **UC11:** consome a sessão deste caso de uso pelo contrato `SessionState`, aprovado no início do timebox.
 
 ### Requisitos e regras associados
 
 - **Funcionais:** RF01, RF02, RF06, RF31. Relacionados: RF03 a RF05 (UC11), RF59, RF61, RF62.
 - **Não funcionais específicos:** RNF01, RNF02, RNF04, RNF14, RNF19, RNF26, RNF30, RNF32, RNF33, RNF34, RNF36, RNF38, RNF40.
-- **Regras de negócio:** RN06.
+- **Regras de negócio:** RN06, RN23.
 
 ---
 
@@ -2276,7 +2276,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
    Caso os dados sejam inválidos, segue a EX01.
 5. O sistema verifica a disponibilidade de conexão e executa somente a operação selecionada:
    - Para alteração de senha, atualiza a senha no serviço de autenticação (RNF01).
-   - Para alteração de e-mail, envia a ligação de confirmação, válida por 5 minutos, ao novo endereço (fluxo B), aplicando a regra de funcionamento FA04.
+   - Para alteração de e-mail, envia a ligação de confirmação, com prazo de validade definido pelo serviço de autenticação (RN23), ao novo endereço (fluxo B), aplicando a regra de funcionamento FA04.
 
    Caso não haja conexão antes da execução, segue a EX03. Em caso de falha na edição ou resultado desconhecido, segue a EX02.
 6. O sistema apresenta a mensagem correspondente ao resultado:
@@ -2449,7 +2449,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Origem:** B1.
 
-**Condição:** a ligação de confirmação, válida por 5 minutos, expirou ou já foi usada.
+**Condição:** a ligação de confirmação do novo e-mail expirou ou já foi usada (RN23).
 
 1. O sistema rejeita a utilização da ligação inválida.
 2. O sistema informa: "Esta ligação expirou ou já foi usada. Solicite uma nova."
@@ -2607,7 +2607,7 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 
 - **Dados do perfil:** com o cadastro por e-mail e senha (UC10), o perfil exibe e permite editar o e-mail e a senha. Outros dados, como nome de exibição, não estão definidos; confirmar se o perfil terá algum.
 - **Edição exige conexão (RF04):** o RN06 e o RNF34 não listam o RF04 entre as funcionalidades que exigem conexão, mas trocar e-mail ou senha depende do serviço de autenticação. O catálogo precisa ser ajustado.
-- **Prazo de 5 minutos (RF04):** vale também para a ligação de confirmação do novo e-mail; a viabilidade técnica está nos pontos para validação do UC10.
+- **Validade da ligação (RF04, RN23):** a ligação de confirmação do novo e-mail segue a mesma regra das ligações do UC10: prazo definido pelo serviço de autenticação, sem prazo fixo no aplicativo ([D34](decisoes.md#d34)).
 - **Operação da fila (RN04):** validar a primeira execução do workflow na branch padrão com a identidade do ambiente-alvo. A política e a evidência de expiração dos backups ainda precisam ser verificadas.
 - **Administrador único (RN04):** só se aplica quando os grupos forem implementados (D09).
 - **Independência das operações de edição (issue #110):** a revisão propõe separar a alteração de e-mail da alteração de senha, evitando inconsistências em caso de falhas parciais. A solução deve ser alinhada com a equipe responsável pela implementação do UC11. Os cenários de teste documentados representam resultados esperados e ainda precisam ser verificados na implementação.
@@ -2620,7 +2620,7 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 - **Trilha de auditoria (RNF16, proposto):** o contrato é `AuditLog.record({usuario, operacao, data})`. Usa versão simulada até as Security Rules da trilha existirem; o teste de que a trilha fica protegida e anonimizada depois dos prazos da RN04 fica como **integração posterior**.
 - **Base local (RN06):** o SQLite mantém uma base do modo sem conta e bases separadas por UID. Cada operação de limpeza afeta apenas sua base de destino.
 - **Grupos (RF22 a RF25, fora do MVP):** a verificação do passo C2 é implementada atrás de uma interface que, enquanto não houver grupos, informa que o usuário não é Administrador de nenhum.
-- **Envio dos e-mails de confirmação:** usa o envio do Firebase Authentication; em desenvolvimento e testes, o Emulator Suite, sem enviar e-mails reais. O prazo de 5 minutos das ligações segue o tratamento do UC10.
+- **Envio dos e-mails de confirmação:** usa o envio do Firebase Authentication; em desenvolvimento e testes, o Emulator Suite, sem enviar e-mails reais. A validade das ligações segue a RN23 e a proposta [D34](decisoes.md#d34).
 
 ### Requisitos e regras associados
 
@@ -3922,3 +3922,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.28 | 30/11/2026 | Define, no UC05 e no UC09, o limite percentual em mês sem receitas, a fronteira de 100%, a reemissão de alertas e os indicadores sem dependência de cores; restringe o UC09 aos limites de categoria (issue #113) | Dante Scarpati |
 | 1.29 | 30/11/2026 | Define, no UC01 e no UC02, as datas inexistentes nas recorrências e a edição de séries com ocorrências alteradas; inclui os lançamentos previstos no UC01, UC02, UC03, UC05 e UC09 (issue #104) | Dante Scarpati |
 | 1.30 | 30/11/2026 | Atualiza o UC12 com as regras de cálculo, situações e conclusão das metas da RN22, as mensagens de validação implementadas e as dependências resolvidas (issue #106) | Dante Scarpati |
+| 1.31 | 30/11/2026 | Atualiza o UC10, e a validade das ligações no UC11, com a proposta D34 e a RN23: e-mail na conta opcional, política de senha, validade das ligações sem prazo fixo, falha parcial no cadastro e dados locais (issue #108) | Dante Scarpati |

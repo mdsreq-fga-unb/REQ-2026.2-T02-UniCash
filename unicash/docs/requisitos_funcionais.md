@@ -74,13 +74,13 @@ A tabela está ordenada por Característica de Produto.
 | <span id="rf42"></span>**RF42** | **Exibir percentual por categoria:** Exibir ao usuário o percentual do total de despesas do período que cada categoria representa; quando não houver despesas no período, não apresentar percentual. | CP4 | [R04](atas/posts/r04.md), [D21](decisoes.md#d21) | Vigente |
 | <span id="rf43"></span>**RF43** | **Exibir previsão de despesas recorrentes:** Exibir ao usuário as despesas recorrentes já cadastradas (RF32) previstas para os próximos 30 dias, identificadas como valores previstos. | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21) | Vigente |
 | <span id="rf49"></span>**RF49** | **Consolidar extratos de contas:** Exibir ao usuário, em uma visão única, os lançamentos confirmados de diferentes extratos importados, identificando em cada um a instituição de origem informada na importação. | CP4 | [R03](atas/posts/r03.md), [D23](decisoes.md#d23) | Retirado |
-| <span id="rf01"></span>**RF01** | **Cadastrar usuário:** Permitir que uma pessoa crie uma conta ao informar os dados obrigatórios e uma senha; após a validação, registrar o perfil e confirmar o cadastro. | CP5 | [R03](atas/posts/r03.md), [R07](atas/posts/r07.md), [D12](decisoes.md#d12) | Vigente |
+| <span id="rf01"></span>**RF01** | **Cadastrar usuário:** Permitir que uma pessoa crie uma conta opcional ao informar e-mail e senha; após a validação, registrar o perfil e ativar a conta somente depois da confirmação do e-mail (RN23). | CP5 | [R03](atas/posts/r03.md), [R07](atas/posts/r07.md), [D12](decisoes.md#d12), [D34](decisoes.md#d34) | Proposto |
 | <span id="rf02"></span>**RF02** | **Autenticar usuário:** Permitir o acesso com credenciais válidas, iniciar a sessão e informar o motivo quando a autenticação for rejeitada. | CP5 | [R03](atas/posts/r03.md) | Vigente |
 | <span id="rf03"></span>**RF03** | **Visualizar perfil de usuário:** Exibir ao usuário autenticado os dados do próprio perfil. | CP5 | [R04](atas/posts/r04.md) | Vigente |
 | <span id="rf04"></span>**RF04** | **Editar perfil de usuário:** Permitir ao usuário autenticado alterar seus dados de perfil e salvar as mudanças após a validação. | CP5 | [R04](atas/posts/r04.md) | Vigente |
 | <span id="rf05"></span>**RF05** | **Excluir perfil de usuário:** Com sessão ativa e conexão, confirmar com a senha atual e solicitar a exclusão da conta. Após o recebimento no servidor, apagar a base daquela conta no aparelho e encerrar a sessão, conforme a RN04. No modo sem conta, oferecer a limpeza da base local mediante confirmação, inclusive offline. | CP5 | [R04](atas/posts/r04.md), [D29](decisoes.md#d29) | Vigente |
 | <span id="rf06"></span>**RF06** | **Encerrar sessão:** Permitir ao usuário sair da conta e invalidar a sessão ativa no aplicativo. | CP5 | [R04](atas/posts/r04.md) | Vigente |
-| <span id="rf31"></span>**RF31** | **Recuperar senha:** Permitir solicitar redefinição por um canal verificado e cadastrar uma nova senha por meio de ligação temporária de uso único. | CP5 | [R04](atas/posts/r04.md) | Vigente |
+| <span id="rf31"></span>**RF31** | **Recuperar senha:** Permitir solicitar redefinição pelo e-mail confirmado da conta e cadastrar uma nova senha por meio de ligação temporária de uso único, com prazo definido pelo serviço de autenticação (RN23). | CP5 | [R04](atas/posts/r04.md), [D34](decisoes.md#d34) | Proposto |
 | <span id="rf61"></span>**RF61** | **Usar sem conta:** Permitir utilizar todas as funcionalidades financeiras individuais (lançamentos de CP1, categorias de CP2, metas de CP3, consultas e resumos de CP4, tutorial de CP6 e conquistas pessoais de CP8) sem cadastro ou autenticação, mantendo os dados exclusivamente no dispositivo; a conta é necessária apenas para sincronização em nuvem e colaboração em grupos (CP7 e ranking do RF30). | CP5 | [R07](atas/posts/r07.md), [D10](decisoes.md#d10), [D12](decisoes.md#d12), [D20](decisoes.md#d20) | Vigente |
 | <span id="rf55"></span>**RF55** | **Apresentar tutorial inicial:** No primeiro acesso, oferecer tutorial interativo que informe o que o aplicativo faz e o que não faz (organiza e apresenta as informações financeiras, sem aumentar a renda nem garantir a redução de dívidas) e guie o usuário por registrar receita (RF07), registrar despesa (RF15), criar meta financeira (RF12) e ler o resumo inicial (RF40), explicando em linguagem simples os termos financeiros usados e com opção de avançar ou encerrar a qualquer etapa; permitir reabrir o tutorial pelo menu de ajuda. | CP6 | [R04](atas/posts/r04.md) | Vigente |
 | <span id="rf56"></span>**RF56** | **Avisar manutenção programada:** Exibir aos usuários, ao abrir o aplicativo, aviso prévio com período e impacto previsto de uma manutenção programada, informada pela equipe de operação por configuração do sistema, sem tela de cadastro no produto. | CP6 | [R04](atas/posts/r04.md) | Vigente |
@@ -355,6 +355,17 @@ As faixas percentuais e as cores dos indicadores devem ser definidas na configur
 - **Limite da categoria:** a meta de gasto e o limite da categoria vinculada são acompanhados de forma independente (RN14).
 - **Origem:** regras propostas na [D33](decisoes.md#d33).
 
+### RN23: Conta, senha e confirmação de e-mail
+
+- **Uso sem conta:** o uso do aplicativo não exige cadastro nem dado pessoal (D12, D20).
+- **Dados do cadastro:** a conta opcional, usada para sincronizar e restaurar os dados, exige e-mail e senha. O CPF não é solicitado.
+- **Política de senha:** no mínimo 8 caracteres, com ao menos uma letra maiúscula, uma letra minúscula e um caractere especial. É especial qualquer caractere que não seja letra nem número. A mesma política vale para a redefinição e para a troca de senha.
+- **Confirmação do e-mail:** a conta é ativada e a sessão é iniciada somente depois da confirmação do e-mail. Enquanto não houver confirmação, o usuário pode solicitar uma nova ligação.
+- **Ligações temporárias:** as ligações de confirmação do e-mail e de redefinição de senha têm prazo de validade definido pelo serviço de autenticação. A ligação de redefinição só pode ser usada uma vez. O aplicativo informa que as ligações têm prazo de validade, sem indicar uma duração.
+- **Falha parcial no cadastro:** se a criação do perfil ou o envio da confirmação falhar depois da criação da conta, o sistema desfaz a conta e o perfil. Se o desfazimento também falhar, a conta permanece sem confirmação; uma nova tentativa de cadastro com o mesmo e-mail e a mesma senha retoma essa conta, sem criar outra.
+- **Dados locais:** se o usuário recusar o envio dos dados existentes no aparelho, eles permanecem na base sem conta. Ao encerrar a sessão, a base da conta permanece no aparelho e não é transferida nem excluída (RN06).
+- **Origem:** regras propostas na [D34](decisoes.md#d34), que substitui parcialmente a [D12](decisoes.md#d12).
+
 ## Pontos para validação
 
 Os seguintes pontos ainda precisam ser confirmados com a cliente:
@@ -365,7 +376,7 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 - Significado e nomes do resultado do mês, do saldo anterior e do saldo acumulado, com a nova redação do RF34, do RF35, da RN15 e da RN16 ([D30](decisoes.md#d30));
 - Limite percentual em mês sem receitas, fronteira de 100%, reemissão de alertas e textos das faixas do indicador ([D31](decisoes.md#d31));
 - Regras de datas das recorrências, edição de séries com ocorrências alteradas e identificação dos lançamentos previstos ([D32](decisoes.md#d32));
-- Campos obrigatórios do cadastro (RF01), respeitando a [D12](decisoes.md#d12) (sem CPF nem e-mail) e a definição prevista para os casos de uso;
+- E-mail e senha no cadastro da conta opcional (RF01), que substituem parcialmente a [D12](decisoes.md#d12), com a política de senha, a confirmação do e-mail e a validade das ligações da RN23 ([D34](decisoes.md#d34));
 - Contas diferentes no mesmo aparelho (RF06, RF59, RF61 e RF62): definir o isolamento dos dados locais por conta, incluindo dados criados durante o uso sem cadastro; o tratamento das alterações ainda não sincronizadas ao encerrar uma sessão ou alternar contas; e a possibilidade de associação ou mesclagem dos dados locais com a conta autenticada. A limpeza prevista no RF05 segue a separação de bases da RN04 e da D29. O tratamento de transferências e mesclagem entre contas permanece pendente de validação.
 - Distinção, no RF12, entre meta de investimento ou poupança e orientação sobre investimentos ([D01](decisoes.md#d01)), preservada a redação vigente;
 - Regras de apuração do valor realizado, situações e conclusão das metas financeiras na RN22, que detalham o RF36 ([D33](decisoes.md#d33));
@@ -409,3 +420,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.30 | 30/11/2026 | Define as fronteiras e os textos das faixas da RN02, a frequência e a reemissão dos alertas da RN03, o limite percentual em mês sem receitas e a relação entre limites e metas de gasto na RN14, conforme a proposta D31 (issue #113) | Dante Scarpati |
 | 1.31 | 30/11/2026 | Define os lançamentos previstos na RN12 e as datas inexistentes e a edição de séries na RN19, conforme a proposta D32 (issue #104) | Dante Scarpati |
 | 1.32 | 30/11/2026 | Inclui a RN22, com as regras de cálculo, situações e conclusão das metas financeiras, e a referência nos RF12, RF13, RF14, RF20 e RF36, conforme a proposta D33 (issue #106) | Dante Scarpati |
+| 1.33 | 30/11/2026 | Inclui a RN23 sobre conta, senha e confirmação de e-mail e ajusta o RF01 e o RF31, que passam a Proposto, conforme a proposta D34 (issue #108) | Dante Scarpati |
