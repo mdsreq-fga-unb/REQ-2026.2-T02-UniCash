@@ -3657,7 +3657,8 @@ Os criterios acima representam resultados esperados, nao evidencias de testes ex
 
 - **Consulta do estado:** o sistema apresenta as informações disponíveis sobre a sincronização, sem alterar os dados financeiros.
 - **Consulta de pendências (B):** o sistema apresenta as alterações ainda não aceitas pelo servidor e os motivos de erro, quando disponíveis.
-- **Sincronização concluída (A e C):** os registros aceitos pelo servidor têm seu estado de envio atualizado, os dados recebidos são tratados conforme a RN07 e as informações sobre a última sincronização, incluindo sua data e hora, são atualizadas. Os registros ainda não aceitos permanecem pendentes ou com erro, conforme o resultado do envio.
+- **Envio concluído (A e C):** os registros aceitos pelo servidor têm seu estado de envio atualizado e os dados recebidos são tratados conforme a RN07. Os registros ainda não aceitos permanecem pendentes ou com erro, conforme o resultado do envio.
+- **Sincronização completa (A e C):** quando, ao fim do envio, não restam alterações pendentes nem registros com erro, a data e a hora da última sincronização são atualizadas e o estado passa a "Sincronizado". Um envio concluído com pendências ou erros não atualiza essa data ([D36](decisoes.md#d36)).
 - **Recálculo:** os valores e indicadores afetados pelas alterações recebidas são recalculados conforme as regras vigentes.
 - **Ausência de pendências:** o sistema informa que não existem alterações pendentes (FA02).
 - **Nova alteração durante o envio:** a alteração permanece pendente para a próxima sincronização (FA05).
@@ -3670,7 +3671,7 @@ Os criterios acima representam resultados esperados, nao evidencias de testes ex
 ### Fluxo principal
 
 1. O usuário acessa a área "Sincronização".
-2. O sistema exibe o estado atual (sincronizado, pendente, sem conexão ou erro), a data e a hora da última sincronização e o número de alterações pendentes (RF62). Aplica as regras de funcionamento FA01, FA02 e FA06, quando pertinentes. Caso não exista conta ou sessão ativa, segue o FA03. Em caso de falha na leitura local, segue a EX07.
+2. O sistema exibe o estado atual (sincronizado, pendente, sem conexão ou erro) ou a indicação "Sincronizando…", a data e a hora da última sincronização completa e o número de alterações pendentes (RF62), conforme a regra de funcionamento "Estados e mensagens". Aplica as regras de funcionamento FA01, FA02 e FA06, quando pertinentes. Caso não exista conta ou sessão ativa, segue o FA03. Em caso de falha na leitura local, segue a EX07.
 3. O usuário consulta as informações apresentadas e pode concluir a interação sem realizar alterações ou escolher uma das operações disponíveis: **sincronizar agora** (A) ou **ver as alterações pendentes** (B).
 4. Caso o usuário escolha uma operação, o sistema inicia o fluxo correspondente, respeitando as condições de sincronização.
 
@@ -3682,8 +3683,8 @@ O envio automático quando as condições da RN06 forem atendidas (C) não depen
 2. O sistema confirma que há conta vinculada, e-mail confirmado, sessão válida e conexão (RNF02, RF62). Caso não exista conta ou sessão ativa, segue o FA03. Caso a sessão esteja inválida ou expirada, segue a EX02. Caso não haja conexão, segue a EX01.
 3. O sistema envia as alterações pendentes ao Cloud Firestore, pelo SDK oficial e com conexão protegida (RNF19, RNF30), e aplica cada alteração de forma idempotente (RNF36). Durante o envio, aplica a regra de funcionamento FA06. Caso ocorra uma falha no envio, segue a EX03. Caso um registro seja recusado pelo servidor, segue a EX04. Caso o envio seja interrompido, segue a EX05. Caso seja identificado acesso a dados de outro usuário, segue a EX08.
 4. O sistema combina as alterações recebidas com as locais conforme a RN07 e recalcula saldos, totais, progresso, pontos e selos válidos. Para o UC13, combina também o histórico de desbloqueio da conta e preserva a data conhecida mais antiga por selo. A retirada de selos e pontos é refletida após aplicar as alterações nos lançamentos e nas metas. Caso sejam identificadas alterações conflitantes, aplica a regra de funcionamento EX06. Caso seja identificado acesso a dados de outro usuário, segue a EX08.
-5. O sistema atualiza o estado de envio dos registros e o estado geral da sincronização conforme o resultado da operação, registrando a data e a hora da sincronização concluída. Caso novas alterações tenham sido realizadas durante o envio, aplica a regra de funcionamento FA05.
-6. O sistema informa "Tudo sincronizado" somente quando não houver alterações pendentes nem registros com erro. Caso existam alterações pendentes ou registros recusados, mantém o estado correspondente e apresenta as informações previstas na regra de funcionamento FA05 e na EX04.
+5. O sistema atualiza o estado de envio dos registros e o estado geral da sincronização conforme o resultado da operação. Somente quando não restam alterações pendentes nem registros com erro, registra a data e a hora da sincronização completa. Caso novas alterações tenham sido realizadas durante o envio, aplica a regra de funcionamento FA05.
+6. O sistema apresenta o estado "Sincronizado" somente quando não houver alterações pendentes nem registros com erro. Caso existam alterações pendentes ou registros recusados, mantém o estado "Pendente" ou "Erro de sincronização", com o número de pendências, e apresenta as informações previstas na regra de funcionamento FA05 e na EX04.
 7. O usuário consulta o resultado da sincronização. Caso deseje consultar os registros pendentes ou com erro, segue o fluxo B. Caso contrário, a interação é concluída.
 
 Durante o envio, caso o usuário saia da área "Sincronização", segue o FA07.
@@ -3776,7 +3777,7 @@ Durante o envio, caso o usuário saia da área "Sincronização", segue o FA07.
 1. O sistema identifica a ausência de conexão.
 2. O sistema não inicia o envio dos registros.
 3. O sistema preserva as alterações guardadas no aparelho.
-4. O sistema informa: "Sem conexão. Suas alterações continuam guardadas no aparelho. O envio depende das condições de sincronização."
+4. O sistema informa: "Sem conexão. Suas alterações continuam guardadas no aparelho e serão enviadas quando a conexão voltar." Quando o envio automático estiver pausado, informa: "Sem conexão. Suas alterações continuam guardadas no aparelho."
 5. O sistema apresenta o estado "sem conexão".
 
 **Resultado:** a sincronização solicitada não é iniciada e os dados locais permanecem disponíveis.
@@ -3823,10 +3824,10 @@ Durante o envio, caso o usuário saia da área "Sincronização", segue o FA07.
 
 1. O sistema identifica o registro recusado.
 2. O sistema mantém o registro na base local com erro de sincronização.
-3. O sistema registra o motivo da recusa para apresentação ao usuário (RNF14).
+3. O sistema registra a recusa e apresenta, junto ao registro: "As regras de acesso do servidor recusaram este registro. Confira os dados e tente de novo." (RNF14).
 4. O sistema continua processando os demais registros, sem bloquear todo o envio.
 5. O sistema atualiza os estados de envio conforme os resultados obtidos.
-6. O sistema não apresenta a mensagem "Tudo sincronizado" enquanto existirem registros com erro.
+6. O sistema não apresenta o estado "Sincronizado" enquanto existirem registros com erro.
 
 **Resultado:** o registro recusado permanece disponível localmente, com erro de sincronização, e os demais registros podem ser processados normalmente.
 
@@ -3838,7 +3839,7 @@ Durante o envio, caso o usuário saia da área "Sincronização", segue o FA07.
 
 **Condição:** ocorre uma interrupção que impede a conclusão do envio em andamento.
 
-1. O sistema identifica a interrupção.
+1. O sistema identifica a interrupção e informa: "O envio foi interrompido. Os registros pendentes serão reenviados na próxima tentativa."
 2. O sistema preserva os registros locais e as informações disponíveis sobre o envio.
 3. O sistema mantém os registros ainda não aceitos disponíveis para uma nova tentativa.
 4. Na próxima tentativa, o sistema reenvia os registros necessários, sem duplicar aqueles que já foram aceitos pelo servidor (RNF26, RNF36).
@@ -3881,23 +3882,38 @@ Durante o envio, caso o usuário saia da área "Sincronização", segue o FA07.
 As condições abaixo representam regras de disponibilidade, apresentação, integridade ou sincronização, e não sequências alternativas de interação. Os identificadores originais são preservados para manter a rastreabilidade.
 
 - **FA01 - Sem conexão (reclassificado como regra de funcionamento):** o estado é "sem conexão"; as alterações continuam guardadas no aparelho e o usuário continua operando normalmente (RN06, RNF34). Aplica-se ao passo 2 do fluxo principal e aos fluxos A e C, considerando a EX01 quando houver uma tentativa manual de envio.
-- **FA02 - Nada pendente (reclassificado como regra de funcionamento):** quando não existem alterações pendentes nem registros com erro, o sistema informa "Não há alterações pendentes." O estado "sincronizado" é apresentado quando as condições de sincronização estiverem atendidas. A ausência de pendências não substitui as informações sobre ausência de conta, sessão ou conexão. Aplica-se ao passo 2 do fluxo principal, A6 e B2.
+- **FA02 - Nada pendente (reclassificado como regra de funcionamento):** quando não existem alterações pendentes nem registros com erro, a lista informa "Nenhuma alteração pendente." O estado "sincronizado" é apresentado quando as condições de sincronização estiverem atendidas. A ausência de pendências não substitui as informações sobre ausência de conta, sessão ou conexão. Aplica-se ao passo 2 do fluxo principal, A6 e B2.
 - **FA05 - Alteração feita durante a sincronização (reclassificado como regra de funcionamento):** o sistema inclui a alteração na próxima sincronização e mantém seu estado "pendente" até que seja processada. Aplica-se aos passos A5, A6 e C4.
 - **FA06 - Operação em andamento (reclassificado como regra de funcionamento):** durante o envio, o sistema mostra um indicador de progresso e desativa a ação "Sincronizar agora" até terminar. Aplica-se ao passo 2 do fluxo principal e durante a execução dos fluxos A e C.
 - **EX06 - Conflito de sincronização (reclassificado como regra de funcionamento):** o sistema aplica a RN07 para combinar alterações. Alterações em campos diferentes são combinadas; no mesmo campo, prevalece a alteração mais recente por ordem lógica; em edição contra exclusão, a exclusão prevalece. Os valores derivados são recalculados com os dados resultantes. Aplica-se aos passos A4 e C3. A resolução de um conflito conforme a RN07 não representa, por si só, uma falha que impeça a conclusão da sincronização.
 - **Condições de envio:** seguir a RN06 e o RF62. O envio manual exige conta vinculada, e-mail confirmado, sessão válida e conexão. O envio automático exige adicionalmente sua habilitação. A consulta local independe dessas condições. Aplica-se aos fluxos A, B e C.
 - **Integridade e idempotência:** a sincronização deve preservar os dados locais e evitar perda ou duplicidade de registros, inclusive em caso de falha, interrupção ou nova tentativa (RNF26, RNF36). Aplica-se aos passos A3 e C2 e às EX03 e EX05.
-- **Resultado da sincronização:** o sistema apresenta "Tudo sincronizado" somente quando não houver alterações pendentes nem registros com erro. Os registros não aceitos pelo servidor mantêm o estado correspondente. Aplica-se aos passos A5, A6 e C4.
+- **Resultado da sincronização:** o sistema apresenta o estado "Sincronizado" somente quando não houver alterações pendentes nem registros com erro. Os registros não aceitos pelo servidor mantêm o estado correspondente. Aplica-se aos passos A5, A6 e C4.
+- **Estados e mensagens ([D36](decisoes.md#d36)):** o estado apresentado segue a tabela abaixo. Aplica-se ao passo 2 do fluxo principal, aos fluxos A, B e C e às exceções.
+
+| Situação | Estado ou indicação apresentada | Mensagem |
+| --- | --- | --- |
+| Sem conta ou sem sessão | "Sincronização inativa" | "A sincronização está inativa. Seus dados estão só neste aparelho." |
+| Sessão expirada | "Pendente" | "Sua sessão expirou. Entre novamente para sincronizar." (EX02) |
+| Envio em andamento | "Sincronizando…" | Indicador de progresso; "Sincronizar agora" desativado (FA06). |
+| Sem conexão | "Sem conexão" | Mensagem da EX01. |
+| Alterações não confirmadas, inclusive as feitas durante o envio, ou nenhuma sincronização completa | "Pendente" | Número de pendências. |
+| Falha no envio ou interrupção | "Erro de sincronização" | Mensagens da EX03 ou da EX05, com a ação "Tentar de novo". |
+| Registro recusado pelo servidor | "Erro de sincronização" | Mensagem da EX04, junto ao registro. |
+| Nenhuma pendência nem erro, após sincronização completa | "Sincronizado" | Data e hora da última sincronização completa; a lista informa "Nenhuma alteração pendente." |
+
+- **Registro recusado:** o usuário pode solicitar uma nova tentativa (FA08) ou corrigir o registro pela tela do próprio registro, o que gera uma nova alteração pendente. O descarte da alteração local não é oferecido, para não haver perda de dados ([D36](decisoes.md#d36)). Aplica-se à EX04 e ao FA08.
+- **Novas tentativas automáticas:** o envio é tentado novamente ao entrar na conta, ao voltar o aplicativo para o primeiro plano, ao restabelecer a conexão e, depois de uma falha, a cada 30 segundos enquanto o aplicativo estiver aberto, sem duplicar registros já aceitos (RNF26, RNF36, [D36](decisoes.md#d36)). Aplica-se ao fluxo C e às EX03 e EX05.
+- **Restauração em aparelho com dados locais:** os dados do modo sem conta permanecem separados e só entram na conta por adoção autorizada (RN06). Se a base da mesma conta já existir no aparelho, os dados recebidos são combinados com os locais conforme a RN07, sem duplicar registros. As bases de outras contas não são alteradas ([D36](decisoes.md#d36)). Aplica-se ao FA04 e ao passo A4.
 - **Recálculo dos valores derivados:** saldos, totais, progresso, pontos e selos válidos são recalculados com os dados resultantes da sincronização, conforme a RN07 e as regras dos casos de uso correspondentes. Aplica-se aos passos A4 e C3.
 - **Histórico de desbloqueio (D28, UC13):** o sistema combina o histórico da mesma conta, preservando a data conhecida mais antiga por selo. A retirada de selos e pontos é refletida após aplicar as alterações nos lançamentos e nas metas. Aplica-se aos passos A4 e C3.
 - **Preferências de notificações (proposta D27):** a restauração inclui as preferências anteriormente sincronizadas, mas não as permissões de notificações do sistema operacional, que são específicas de cada aparelho. Aplica-se ao FA04, em conjunto com o UC14.
 
 ### Pontos para validação
 
-- **Estados do RF62:** o RF62 define quatro estados (sincronizado, pendente, sem conexão e erro). O estado "sem conta" (FA03) e o andamento durante o envio (FA06) não estão entre eles; o texto os trata como informações à parte.
-- **Registro recusado pelo servidor (EX04):** o catálogo diz que o registro permanece na base local com erro (RNF04), mas não define se o usuário pode corrigi-lo ou descartá-lo.
+- **Estados, mensagens e resultado parcial ([D36](decisoes.md#d36)):** validar os estados e as indicações complementares, a regra da última sincronização completa, a correção sem descarte dos registros recusados e os textos das mensagens.
 - **Aparelho único (RNF40):** com uso em um só aparelho, a sincronização serve de cópia e restauração; o texto mantém a RN07 para conflitos, mas não há desempate entre aparelhos.
-- **Mensagens:** os textos de erro do servidor não são exibidos como vêm; falta definir o conjunto de motivos que o usuário vê (RNF14).
+- **Situação da implementação:** sem conta, o aplicativo apresenta o estado "Pendente" junto com a mensagem de sincronização inativa; a proposta é apresentar apenas a indicação "Sincronização inativa".
 
 ### Dependências planejadas (DoR)
 
@@ -3905,7 +3921,7 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 - **Projeto Firebase (acessos e ambientes):** o desenvolvimento e os testes usam o Firebase Emulator Suite (RNF30); nenhuma tarefa depende do projeto de produção.
 - **Registros pendentes (UC01, UC02, UC06, UC12, UC14):** o contrato é o campo de estado de sincronização de cada registro e a fila de pendências (`SyncService`: `getStatus`, `pendingChanges`, `syncNow`, `onStatusChange`). Os casos de uso que gravam registros preenchem esse contrato; os testes usam registros de exemplo.
 - **Resolução de conflitos (RN07):** o contrato é a função compartilhada de combinação de alterações por campo, com a ordem lógica (relógio lógico híbrido). Até existir, usa-se uma versão simulada; a verificação com duas réplicas reais fica como **integração posterior**.
-- **Estados do RF62 e motivos de erro:** pendências registradas acima, com decisão a registrar em `decisoes.md`.
+- **Estados do RF62 e motivos de erro:** definidos na proposta [D36](decisoes.md#d36).
 
 ### Requisitos e regras associados
 
@@ -3954,3 +3970,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.30 | 30/11/2026 | Atualiza o UC12 com as regras de cálculo, situações e conclusão das metas da RN22, as mensagens de validação implementadas e as dependências resolvidas (issue #106) | Dante Scarpati |
 | 1.31 | 30/11/2026 | Atualiza o UC10, e a validade das ligações no UC11, com a proposta D34 e a RN23: e-mail na conta opcional, política de senha, validade das ligações sem prazo fixo, falha parcial no cadastro e dados locais (issue #108) | Dante Scarpati |
 | 1.32 | 30/11/2026 | Inclui no UC11 os estados, as mensagens e a comunicação da exclusão de conta e a situação da implementação; inclui no UC10 a EX14, conta com exclusão em andamento (issue #109) | Dante Scarpati |
+| 1.33 | 30/11/2026 | Define no UC16 os estados e as mensagens da sincronização, a diferença entre envio concluído e sincronização completa, a correção de registros recusados, as novas tentativas e a restauração em aparelho com dados locais (issue #112) | Dante Scarpati |

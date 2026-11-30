@@ -42,6 +42,7 @@ Esta página reúne as decisões que mudaram o escopo, os requisitos, o processo
 | [D33](#d33) | 30/11/2026 | Cálculo, situações e conclusão das metas financeiras | [Issue #106](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/106) | Proposta |
 | [D34](#d34) | 30/11/2026 | E-mail na conta opcional, política de senha e validade das ligações | [Issue #108](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/108) | Proposta |
 | [D35](#d35) | 30/11/2026 | Estados, mensagens e comunicação da exclusão de conta | [Issue #109](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/109) | Proposta |
+| [D36](#d36) | 30/11/2026 | Estados, resultados e mensagens da sincronização | [Issue #112](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/112) | Proposta |
 
 A situação **Proposta** indica uma decisão da equipe que ainda depende de confirmação da cliente.
 
@@ -444,8 +445,22 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Situação da implementação** | A exclusão de conta e a limpeza local do modo sem conta não estão implementadas na branch de desenvolvimento: o [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135) entregou apenas a edição do perfil do UC11. |
 | **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes, inclusive dos textos das mensagens e da ausência de aviso individual da conclusão. |
 
+### D36 — Estados, resultados e mensagens da sincronização { #d36 }
+
+| Campo | Registro |
+| :--- | :--- |
+| **Data** | 30/11/2026 |
+| **Origem** | [Issue #112](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/112) e implementação do UC16 no [PR #121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121). Proposta da equipe. |
+| **Decisão** | Propõe-se manter os quatro estados do RF62 (sincronizado, pendente, sem conexão e erro) e duas indicações complementares: "Sincronizando…", durante um envio, e "Sincronização inativa", sem conta ou sem sessão. O estado "Sincronizado" exige sessão válida, nenhuma alteração pendente, nenhum registro com erro e ao menos uma sincronização completa. A **última sincronização** registra a data e a hora em que um envio terminou sem alterações pendentes nem registros com erro; um envio concluído com registros recusados ou com alterações feitas durante o envio não atualiza essa data e mantém o estado "Erro" ou "Pendente", com o número de pendências. A sessão expirada mantém o estado "Pendente" e apresenta a mensagem para entrar novamente. Para um registro recusado, o usuário pode tentar de novo ou corrigi-lo pela tela do próprio registro, o que gera uma nova alteração pendente; o descarte da alteração local não é oferecido. As novas tentativas automáticas ocorrem ao entrar na conta, ao voltar o aplicativo para o primeiro plano, ao restabelecer a conexão e, depois de uma falha, a cada 30 segundos com o aplicativo aberto, sempre sem duplicar registros já aceitos. Na restauração em um aparelho que já tem dados locais, os dados do modo sem conta permanecem separados e só entram na conta por adoção autorizada (RN06); se a base da mesma conta já existir no aparelho, os dados recebidos são combinados com os locais pela RN07, sem duplicar registros; as bases de outras contas não são alteradas. As mensagens de cada estado e exceção estão registradas no UC16. |
+| **Motivo** | O UC16 previa a mensagem "Tudo sincronizado" ao fim do envio, mas também previa registros recusados e alterações feitas durante o envio, que podem continuar pendentes. Faltavam a diferença entre envio concluído e ausência de pendências, o resultado parcial, as ações sobre registros com erro, as novas tentativas e a restauração em aparelho com dados locais. |
+| **Alternativas descartadas** | Atualizar a data da última sincronização a cada envio, mesmo com pendências, o que a tornaria indistinguível de uma sincronização completa; incluir "sincronizando", "sessão expirada" e "inativa" como novos estados do RF62; permitir descartar a alteração recusada, com risco de perda de dados; mesclar automaticamente os dados do modo sem conta com a conta restaurada, sem autorização. |
+| **Requisitos afetados** | RF59, RF61 e RF62; RN06 e RN07; UC10, UC14 e UC16. |
+| **Situação da implementação** | O aplicativo já aplica os estados, a regra da última sincronização, as mensagens, a ação "Tentar de novo" e as novas tentativas automáticas. Sem conta, apresenta o estado "Pendente" junto com a mensagem de sincronização inativa; a proposta é apresentar apenas a indicação "Sincronização inativa". |
+| **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes, inclusive dos textos das mensagens. |
+
 ## Pendências do registro
 
+- **D36:** validar com a cliente e as representantes os estados, a regra da última sincronização e as mensagens; deixar de apresentar o estado "Pendente" quando não houver conta ou sessão.
 - **D35:** validar com a cliente e as representantes os estados e as mensagens da exclusão de conta e a ausência de aviso individual da conclusão; implementar a exclusão de conta e a limpeza local do modo sem conta.
 - **D34:** validar com a cliente e as representantes a exigência de e-mail na conta opcional, que substitui parcialmente a D12; confirmar a política de senha e a validade das ligações sem prazo fixo.
 - **D33:** validar com a cliente e as representantes o vínculo da meta de gasto com uma categoria, o valor acumulado informado nas metas de investimento, as situações e a ausência de conclusão nas metas de gasto.
@@ -482,3 +497,4 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | 1.12 | 30/11/2026 | Registra a proposta D33 sobre cálculo, situações e conclusão das metas financeiras (issue #106) | Dante Scarpati |
 | 1.13 | 30/11/2026 | Registra a proposta D34 sobre e-mail na conta opcional, política de senha e validade das ligações, com substituição parcial da D12 (issue #108) | Dante Scarpati |
 | 1.14 | 30/11/2026 | Registra a proposta D35 sobre estados, mensagens e comunicação da exclusão de conta (issue #109) | Dante Scarpati |
+| 1.15 | 30/11/2026 | Registra a proposta D36 sobre estados, resultados e mensagens da sincronização (issue #112) | Dante Scarpati |
