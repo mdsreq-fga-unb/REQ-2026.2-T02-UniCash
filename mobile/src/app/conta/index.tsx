@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { Aviso } from '@/components/conta/Aviso';
@@ -17,7 +17,8 @@ import { cores } from '@/lib/theme';
  */
 export default function Conta() {
   const sessao = useSessao();
-  const { editar } = useLocalSearchParams<{ editar?: string }>();
+  const { editar, sair: abrirSaida } = useLocalSearchParams<{ editar?: string; sair?: string }>();
+  const uid = sessao.status === 'ativa' ? sessao.uid : null;
   const [editando, setEditando] = useState(false);
   const [encerrada, setEncerrada] = useState(false);
   const [saindo, setSaindo] = useState(false);
@@ -25,6 +26,15 @@ export default function Conta() {
   const [pendentes, setPendentes] = useState<number | null>(null); // FA03
   const [sincronizando, setSincronizando] = useState(false);
   const [erroDialogo, setErroDialogo] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!uid || abrirSaida !== '1' || editar === '1') return;
+    let ativa = true;
+    void obterServicoConta().contarPendentes().catch(() => 0).then((n) => {
+      if (ativa) setPendentes(n);
+    });
+    return () => { ativa = false; };
+  }, [abrirSaida, editar, uid]);
 
   async function sair() {
     setErro(null);
@@ -98,13 +108,17 @@ export default function Conta() {
       <DialogoConta
         testID="dialogo-pendentes"
         visivel={pendentes !== null}
-        titulo="Alterações pendentes"
-        texto={`Há ${pendentes ?? 0} ${pendentes === 1 ? 'alteração' : 'alterações'} pendente${pendentes === 1 ? '' : 's'} de sincronização. Quer sincronizar antes de sair?`}
+        titulo={pendentes === 0 ? 'Sair da conta' : 'Alterações pendentes'}
+        texto={pendentes === 0 ? 'Quer encerrar sua sessão neste aparelho?' : `Há ${pendentes ?? 0} ${pendentes === 1 ? 'alteração' : 'alterações'} pendente${pendentes === 1 ? '' : 's'} de sincronização. Quer sincronizar antes de sair?`}
         erro={erroDialogo}
         onFechar={() => setPendentes(null)}
         acoes={[
-          { rotulo: 'Sincronizar e sair', onPress: sincronizarESair, carregando: sincronizando },
-          { rotulo: 'Sair mesmo assim', tipo: 'contorno', onPress: sair },
+          ...(pendentes === 0
+            ? [{ rotulo: 'Confirmar saída', onPress: sair, carregando: saindo }]
+            : [
+              { rotulo: 'Sincronizar e sair', onPress: sincronizarESair, carregando: sincronizando },
+              { rotulo: 'Sair mesmo assim', tipo: 'contorno' as const, onPress: sair, carregando: saindo },
+            ]),
           { rotulo: 'Cancelar', tipo: 'link', onPress: () => setPendentes(null) },
         ]}
       />

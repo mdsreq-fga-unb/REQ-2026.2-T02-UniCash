@@ -1,6 +1,7 @@
 import { Image, type ImageStyle, type StyleProp } from 'react-native';
 
 const imagens = {
+  sair: require('../assets/prototipo/sair.png'),
   editarAcao: require('../assets/prototipo/editarAcao.png'),
   carteiraTutorial: require('../assets/prototipo/carteiraTutorial.png'),
   listaTutorial: require('../assets/prototipo/listaTutorial.png'),
