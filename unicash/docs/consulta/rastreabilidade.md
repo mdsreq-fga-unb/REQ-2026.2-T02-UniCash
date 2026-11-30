@@ -39,3 +39,172 @@ flowchart LR
     RNF[Requisitos não funcionais] -. qualificam .-> RF
     RF --> MVP{{Escopo do MVP}}
 ```
+
+## Consolidacao apos a revisao dos casos de uso
+
+**Data:** 30/11/2026.
+
+**Issue:** [#116](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/116).
+
+A tabela consolida os vinculos declarados nas
+[especificacoes dos casos de uso](../casos_de_uso.md).
+Os requisitos relacionados nao equivalem a
+requisitos integralmente atendidos pelo UC.
+
+| UC | RFs principais | RFs relacionados | RNFs citados | RNs |
+| --- | --- | --- | --- | --- |
+| UC01 | RF07, RF08, RF09, RF10 | RF11, RF34, RF39, RF59, RF62, RF32, RF33 | RNF03, RNF04, RNF05, RNF07, RNF08, RNF14, RNF26, RNF35, RNF27, RNF33, RNF36, RNF38 | RN06, RN07, RN08, RN09, RN10, RN11, RN12, RN13, RN19, RN20 |
+| UC02 | RF15, RF16, RF17, RF18 | RF19, RF34, RF37, RF38, RF39, RF59, RF62, RF32, RF33 | RNF03, RNF04, RNF05, RNF08, RNF14, RNF26, RNF27, RNF33, RNF35, RNF36, RNF38 | RN06, RN07, RN08, RN09, RN10, RN11, RN12, RN13, RN19, RN20 |
+| UC03 | RF11, RF40 | RF07, RF12, RF15, RF34, RF41, RF42, RF55, RF68 | RNF07, RNF08, RNF20, RNF29, RNF33, RNF34, RNF38 | RN06, RN07, RN09, RN12 |
+| UC04 | RF34, RF35 | RF07, RF15, RF11, RF17, RF18 | RNF07, RNF08, RNF29, RNF38 | RN06, RN07, RN15, RN16, RN17, RN18 |
+| UC05 | RF37, RF38 | RF39, RF19, RF12, RF36, RF15, RF58, RF34 | RNF07, RNF08, RNF29, RNF38 | RN03, RN06, RN07, RN13, RN14 |
+| UC06 | RF19, RF65, RF66, RF67 | RF15, RF16, RF37, RF38, RF39, RF59, RF62 | RNF03, RNF04, RNF05, RNF14, RNF35, RNF36 | RN06, RN07, RN09, RN11, RN13, RN14 |
+| UC07 | RF68 | RF07, RF15, RF11, RF55 | RNF07, RNF08, RNF20, RNF34, RNF38 | RN06, RN07, RN12 |
+| UC08 | RF35 | RF34, RF11 | RNF05, RNF14, RNF35 | RN06, RN07, RN16 |
+| UC09 | RF39 | RF19, RF12, RF15, RF34, RF37, RF38 | RNF07, RNF08, RNF29, RNF38, RNF33 | RN02, RN06, RN07, RN13, RN14 |
+| UC10 | RF01, RF02, RF06, RF31 | RF03, RF04, RF05, RF59, RF61, RF62 | RNF01, RNF02, RNF04, RNF14, RNF19, RNF26, RNF30, RNF32, RNF33, RNF34, RNF36, RNF38, RNF40 | RN06, RN23 |
+| UC11 | RF03, RF04, RF05 | RF01, RF02, RF06, RF31, RF62 | RNF01, RNF02, RNF03, RNF04, RNF05, RNF14, RNF16, RNF32, RNF34, RNF38 | RN01, RN04, RN06, RN11 |
+| UC12 | RF12, RF13, RF14, RF20, RF36 | RF37, RF38, RF40, RF44, RF45, RF55, RF58, RF62 | RNF03, RNF04, RNF05, RNF07, RNF14, RNF29, RNF34, RNF35, RNF38 | RN03, RN06, RN07, RN09, RN10, RN11, RN12, RN14, RN21, RN22 |
+| UC13 | RF44, RF45, RF46 | RF12, RF13, RF14, RF20, RF36, RF30, RF57, RF58, RF62 | RNF03, RNF34, RNF38, RNF22 | RN06, RN07 |
+| UC14 | RF58 | RF37, RF38, RF46, RF62 | RNF03, RNF14, RNF34, RNF38 | RN03, RN06, RN07, RN18 |
+| UC15 | RF55 | RF07, RF15, RF12, RF40, RF61 | RNF20, RNF34, RNF38 | RN06 |
+| UC16 | RF62, RF59 | RF07, RF15, RF01, RF02, RF06, RF61 | RNF02, RNF03, RNF04, RNF14, RNF19, RNF20, RNF26, RNF30, RNF34, RNF35, RNF36, RNF38, RNF40 | RN06, RN07 |
+
+Os RNFs condicionais, incluindo RNF22 no UC13,
+devem ser interpretados conforme as condicoes
+das especificacoes originais.
+
+Os RNFs gerais continuam aplicaveis conforme
+o catalogo de requisitos nao funcionais.
+
+### Impactos das revisoes anteriores
+
+| Issue | Artefatos afetados | Impacto |
+| --- | --- | --- |
+| #99 | Diagrama e UC03/UC04 | Relacao include entre resumo e saldo mensal |
+| #100 | UC01, UC02, UC06, UC10, UC11 e UC12 | Delimitacao das operacoes e responsabilidades |
+| #101 | UC01 a UC16 | Fluxos principais, alternativos e excecoes |
+| #102 | UC01 a UC16 | Pre-condicoes e pos-condicoes |
+| #105 | UC02, UC05, UC06 e UC09 | Exclusao de categorias e integridade dos dados |
+| #107 | UC12 e UC13 | Metas, conquistas, pontuacao e recalculos |
+| #110 | UC11 e D26 | Independencia das operacoes de perfil |
+| #111 | UC16, RF59, RF62 e RN06 | Sincronizacao, conta e dados locais |
+| #114 | UC12 e D27 | Recuperacao e consistencia das metas |
+| #115 | UC15 e RF55 | Tutorial opcional e tratamento dos dados |
+| #86 | RF35, RF68 e matriz de ER | Conciliacao da cobertura funcional |
+
+### Historias de usuario e criterios de aceitacao
+
+As historias e os criterios existentes devem
+preservar o objetivo do usuario e refletir
+as operacoes descritas nos casos de uso.
+
+| UC | Objetivo a preservar | Criterio ou verificacao afetada |
+| --- | --- | --- |
+| UC01 | Gerenciar receitas | Cadastro, edicao, exclusao e recorrencia |
+| UC02 | Gerenciar despesas | Categoria, recorrencia e exclusao |
+| UC03 | Consultar resumo | Mes selecionado, totais e ausencia de dados |
+| UC04 | Consultar saldo mensal | Resultado mensal distinto do saldo acumulado |
+| UC05 | Monitorar limites | Percentual, alerta e categoria excluida |
+| UC06 | Gerenciar categorias | CA105-01 a CA105-12 |
+| UC07 | Consultar evolucao | Seis meses, valores zerados e funcionamento local |
+| UC08 | Informar saldo inicial | Valor negativo, mes de referencia e recalculo |
+| UC09 | Monitorar consumo | Categoria atual e consistencia dos totais |
+| UC10 | Acessar conta opcional | Confirmacao de e-mail e falhas de autenticacao |
+| UC11 | Gerenciar perfil | Operacoes independentes e exclusao de conta |
+| UC12 | Gerenciar metas | Progresso, prazo e regras de investimento |
+| UC13 | Acompanhar conquistas | CA107-01 a CA107-22 |
+| UC14 | Configurar notificacoes | Preferencias, permissoes e persistencia |
+| UC15 | Consultar tutorial | Pular, retomar e distinguir dados demonstrativos |
+| UC16 | Acompanhar sincronizacao | Pendencias, falhas, restauracao e isolamento |
+
+Esta tabela constitui uma revisao documental
+dos objetivos e criterios afetados. Nao substitui
+as historias existentes no backlog nem comprova
+sua atualizacao no GitHub Project.
+
+### Plano de verificacao dos fluxos revisados
+
+Os cenarios abaixo devem orientar a regressao.
+Nao representam testes executados nesta revisao.
+
+| UC | Fluxo principal | Alternativo | Excecao |
+| --- | --- | --- | --- |
+| UC01 | Salvar receita | Recorrencia | Valor invalido |
+| UC02 | Salvar despesa | Editar ocorrencia | Falha ao persistir |
+| UC03 | Consultar resumo | Mes sem dados | Falha de consulta |
+| UC04 | Calcular saldo | Ausencia de lancamentos | Falha de calculo |
+| UC05 | Monitorar limite | Categoria sem consumo | Falha de persistencia |
+| UC06 | Gerenciar categoria | Exclusao confirmada | Rollback local |
+| UC07 | Consultar grafico | Mes sem lancamentos | Falha de consulta |
+| UC08 | Salvar saldo inicial | Valor negativo | Entrada invalida |
+| UC09 | Consultar consumo | Categoria sem gastos | Falha de consulta |
+| UC10 | Autenticar | Modo sem conta | Credenciais invalidas |
+| UC11 | Alterar perfil | Cancelar operacao | Falha de reautenticacao |
+| UC12 | Gerenciar meta | Meta de gasto | Falha ao salvar |
+| UC13 | Consultar conquistas | Recalculo retroativo | Falha de notificacao |
+| UC14 | Alterar preferencias | Permissao negada | Falha ao persistir |
+| UC15 | Concluir tutorial | Pular tutorial | Falha durante etapa |
+| UC16 | Sincronizar | Operacao offline | Falha parcial |
+
+Os testes devem registrar pre-condicoes,
+dados de entrada, resultado esperado, resultado
+observado, versao e evidencia de execucao.
+
+Consultar a
+[matriz de Engenharia de Requisitos](../engenharia_de_requisitos.md#matriz-detalhada-por-caso-de-uso)
+para os PRs e testes tecnicos ja registrados.
+
+### Decisoes e escopo
+
+| Decisao | Impacto a verificar |
+| --- | --- |
+| D24 | Categorias e limites percentuais |
+| D25 | Preferencias de notificacao |
+| D26 | Operacoes independentes de perfil |
+| D27 | Recuperacao de metas |
+| D28 | Conquistas e pontuacao |
+| D29 | Exclusao de conta e dados remotos |
+| D30 | Saldo anterior, inicial e acumulado |
+| D31 | Indicadores e alertas |
+| D33 | Regras de metas financeiras |
+| D34 | Conta opcional e autenticacao |
+
+Consultar o [registro de decisoes](../decisoes.md)
+para as justificativas, participantes e situacoes
+de validacao de cada decisao.
+
+As propostas nao devem ser tratadas como
+decisoes homologadas sem evidencia correspondente.
+
+O diagrama preserva UC01 a UC16.
+A relacao include UC03 para UC04 deve permanecer
+coerente com as especificacoes.
+
+A formalizacao do RF68 como proposta nao altera
+automaticamente a priorizacao do MVP.
+
+Grupos, classificacao coletiva e funcionalidades
+fora do MVP nao devem ser considerados entregues
+pela existencia de vinculos no grafo.
+
+Consultar o [escopo do MVP](../mvp.md)
+para a priorizacao vigente.
+
+### Interpretacao dos estados
+
+| Estado | Evidencia necessaria |
+| --- | --- |
+| Definido | Requisito ou especificacao documentada |
+| Implementado | Incremento de codigo identificado |
+| Integrado | Merge na branch de integracao |
+| Testado | Resultado de teste associado a versao e cenario |
+| Validado | Registro de validacao com as partes interessadas |
+
+Os estados nao sao equivalentes.
+A integracao nao comprova todos os cenarios
+de teste, e a aprovacao tecnica nao comprova
+o aceite da cliente.
+
+As evidencias por UC permanecem na matriz
+detalhada de Engenharia de Requisitos.

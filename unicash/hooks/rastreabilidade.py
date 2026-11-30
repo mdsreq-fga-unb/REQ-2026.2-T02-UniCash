@@ -99,6 +99,19 @@ def limpar(texto: str) -> str:
  
 def codigos(texto: str) -> list[str]:
     vistos: list[str] = []
+    def expandir(m):
+        prefixo, inicio, fim = m.groups()
+        a, b = int(inicio), int(fim)
+        if a > b:
+            return m.group(0)
+        return ", ".join(f"{prefixo}{n:02d}" for n in range(a, b + 1))
+
+    texto = re.sub(
+        r"\b(RNF|RF|RN|UC)(\d{2})\s+a\s+\1(\d{2})\b",
+        expandir,
+        texto
+    )
+
     for c in CODIGO.findall(texto):
         if c not in vistos:
             vistos.append(c)
@@ -329,6 +342,8 @@ def rotulo(cod: str) -> str:
  
  
 def relativo(destino: str, origem: str) -> str:
+    if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", destino) or destino.startswith("//"):
+        return destino
     return posixpath.relpath(destino, posixpath.dirname(origem))
  
  

@@ -378,7 +378,7 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF07, RF08, RF09, RF10. Relacionados: RF11, RF34, RF39 (recálculo), RF59, RF62.
+- **Funcionais:** RF07, RF08, RF09, RF10. Relacionados: RF11, RF34, RF39 (recálculo), RF59, RF62, RF32, RF33.
 - **Não funcionais específicos:** RNF03, RNF04, RNF05, RNF07, RNF08, RNF14, RNF26, RNF35, RNF27, RNF33, RNF36, RNF38.
 - **Regras de negócio:** RN06, RN07, RN08, RN09, RN10, RN11, RN12, RN13, RN19, RN20.
 
@@ -719,7 +719,7 @@ com as partes interessadas.
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF15, RF16, RF17, RF18. Relacionados: RF19 (UC06), RF34, RF37, RF38, RF39, RF59, RF62.
+- **Funcionais:** RF15, RF16, RF17, RF18. Relacionados: RF19 (UC06), RF34, RF37, RF38, RF39, RF59, RF62, RF32, RF33.
 - **Não funcionais específicos:** RNF03, RNF04, RNF05, RNF08, RNF14, RNF26, RNF27, RNF33, RNF35, RNF36, RNF38.
 - **Regras de negócio:** RN06, RN07, RN08, RN09, RN10, RN11, RN12, RN13, RN19, RN20.
 
@@ -4346,3 +4346,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.34 | 30/11/2026 | Registra as evidencias de implementacao do UC03, os incrementos posteriores e as pendencias de validacao (issue #89) | Evellyn Rocha |
 | 1.35 | 30/11/2026 | Detalha exclusao de categorias, efeitos historicos, integridade e criterios de aceitacao (issue #105) | Evellyn Rocha |
 | 1.36 | 30/11/2026 | Detalha conclusao de metas, selos, pontuacao e 22 criterios de aceitacao (issue #107) | Evellyn Rocha |
+| 1.37 | 30/11/2026 | Complementa vinculos de recorrencia e rastreabilidade (issue #116) | Evellyn Rocha |
