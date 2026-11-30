@@ -6,6 +6,10 @@ import Home from '@/app/index';
 import { instalarBanco } from '../helpers/fakeDb';
 import { fixarHoje, restaurarTempo } from '../helpers/tempo';
 
+jest.mock('@/features/sincronizacao/useEstadoSincronizacao', () => ({
+  useEstadoSincronizacao: () => ({ estado: null, falhou: false, recarregar: jest.fn() }),
+}));
+
 jest.mock('@/features/consumo/sqlite', () => ({
   lerTotaisLocais: jest.fn(async () => ({ categorias: [], rendaCentavos: 0 })),
 }));
@@ -61,11 +65,11 @@ describe('Resumo financeiro', () => {
   it('grava um saldo inicial negativo para o mês escolhido', async () => {
     await render(<Home />);
     await fireEvent.press(await screen.findByLabelText('Mês anterior'));
-    await screen.findByText('Outubro/2026');
+    expect(await screen.findByTestId('mes-selecionado')).toHaveTextContent('Outubro/2026');
     await fireEvent.press(await screen.findByText('Informar saldo inicial'));
     await fireEvent.changeText(screen.getByLabelText('Saldo inicial do mês selecionado'), '-35,10');
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
-    expect(await screen.findByText('Saldo anterior · −R$ 35,10')).toBeTruthy();
+    expect(await screen.findByText('Saldo do mês anterior · −R$ 35,10')).toBeTruthy();
     await fireEvent.press(screen.getByText('Alterar saldo inicial'));
     expect(screen.getByLabelText('Saldo inicial do mês selecionado').props.value).toBe('-35,10');
   });
@@ -77,31 +81,34 @@ describe('Resumo financeiro', () => {
     expect(await screen.findByText('Não foi possível calcular o saldo.')).toBeTruthy();
     expect(screen.getByText('Atualizar avisos')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Tentar calcular o saldo novamente' }));
-    expect(await screen.findByText('Saldo do mês')).toBeTruthy();
+    expect(await screen.findByTestId('saldo')).toBeTruthy();
     await fireEvent.press(screen.getByLabelText('Próximo mês'));
-    expect(await screen.findByText('Dezembro/2026')).toBeTruthy();
+    expect(await screen.findByTestId('mes-selecionado')).toHaveTextContent('Dezembro/2026');
   });
 
   it('informa erros de validação e gravação do saldo inicial', async () => {
     await render(<Home />);
     await fireEvent.press(await screen.findByText('Informar saldo inicial'));
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
-    expect(await screen.findByText('Informe um valor válido.')).toBeTruthy();
+    expect(await screen.findByText('Informe um saldo válido e diferente de zero.')).toBeTruthy();
     await fireEvent.changeText(screen.getByLabelText('Saldo inicial do mês selecionado'), '25,50');
     banco.falharNaOperacao(1);
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
     expect(await screen.findByText('Não foi possível salvar o saldo inicial. Tente novamente.')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
-    expect(await screen.findByText('Saldo anterior · R$ 25,50')).toBeTruthy();
+    expect(await screen.findByText('Saldo do mês anterior · R$ 25,50')).toBeTruthy();
   });
 
-  it('preserva zero e preenche o saldo inicial gravado ao abrir a edição', async () => {
+  it('bloqueia zero e preenche o saldo inicial gravado ao abrir a edição', async () => {
     await render(<Home />);
     await fireEvent.press(await screen.findByText('Informar saldo inicial'));
-    await fireEvent.changeText(screen.getByLabelText('Saldo inicial do mês selecionado'), '0,00');
+    expect(screen.getByLabelText('Saldo inicial do mês selecionado').props.value).toBe('0,00');
+    await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
+    expect(await screen.findByText('Informe um saldo válido e diferente de zero.')).toBeTruthy();
+    await fireEvent.changeText(screen.getByLabelText('Saldo inicial do mês selecionado'), '25,50');
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
     await fireEvent.press(await screen.findByText('Alterar saldo inicial'));
-    expect(screen.getByLabelText('Saldo inicial do mês selecionado').props.value).toBe('0,00');
+    expect(screen.getByLabelText('Saldo inicial do mês selecionado').props.value).toBe('25,50');
   });
 
   it.each([false, true])('ignora uma consulta antiga depois da troca de mês (falha: %s)', async (falha) => {
@@ -118,13 +125,13 @@ describe('Resumo financeiro', () => {
     await render(<Home />);
     await screen.findByLabelText('Calculando saldo');
     await fireEvent.press(screen.getByLabelText('Próximo mês'));
-    await screen.findByText('Saldo do mês');
+    await screen.findByTestId('saldo');
 
     await act(async () => {
       if (falha) rejeitar(new Error('Consulta antiga'));
       else concluir(db);
     });
-    expect(screen.getByText('Dezembro/2026')).toBeTruthy();
+    expect(screen.getByTestId('mes-selecionado')).toHaveTextContent('Dezembro/2026');
     expect(screen.queryByText('Não foi possível calcular o saldo.')).toBeNull();
     expect(screen.queryByText('Atualizar avisos')).toBeNull();
   });

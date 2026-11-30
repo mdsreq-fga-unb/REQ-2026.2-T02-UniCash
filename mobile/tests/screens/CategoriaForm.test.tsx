@@ -145,7 +145,7 @@ describe('Formulário de categoria (B e C do UC06)', () => {
       await salvar();
       expect(screen.getByText(MSG_CAT.limiteValorInvalido)).toBeTruthy();
       expect(onSalvar).not.toHaveBeenCalled();
-      expect(screen.getByLabelText('Valor').props.value).toBe('abc'); // preservado
+      expect(screen.getByLabelText('Valor').props.value).toBe('0,00');
     });
 
     it('valor vazio é rejeitado com a mensagem específica', async () => {

@@ -1,9 +1,10 @@
+import type { SlugCategoriaPadrao } from '@/features/categorias/padroes';
 import { adicionarMeses } from '@/features/receitas/dates';
 import { calcularConsumoPorCategoria, type DadosCategoria } from './calculo';
 
 export type TotaisMensaisPorCategoria = {
   rendaCentavos: number;
-  categorias: readonly (DadosCategoria & { nome: string })[];
+  categorias: readonly (DadosCategoria & { nome: string; categoriaPadrao?: SlugCategoriaPadrao | null })[];
 };
 
 /**
@@ -17,7 +18,10 @@ export async function consultarConsumoMensal(mes: string, lerTotaisLocais: LerTo
   const inicio = `${mes}-01`;
   const { rendaCentavos, categorias } = await lerTotaisLocais(inicio, adicionarMeses(inicio, 1));
   const consumos = calcularConsumoPorCategoria(categorias, rendaCentavos);
-  return consumos.map((consumo, indice) => ({ ...consumo, nome: categorias[indice].nome }));
+  return consumos.map((consumo, indice) => {
+    const { nome, categoriaPadrao } = categorias[indice];
+    return { ...consumo, nome, ...(categoriaPadrao ? { categoriaPadrao } : {}) };
+  });
 }
 
 export type ConsumoMensal = Awaited<ReturnType<typeof consultarConsumoMensal>>;

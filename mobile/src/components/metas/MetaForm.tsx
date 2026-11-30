@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { IconePrototipo } from '@/components/IconePrototipo';
 import { cores, raio } from '@/lib/theme';
 import { Campo } from '@/components/receitas/Campo';
+import { CampoData } from '@/components/receitas/CampoData';
+import { CampoDinheiro } from '@/components/receitas/CampoDinheiro';
 import { Segmentado } from '@/components/receitas/Segmentado';
 import { useCategoriasAtivas } from '@/features/categorias/useCategoriasAtivas';
 import { centavosParaTexto } from '@/features/receitas/money';
-import { formatarBR, mascararData } from '@/features/receitas/dates';
+import { formatarBR } from '@/features/receitas/dates';
 import type {
   ErrosMetaForm,
   FormMetaValores,
@@ -22,7 +25,7 @@ function valoresIniciais(inicial?: MetaInput): FormMetaValores {
     prazo: inicial ? formatarBR(inicial.prazo) : '',
     categoriaId: inicial?.categoriaId ?? '',
     valorAcumulado:
-      inicial?.valorAcumuladoCentavos != null
+      inicial?.valorAcumuladoCentavos
         ? centavosParaTexto(inicial.valorAcumuladoCentavos)
         : '',
   };
@@ -112,13 +115,14 @@ export function MetaForm({
           accessibilityLabel="Voltar"
           style={[estilos.voltar, salvando && { opacity: 0.6 }]}
         >
-          <Text style={estilos.voltarTexto}>‹</Text>
+          <IconePrototipo nome="voltar" tamanho={14} />
         </Pressable>
         <Text style={estilos.titulo}>{titulo}</Text>
       </View>
 
       <ScrollView contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
         <Campo
+          compacto
           rotulo="Objetivo"
           value={v.objetivo}
           onChangeText={(t) => set('objetivo', t)}
@@ -148,13 +152,12 @@ export function MetaForm({
           ) : null}
         </View>
 
-        <Campo
+        <CampoDinheiro
+          compacto
           rotulo="Valor alvo"
           prefixo={v.tipo === 'gasto' ? 'R$ / mês' : 'R$'}
           value={v.valorAlvo}
           onChangeText={(t) => set('valorAlvo', t)}
-          placeholder="0,00"
-          keyboardType="decimal-pad"
           erro={erros.valorAlvo}
         />
 
@@ -222,30 +225,30 @@ export function MetaForm({
             ) : null}
           </View>
         ) : (
-          <Campo
-            rotulo="Valor acumulado (opcional)"
+          <CampoDinheiro
+            compacto
+            rotulo="Total já guardado (opcional)"
+            opcional
             prefixo="R$"
             value={v.valorAcumulado}
             onChangeText={(t) => set('valorAcumulado', t)}
-            placeholder="Não informado"
-            keyboardType="decimal-pad"
             erro={erros.valorAcumulado}
             abaixo={
               <Text style={estilos.dica}>
-                Valor informado pelo usuário. Deixe vazio se ainda não souber.
+                {tipoImutavel
+                  ? 'Use este campo para corrigir o total guardado.'
+                  : 'Informe quanto você já guardou. Depois de criar a meta, use Adicionar valor guardado para somar novos valores.'}
               </Text>
             }
           />
         )}
 
-        <Campo
+        <CampoData
+          compacto
           rotulo="Prazo"
           value={v.prazo}
-          onChangeText={(t) => set('prazo', mascararData(t))}
-          placeholder="DD/MM/AAAA"
-          keyboardType="number-pad"
+          onChangeText={(t) => set('prazo', t)}
           erro={erros.prazo}
-          acao={<Text style={estilos.icone}>🗓</Text>}
         />
 
         <Text style={estilos.dica}>Salvo primeiro no dispositivo: funciona sem internet.</Text>
@@ -285,14 +288,12 @@ export function MetaForm({
 
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
-  cabecalho: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 12 },
-  voltar: { paddingHorizontal: 10 },
-  voltarTexto: { fontSize: 30, color: cores.primaria, fontWeight: '700', lineHeight: 32 },
+  cabecalho: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, minHeight: 48, gap: 10 },
+  voltar: { width: 28, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   titulo: { fontSize: 18, fontWeight: '700', color: cores.marinho },
-  conteudo: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 24 },
+  conteudo: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24 },
   bloco: { marginBottom: 14 },
   rotulo: { fontSize: 13, fontWeight: '600', color: cores.marinho, marginBottom: 6 },
-  icone: { fontSize: 16, color: cores.textoSuave, marginLeft: 8 },
   dica: { fontSize: 12, color: cores.primaria, marginTop: 6 },
   erro: { color: cores.erro, fontSize: 12, marginTop: 4 },
   erroGeral: { color: cores.erro, fontSize: 14, fontWeight: '600', marginTop: 12 },
@@ -312,7 +313,7 @@ const estilos = StyleSheet.create({
   categoriaChipAtivo: { backgroundColor: cores.primaria, borderColor: cores.primaria },
   categoriaChipTexto: { fontSize: 13, color: cores.marinho },
   categoriaChipTextoAtivo: { color: cores.branco, fontWeight: '600' },
-  rodape: { padding: 20, paddingTop: 12, borderTopWidth: 1, borderTopColor: cores.borda },
+  rodape: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: cores.borda },
   salvar: {
     backgroundColor: cores.primaria,
     borderRadius: raio.botao,

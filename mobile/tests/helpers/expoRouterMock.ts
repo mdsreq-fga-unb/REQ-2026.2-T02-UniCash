@@ -7,6 +7,8 @@ export const router = {
   dismissTo: jest.fn(),
 };
 
+export const usePathname = jest.fn(() => '/');
+
 export const useLocalSearchParams = jest.fn(() => ({ id: 'abc' }));
 
 /** Em teste, o foco acontece uma vez, na montagem. */

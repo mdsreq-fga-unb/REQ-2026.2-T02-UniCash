@@ -60,6 +60,8 @@ describe('UC14 - seção Notificações', () => {
     await render(<Perfil />);
     expect(await screen.findByText(MSG_NOTIFICACOES.titulo)).toBeTruthy();
     expect(screen.getByText('Usando sem conta')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Ajuda' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Ver tutorial novamente' })).toBeTruthy();
   });
 
   describe('US1 - interruptores', () => {

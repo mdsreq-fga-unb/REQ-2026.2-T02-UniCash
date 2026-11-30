@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { FiltroReceitas } from '@/components/receitas/FiltroReceitas';
 import type { Filtro } from '@/features/receitas/types';
+import { escolherData, dataDoCampo } from '../../helpers/calendarioNativo';
 
 const mesFiltro: Filtro = { modo: 'mes', ano: 2026, mes: 10 };
 
@@ -10,7 +11,6 @@ async function montar(filtro: Filtro = mesFiltro) {
   return { onChange };
 }
 const abrir = () => fireEvent.press(screen.getByLabelText('Filtrar receitas'));
-const digitar = (rotulo: string, texto: string) => fireEvent.changeText(screen.getByLabelText(rotulo), texto);
 const aplicar = () => fireEvent.press(screen.getByText('Aplicar filtros'));
 
 describe('Filtro de receitas (fluxo B)', () => {
@@ -49,16 +49,15 @@ describe('Filtro de receitas (fluxo B)', () => {
     const { onChange } = await montar();
     await abrir();
     await fireEvent.press(screen.getByText('Dia'));
-    await digitar('Data', '16102026');
+    await escolherData('Data', '16102026');
     await aplicar();
     expect(onChange).toHaveBeenCalledWith({ modo: 'data', data: '2026-10-16' });
   });
 
-  it('data única inválida não aplica o filtro', async () => {
+  it('data única não escolhida impede aplicar o filtro', async () => {
     const { onChange } = await montar();
     await abrir();
     await fireEvent.press(screen.getByText('Dia'));
-    await digitar('Data', '31022026');
     await aplicar();
     expect(screen.getByText('Informe uma data válida no formato DD/MM/AAAA.')).toBeTruthy();
     expect(onChange).not.toHaveBeenCalled();
@@ -68,8 +67,8 @@ describe('Filtro de receitas (fluxo B)', () => {
     const { onChange } = await montar();
     await abrir();
     await fireEvent.press(screen.getByText('Personalizado'));
-    await digitar('De', '10102026');
-    await digitar('Até', '20102026');
+    await escolherData('De', '10102026');
+    await escolherData('Até', '20102026');
     await aplicar();
     expect(onChange).toHaveBeenCalledWith({ modo: 'periodo', de: '2026-10-10', ate: '2026-10-20' });
   });
@@ -78,8 +77,8 @@ describe('Filtro de receitas (fluxo B)', () => {
     const { onChange } = await montar();
     await abrir();
     await fireEvent.press(screen.getByText('Personalizado'));
-    await digitar('De', '10102026');
-    await digitar('Até', '10102026');
+    await escolherData('De', '10102026');
+    await escolherData('Até', '10102026');
     await aplicar();
     expect(onChange).toHaveBeenCalledWith({ modo: 'periodo', de: '2026-10-10', ate: '2026-10-10' });
   });
@@ -89,24 +88,24 @@ describe('Filtro de receitas (fluxo B)', () => {
       const { onChange } = await montar();
       await abrir();
       await fireEvent.press(screen.getByText('Personalizado'));
-      await digitar('De', '20102026');
-      await digitar('Até', '10102026');
+      await escolherData('De', '20102026');
+      await escolherData('Até', '10102026');
       await aplicar();
 
       expect(screen.getByText('A data inicial deve ser anterior ou igual à data final.')).toBeTruthy();
       expect(onChange).not.toHaveBeenCalled();
-      expect(screen.getByLabelText('De').props.value).toBe('20/10/2026');
-      expect(screen.getByLabelText('Até').props.value).toBe('10/10/2026');
+      expect(dataDoCampo('De')).toBe('20/10/2026');
+      expect(dataDoCampo('Até')).toBe('10/10/2026');
     });
 
     it('depois de corrigir, o filtro é aplicado', async () => {
       const { onChange } = await montar();
       await abrir();
       await fireEvent.press(screen.getByText('Personalizado'));
-      await digitar('De', '20102026');
-      await digitar('Até', '10102026');
+      await escolherData('De', '20102026');
+      await escolherData('Até', '10102026');
       await aplicar();
-      await digitar('Até', '25102026');
+      await escolherData('Até', '25102026');
       await aplicar();
       expect(onChange).toHaveBeenCalledWith({ modo: 'periodo', de: '2026-10-20', ate: '2026-10-25' });
     });

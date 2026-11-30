@@ -1,6 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { getDb } from '@/db/database';
 import { avisarMudancaLancamentos } from '@/features/conquistas/gatilhos';
+import { VALOR_MAXIMO_CENTAVOS } from '@/features/receitas/money';
 import { hojeISO } from '@/features/receitas/dates';
 import { gerarId } from '@/features/receitas/service';
 import { notificarAlteracaoMeta } from './integracoes';
@@ -160,7 +161,33 @@ export function buscarMeta(id: string): Promise<Meta | null> {
  * O tipo é imutável. A categoria de gasto precisa estar ativa; o valor
  * acumulado de investimento pode ser nulo, zero, reduzido ou ampliado.
  */
-export async function editarMeta(id: string, input: MetaInput): Promise<void> {
+export function editarMeta(id: string, input: MetaInput): Promise<void> {
+  return atualizarMeta(id, () => input);
+}
+
+/** Soma um novo valor guardado ao total atual dentro da mesma transação. */
+export function adicionarValorGuardado(id: string, centavos: number): Promise<void> {
+  return atualizarMeta(id, (atual) => {
+    if (atual.tipo !== 'investimento') throw new EntradaMetaInvalida(MSG_META.valorAcumuladoNaoSeAplica);
+    if (!Number.isSafeInteger(centavos) || centavos <= 0) {
+      throw new EntradaMetaInvalida('Informe um valor maior que zero para adicionar.');
+    }
+    const valorAcumuladoCentavos = (atual.valor_acumulado_centavos ?? 0) + centavos;
+    if (valorAcumuladoCentavos > VALOR_MAXIMO_CENTAVOS) {
+      throw new EntradaMetaInvalida(MSG_META.valorAcumuladoLimite);
+    }
+    return {
+      objetivo: atual.objetivo,
+      tipo: atual.tipo,
+      valorAlvoCentavos: atual.valor_alvo_centavos,
+      prazo: atual.prazo,
+      categoriaId: atual.categoria_id,
+      valorAcumuladoCentavos,
+    };
+  });
+}
+
+async function atualizarMeta(id: string, obterDados: (atual: Meta) => MetaInput): Promise<void> {
   await transacao(async (tx) => {
     const atual = await tx.getFirstAsync<Meta>(
       'SELECT * FROM metas WHERE id = ? AND excluido_em IS NULL',
@@ -168,7 +195,7 @@ export async function editarMeta(id: string, input: MetaInput): Promise<void> {
     );
     if (!atual) throw new MetaIndisponivel();
 
-    const dados = validarDadosMeta(input, { tipoAtual: atual.tipo });
+    const dados = validarDadosMeta(obterDados(atual), { tipoAtual: atual.tipo });
     if (dados.tipo === 'gasto') await exigirCategoriaAtiva(tx, dados.categoriaId!);
 
     // Legado sem início: usa a data de criação quando válida; se nem ela

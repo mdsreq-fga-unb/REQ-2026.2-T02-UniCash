@@ -49,8 +49,8 @@ describe('Lista de metas (UC12)', () => {
 
   it('mostra estado vazio com ação de criar', async () => {
     await render(<ListaMetas />);
-    expect(await screen.findByText('Nenhuma meta')).toBeTruthy();
-    expect(screen.getByText(/Toque em \+ para criar/)).toBeTruthy();
+    expect(await screen.findByText('Nenhuma meta ainda')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Criar primeira meta' })).toBeTruthy();
     expect(screen.getByLabelText('Nova meta')).toBeTruthy();
   });
 
@@ -74,13 +74,13 @@ describe('Lista de metas (UC12)', () => {
 
     expect(await screen.findByText('Viagem')).toBeTruthy();
     expect(screen.getByText('Investimento')).toBeTruthy();
-    expect(screen.getByText('R$ 1.000,00')).toBeTruthy();
+    expect(screen.getByText('Valor-alvo: R$ 1.000,00')).toBeTruthy();
     expect(screen.getByText(/31\/12\/2027/)).toBeTruthy();
     expect(screen.getByText('Pendente de sincronização')).toBeTruthy();
 
     expect(screen.getByText('Reserva')).toBeTruthy();
     expect(screen.getByText('Gasto')).toBeTruthy();
-    expect(screen.getByText('R$ 500,00')).toBeTruthy();
+    expect(screen.getByText('Valor-alvo: R$ 500,00')).toBeTruthy();
     expect(screen.getByText(/30\/06\/2028/)).toBeTruthy();
     expect(screen.getByText('Sincronizado')).toBeTruthy();
   });
@@ -108,7 +108,8 @@ describe('Lista de metas (UC12)', () => {
       }),
     );
     await render(<ListaMetas />);
-    expect(await screen.findByText(/R\$ 850,00 de R\$ 1.000,00 \(85,0%\)/)).toBeTruthy();
+    expect(await screen.findByText('Consumo: R$ 850,00 de R$ 1.000,00')).toBeTruthy();
+    expect(screen.getByText('85,0%')).toBeTruthy();
     expect(screen.getByText(/Próximo do limite · Em vigor · Prazo em vigor/)).toBeTruthy();
   });
 

@@ -78,9 +78,9 @@ describe('Detalhe da meta (UC12)', () => {
     expect(screen.getByText('R$ 1.000,00')).toBeTruthy();
     expect(screen.getAllByText(/31\/12\/2027/).length).toBeGreaterThan(0);
     expect(screen.getByText('79,9%')).toBeTruthy();
-    expect(screen.getByText(/R\$ 799,00/)).toBeTruthy();
+    expect(screen.getByText('Valor realizado: R$ 799,00')).toBeTruthy();
     expect(screen.getByText(/R\$ 201,00/)).toBeTruthy();
-    expect(screen.getByText('Em andamento')).toBeTruthy();
+    expect(screen.getByText('Situação do progresso: Em andamento')).toBeTruthy();
     expect(screen.getByText('Pendente de sincronização')).toBeTruthy();
     expect(screen.getByText('Valor informado pelo usuário.')).toBeTruthy();
     expect(screen.getByText(/Prazo em vigor/)).toBeTruthy();

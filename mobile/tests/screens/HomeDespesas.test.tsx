@@ -32,16 +32,13 @@ jest.mock('@/features/resumo/service', () => ({
 
 const hoje = new Date();
 
-it('RNF27: permite abrir a lista de despesas diretamente da tela inicial, mesmo com o resumo carregando', async () => {
+it('RNF27: permite abrir o cadastro de despesa diretamente da tela inicial, mesmo com o resumo carregando', async () => {
   (calcularResumo as jest.Mock).mockReturnValue(new Promise(() => {}));
   await render(<Home />);
 
-  await fireEvent.press(await screen.findByRole('button', { name: 'Despesas' }));
+  await fireEvent.press(await screen.findByRole('button', { name: 'Nova despesa' }));
 
-  expect(router.push).toHaveBeenCalledWith({
-    pathname: '/despesas',
-    params: { ano: String(hoje.getFullYear()), mes: String(hoje.getMonth() + 1) },
-  });
+  expect(router.push).toHaveBeenCalledWith('/despesas/nova');
 });
 
 it('RNF27: com o resumo carregado, o atalho de despesas continua disponível', async () => {
@@ -57,9 +54,9 @@ it('RNF27: com o resumo carregado, o atalho de despesas continua disponível', a
   });
   await render(<Home />);
 
-  await fireEvent.press(await screen.findByRole('button', { name: 'Despesas' }));
+  await fireEvent.press(await screen.findByRole('button', { name: 'Nova despesa' }));
 
-  expect(router.push).toHaveBeenCalledWith({ pathname: '/despesas', params: { ano: String(hoje.getFullYear()), mes: String(hoje.getMonth() + 1) } });
+  expect(router.push).toHaveBeenCalledWith('/despesas/nova');
 });
 
 it('RNF27: sem lançamentos, a tela inicial leva direto ao registro de despesa', async () => {
@@ -75,7 +72,7 @@ it('RNF27: sem lançamentos, a tela inicial leva direto ao registro de despesa',
   });
   await render(<Home />);
 
-  await fireEvent.press(await screen.findByRole('button', { name: 'Registrar despesa' }));
+  await fireEvent.press(await screen.findByRole('button', { name: 'Nova despesa' }));
 
   expect(router.push).toHaveBeenCalledWith('/despesas/nova');
 });

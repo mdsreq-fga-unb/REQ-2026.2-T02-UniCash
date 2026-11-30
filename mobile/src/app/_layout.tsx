@@ -4,6 +4,7 @@ import { ActivityIndicator, AppState, Pressable, StyleSheet, Text, View } from '
 import { router, Stack } from 'expo-router';
 import * as Notifications from 'expo-notifications';
 
+import { MenuInferior } from '@/components/navegacao/MenuInferior';
 import { BancoPronto } from '@/db/Preparacao';
 import { getDb } from '@/db/database';
 import { iniciarConta } from '@/features/conta';
@@ -62,7 +63,9 @@ const TELAS_COM_BANCO = [
   'despesas/[id]/index',
   'despesas/[id]/editar',
   'sincronizacao',
+  'perfil',
   'metas/index',
+  'movimentacoes',
   'metas/nova',
   'metas/[id]/index',
   'metas/[id]/editar',
@@ -175,6 +178,7 @@ export default function RootLayout() {
             ))}
           </Stack.Protected>
         </Stack>
+        {estado === 'pronto' && <MenuInferior />}
       </BancoPronto.Provider>
 
       {estado !== 'pronto' ? (
@@ -218,7 +222,7 @@ async function rotinasPosInicializacao() {
   }
 
   try {
-    await restaurarDaNuvem();
+    await restaurarDaNuvem({ automatica: true });
   } catch (erro) {
     // Sem conta, sem rede ou restauração adiada: o app segue offline-first.
     console.warn('Falha ao restaurar os dados da nuvem.', erro);

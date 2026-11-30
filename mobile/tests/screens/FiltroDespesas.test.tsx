@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { FiltroDespesas } from '@/components/despesas/FiltroDespesas';
 import { MSG_DESPESA } from '@/features/despesas/validation';
 import type { FiltroDespesa } from '@/features/despesas/types';
+import { escolherData, dataDoCampo } from '../helpers/calendarioNativo';
 
 const mesFiltro: FiltroDespesa = {
   modo: 'mes',
@@ -20,15 +21,22 @@ const abrir = async () => {
   await fireEvent.press(screen.getByLabelText('Filtrar despesas'));
 };
 
-const digitar = async (rotulo: string, texto: string) => {
-  await fireEvent.changeText(screen.getByLabelText(rotulo), texto);
-};
 
 const aplicar = async () => {
   await fireEvent.press(screen.getByText('Aplicar filtros'));
 };
 
 describe('Filtro de despesas', () => {
+  it('volta do filtro sem aplicar as alterações', async () => {
+    const onChange = jest.fn();
+    await render(<FiltroDespesas filtro={{ modo: 'mes', ano: 2026, mes: 11 }} onChange={onChange} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Filtrar despesas' }));
+    await fireEvent.press(screen.getByRole('button', { name: 'Voltar' }));
+
+    expect(screen.queryByRole('header', { name: 'Filtrar despesas' })).toBeNull();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('mostra o mês aplicado no chip', async () => {
     await montar();
     expect(screen.getByText('Outubro/2026')).toBeTruthy();
@@ -85,7 +93,7 @@ describe('Filtro de despesas', () => {
 
     await abrir();
     await fireEvent.press(screen.getByText('Dia'));
-    await digitar('Data', '16102026');
+    await escolherData('Data', '16102026');
     await aplicar();
 
     expect(onChange).toHaveBeenCalledWith({
@@ -94,12 +102,11 @@ describe('Filtro de despesas', () => {
     });
   });
 
-  it('não aplica data única inválida', async () => {
+  it('não aplica o filtro sem uma data', async () => {
     const { onChange } = await montar();
 
     await abrir();
     await fireEvent.press(screen.getByText('Dia'));
-    await digitar('Data', '31022026');
     await aplicar();
 
     expect(screen.getByText(MSG_DESPESA.dataInvalida)).toBeTruthy();
@@ -111,8 +118,8 @@ describe('Filtro de despesas', () => {
 
     await abrir();
     await fireEvent.press(screen.getByText('Personalizado'));
-    await digitar('De', '10102026');
-    await digitar('Até', '20102026');
+    await escolherData('De', '10102026');
+    await escolherData('Até', '20102026');
     await aplicar();
 
     expect(onChange).toHaveBeenCalledWith({
@@ -127,8 +134,8 @@ describe('Filtro de despesas', () => {
 
     await abrir();
     await fireEvent.press(screen.getByText('Personalizado'));
-    await digitar('De', '10102026');
-    await digitar('Até', '10102026');
+    await escolherData('De', '10102026');
+    await escolherData('Até', '10102026');
     await aplicar();
 
     expect(onChange).toHaveBeenCalledWith({
@@ -143,14 +150,14 @@ describe('Filtro de despesas', () => {
 
     await abrir();
     await fireEvent.press(screen.getByText('Personalizado'));
-    await digitar('De', '20102026');
-    await digitar('Até', '10102026');
+    await escolherData('De', '20102026');
+    await escolherData('Até', '10102026');
     await aplicar();
 
     expect(screen.getByText(MSG_DESPESA.periodoInvalido)).toBeTruthy();
     expect(onChange).not.toHaveBeenCalled();
-    expect(screen.getByLabelText('De').props.value).toBe('20/10/2026');
-    expect(screen.getByLabelText('Até').props.value).toBe('10/10/2026');
+    expect(dataDoCampo('De')).toBe('20/10/2026');
+    expect(dataDoCampo('Até')).toBe('10/10/2026');
   });
 
   it('permite corrigir período inválido e aplicar', async () => {
@@ -158,11 +165,11 @@ describe('Filtro de despesas', () => {
 
     await abrir();
     await fireEvent.press(screen.getByText('Personalizado'));
-    await digitar('De', '20102026');
-    await digitar('Até', '10102026');
+    await escolherData('De', '20102026');
+    await escolherData('Até', '10102026');
     await aplicar();
 
-    await digitar('Até', '25102026');
+    await escolherData('Até', '25102026');
     await aplicar();
 
     expect(onChange).toHaveBeenCalledWith({
@@ -200,7 +207,7 @@ describe('Filtro de despesas', () => {
       const { onChange } = await montar();
       await abrir();
       await fireEvent.press(screen.getByRole('button', { name: 'Tudo' }));
-      expect(screen.getByText('Mostra todas as despesas, de qualquer data.')).toBeTruthy();
+      expect(screen.getByText('Mostra os registros de qualquer data.')).toBeTruthy();
       await aplicar();
       expect(onChange).toHaveBeenCalledWith({ modo: 'tudo' });
     });
