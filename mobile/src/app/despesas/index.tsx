@@ -12,6 +12,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 
+import { useSessao } from '@/features/conta/sessao';
 import { cores, raio } from '@/lib/theme';
 import { FiltroDespesas } from '@/components/despesas/FiltroDespesas';
 import { DespesaItem } from '@/components/despesas/DespesaItem';
@@ -45,6 +46,11 @@ function filtroMesCorrente(): FiltroDespesa {
 }
 
 export default function ListaDespesas() {
+  const sessao = useSessao();
+  return <Conteudo key={sessao.status === 'ativa' ? sessao.uid : 'local'} />;
+}
+
+function Conteudo() {
   const params = useLocalSearchParams<{ categoriaId?: string; ano?: string; mes?: string }>();
   const categoriaParam =
     typeof params.categoriaId === 'string' && params.categoriaId.length > 0

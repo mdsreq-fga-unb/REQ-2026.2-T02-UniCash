@@ -137,6 +137,7 @@ export function FiltroDespesas({ filtro, onChange, titulo = 'Filtrar despesas' }
               <Text style={estilos.secao}>Período</Text>
 
               <Segmentado
+                ajustarRotulos
                 variante="pilulas"
                 valor={modo}
                 onChange={(m) => {
