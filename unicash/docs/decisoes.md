@@ -355,6 +355,51 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Sincronização** | Cada aparelho calcula os selos válidos e a pontuação localmente. Quando habilitada, a sincronização inclui o histórico de desbloqueio, preserva a data conhecida mais antiga para cada selo e mantém o registro de que ele já foi desbloqueado, inclusive sem data. A perda de um selo ou de pontos é refletida após sincronizar a alteração de origem e recalcular. |
 | **Requisitos afetados** | RF44, RF45, RF46, RF62 e RN07. Casos de uso relacionados: UC12, UC13 e UC16. |
 
+#### Complemento da D28 - Issue #107
+
+**Data:** 30/11/2026.
+
+**Estado:** detalhamento da proposta existente,
+sem novo aceite registrado.
+
+- O selo No verde representa o resultado positivo
+  de um mes encerrado, identificado por ano e mes.
+- O selo Primeira meta concluida representa a
+  existencia atual de pelo menos uma meta de
+  investimento alcancada.
+- Cada meta de investimento alcancada contribui
+  com 100 pontos, independentemente do prazo
+  ou da disponibilidade da data de conclusao.
+- Metas de gasto nao contribuem para a pontuacao.
+- Selos validos e pontos sao recalculados apos
+  alteracoes ou exclusoes dos dados de origem.
+- O historico de desbloqueio permanece preservado
+  e a reconquista nao gera novo alerta.
+
+**Alternativa nao adotada na proposta:** manter
+pontos e selos validos permanentemente, mesmo
+quando os dados que fundamentaram a conquista
+forem corrigidos ou excluidos.
+
+**Justificativa:** manter coerencia entre as
+conquistas apresentadas e os dados financeiros,
+preservando o historico do desbloqueio anterior.
+
+**Validacao necessaria:** confirmar os dois marcos,
+os criterios de concessao, os 100 pontos por meta,
+a ausencia de pontos para metas de gasto e a
+retirada e reconquista de selos.
+
+Registrar data, participantes, versao apresentada,
+feedback e aceite ou ajustes solicitados.
+
+**Verificacao:** criterios CA107-01 a CA107-22
+documentados no UC13. A execucao no aplicativo
+e a validacao com as partes interessadas
+permanecem pendentes.
+
+**Origem:** [Issue #107](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/107).
+
 ### D29 — Limpeza local e exclusão de conta no plano Spark { #d29 }
 
 | Campo | Registro |
@@ -499,3 +544,4 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | 1.14 | 30/11/2026 | Registra a proposta D35 sobre estados, mensagens e comunicação da exclusão de conta (issue #109) | Dante Scarpati |
 | 1.15 | 30/11/2026 | Registra a proposta D36 sobre estados, resultados e mensagens da sincronização (issue #112) | Dante Scarpati |
 | 1.16 | 30/11/2026 | Corrige a situação da D24 para Proposta, porque a faixa de 1% a 100% foi decidida pela equipe e a homologação da cliente está pendente (issue #87) | Dante Scarpati |
+| 1.17 | 30/11/2026 | Complementa D28 com criterios de validade, historico e validacao pendente (issue #107) | Evellyn Rocha |

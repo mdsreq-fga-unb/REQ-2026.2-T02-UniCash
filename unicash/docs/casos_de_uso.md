@@ -3115,6 +3115,49 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 - **Integridade da operação:** a gravação ou exclusão da meta e os recálculos aplicáveis são realizados na mesma operação, sem permitir alterações parciais em caso de falha (RN11, RNF05, EX02).
 - **Efeito na pontuação (D28, UC13):** apenas metas de investimento no estado `alcancada` contribuem para o total de pontos. A exclusão da meta ou a perda desse estado retira os pontos correspondentes no recálculo. A regra permanece vinculada à validação da D28.
 
+### Conclusao de metas para fins de pontuacao
+
+Conforme as propostas D28 e D33 e a RN22,
+somente metas de investimento podem contribuir
+para a pontuacao do UC13.
+
+| Situacao | Contribuicao |
+| --- | --- |
+| Valor acumulado abaixo do alvo | 0 pontos |
+| Valor acumulado igual ao alvo | 100 pontos |
+| Valor acumulado acima do alvo | 100 pontos |
+| Progresso indisponivel | 0 pontos |
+| Meta de gasto | 0 pontos |
+| Meta excluida | 0 pontos |
+
+A comparacao utiliza os valores monetarios em
+centavos, sem arredondamento do percentual exibido.
+
+O prazo e independente do progresso. Uma meta
+de investimento vencida continua elegivel enquanto
+estiver no estado alcancada.
+
+Cada ID de meta contribui uma unica vez para o total.
+Superar o alvo nao gera pontos adicionais.
+
+A edicao do valor acumulado ou do valor alvo pode
+retirar ou restabelecer a contribuicao da meta.
+
+A exclusao de uma meta retira somente os pontos
+correspondentes. O selo Primeira meta concluida
+permanece valido se existir outra meta de investimento
+alcancada.
+
+A ausencia de data comprovavel nao impede a pontuacao.
+
+A gravacao da meta e a atualizacao dos dados derivados
+devem respeitar as garantias de integridade da RN22.
+Uma falha de notificacao nao invalida a meta nem
+a pontuacao corretamente calculada.
+
+Detalhamento da issue #107, sujeito ao aceite
+das propostas D28 e D33.
+
 ### Pontos para validação
 
 - **Regras das metas (RN22, [D33](decisoes.md#d33)):** validar com a cliente e as representantes o vínculo da meta de gasto com uma categoria, o valor acumulado informado nas metas de investimento, as situações do progresso e do prazo e a ausência de conclusão nas metas de gasto.
@@ -3322,6 +3365,135 @@ As condições abaixo representam regras de concessão, cálculo, notificação,
 - **Critérios de concessão (proposta D28):** os selos e os pontos são calculados conforme a tabela de marcos e pontuação deste caso de uso, cuja validação pelas clientes permanece pendente. Aplica-se aos passos A1 e A2.
 - **Data da conquista:** a ausência de uma data comprovável não impede a concessão do selo ou dos pontos quando os critérios correspondentes forem atendidos. A data é apresentada somente quando determinável. Aplica-se aos passos A1, A2 e B2.
 - **Independência das notificações:** a concessão e a consulta de selos e pontos não dependem da ativação das notificações nem da permissão do aparelho (RF46, RF58, UC14).
+
+### Politica de validade e historico das conquistas
+
+A proposta D28 distingue tres elementos:
+
+| Elemento | Natureza |
+| --- | --- |
+| Selo valido | Condicao recalculada com os dados atuais |
+| Pontuacao | Soma das contribuicoes das metas elegiveis |
+| Historico de desbloqueio | Registro preservado do primeiro desbloqueio |
+
+A retirada de um selo invalido nao apaga o registro
+de que ele ja foi desbloqueado.
+
+#### Selo No verde
+
+O criterio utiliza o resultado mensal da RN15,
+e nao o saldo acumulado ou o saldo inicial.
+
+O mes deve estar encerrado e apresentar receitas
+superiores as despesas.
+
+Um mes com resultado zero ou negativo nao gera selo.
+
+Alteracoes retroativas podem conceder, retirar ou
+restabelecer o selo correspondente ao mes afetado.
+
+A identidade do selo considera o ano e o mes,
+evitando duplicidade entre avaliacoes e anos distintos.
+
+A data apresentada para esse marco corresponde ao
+ultimo dia do mes de referencia.
+
+#### Selo Primeira meta concluida
+
+Existe um unico selo valido enquanto houver pelo
+menos uma meta de investimento no estado alcancada.
+
+A exclusao ou alteracao de uma meta nao retira o
+selo se outra meta continuar atendendo ao criterio.
+
+Quando nenhuma meta permanecer alcancada, o selo
+deixa de ser apresentado como valido.
+
+O historico de desbloqueio permanece registrado.
+Na reconquista, preservar a data conhecida mais
+antiga, quando comprovavel.
+
+#### Calculo da pontuacao
+
+A pontuacao proposta corresponde a:
+
+**Total = 100 x quantidade de IDs distintos de metas
+de investimento no estado alcancada.**
+
+Exemplo: tres metas de investimento alcancadas
+correspondem a 300 pontos.
+
+Se uma delas for excluida ou deixar de estar
+alcancada, o total passa a 200 pontos.
+
+Se uma meta voltar a estar alcancada, sua contribuicao
+volta ao total, sem acumular pontos de avaliacoes
+anteriores.
+
+Metas de gasto nao geram pontos, mesmo quando
+respeitam o limite durante toda a vigencia.
+
+#### Notificacoes e sincronizacao
+
+O primeiro desbloqueio de um selo pode gerar uma
+notificacao, respeitando RF46, RF58 e UC14.
+
+Mensagem proposta:
+
+> Nova conquista! Voce desbloqueou o selo
+> correspondente ao marco atingido.
+
+A mensagem deve identificar o nome do selo.
+
+A reconquista e a restauracao de um desbloqueio
+ja registrado nao geram uma nova notificacao.
+
+Uma falha na primeira tentativa de notificacao
+pode permitir nova tentativa conforme EX02,
+desde que o selo continue valido e as preferencias
+e permissoes permitam a emissao.
+
+O historico pertence exclusivamente ao usuario.
+Os dispositivos recalculam selos e pontos com os
+dados locais, sem somar totais recebidos de outros
+aparelhos.
+
+O historico de desbloqueio segue as condicoes
+de sincronizacao da RN06, RN07 e UC16.
+
+#### Criterios de aceitacao da issue #107
+
+| ID | Cenario | Resultado esperado |
+| --- | --- | --- |
+| CA107-01 | Mes encerrado com receitas maiores que despesas | Um selo No verde para o ano e mes |
+| CA107-02 | Mes encerrado com resultado zero ou negativo | Nenhum selo No verde |
+| CA107-03 | Mes corrente com resultado positivo | Nenhum selo antes do encerramento |
+| CA107-04 | Saldo inicial positivo e resultado mensal negativo | Nenhum selo No verde |
+| CA107-05 | Edicao retroativa torna o resultado mensal negativo | Selo correspondente retirado |
+| CA107-06 | Resultado mensal volta a ser positivo | Selo recuperado sem novo alerta |
+| CA107-07 | Meta de investimento abaixo do alvo | Nenhum ponto por essa meta |
+| CA107-08 | Meta de investimento exatamente no alvo | 100 pontos e selo quando elegivel |
+| CA107-09 | Meta de investimento acima do alvo | 100 pontos sem bonus adicional |
+| CA107-10 | Meta de gasto respeita seu limite | Nenhum ponto |
+| CA107-11 | Duas metas de investimento alcancadas | 200 pontos e um selo Primeira meta concluida |
+| CA107-12 | Excluir uma de duas metas alcancadas | 100 pontos e selo preservado |
+| CA107-13 | Ultima meta deixa de estar alcancada | Pontos e selo retirados; historico preservado |
+| CA107-14 | Meta volta a estar alcancada | Pontos e selo recuperados sem duplicidade |
+| CA107-15 | Meta vencida continua alcancada | Pontos preservados |
+| CA107-16 | Meta alcancada sem data comprovavel | Pontos concedidos; selo sem data quando indeterminavel |
+| CA107-17 | Repetir avaliacao sem mudar os dados | Mesmo total e mesmos selos |
+| CA107-18 | Notificacoes desativadas ou sem permissao | Conquistas disponiveis sem notificacao |
+| CA107-19 | Receber exclusao de meta por sincronizacao | Recalculo local sem somar totais remotos |
+| CA107-20 | Restaurar historico de selo ja desbloqueado | Sem duplicidade ou novo alerta |
+| CA107-21 | Falha durante avaliacao das conquistas | Nenhum resultado parcial apresentado como valido |
+| CA107-22 | Falha na emissao de notificacao | Selos e pontos preservados |
+
+Os criterios representam cenarios especificados
+para verificacao, nao testes executados.
+
+A proposta depende da validacao das partes
+interessadas, especialmente quanto aos marcos,
+aos 100 pontos por meta e a retirada de conquistas.
 
 ### Pontos para validação
 
@@ -4173,3 +4345,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.33 | 30/11/2026 | Define no UC16 os estados e as mensagens da sincronização, a diferença entre envio concluído e sincronização completa, a correção de registros recusados, as novas tentativas e a restauração em aparelho com dados locais (issue #112) | Dante Scarpati |
 | 1.34 | 30/11/2026 | Registra as evidencias de implementacao do UC03, os incrementos posteriores e as pendencias de validacao (issue #89) | Evellyn Rocha |
 | 1.35 | 30/11/2026 | Detalha exclusao de categorias, efeitos historicos, integridade e criterios de aceitacao (issue #105) | Evellyn Rocha |
+| 1.36 | 30/11/2026 | Detalha conclusao de metas, selos, pontuacao e 22 criterios de aceitacao (issue #107) | Evellyn Rocha |

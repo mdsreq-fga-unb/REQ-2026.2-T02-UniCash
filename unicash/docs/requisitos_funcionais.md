@@ -103,7 +103,7 @@ A tabela está ordenada por Característica de Produto.
 | <span id="rf30"></span>**RF30** | **Classificar usuários do grupo:** Ordenar os membros que optaram por participar da classificação, conforme a pontuação acumulada, e exibir sua posição no grupo, de acordo com a escolha registrada no RF57. | CP8 | [R03](atas/posts/r03.md) | Vigente |
 | <span id="rf44"></span>**RF44** | **Conceder conquistas financeiras:** Exibir os selos dos marcos cumpridos e retirá-los se o critério deixar de ser atendido. Exibir a data comprovada pelos dados de origem quando determinável. Na reconquista, preservar a data mais antiga registrada. Os critérios propostos constam na D28. | CP8 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md), [D28](decisoes.md#d28) | Vigente |
 | <span id="rf45"></span>**RF45** | **Atribuir pontuação por metas:** Calcular e exibir a soma dos pontos atribuídos uma vez por ID de meta de investimento no estado `alcancada` do UC12, inclusive quando sua data de conclusão for indeterminável. Excluir do total os pontos de metas removidas ou que deixarem de estar alcançadas. O valor proposto consta na D28. | CP8 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md), [D28](decisoes.md#d28) | Vigente |
-| <span id="rf46"></span>**RF46** | **Notificar conquista obtida:** Informar ao usuário quando um selo ou conquista for concedido, com identificação do marco atingido, respeitando as preferências do RF58. | CP8 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md) | Vigente |
+| <span id="rf46"></span>**RF46** | **Notificar conquista obtida:** Informar ao usuário quando um selo ou conquista for concedido, com identificação do marco atingido, respeitando as preferências do RF58 e as permissões do aparelho. Conforme a proposta D28, a reconquista e a restauração de desbloqueio anterior não geram novo alerta. | CP8 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md) | Vigente |
 
 ### Requisitos retirados
 
@@ -211,6 +211,32 @@ A base local é a cópia principal dos dados; o servidor serve à sincronizaçã
 Alterações em campos diferentes do mesmo registro se combinam; no mesmo campo vale a mais recente por ordem lógica das alterações, não só pela hora do aparelho; em edição contra exclusão, a exclusão prevalece.
 
 Saldo, totais, progresso, pontos e selos válidos são recalculados localmente a partir dos lançamentos e das metas, conforme o cálculo aplicável. Quando a sincronização estiver habilitada, o histórico de desbloqueio é sincronizado por conta e por selo, preservando a data conhecida mais antiga e o registro do primeiro desbloqueio, inclusive se a data for indeterminável. A validade do selo e a pontuação são recalculadas em cada aparelho após a sincronização dos dados de origem ([D28](decisoes.md#d28)).
+
+
+**Validade das conquistas e pontuacao (D28):**
+os selos validos e os pontos representam condicoes
+recalculadas, nao premios acumulados irreversivelmente.
+
+O historico registra o desbloqueio anterior e
+permanece preservado quando o selo perde validade.
+
+O total proposto corresponde a 100 pontos por ID
+distinto de meta de investimento alcancada.
+
+A exclusao ou perda dessa situacao retira a
+contribuicao correspondente.
+
+O selo Primeira meta concluida permanece valido
+enquanto existir pelo menos uma meta elegivel.
+
+O selo No verde utiliza o resultado mensal da RN15
+em meses encerrados, sem considerar o saldo inicial.
+
+A reconquista nao duplica o historico nem gera
+novo alerta.
+
+Detalhamento da issue #107, pendente de validacao
+da D28. Consultar UC12 e UC13.
 
 ### RN08: Campos obrigatórios de receita e despesa
 
@@ -391,7 +417,7 @@ As faixas percentuais e as cores dos indicadores devem ser definidas na configur
 - **Prazo:** a situação do prazo é independente da situação do progresso. A meta fica com "Prazo em vigor" até o dia do prazo, inclusive, e com "Prazo vencido" a partir do dia seguinte. A meta vencida continua consultável e não é excluída automaticamente.
 - **Conclusão:** a meta de investimento está concluída enquanto estiver na situação "Alcançada" e deixa de estar quando uma alteração do valor acumulado ou do valor alvo deixa o valor realizado abaixo do alvo. A meta de gasto não tem conclusão: é acompanhada mês a mês, o limite ultrapassado em um mês não afeta os meses seguintes, e, depois do prazo, a meta fica encerrada, com os meses da vigência ainda consultáveis.
 - **Alteração:** o tipo não pode ser alterado depois da criação. A alteração do valor alvo, do prazo, da categoria ou do valor acumulado recalcula, na mesma operação, o progresso, a situação, os alertas de limite da meta de gasto (RN03) e a pontuação da meta de investimento ([D28](decisoes.md#d28)). O prazo alterado deve continuar igual ou posterior ao início.
-- **Exclusão:** a exclusão da meta mantém os lançamentos, descarta os alertas de limite da meta ainda não apresentados e retira os pontos e o selo que dependiam dela ([D28](decisoes.md#d28)). A exclusão da categoria vinculada desvincula a meta de gasto, que fica com o progresso indisponível até a escolha de uma nova categoria.
+- **Exclusão:** a exclusão da meta mantém os lançamentos, descarta os alertas de limite da meta ainda não apresentados e retira os pontos correspondentes e recalcula a validade do selo, preservando-o quando outra meta de investimento continuar alcançada ([D28](decisoes.md#d28)). A exclusão da categoria vinculada desvincula a meta de gasto, que fica com o progresso indisponível até a escolha de uma nova categoria.
 - **Limite da categoria:** a meta de gasto e o limite da categoria vinculada são acompanhados de forma independente (RN14).
 - **Origem:** regras propostas na [D33](decisoes.md#d33).
 
@@ -466,3 +492,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.34 | 30/11/2026 | Inclui na RN04 os estados do pedido de exclusão e a comunicação ao usuário, conforme a proposta D35 (issue #109) | Dante Scarpati |
 | 1.35 | 30/11/2026 | Registra na RN14 e nos pontos para validação que a faixa percentual de 1% a 100% depende da homologação da cliente (issue #87) | Dante Scarpati |
 | 1.36 | 30/11/2026 | Complementa RF67, RN13 e RN14 com a politica proposta de exclusao de categorias (issue #105) | Evellyn Rocha |
+| 1.37 | 30/11/2026 | Complementa RN07, RN22 e RF46 com as regras de conquistas e pontuacao (issue #107) | Evellyn Rocha |
