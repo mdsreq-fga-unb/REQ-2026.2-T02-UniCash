@@ -41,6 +41,7 @@ Esta página reúne as decisões que mudaram o escopo, os requisitos, o processo
 | [D32](#d32) | 30/11/2026 | Datas das recorrências, edição de séries e lançamentos previstos | [Issue #104](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/104) | Proposta |
 | [D33](#d33) | 30/11/2026 | Cálculo, situações e conclusão das metas financeiras | [Issue #106](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/106) | Proposta |
 | [D34](#d34) | 30/11/2026 | E-mail na conta opcional, política de senha e validade das ligações | [Issue #108](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/108) | Proposta |
+| [D35](#d35) | 30/11/2026 | Estados, mensagens e comunicação da exclusão de conta | [Issue #109](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/109) | Proposta |
 
 A situação **Proposta** indica uma decisão da equipe que ainda depende de confirmação da cliente.
 
@@ -430,8 +431,22 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Situação da implementação** | O aplicativo já aplica as regras propostas: cadastro com e-mail e senha, política de senha, sessão somente após a confirmação, ligações com prazo de validade sem duração informada e retomada da conta não confirmada após falha parcial. |
 | **Comunicação** | Proposta registrada na documentação. Como a D12 foi definida com as representantes na [R07](atas/posts/r07.md), a substituição depende da validação da cliente e das representantes, com o registro da justificativa. |
 
+### D35 — Estados, mensagens e comunicação da exclusão de conta { #d35 }
+
+| Campo | Registro |
+| :--- | :--- |
+| **Data** | 30/11/2026 |
+| **Origem** | [Issue #109](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/109). Complementa a proposta [D29](#d29). Proposta da equipe. |
+| **Decisão** | Propõe-se distinguir a limpeza local do modo sem conta e os estados do pedido de exclusão de conta: **solicitação não enviada** (sem conexão, senha atual incorreta ou falha antes da confirmação do servidor; nenhum pedido é criado e a sessão e os dados são preservados); **recebida** (o servidor confirmou o pedido e bloqueou novas gravações do UID; a sessão é encerrada e a base da conta é apagada no aparelho, ou tem a limpeza retomada ao reabrir o aplicativo); **em processamento** (pedido reservado pela fila diária; uma reserva expirada volta a ser elegível); **concluída** (dados e subcoleções removidos do Cloud Firestore e cadastro excluído do Firebase Authentication); e **atrasada** (prazo da RN04 excedido sem conclusão; a fila continua tentando e sinaliza o atraso à equipe). Cada estado apresentado ao usuário tem uma mensagem própria, registrada no UC11. O usuário é informado no momento do recebimento, com os prazos da RN04, e não recebe aviso individual da conclusão, porque a sessão já foi encerrada e o aplicativo não tem canal para essa comunicação. Enquanto o pedido estiver recebido, em processamento ou atrasado, a tentativa de entrar na conta informa que há uma exclusão em andamento e não inicia a sessão; depois da conclusão, a entrada é recusada como conta inexistente, e o e-mail pode ser usado em uma nova conta. A confirmação de identidade continua sendo a reautenticação com a senha atual, conforme a D29. |
+| **Motivo** | O UC11 já definia o registro do pedido com conexão e a limpeza local após o recebimento, mas não diferenciava os estados da exclusão, não definia as mensagens de cada estado nem a forma de o usuário saber da conclusão ou da falha. |
+| **Alternativas descartadas** | Avisar a conclusão por e-mail, que exigiria um serviço de envio fora do plano gratuito do Firebase; permitir a entrada na conta durante o processamento, o que deixaria o usuário usar uma conta cujas gravações estão bloqueadas; apresentar a exclusão como concluída no recebimento do pedido. |
+| **Requisitos afetados** | RF05, RN04, RNF32; UC10 e UC11. |
+| **Situação da implementação** | A exclusão de conta e a limpeza local do modo sem conta não estão implementadas na branch de desenvolvimento: o [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135) entregou apenas a edição do perfil do UC11. |
+| **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes, inclusive dos textos das mensagens e da ausência de aviso individual da conclusão. |
+
 ## Pendências do registro
 
+- **D35:** validar com a cliente e as representantes os estados e as mensagens da exclusão de conta e a ausência de aviso individual da conclusão; implementar a exclusão de conta e a limpeza local do modo sem conta.
 - **D34:** validar com a cliente e as representantes a exigência de e-mail na conta opcional, que substitui parcialmente a D12; confirmar a política de senha e a validade das ligações sem prazo fixo.
 - **D33:** validar com a cliente e as representantes o vínculo da meta de gasto com uma categoria, o valor acumulado informado nas metas de investimento, as situações e a ausência de conclusão nas metas de gasto.
 - **D32:** validar com a cliente e as representantes as regras de datas, a edição de séries e o tratamento dos lançamentos previstos; implementar a identificação "Previsto" nas listas e no resumo.
@@ -466,3 +481,4 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | 1.11 | 30/11/2026 | Registra a proposta D32 sobre datas das recorrências, edição de séries e lançamentos previstos (issue #104) | Dante Scarpati |
 | 1.12 | 30/11/2026 | Registra a proposta D33 sobre cálculo, situações e conclusão das metas financeiras (issue #106) | Dante Scarpati |
 | 1.13 | 30/11/2026 | Registra a proposta D34 sobre e-mail na conta opcional, política de senha e validade das ligações, com substituição parcial da D12 (issue #108) | Dante Scarpati |
+| 1.14 | 30/11/2026 | Registra a proposta D35 sobre estados, mensagens e comunicação da exclusão de conta (issue #109) | Dante Scarpati |

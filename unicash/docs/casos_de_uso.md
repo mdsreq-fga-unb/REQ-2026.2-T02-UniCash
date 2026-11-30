@@ -1837,7 +1837,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 - **Restauração dos dados:** em aparelho novo ou reinstalado, os dados da conta são restaurados conforme as condições aplicáveis (FA02).
 - **Cancelamento:** a operação cancelada antes de sua efetivação não cria nem altera dados da conta (FA05).
 - **Falha na criação da conta ou do perfil:** a conta e o perfil são desfeitos; se o desfazimento falhar, a conta permanece sem confirmação e pode ser retomada por uma nova tentativa com as mesmas credenciais (EX07, RN23).
-- **Falha na autenticação:** nenhuma nova sessão é iniciada (EX04, EX05, EX11).
+- **Falha na autenticação:** nenhuma nova sessão é iniciada (EX04, EX05, EX11, EX14).
 - **Falha na sincronização inicial:** a conta e a sessão válidas são preservadas, e os registros não enviados permanecem pendentes (EX08).
 - **Falha no encerramento da sessão:** a sessão permanece ativa e o sistema informa a falha (EX09).
 
@@ -1862,7 +1862,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 1. O usuário informa e-mail e senha e aciona "Entrar". Caso desista antes de iniciar a sessão, segue o FA05.
 2. O sistema valida o preenchimento dos campos (RNF04). Caso existam campos obrigatórios não preenchidos, segue a EX12.
-3. O sistema verifica as credenciais no serviço de autenticação (RNF02) e se o e-mail da conta está confirmado. Caso não haja conexão, segue a EX05. Caso as credenciais sejam rejeitadas, segue a EX04. Caso o e-mail ainda não esteja confirmado, segue a EX11.
+3. O sistema verifica as credenciais no serviço de autenticação (RNF02) e se o e-mail da conta está confirmado. Caso não haja conexão, segue a EX05. Caso as credenciais sejam rejeitadas, segue a EX04. Caso o e-mail ainda não esteja confirmado, segue a EX11. Caso a conta tenha uma solicitação de exclusão recebida e ainda não concluída, segue a EX14.
 4. O sistema inicia a sessão e retoma a sincronização, enviando as alterações pendentes conforme as condições do UC16 (RF62). Caso seja um aparelho novo ou reinstalado, segue o FA02. Em caso de falha na sincronização inicial, segue a EX08.
 5. O sistema leva o usuário à tela inicial. A operação de autenticação é concluída.
 
@@ -2156,6 +2156,19 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Continuidade:** C3, desde que a ligação temporária continue válida. Caso contrário, segue a EX06.
 
+#### EX14 - Conta com exclusão em andamento
+
+**Origem:** B3.
+
+**Condição:** a conta tem uma solicitação de exclusão recebida, em processamento ou atrasada (RN04, UC11).
+
+1. O sistema não inicia a sessão.
+2. O sistema informa: "Esta conta tem uma solicitação de exclusão em andamento e não pode mais ser usada."
+
+**Resultado:** nenhuma sessão é iniciada, e as gravações do UID continuam bloqueadas ([D35](decisoes.md#d35)).
+
+**Continuidade:** B1. Depois da conclusão da exclusão, a entrada com as mesmas credenciais é recusada pela EX04, e o e-mail pode ser usado em um novo cadastro (fluxo A).
+
 ### Regras de funcionamento aplicáveis aos fluxos
 
 As condições abaixo representam regras de disponibilidade, autenticação e funcionamento do sistema, e não sequências alternativas de interação.
@@ -2298,7 +2311,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 2. Quando houver grupos, o sistema verifica se o usuário é o único Administrador de algum grupo (RN04, RN01). Caso seja o único Administrador, segue a EX06.
 3. O sistema informa o que será removido no aparelho e no servidor, o caráter definitivo da exclusão e os prazos da RN04. O usuário confirma com a senha atual. Caso desista antes da efetivação da solicitação, segue o FA03.
 4. O sistema verifica a conexão. Caso não haja conexão, segue o FA01. O sistema reautentica o usuário com a senha atual. Caso a reautenticação seja recusada por senha incorreta, segue a EX11. Após a reautenticação bem-sucedida, o sistema registra o pedido no servidor. O registro bloqueia novas gravações do UID, inclusive de outros aparelhos. Em caso de falha no pedido remoto, segue a EX08.
-5. Após a confirmação do servidor, o sistema informa **Solicitação de exclusão recebida**, encerra a sessão e apaga a base SQLite daquela conta no aparelho solicitante. Em caso de falha ou interrupção na limpeza local, segue a EX07. A interação de solicitação de exclusão é concluída após a confirmação do recebimento e a limpeza local, sem representar a conclusão da exclusão remota.
+5. Após a confirmação do servidor, o sistema informa: "Solicitação de exclusão recebida. Os dados desta conta foram apagados deste aparelho e serão removidos do servidor em até 30 dias. As cópias de segurança deixam de contê-los em até 60 dias." Em seguida, encerra a sessão e apaga a base SQLite daquela conta no aparelho solicitante (RN04, [D35](decisoes.md#d35)). Em caso de falha ou interrupção na limpeza local, segue a EX07. A interação de solicitação de exclusão é concluída após a confirmação do recebimento e a limpeza local, sem representar a conclusão da exclusão remota.
 6. A fila diária remove os dados e as subcoleções do UID no Cloud Firestore e, em seguida, exclui o cadastro no Firebase Authentication. O pedido só é marcado como concluído após as duas etapas (RN04). Em caso de falha no processamento remoto, segue a EX08. Esta etapa ocorre de forma assíncrona, sem exigir nova interação do usuário.
 
 ### Fluxos alternativos
@@ -2310,7 +2323,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 **Condição:** o usuário solicita a exclusão da conta, mas não há conexão com a internet.
 
 1. O sistema identifica a ausência de conexão.
-2. O sistema informa que o usuário precisa se conectar para concluir a solicitação de exclusão.
+2. O sistema informa: "Conecte-se à internet para solicitar a exclusão da conta. Nenhum dado foi removido."
 3. O sistema não cria o pedido de exclusão.
 4. O sistema preserva a sessão e os dados locais (RN06, D29).
 5. O usuário pode restabelecer a conexão e realizar uma nova tentativa.
@@ -2380,7 +2393,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 2. O sistema solicita a confirmação da limpeza dos dados locais.
 3. O usuário confirma a operação. Caso desista, segue o FA03.
 4. O sistema apaga apenas a base do modo sem conta, inclusive quando não houver conexão, preservando as bases vinculadas a contas (RF05, RN04, RNF34). Em caso de falha na limpeza, segue a EX07.
-5. O sistema conclui a operação de limpeza local.
+5. O sistema informa: "Os dados deste aparelho foram apagados." A operação de limpeza local é concluída. Nenhum pedido é registrado no servidor ([D35](decisoes.md#d35)).
 
 **Continuidade:** a operação é encerrada após a limpeza da base do modo sem conta. Nenhuma base vinculada a uma conta é apagada por esse fluxo.
 
@@ -2495,9 +2508,9 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Condição:** ocorre uma falha ou interrupção durante a limpeza da base local.
 
-1. Quando a falha ocorre após o registro do pedido de exclusão da conta, o sistema preserva a validade do pedido registrado no servidor.
+1. Quando a falha ocorre após o registro do pedido de exclusão da conta, o sistema preserva a validade do pedido registrado no servidor e informa: "Solicitação de exclusão recebida. A limpeza dos dados deste aparelho será concluída quando o aplicativo for aberto novamente."
 2. Ao reabrir o aplicativo, o sistema retoma a limpeza da base local daquela conta, inclusive quando a sessão já tiver sido invalidada após o envio.
-3. Quando a falha ocorre na limpeza do modo sem conta (FA08), o sistema informa a falha e permite nova tentativa.
+3. Quando a falha ocorre na limpeza do modo sem conta (FA08), o sistema informa: "Não foi possível apagar os dados deste aparelho. Tente novamente." e permite nova tentativa.
 4. O sistema preserva as bases que não correspondem ao destino da operação de limpeza.
 
 **Resultado:** no fluxo C, o pedido remoto permanece válido, mesmo que a limpeza local ainda não tenha sido concluída. No FA08, a falha na limpeza é informada e a operação pode ser repetida.
@@ -2510,7 +2523,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Condição:** ocorre uma falha antes da confirmação do recebimento do pedido de exclusão ou durante o processamento remoto de um pedido já recebido.
 
-1. Caso a falha ocorra antes da confirmação do recebimento, o aplicativo informa a falha ao usuário.
+1. Caso a falha ocorra antes da confirmação do recebimento, o aplicativo informa: "Não foi possível enviar a solicitação de exclusão. Nenhum dado foi removido. Tente novamente." A sessão e os dados locais são preservados.
 2. O aplicativo permite repetir o envio sem duplicar o pedido.
 3. Caso a falha ocorra após o recebimento do pedido, a fila retoma os pedidos pendentes ou com reserva expirada, conforme a RN04.
 4. O processamento remoto não exige nova solicitação do usuário após o recebimento do pedido.
@@ -2554,7 +2567,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Condição:** a senha atual informada pelo usuário é rejeitada pelo serviço de autenticação.
 
-1. O sistema recusa a reautenticação.
+1. O sistema recusa a reautenticação e informa: "Senha atual incorreta. A solicitação de exclusão não foi enviada."
 2. O sistema interrompe a solicitação antes do registro do pedido de exclusão.
 3. O sistema preserva a sessão ativa e os dados locais.
 4. O sistema permite que o usuário realize nova tentativa de confirmação.
@@ -2572,6 +2585,18 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 - **Independência das operações de edição (proposta D26):** a alteração de e-mail e a alteração de senha são operações independentes. A falha ou o cancelamento de uma operação não reverte alterações concluídas anteriormente em outra operação. Aplica-se ao fluxo A, ao FA03 e às EX01, EX02 e EX03.
 - **Separação das bases locais (proposta D29):** a limpeza no modo sem conta afeta apenas a base desse modo. A limpeza após o recebimento de uma solicitação de exclusão de conta afeta apenas a base local da conta correspondente. Aplica-se a C5, ao FA08 e à EX07.
 - **Solicitação de exclusão de conta (proposta D29):** o registro do pedido depende de conexão, confirmação explícita e reautenticação com a senha atual. Após o recebimento, novas gravações do UID são bloqueadas, inclusive de outros aparelhos. Aplica-se aos passos C3 e C4, ao FA01 e às EX08 e EX11.
+- **Estados da exclusão (proposta D35):** a exclusão distingue a limpeza local do modo sem conta e os estados do pedido de exclusão de conta, conforme a tabela abaixo. Aplica-se ao fluxo C, ao FA01, ao FA08 e às EX07, EX08 e EX11.
+
+| Estado | Registro | Significado | Comunicação ao usuário |
+| --- | --- | --- | --- |
+| Limpeza local do modo sem conta | Apenas no aparelho | A base do modo sem conta foi apagada; não há pedido no servidor. | "Os dados deste aparelho foram apagados." |
+| Solicitação não enviada | Nenhum | Sem conexão, senha atual incorreta ou falha antes da confirmação do servidor. A sessão e os dados são preservados. | Mensagens do FA01, da EX11 ou da EX08. |
+| Recebida | Servidor | O pedido foi confirmado, as gravações do UID estão bloqueadas, a sessão foi encerrada e a base da conta foi apagada no aparelho ou terá a limpeza retomada. | Mensagem do passo C5 ou da EX07. |
+| Em processamento | Servidor | A fila diária reservou o pedido. Uma reserva expirada volta a ser elegível. | Na tentativa de entrar na conta, o UC10 informa que há uma exclusão em andamento. |
+| Concluída | Servidor | Os dados e as subcoleções do UID foram removidos do Cloud Firestore, e o cadastro foi excluído do Firebase Authentication. | Sem aviso individual. A entrada com as credenciais é recusada como conta inexistente. |
+| Atrasada | Servidor | O prazo da RN04 foi excedido sem conclusão. A fila continua tentando. | Sem aviso ao usuário. A execução sinaliza o atraso à equipe. |
+
+- **Comunicação da conclusão (proposta D35):** o usuário é informado dos prazos no recebimento do pedido e não recebe aviso individual da conclusão, porque a sessão já foi encerrada e o aplicativo não tem canal para essa comunicação. Aplica-se aos passos C5 e C6.
 - **Processamento remoto da exclusão:** o recebimento do pedido não representa a conclusão da exclusão remota. A conclusão depende da remoção dos dados e subcoleções do UID no Cloud Firestore e da exclusão do cadastro no Firebase Authentication, conforme a RN04. Aplica-se aos passos C5 e C6 e à EX08.
 
 ### Critérios de aceitação e cenários de teste da edição do perfil
@@ -2602,6 +2627,9 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 | Interromper o app após o registro remoto e reabrir com o UID já removido | O app retoma a limpeza da base daquele UID. |
 | Processar e repetir a fila | Remove os dados e as subcoleções, exclui o cadastro no Authentication e registra a conclusão. Uma reserva expirada volta a ser elegível. Pedidos já concluídos ficam fora da fila. |
 | Atingir o prazo da RN04 com um pedido ativo | A execução sinaliza o atraso e ainda tenta processar o pedido. |
+| Confirmar exclusão com conexão (mensagem) | A mensagem informa o recebimento, a limpeza no aparelho e os prazos de 30 e 60 dias da RN04. |
+| Entrar na conta com pedido recebido, em processamento ou atrasado | O sistema informa que há uma exclusão em andamento e não inicia a sessão. |
+| Entrar na conta depois da conclusão | A entrada é recusada como conta inexistente, e o e-mail pode ser usado em um novo cadastro. |
 
 ### Pontos para validação
 
@@ -2609,6 +2637,8 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 - **Edição exige conexão (RF04):** o RN06 e o RNF34 não listam o RF04 entre as funcionalidades que exigem conexão, mas trocar e-mail ou senha depende do serviço de autenticação. O catálogo precisa ser ajustado.
 - **Validade da ligação (RF04, RN23):** a ligação de confirmação do novo e-mail segue a mesma regra das ligações do UC10: prazo definido pelo serviço de autenticação, sem prazo fixo no aplicativo ([D34](decisoes.md#d34)).
 - **Operação da fila (RN04):** validar a primeira execução do workflow na branch padrão com a identidade do ambiente-alvo. A política e a evidência de expiração dos backups ainda precisam ser verificadas.
+- **Estados e mensagens da exclusão ([D35](decisoes.md#d35)):** validar os textos das mensagens e a ausência de aviso individual da conclusão.
+- **Situação da implementação:** a exclusão de conta e a limpeza local do modo sem conta não estão implementadas na branch de desenvolvimento; o [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135) entregou apenas a edição do perfil.
 - **Administrador único (RN04):** só se aplica quando os grupos forem implementados (D09).
 - **Independência das operações de edição (issue #110):** a revisão propõe separar a alteração de e-mail da alteração de senha, evitando inconsistências em caso de falhas parciais. A solução deve ser alinhada com a equipe responsável pela implementação do UC11. Os cenários de teste documentados representam resultados esperados e ainda precisam ser verificados na implementação.
 
@@ -3923,3 +3953,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.29 | 30/11/2026 | Define, no UC01 e no UC02, as datas inexistentes nas recorrências e a edição de séries com ocorrências alteradas; inclui os lançamentos previstos no UC01, UC02, UC03, UC05 e UC09 (issue #104) | Dante Scarpati |
 | 1.30 | 30/11/2026 | Atualiza o UC12 com as regras de cálculo, situações e conclusão das metas da RN22, as mensagens de validação implementadas e as dependências resolvidas (issue #106) | Dante Scarpati |
 | 1.31 | 30/11/2026 | Atualiza o UC10, e a validade das ligações no UC11, com a proposta D34 e a RN23: e-mail na conta opcional, política de senha, validade das ligações sem prazo fixo, falha parcial no cadastro e dados locais (issue #108) | Dante Scarpati |
+| 1.32 | 30/11/2026 | Inclui no UC11 os estados, as mensagens e a comunicação da exclusão de conta e a situação da implementação; inclui no UC10 a EX14, conta com exclusão em andamento (issue #109) | Dante Scarpati |

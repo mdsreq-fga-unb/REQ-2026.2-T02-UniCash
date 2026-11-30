@@ -174,6 +174,8 @@ A frequência, o tratamento do consumo que diminui e o limite atingido detalham 
 - **Processamento:** o registro do pedido bloqueia novas gravações do UID. A fila automática roda diariamente, prioriza os pedidos mais antigos e retoma pedidos interrompidos. O servidor registra a solicitação e a conclusão para verificar o prazo.
 - **Prazo:** a remoção no Cloud Firestore ocorre em até 30 dias a partir do recebimento do pedido confirmado. Esse é o prazo máximo. A execução da fila acontece diariamente. Os backups do servidor devem deixar de conter os dados do usuário em até 60 dias após a mesma confirmação, considerando a retenção de até 30 dias por backup (RNF17).
 - **Administrador único:** o usuário que é o único Administrador de um grupo deve designar outro Administrador antes da exclusão (RN01).
+- **Estados do pedido:** solicitação não enviada, recebida, em processamento, concluída e atrasada. Somente o recebimento confirmado pelo servidor cria o pedido, e somente a remoção no Cloud Firestore e a exclusão no Firebase Authentication o concluem ([D35](decisoes.md#d35)).
+- **Comunicação ao usuário:** no recebimento, o aplicativo informa os prazos desta regra. Não há aviso individual da conclusão. Enquanto o pedido não for concluído, a tentativa de entrar na conta informa que há uma exclusão em andamento e não inicia a sessão; depois da conclusão, a entrada é recusada como conta inexistente ([D35](decisoes.md#d35)).
 
 ### RN05: Formatos de extrato aceitos (RF21)
 
@@ -377,6 +379,7 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 - Limite percentual em mês sem receitas, fronteira de 100%, reemissão de alertas e textos das faixas do indicador ([D31](decisoes.md#d31));
 - Regras de datas das recorrências, edição de séries com ocorrências alteradas e identificação dos lançamentos previstos ([D32](decisoes.md#d32));
 - E-mail e senha no cadastro da conta opcional (RF01), que substituem parcialmente a [D12](decisoes.md#d12), com a política de senha, a confirmação do e-mail e a validade das ligações da RN23 ([D34](decisoes.md#d34));
+- Estados, mensagens e comunicação da exclusão de conta na RN04 ([D35](decisoes.md#d35));
 - Contas diferentes no mesmo aparelho (RF06, RF59, RF61 e RF62): definir o isolamento dos dados locais por conta, incluindo dados criados durante o uso sem cadastro; o tratamento das alterações ainda não sincronizadas ao encerrar uma sessão ou alternar contas; e a possibilidade de associação ou mesclagem dos dados locais com a conta autenticada. A limpeza prevista no RF05 segue a separação de bases da RN04 e da D29. O tratamento de transferências e mesclagem entre contas permanece pendente de validação.
 - Distinção, no RF12, entre meta de investimento ou poupança e orientação sobre investimentos ([D01](decisoes.md#d01)), preservada a redação vigente;
 - Regras de apuração do valor realizado, situações e conclusão das metas financeiras na RN22, que detalham o RF36 ([D33](decisoes.md#d33));
@@ -421,3 +424,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.31 | 30/11/2026 | Define os lançamentos previstos na RN12 e as datas inexistentes e a edição de séries na RN19, conforme a proposta D32 (issue #104) | Dante Scarpati |
 | 1.32 | 30/11/2026 | Inclui a RN22, com as regras de cálculo, situações e conclusão das metas financeiras, e a referência nos RF12, RF13, RF14, RF20 e RF36, conforme a proposta D33 (issue #106) | Dante Scarpati |
 | 1.33 | 30/11/2026 | Inclui a RN23 sobre conta, senha e confirmação de e-mail e ajusta o RF01 e o RF31, que passam a Proposto, conforme a proposta D34 (issue #108) | Dante Scarpati |
+| 1.34 | 30/11/2026 | Inclui na RN04 os estados do pedido de exclusão e a comunicação ao usuário, conforme a proposta D35 (issue #109) | Dante Scarpati |
