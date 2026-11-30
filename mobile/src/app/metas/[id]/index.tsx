@@ -4,10 +4,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { IconePrototipo } from '@/components/IconePrototipo';
 import { cores, raio } from '@/lib/theme';
+import { CampoDinheiro } from '@/components/receitas/CampoDinheiro';
 import { OpcoesModal } from '@/components/receitas/OpcoesModal';
 import { useMeta, type ReferenciaMes } from '@/features/metas/useMetas';
-import { excluirMeta } from '@/features/metas/service';
-import { MSG_META } from '@/features/metas/validation';
+import { adicionarValorGuardado, excluirMeta } from '@/features/metas/service';
+import { EntradaMetaInvalida, MSG_META } from '@/features/metas/validation';
 import { META_EXCLUIDA, setFeedback } from '@/features/metas/feedback';
 import { formatarPercentual, rotuloSync, rotuloTipoMeta } from '@/features/metas/formato';
 import {
@@ -25,7 +26,7 @@ import {
   situacaoDaVigencia,
 } from '@/features/metas/periodo';
 import { formatarBR, formatarDataHora, hojeISO } from '@/features/receitas/dates';
-import { formatarBRL } from '@/features/receitas/money';
+import { formatarBRL, parseValor } from '@/features/receitas/money';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 
 export default function DetalheMeta() {
@@ -40,6 +41,38 @@ export default function DetalheMeta() {
   const [excluindo, setExcluindo] = useState(false);
   const [erroGeral, setErroGeral] = useState<string | null>(null);
   const emOperacao = useRef(false);
+  const [adicionandoValor, setAdicionandoValor] = useState(false);
+  const [novoValor, setNovoValor] = useState('');
+  const [salvandoValor, setSalvandoValor] = useState(false);
+  const [erroValor, setErroValor] = useState<string | undefined>();
+
+  async function salvarValorGuardado() {
+    if (emOperacao.current) return;
+    const valor = parseValor(novoValor);
+    if (!valor.ok) {
+      setErroValor(valor.erro === 'limite' ? MSG_META.valorAcumuladoLimite
+        : 'Informe um valor maior que zero, com até duas casas decimais.');
+      return;
+    }
+    emOperacao.current = true;
+    setSalvandoValor(true);
+    setErroValor(undefined);
+    try {
+      await adicionarValorGuardado(id, valor.centavos);
+    } catch (erro) {
+      setErroValor(erro instanceof EntradaMetaInvalida
+        ? erro.message : MSG_META.falhaSalvar);
+      return;
+    } finally {
+      emOperacao.current = false;
+      setSalvandoValor(false);
+    }
+    setAdicionandoValor(false);
+    setNovoValor('');
+    sincronizarEmSegundoPlano();
+    void recarregar();
+  }
+
 
   useFocusEffect(
     useCallback(() => {
@@ -268,6 +301,33 @@ export default function DetalheMeta() {
           )}
         </View>
 
+        {meta.tipo === 'investimento' && (
+          adicionandoValor ? (
+            <View style={estilos.secao}>
+              <Text style={estilos.secaoTitulo}>Adicionar valor guardado</Text>
+              <Text style={estilos.textoSuave}>Informe apenas o novo valor. Ele será somado ao total da meta.</Text>
+              <CampoDinheiro rotulo="Novo valor guardado" prefixo="R$"
+                value={novoValor} onChangeText={setNovoValor} erro={erroValor} editable={!salvandoValor} />
+              <Pressable accessibilityRole="button" disabled={salvandoValor}
+                onPress={() => void salvarValorGuardado()} style={estilos.botao}>
+                <Text style={estilos.botaoTexto}>{salvandoValor ? 'Salvando…' : 'Adicionar à meta'}</Text>
+              </Pressable>
+              <Pressable accessibilityRole="button" disabled={salvandoValor} style={estilos.excluir}
+                onPress={() => {
+                  setAdicionandoValor(false);
+                  setErroValor(undefined);
+                  setNovoValor('');
+                }}>
+                <Text style={estilos.excluirTexto}>Cancelar</Text>
+              </Pressable>
+            </View>
+          ) : (
+            <Pressable accessibilityRole="button" onPress={() => setAdicionandoValor(true)} style={estilos.botao}>
+              <Text style={estilos.botaoTexto}>Adicionar valor guardado</Text>
+            </Pressable>
+          )
+        )}
+
         {erroGeral ? (
           <Text style={estilos.erro} accessibilityRole="alert">
             {erroGeral}
@@ -287,7 +347,7 @@ export default function DetalheMeta() {
 
         <Pressable
           onPress={() => setConfirmando(true)}
-          disabled={excluindo}
+          disabled={excluindo || salvandoValor}
           style={estilos.excluir}
           accessibilityRole="button"
         >

@@ -10,6 +10,7 @@ import { consumirFeedback } from '@/lib/feedback';
 import { MSG } from '@/features/receitas/validation';
 import { router } from '../../helpers/expoRouterMock';
 import { receitaLinha, serieLinha } from '../../helpers/dados';
+import { dataDoCampo } from '../../helpers/calendarioNativo';
 
 jest.mock('expo-router', () => require('../../helpers/expoRouterMock'));
 jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
@@ -45,7 +46,7 @@ describe('Editar receita (fluxo C, protótipo F5)', () => {
     expect(await screen.findByText('Editar lançamento')).toBeTruthy();
     expect(screen.getByLabelText('Título').props.value).toBe('Freela de design');
     expect(screen.getByLabelText('Valor').props.value).toBe('150,00');
-    expect(screen.getByLabelText('Data').props.value).toBe('16/10/2026');
+    expect(dataDoCampo('Data')).toBe('16/10/2026');
     expect(screen.getByLabelText('Descrição (opcional)').props.value).toBe('Logo para a empresa júnior');
     expect(screen.getByText('Não se repete')).toBeTruthy();
   });

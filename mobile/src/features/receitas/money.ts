@@ -58,3 +58,51 @@ export function centavosParaTexto(centavos: number): string {
   const frac = (centavos % 100).toString().padStart(2, '0');
   return `${inteiro},${frac}`;
 }
+
+export const TEXTO_VALOR_ZERO = '0,00';
+
+export function editarValorMonetario(
+  anterior: string,
+  entrada: string,
+  selecao: { start: number; end: number } | null,
+): { texto: string; cursor: number } {
+  const digitado = entrada.replace(/^\s*R\$\s*/, '').replace(/−/g, '-');
+  if (digitado === '-') return { texto: '-', cursor: 1 };
+
+  const virgula = anterior.indexOf(',');
+  const negativo = digitado.includes('-') ? '-' : '';
+  let inicio = selecao?.start ?? 0;
+  let fim = selecao?.end ?? anterior.length;
+  // A seleção pode chegar depois da alteração nativa (por exemplo, ao apagar um dígito).
+  if (!digitado.startsWith(anterior.slice(0, inicio)) ||
+      !digitado.endsWith(anterior.slice(fim)) ||
+      digitado.length < inicio + anterior.length - fim) {
+    inicio = 0;
+    while (inicio < anterior.length && anterior[inicio] === digitado[inicio]) inicio++;
+    fim = anterior.length;
+    while (fim > inicio && digitado.length - (anterior.length - fim) > inicio &&
+      anterior[fim - 1] === digitado[digitado.length - (anterior.length - fim) - 1]) fim--;
+  }
+  const inserido = digitado.slice(inicio, digitado.length - (anterior.length - fim));
+
+  if (/^-?\d[\d.]*,\d{0,2}$/.test(digitado) && inserido.includes(',')) {
+    const [reais, centavos] = digitado.replace(/[^\d,]/g, '').split(',');
+    const texto = negativo + mascararValor(reais + centavos.padEnd(2, '0'));
+    return { texto, cursor: texto.length };
+  }
+  if (virgula >= 0 && fim <= virgula && !inserido.includes(',')) {
+    const novosReais = digitado.slice(0, digitado.lastIndexOf(',')).replace(/\D/g, '');
+    const fracao = anterior.slice(virgula + 1);
+    const texto = negativo + mascararValor((novosReais || '0') + fracao);
+    const digitosADireita = anterior.slice(fim, virgula).replace(/\D/g, '').length;
+    let cursor = texto.indexOf(',');
+    for (let restantes = digitosADireita; restantes > 0 && cursor > negativo.length;) {
+      cursor--;
+      if (/\d/.test(texto[cursor])) restantes--;
+    }
+    return { texto, cursor };
+  }
+
+  const texto = negativo + (mascararValor(digitado.replace(/\D/g, '')) || TEXTO_VALOR_ZERO);
+  return { texto, cursor: texto.length };
+}

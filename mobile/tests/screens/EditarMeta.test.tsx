@@ -62,7 +62,7 @@ describe('Editar meta (UC12)', () => {
     await render(<EditarMeta />);
     expect(await screen.findByDisplayValue('Viagem')).toBeTruthy();
     expect(screen.getByDisplayValue('1000,00')).toBeTruthy();
-    expect(screen.getByDisplayValue('31/12/2027')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Prazo' })).toHaveProp('accessibilityValue', { text: '31/12/2027' });
 
     await digitar('Objetivo', 'Viagem longa');
     await salvar();

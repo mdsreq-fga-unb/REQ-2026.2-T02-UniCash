@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Button, Text, View } from 'react-native';
-import { Campo } from '@/components/receitas/Campo';
+import { CampoDinheiro } from '@/components/receitas/CampoDinheiro';
 import { centavosParaTexto, parseValor } from '@/features/receitas/money';
 import { salvarSaldoInicial } from '@/features/saldo/service';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
@@ -25,12 +25,12 @@ export function FormularioSaldo({ inicio, valorInicial, aoSalvar, aoCancelar }: 
     const negativo = texto.startsWith('-');
     const magnitude = negativo ? texto.slice(1) : texto;
     const resultado = parseValor(magnitude);
-    if (!resultado.ok && !/^0+(?:[,.]0{1,2})?$/.test(magnitude)) {
-      setErro('Informe um valor válido.');
+    if (!resultado.ok) {
+      setErro('Informe um saldo válido e diferente de zero.');
       return;
     }
 
-    const centavos = resultado.ok ? resultado.centavos : 0;
+    const { centavos } = resultado;
     emAndamento.current = true;
     setSalvando(true);
     setErro('');
@@ -48,7 +48,7 @@ export function FormularioSaldo({ inicio, valorInicial, aoSalvar, aoCancelar }: 
 
   return (
     <View>
-      <Campo rotulo="Saldo inicial do mês selecionado" prefixo="R$" keyboardType="numbers-and-punctuation"
+      <CampoDinheiro rotulo="Saldo inicial do mês selecionado" prefixo="R$" permiteNegativo
         editable={!salvando} value={valor} onChangeText={setValor} />
       {erro ? <Text accessibilityRole="alert">{erro}</Text> : null}
       <Button title="Salvar" onPress={() => void salvar()} disabled={salvando} />

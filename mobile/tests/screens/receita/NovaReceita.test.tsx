@@ -5,6 +5,7 @@ import { consumirFeedback } from '@/lib/feedback';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 import { MSG } from '@/features/receitas/validation';
 import { router, useLocalSearchParams } from '../../helpers/expoRouterMock';
+import { escolherData } from '../../helpers/calendarioNativo';
 
 jest.mock('expo-router', () => require('../../helpers/expoRouterMock'));
 jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
@@ -24,7 +25,7 @@ const salvar = () => fireEvent.press(screen.getByText('Salvar receita'));
 async function preencherValido() {
   await digitar('Título', 'Freela de design');
   await digitar('Valor', '150,00');
-  await digitar('Data', '16102026');
+  await escolherData('Data', '16102026');
 }
 
 describe('Nova receita (fluxo A, protótipo F4)', () => {

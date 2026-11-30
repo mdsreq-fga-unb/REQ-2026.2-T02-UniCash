@@ -1,9 +1,21 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { EstadoConsumo } from '@/components/consumo/IndicadoresConsumo';
+import { IconePrototipo, type NomeIcone } from '@/components/IconePrototipo';
+import type { SlugCategoriaPadrao } from '@/features/categorias/padroes';
 import { formatarBRL } from '@/features/receitas/money';
 import { cores, raio } from '@/lib/theme';
 
-const paleta = [cores.marinho, cores.primaria, '#22C55E', cores.claro, cores.fundoSuave];
+const categoriasPadrao: Record<SlugCategoriaPadrao, { cor: string; icone: NomeIcone }> = {
+  casa: { cor: '#C2410C', icone: 'resumo' },
+  alimentacao: { cor: '#15803D', icone: 'categoriaAlimentacao' },
+  mobilidade: { cor: '#2563EB', icone: 'categoriaMobilidade' },
+  estudos: { cor: '#7E22CE', icone: 'categoriaEstudos' },
+  saude: { cor: '#BE123C', icone: 'categoriaSaude' },
+  lazer: { cor: '#DB2777', icone: 'categoriaLazer' },
+  reserva_financeira: { cor: '#A16207', icone: 'categoriaReserva' },
+};
+const coresProprias = ['#047A84', '#78350F', '#4338CA', '#3F6212', '#86198F', '#0369A1'];
+
 const percentual = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 });
 const diametro = 116;
 const metade = diametro / 2;
@@ -19,17 +31,34 @@ export function GastosPorCategoria({ estado, total, onRelatorios, onTentarNovame
     : [];
   const soma = gastos.reduce((valor, item) => valor + item.gastoCentavos, 0);
   const semCategoria = Math.max(0, total - soma);
-  const categorias = semCategoria
-    ? [...gastos, { categoriaId: null, nome: 'Sem categoria ativa', gastoCentavos: semCategoria }]
-    : gastos;
+  const idsProprias = gastos.filter((item) => !item.categoriaPadrao).map((item) => item.categoriaId).sort();
+  const coresPorId = new Map(idsProprias.map((id, indice) => [id, coresProprias[indice % coresProprias.length]]));
+  const categorias = gastos.map((item) => {
+    const identidade = item.categoriaPadrao ? categoriasPadrao[item.categoriaPadrao] : undefined;
+    return {
+      ...item,
+      cor: identidade?.cor ?? coresPorId.get(item.categoriaId) ?? '#64748B',
+      icone: identidade?.icone,
+    };
+  });
   const relatorio = !onRelatorios;
-  const itens = relatorio || categorias.length <= paleta.length ? categorias : [
-    ...categorias.slice(0, paleta.length - 1),
-    {
-      categoriaId: null,
-      nome: 'Outras',
-      gastoCentavos: categorias.slice(paleta.length - 1).reduce((valor, item) => valor + item.gastoCentavos, 0),
-    },
+  // Preserva as categorias padrão na pizza, mesmo com muitas categorias próprias.
+  const padroes = categorias.filter((item) => item.categoriaPadrao);
+  const proprias = categorias.filter((item) => !item.categoriaPadrao);
+  const limiteProprias = Math.max(1, 8 - padroes.length);
+  const outras = !relatorio && proprias.length > limiteProprias
+    ? proprias.slice(limiteProprias - 1)
+    : [];
+  const itens = [
+    ...categorias.filter((item) => !outras.includes(item)),
+    ...(semCategoria > 0 ? [{
+      categoriaId: 'sem-categoria', nome: 'Sem categoria ativa', gastoCentavos: semCategoria,
+      cor: '#64748B', icone: undefined,
+    }] : []),
+    ...(outras.length ? [{
+      categoriaId: 'outras', nome: 'Outras', cor: '#292524', icone: undefined,
+      gastoCentavos: outras.reduce((valor, item) => valor + item.gastoCentavos, 0),
+    }] : []),
   ];
   const totalExibido = Math.max(soma, total);
   const fatias = itens.map((item, indice) => ({
@@ -37,7 +66,6 @@ export function GastosPorCategoria({ estado, total, onRelatorios, onTentarNovame
     proporcao: item.gastoCentavos / totalExibido,
     inicio: relatorio ? 0 : itens.slice(0, indice)
       .reduce((total, anterior) => total + anterior.gastoCentavos, 0) / totalExibido * 360,
-    cor: paleta[indice % paleta.length],
   }));
 
   return (
@@ -66,15 +94,16 @@ export function GastosPorCategoria({ estado, total, onRelatorios, onTentarNovame
       ) : relatorio ? (
         <>
           <Text style={estilos.total}>Total: {formatarBRL(totalExibido)}</Text>
-          {fatias.map(({ nome, proporcao, gastoCentavos }, indice) => (
+          {fatias.map(({ nome, proporcao, gastoCentavos, cor, icone }, indice) => (
             <View key={`${indice}:${nome}`} style={estilos.categoria}>
               <View style={estilos.linhaRelatorio}>
+                <MarcadorCategoria cor={cor} icone={icone} />
                 <Text style={[estilos.texto, estilos.nome]}>{nome}</Text>
                 <Text style={estilos.texto}>{formatarBRL(gastoCentavos)}</Text>
                 <Text style={estilos.percentual}>{percentual.format(proporcao)}</Text>
               </View>
               <View style={estilos.trilha}>
-                <View style={[estilos.barra, { width: `${proporcao * 100}%` }]} />
+                <View style={[estilos.barra, { width: `${proporcao * 100}%`, backgroundColor: cor }]} />
               </View>
             </View>
           ))}
@@ -93,9 +122,9 @@ export function GastosPorCategoria({ estado, total, onRelatorios, onTentarNovame
             })}
           </View>
           <View style={estilos.legenda}>
-            {fatias.map(({ nome, cor, proporcao }, indice) => (
+            {fatias.map(({ nome, cor, proporcao, icone }, indice) => (
               <View key={`${indice}:${nome}`} style={estilos.linha}>
-                <View style={[estilos.marcador, { backgroundColor: cor }]} />
+                <MarcadorCategoria cor={cor} icone={icone} />
                 <Text style={[estilos.texto, estilos.nome]}>{nome}</Text>
                 <Text style={estilos.texto}>{percentual.format(proporcao)}</Text>
               </View>
@@ -103,6 +132,14 @@ export function GastosPorCategoria({ estado, total, onRelatorios, onTentarNovame
           </View>
         </View>
       )}
+    </View>
+  );
+}
+
+function MarcadorCategoria({ cor, icone }: { cor: string; icone?: NomeIcone }) {
+  return (
+    <View style={[estilos.marcador, { backgroundColor: cor }]}>
+      {icone ? <IconePrototipo nome={icone} tamanho={16} style={{ tintColor: cores.branco }} /> : null}
     </View>
   );
 }
@@ -130,8 +167,8 @@ const estilos = StyleSheet.create({
   categoria: { gap: 4 },
   linhaRelatorio: { flexDirection: 'row', alignItems: 'center', columnGap: 12 },
   percentual: { minWidth: 40, textAlign: 'right', color: cores.marinho, fontSize: 13, fontWeight: '600' },
-  trilha: { height: 8, backgroundColor: cores.claro, borderRadius: 4, overflow: 'hidden' },
-  barra: { height: 8, backgroundColor: cores.primaria, borderRadius: 4 },
+  trilha: { height: 8, backgroundColor: '#E8EAEE', borderRadius: 4, overflow: 'hidden' },
+  barra: { height: 8, borderRadius: 4 },
   dados: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 14 },
   disco: { width: diametro, height: diametro },
   mascara: { position: 'absolute', left: metade, width: metade, height: diametro, overflow: 'hidden' },
@@ -140,5 +177,5 @@ const estilos = StyleSheet.create({
   legenda: { flex: 1, minWidth: 128, gap: 5 },
   linha: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   nome: { flex: 1 },
-  marcador: { width: 10, height: 10, borderRadius: 2 },
+  marcador: { width: 21, height: 21, borderRadius: 5, alignItems: 'center', justifyContent: 'center' },
 });

@@ -3,10 +3,12 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { IconePrototipo } from '@/components/IconePrototipo';
 import { cores, raio } from '@/lib/theme';
 import { Campo } from '@/components/receitas/Campo';
+import { CampoData } from '@/components/receitas/CampoData';
+import { CampoDinheiro } from '@/components/receitas/CampoDinheiro';
 import { Segmentado } from '@/components/receitas/Segmentado';
 import { useCategoriasAtivas } from '@/features/categorias/useCategoriasAtivas';
 import { centavosParaTexto } from '@/features/receitas/money';
-import { formatarBR, mascararData } from '@/features/receitas/dates';
+import { formatarBR } from '@/features/receitas/dates';
 import type {
   ErrosMetaForm,
   FormMetaValores,
@@ -23,7 +25,7 @@ function valoresIniciais(inicial?: MetaInput): FormMetaValores {
     prazo: inicial ? formatarBR(inicial.prazo) : '',
     categoriaId: inicial?.categoriaId ?? '',
     valorAcumulado:
-      inicial?.valorAcumuladoCentavos != null
+      inicial?.valorAcumuladoCentavos
         ? centavosParaTexto(inicial.valorAcumuladoCentavos)
         : '',
   };
@@ -150,14 +152,12 @@ export function MetaForm({
           ) : null}
         </View>
 
-        <Campo
+        <CampoDinheiro
           compacto
           rotulo="Valor alvo"
           prefixo={v.tipo === 'gasto' ? 'R$ / mês' : 'R$'}
           value={v.valorAlvo}
           onChangeText={(t) => set('valorAlvo', t)}
-          placeholder="0,00"
-          keyboardType="decimal-pad"
           erro={erros.valorAlvo}
         />
 
@@ -225,32 +225,30 @@ export function MetaForm({
             ) : null}
           </View>
         ) : (
-          <Campo
+          <CampoDinheiro
             compacto
-            rotulo="Valor acumulado (opcional)"
+            rotulo="Total já guardado (opcional)"
+            opcional
             prefixo="R$"
             value={v.valorAcumulado}
             onChangeText={(t) => set('valorAcumulado', t)}
-            placeholder="Não informado"
-            keyboardType="decimal-pad"
             erro={erros.valorAcumulado}
             abaixo={
               <Text style={estilos.dica}>
-                Valor informado pelo usuário. Deixe vazio se ainda não souber.
+                {tipoImutavel
+                  ? 'Use este campo para corrigir o total guardado.'
+                  : 'Informe quanto você já guardou. Depois de criar a meta, use Adicionar valor guardado para somar novos valores.'}
               </Text>
             }
           />
         )}
 
-        <Campo
+        <CampoData
           compacto
           rotulo="Prazo"
           value={v.prazo}
-          onChangeText={(t) => set('prazo', mascararData(t))}
-          placeholder="DD/MM/AAAA"
-          keyboardType="number-pad"
+          onChangeText={(t) => set('prazo', t)}
           erro={erros.prazo}
-          acao={<IconePrototipo nome="calendario" tamanho={14} />}
         />
 
         <Text style={estilos.dica}>Salvo primeiro no dispositivo: funciona sem internet.</Text>

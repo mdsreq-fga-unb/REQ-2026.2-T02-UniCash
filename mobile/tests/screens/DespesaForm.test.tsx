@@ -7,6 +7,7 @@ import { formatarBR, hojeISO } from '@/features/receitas/dates';
 import { fixarHoje, restaurarTempo } from '../helpers/tempo';
 import type { FormValoresDespesa } from '@/features/despesas/types';
 import { MSG_DESPESA } from '@/features/despesas/validation';
+import { escolherData, dataDoCampo } from '../helpers/calendarioNativo';
 
 jest.mock('@/features/categorias/useCategoriasAtivas', () => ({
   useCategoriasAtivas: jest.fn(),
@@ -109,10 +110,13 @@ const salvar = () => fireEvent.press(screen.getByText('Salvar despesa'));
 async function preencherValido() {
   await digitar('Título', 'Conta de energia');
   await digitar('Valor', '150,00');
-  await digitar('Data', '16102026');
+  await escolherData('Data', '16102026');
   await fireEvent.press(screen.getByText('Fixa'));
   await fireEvent.press(screen.getByText('Essencial'));
 }
+
+const abrirSubcategoria = () =>
+  fireEvent.press(screen.getByRole('button', { name: 'Subcategoria (opcional)' }));
 
 describe('Formulário de despesa', () => {
   beforeEach(() => {
@@ -144,10 +148,8 @@ describe('Formulário de despesa', () => {
     }
 
     expect(screen.getByText('Hoje')).toBeTruthy();
-    expect(screen.getByText('Tipo de despesa')).toBeTruthy();
-    expect(screen.getByText('Importância')).toBeTruthy();
     expect(screen.getByText('Categoria')).toBeTruthy();
-    expect(screen.getByText('Sem categoria')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Subcategoria (opcional)' })).toBeTruthy();
     expect(screen.getByText('Repetição (opcional)')).toBeTruthy();
     expect(screen.getByText('Salvo primeiro no dispositivo: funciona sem internet.')).toBeTruthy();
     expect(screen.getByText('Cancelar')).toBeTruthy();
@@ -165,6 +167,7 @@ describe('Formulário de despesa', () => {
   describe('categoria (RN13, UC06)', () => {
     it('mostra Sem categoria, padrão e própria, sem duplicatas', async () => {
       await montar();
+      await abrirSubcategoria();
 
       for (const nome of [
         'Sem categoria',
@@ -181,14 +184,13 @@ describe('Formulário de despesa', () => {
       }
 
       expect(screen.getAllByText('Casa')).toHaveLength(1);
-      expect(screen.getAllByRole('radio')).toHaveLength(
-        CATEGORIAS_REAIS.length + 1,
-      );
+      for (const nome of ['Sem categoria', ...CATEGORIAS_REAIS.map((categoria) => categoria.nome)]) {
+        expect(screen.getAllByRole('button', { name: nome })).toHaveLength(1);
+      }
     });
 
     it('por padrão salva sem categoria (FA01)', async () => {
       const { onSalvar } = await montar();
-
       await preencherValido();
       await salvar();
 
@@ -208,6 +210,7 @@ describe('Formulário de despesa', () => {
       ['Mercado', 'uuid-mercado'],
     ])('escolher %s salva o ID real %s', async (nome, id) => {
       const { onSalvar } = await montar();
+      await abrirSubcategoria();
 
       await preencherValido();
       await fireEvent.press(screen.getByText(nome));
@@ -220,6 +223,7 @@ describe('Formulário de despesa', () => {
 
     it('não envia slugs históricos ao escolher uma categoria', async () => {
       const { onSalvar } = await montar();
+      await abrirSubcategoria();
 
       await preencherValido();
       await fireEvent.press(screen.getByText('Casa'));
@@ -232,9 +236,11 @@ describe('Formulário de despesa', () => {
 
     it('voltar para "Sem categoria" remove a categoria escolhida', async () => {
       const { onSalvar } = await montar();
+      await abrirSubcategoria();
 
       await preencherValido();
       await fireEvent.press(screen.getByText('Lazer'));
+      await abrirSubcategoria();
       await fireEvent.press(screen.getByText('Sem categoria'));
       await salvar();
 
@@ -247,11 +253,13 @@ describe('Formulário de despesa', () => {
       const { onSalvar } = await montar({
         inicial: { ...FORM_BASE, categoriaId: 'uuid-estudos' },
       });
+      await abrirSubcategoria();
 
       expect(
-        screen.getByRole('radio', { name: 'Estudos', selected: true }),
+        screen.getByRole('button', { name: 'Estudos', selected: true }),
       ).toBeTruthy();
 
+      await fireEvent.press(screen.getByRole('button', { name: 'Fechar' }));
       await salvar();
 
       expect(onSalvar).toHaveBeenCalledWith(
@@ -263,14 +271,16 @@ describe('Formulário de despesa', () => {
       const { onSalvar } = await montar({
         inicial: { ...FORM_BASE, categoriaId: 'estudos' },
       });
+      await abrirSubcategoria();
 
       expect(
-        screen.getByRole('radio', {
+        screen.getByRole('button', {
           name: 'Categoria atual (indisponível)',
           selected: true,
         }),
       ).toBeTruthy();
 
+      await fireEvent.press(screen.getByRole('button', { name: 'Fechar' }));
       await salvar();
 
       expect(onSalvar).toHaveBeenCalledWith(
@@ -282,14 +292,16 @@ describe('Formulário de despesa', () => {
       const { onSalvar } = await montar({
         inicial: { ...FORM_BASE, categoriaId: 'id-desconhecido' },
       });
+      await abrirSubcategoria();
 
       expect(
-        screen.getByRole('radio', {
+        screen.getByRole('button', {
           name: 'Categoria atual (indisponível)',
           selected: true,
         }),
       ).toBeTruthy();
 
+      await fireEvent.press(screen.getByRole('button', { name: 'Fechar' }));
       await salvar();
 
       expect(onSalvar).toHaveBeenCalledWith(
@@ -301,6 +313,7 @@ describe('Formulário de despesa', () => {
       const { onSalvar } = await montar({
         inicial: { ...FORM_BASE, categoriaId: 'estudos' },
       });
+      await abrirSubcategoria();
 
       await fireEvent.press(screen.getByText('Mercado'));
       await salvar();
@@ -317,6 +330,7 @@ describe('Formulário de despesa', () => {
       const { onSalvar } = await montar({
         inicial: { ...FORM_BASE, categoriaId: 'estudos' },
       });
+      await abrirSubcategoria();
 
       await fireEvent.press(screen.getByText('Sem categoria'));
       await salvar();
@@ -335,12 +349,13 @@ describe('Formulário de despesa', () => {
       const { onSalvar } = await montar({
         inicial: { ...FORM_BASE, categoriaId: 'uuid-casa' },
       });
+      await abrirSubcategoria();
 
       expect(
         screen.getByText('Não foi possível carregar as categorias.'),
       ).toBeTruthy();
       expect(
-        screen.getByRole('radio', {
+        screen.getByRole('button', {
           name: 'Categoria atual (indisponível)',
           selected: true,
         }),
@@ -349,6 +364,7 @@ describe('Formulário de despesa', () => {
       await fireEvent.press(screen.getByText('Tentar novamente'));
       expect(recarregar).toHaveBeenCalledTimes(1);
 
+      await fireEvent.press(screen.getByRole('button', { name: 'Fechar' }));
       await salvar();
       expect(onSalvar).toHaveBeenCalledWith(
         expect.objectContaining({ categoriaId: 'uuid-casa' }),
@@ -364,9 +380,10 @@ describe('Formulário de despesa', () => {
       const { rerender } = await montar({
         inicial: { ...FORM_BASE, categoriaId: 'uuid-casa' },
       });
+      await abrirSubcategoria();
 
       expect(
-        screen.getByText('Categoria atual (indisponível)'),
+        screen.getByRole('button', { name: 'Categoria atual (indisponível)', selected: true }),
       ).toBeTruthy();
 
       await fireEvent.press(screen.getByText('Tentar novamente'));
@@ -376,7 +393,7 @@ describe('Formulário de despesa', () => {
       await rerender();
 
       expect(
-        screen.getByRole('radio', { name: 'Casa', selected: true }),
+        screen.getByRole('button', { name: 'Casa', selected: true }),
       ).toBeTruthy();
       expect(
         screen.queryByText('Categoria atual (indisponível)'),
@@ -389,6 +406,7 @@ describe('Formulário de despesa', () => {
       );
 
       const { rerender } = await montar();
+      await abrirSubcategoria();
 
       expect(
         screen.root?.queryAll((i) => i.type === 'ActivityIndicator').length,
@@ -397,9 +415,9 @@ describe('Formulário de despesa', () => {
       mockCategorias.mockReturnValue(retornoCategorias());
       await rerender();
 
-      expect(screen.getAllByRole('radio')).toHaveLength(
-        CATEGORIAS_REAIS.length + 1,
-      );
+      for (const nome of ['Sem categoria', ...CATEGORIAS_REAIS.map((categoria) => categoria.nome)]) {
+        expect(screen.getAllByRole('button', { name: nome })).toHaveLength(1);
+      }
       expect(screen.getAllByText('Casa')).toHaveLength(1);
     });
   });
@@ -423,12 +441,12 @@ describe('Formulário de despesa', () => {
     );
   });
 
-  it('aplica a máscara na data digitada', async () => {
+  it('mostra a data escolhida no calendário nativo', async () => {
     await montar();
 
-    await digitar('Data', '16102026');
+    await escolherData('Data', '16102026');
 
-    expect(screen.getByLabelText('Data').props.value).toBe('16/10/2026');
+    expect(dataDoCampo('Data')).toBe('16/10/2026');
   });
 
   it('"Hoje" preenche a data atual', async () => {
@@ -436,7 +454,7 @@ describe('Formulário de despesa', () => {
 
     await fireEvent.press(screen.getByText('Hoje'));
 
-    expect(screen.getByLabelText('Data').props.value).toBe(
+    expect(dataDoCampo('Data')).toBe(
       formatarBR(hojeISO()),
     );
   });
@@ -556,27 +574,29 @@ describe('Formulário de despesa', () => {
       await montar();
 
       await abrirRepeticao();
-      await fireEvent.press(screen.getByText('Repete'));
+      await fireEvent.press(screen.getByText('Personalizar'));
 
       expect(screen.getByLabelText('Repetir a cada')).toBeTruthy();
       expect(screen.getByText('Dias')).toBeTruthy();
       expect(screen.getByText('Meses')).toBeTruthy();
       expect(screen.getByText('Anos')).toBeTruthy();
-      expect(screen.getByLabelText('Data de término (opcional)')).toBeTruthy();
+      expect(screen.getByText('Personalizar repetição')).toBeTruthy();
     });
 
     it('resume a recorrência escolhida', async () => {
       await montar();
 
       await abrirRepeticao();
-      await fireEvent.press(screen.getByText('Repete'));
+      await fireEvent.press(screen.getByText('Personalizar'));
       await digitar('Repetir a cada', '2');
       await fireEvent.press(screen.getByText('Meses'));
-      await digitar('Data de término (opcional)', '16102027');
+      await fireEvent.press(screen.getByText('Concluir'));
+      await fireEvent.press(screen.getByRole('button', { name: 'Término (opcional)' }));
+      await escolherData('Data de término (opcional)', '16102027');
       await fireEvent.press(screen.getByText('Concluir'));
 
       expect(
-         screen.getByText('A cada 2 meses · até 16/10/2027')
+         screen.getByText('16/10/2027')
       ).toBeTruthy();
     });
 
@@ -584,12 +604,23 @@ describe('Formulário de despesa', () => {
       await montar();
 
       await abrirRepeticao();
-      await fireEvent.press(screen.getByText('Repete'));
+      await fireEvent.press(screen.getByText('Personalizar'));
       expect(screen.getByLabelText('Repetir a cada')).toBeTruthy();
 
+      await fireEvent.press(screen.getByText('Concluir'));
+      await abrirRepeticao();
       await fireEvent.press(screen.getByText('Não se repete'));
 
       expect(screen.queryByLabelText('Repetir a cada')).toBeNull();
+    });
+
+    it.each(['Diária', 'Mensal', 'Anual'])('aplica a opção de repetição %s', async (opcao) => {
+      await montar();
+      await abrirRepeticao();
+      await fireEvent.press(screen.getByRole('button', { name: opcao }));
+
+      expect(screen.getByLabelText('Repetição')).toHaveProp('accessibilityHint', opcao);
+      expect(screen.getByRole('button', { name: 'Término (opcional)' })).toBeTruthy();
     });
 
     it('salva uma despesa recorrente válida', async () => {
@@ -597,7 +628,7 @@ describe('Formulário de despesa', () => {
 
       await preencherValido();
       await abrirRepeticao();
-      await fireEvent.press(screen.getByText('Repete'));
+      await fireEvent.press(screen.getByText('Personalizar'));
       await fireEvent.press(screen.getByText('Concluir'));
       await salvar();
 
@@ -668,7 +699,7 @@ it('preenche a data do dia em que o formulário é aberto', async () => {
   try {
     await montar();
 
-    expect(screen.getByLabelText('Data').props.value).toBe('01/01/2027');
+    expect(dataDoCampo('Data')).toBe('01/01/2027');
   } finally {
     restaurarTempo();
   }

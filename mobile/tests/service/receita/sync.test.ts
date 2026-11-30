@@ -27,6 +27,8 @@ import type { DespesaInput } from '@/features/despesas/types';
 import {
   consumirAcessoNegado,
   definirEnvioAutomatico,
+  definirPreferenciaAutomatica,
+  envioPausado,
   FalhaRestauracao,
   restaurarDaNuvem,
   sincronizarPendentes,
@@ -4592,6 +4594,40 @@ describe('Persistência local e sincronização (RN06, RN07, RF62)', () => {
   });
 
   describe('envio automático pausado (FA01)', () => {
+    it('preserva a pausa escolhida após envio manual e retoma ao religar', async () => {
+      await definirEnvioAutomatico(false, 'u1');
+      await definirPreferenciaAutomatica('u1', false);
+      await registrarReceita(input({ titulo: 'Primeira' }));
+      expect(await envioPausado('u1')).toBe(true);
+      await sincronizarPendentes({ manual: true });
+      expect(mockNuvem.size).toBe(1);
+      expect(await envioPausado('u1')).toBe(true);
+
+      await registrarReceita(input({ titulo: 'Segunda' }));
+      await sincronizarPendentes();
+      expect(mockNuvem.size).toBe(1);
+
+      await definirPreferenciaAutomatica('u1', true);
+      expect(await envioPausado('u1')).toBe(false);
+      await sincronizarPendentes();
+      expect(mockNuvem.size).toBe(2);
+    });
+
+    it('sincroniza manualmente sem liberar a pausa inicial quando solicitado', async () => {
+      await definirEnvioAutomatico(false, 'u1');
+      await registrarReceita(input());
+      await sincronizarPendentes({ manual: true, manterPausa: true });
+      expect(mockNuvem.size).toBe(1);
+      expect(await envioPausado('u1')).toBe(true);
+    });
+
+    it('pula a restauração automática quando a preferência está desligada', async () => {
+      await definirPreferenciaAutomatica('u1', false);
+      await expect(restaurarDaNuvem({ automatica: true })).resolves.toEqual({
+        receitas: 0, despesas: 0, recorrencias: 0, metas: 0,
+      });
+    });
+
     it('com o envio pausado, o envio automático não sobe nada e os registros seguem pendentes', async () => {
       await registrarReceita(input());
       await definirEnvioAutomatico(false);

@@ -5,7 +5,8 @@ import { Botao } from '@/components/conta/Botao';
 import { TelaConta } from '@/components/conta/TelaConta';
 import { Aviso } from '@/components/conta/Aviso';
 import { hojeISO, mesAnterior, proximoMes } from '@/features/receitas/dates';
-import { Campo } from '@/components/receitas/Campo';
+import { CampoData } from '@/components/receitas/CampoData';
+import { CampoDinheiro } from '@/components/receitas/CampoDinheiro';
 import { centavosParaTexto, formatarBRL } from '@/features/receitas/money';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 import { lerSaldoInicial, salvarSaldoInicial, type SaldoInicial } from '@/features/saldoInicial/service';
@@ -63,11 +64,12 @@ export default function TelaSaldoInicial() {
     const centavos = valorSaldoInicial(valor);
     const mesValido = mesReferenciaValido(mes.trim());
     setErros({
-      valor: centavos === null ? 'Informe um valor em reais com até duas casas decimais e dentro da faixa suportada.' : undefined,
-      mes: mesValido ? undefined : 'Informe um mês válido no formato AAAA-MM.',
+      valor: centavos === 0 ? 'Informe um saldo diferente de zero.'
+        : centavos === null ? 'Informe um valor em reais com até duas casas decimais e dentro da faixa suportada.' : undefined,
+      mes: mesValido ? undefined : 'Escolha um mês de referência.',
     });
     setMensagem('');
-    if (centavos === null || !mesValido) return;
+    if (centavos === null || centavos === 0 || !mesValido) return;
 
     gravacaoEmCurso.current = true;
     setSalvando(true);
@@ -99,9 +101,9 @@ export default function TelaSaldoInicial() {
               : 'Saldo inicial ainda não definido.'}
           </Text>
           {saldo?.sync_status === 'pendente' ? <Text accessibilityLiveRegion="polite">Sincronização pendente</Text> : null}
-          <Campo rotulo="Valor em reais" prefixo="R$" placeholder="Ex.: -125,50"
+          <CampoDinheiro rotulo="Valor em reais" prefixo="R$" permiteNegativo
             value={valor} onChangeText={setValor} erro={erros.valor} editable={!salvando} />
-          <Campo rotulo="Mês de referência" placeholder="AAAA-MM" maxLength={7}
+          <CampoData rotulo="Mês de referência" mesReferencia
             value={mes} onChangeText={setMes} erro={erros.mes} editable={!salvando}
             abaixo={(
               <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>

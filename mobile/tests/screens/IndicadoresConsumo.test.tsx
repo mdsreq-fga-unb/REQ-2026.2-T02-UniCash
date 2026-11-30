@@ -7,12 +7,14 @@ describe('Indicadores do UC09', () => {
     const ler = jest.fn(async () => ({
       rendaCentavos: 0,
       categorias: [
-        { categoriaId: 'a', nome: 'Alimentação', gastoCentavos: 8000, limite: { tipo: 'reais' as const, centavos: 10000 } },
+        { categoriaId: 'a', nome: 'Alimentação', categoriaPadrao: 'alimentacao' as const, gastoCentavos: 8000, limite: { tipo: 'reais' as const, centavos: 10000 } },
         { categoriaId: 'b', nome: 'Transporte', gastoCentavos: 0, limite: { tipo: 'percentual' as const, centesimosDePercentual: 1000 } },
         { categoriaId: 'c', nome: 'Lazer', gastoCentavos: 0, limite: null },
       ],
     }));
     const itens = await consultarConsumoMensal('2026-12', ler);
+    expect(itens[0]).toHaveProperty('categoriaPadrao', 'alimentacao');
+    expect(itens[1]).not.toHaveProperty('categoriaPadrao');
     expect(ler).toHaveBeenCalledWith('2026-12-01', '2027-01-01');
     const estado = { tipo: 'pronto' as const, itens };
     const tela = await render(<IndicadoresConsumo estado={estado} aoTentarNovamente={jest.fn()} />);

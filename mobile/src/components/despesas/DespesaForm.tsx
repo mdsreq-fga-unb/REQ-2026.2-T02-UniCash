@@ -15,14 +15,15 @@ import {
 import { IconePrototipo } from '@/components/IconePrototipo';
 import { cores, raio } from '@/lib/theme';
 import { Campo } from '../receitas/Campo';
+import { CampoData } from '../receitas/CampoData';
+import { CampoDinheiro } from '../receitas/CampoDinheiro';
 import { Segmentado } from '../receitas/Segmentado';
 import {
   hojeISO,
   formatarBR,
-  mascararData,
   parseBR,
 } from '@/features/receitas/dates';
-import { formatarBRL, mascararValor, parseValor } from '@/features/receitas/money';
+import { formatarBRL, parseValor } from '@/features/receitas/money';
 import {
   validarFormularioDespesa,
   type ErrosFormDespesa,
@@ -209,26 +210,21 @@ export function DespesaForm({
           erro={erros.titulo}
         />
 
-        <Campo
+        <CampoDinheiro
           compacto
           rotulo="Valor"
           prefixo="R$"
           value={v.valor}
-          onChangeText={(texto) => set('valor', mascararValor(texto))}
-          placeholder="0,00"
-          keyboardType="decimal-pad"
+          onChangeText={(texto) => set('valor', texto)}
           erro={erros.valor}
         />
 
-        <Campo
+        <CampoData
           compacto
           rotulo={v.recorrente ? "Data inicial" : "Data"}
           value={v.data}
-          onChangeText={(texto) => set('data', mascararData(texto))}
-          placeholder="DD/MM/AAAA"
-          keyboardType="number-pad"
+          onChangeText={(texto) => set('data', texto)}
           erro={erros.data}
-          acao={<IconePrototipo nome="calendario" tamanho={16} />}
           abaixo={v.recorrente ? (
             <Text style={estilos.dica}>Data da primeira ocorrência.</Text>
           ) : (
@@ -420,13 +416,12 @@ export function DespesaForm({
               {seletor === 'termino' ? (
                 <>
                   <Text accessibilityRole="header" style={estilos.modalTitulo}>Término da repetição</Text>
-                  <Campo
+                  <CampoData
                     compacto
                     rotulo="Data de término (opcional)"
+                    onLimpar={() => set('termino', '')}
                     value={v.termino}
-                    onChangeText={(texto) => set('termino', mascararData(texto))}
-                    placeholder="DD/MM/AAAA"
-                    keyboardType="number-pad"
+                    onChangeText={(texto) => set('termino', texto)}
                     erro={erros.termino}
                   />
                   <Opcao rotulo="Sem término" onPress={() => {

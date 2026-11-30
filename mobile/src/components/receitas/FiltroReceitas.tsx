@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { cores, raio } from '@/lib/theme';
-import { Campo } from './Campo';
+import { CampoData } from './CampoData';
 import { Segmentado } from './Segmentado';
-import { formatarBR, mascararData, mesAnterior, nomeMes, parseBR, proximoMes } from '@/features/receitas/dates';
+import { formatarBR, mesAnterior, nomeMes, parseBR, proximoMes } from '@/features/receitas/dates';
 import { MSG } from '@/features/receitas/validation';
 import type { Filtro } from '@/features/receitas/types';
 
@@ -123,12 +123,12 @@ export function FiltroReceitas({ filtro, onChange }: Props) {
                 <Text style={estilos.tudoTexto}>Mostra todas as receitas, de qualquer data.</Text>
               ) : null}
               {modo === 'dia' ? (
-                <Campo rotulo="Data" value={dia} onChangeText={(t) => setDia(mascararData(t))} placeholder="DD/MM/AAAA" keyboardType="number-pad" />
+                <CampoData rotulo="Data" value={dia} onChangeText={(t) => setDia(t)} />
               ) : null}
               {modo === 'personalizado' ? (
                 <>
-                  <Campo rotulo="De" value={de} onChangeText={(t) => setDe(mascararData(t))} placeholder="DD/MM/AAAA" keyboardType="number-pad" />
-                  <Campo rotulo="Até" value={ate} onChangeText={(t) => setAte(mascararData(t))} placeholder="DD/MM/AAAA" keyboardType="number-pad" />
+                  <CampoData rotulo="De" value={de} onChangeText={(t) => setDe(t)} />
+                  <CampoData rotulo="Até" value={ate} onChangeText={(t) => setAte(t)} />
                 </>
               ) : null}
             </View>

@@ -13,8 +13,10 @@ import {
 import { IconePrototipo } from '@/components/IconePrototipo';
 import { cores, raio } from '@/lib/theme';
 import { Campo } from './Campo';
+import { CampoData } from './CampoData';
+import { CampoDinheiro } from './CampoDinheiro';
 import { Segmentado } from './Segmentado';
-import { hojeISO, formatarBR, mascararData } from '@/features/receitas/dates';
+import { hojeISO, formatarBR } from '@/features/receitas/dates';
 import { validarFormulario, type ErrosForm } from '@/features/receitas/validation';
 import type { FormValores, ReceitaInput, UnidadeRecorrencia } from '@/features/receitas/types';
 
@@ -108,25 +110,20 @@ export function ReceitaForm({
           placeholder="Freela de design"
           erro={erros.titulo}
         />
-        <Campo
+        <CampoDinheiro
           compacto
           rotulo="Valor"
           prefixo="R$"
           value={v.valor}
           onChangeText={(t) => set('valor', t)}
-          placeholder="0,00"
-          keyboardType="decimal-pad"
           erro={erros.valor}
         />
-        <Campo
+        <CampoData
           compacto
           rotulo="Data"
           value={v.data}
-          onChangeText={(t) => set('data', mascararData(t))}
-          placeholder="DD/MM/AAAA"
-          keyboardType="number-pad"
+          onChangeText={(t) => set('data', t)}
           erro={erros.data}
-          acao={<IconePrototipo nome="calendario" tamanho={14} />}
           abaixo={
             <Pressable onPress={() => set('data', formatarBR(hojeISO()))} accessibilityRole="button" style={estilos.hojeBotao}>
               <Text style={estilos.hoje}>Hoje</Text>
@@ -228,13 +225,12 @@ export function ReceitaForm({
                     opcoes={UNIDADES.map((u) => ({ valor: u.valor, rotulo: u.rotulo }))}
                   />
                 </View>
-                <Campo
+                <CampoData
                   compacto
                   rotulo="Data de término (opcional)"
+                  onLimpar={() => set('termino', '')}
                   value={v.termino}
-                  onChangeText={(t) => set('termino', mascararData(t))}
-                  placeholder="DD/MM/AAAA"
-                  keyboardType="number-pad"
+                  onChangeText={(t) => set('termino', t)}
                   erro={erros.termino}
                 />
               </View>

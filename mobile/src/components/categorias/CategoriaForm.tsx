@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { cores, raio } from '@/lib/theme';
 import { Campo } from '../receitas/Campo';
+import { CampoDinheiro } from '../receitas/CampoDinheiro';
 import { Segmentado } from '../receitas/Segmentado';
 import { centavosParaTexto } from '@/features/receitas/money';
 import { centesimosParaTextoPercentual } from '@/features/categorias/formato';
@@ -161,13 +162,11 @@ export function CategoriaForm({
         </View>
 
         {v.forma === 'valor' ? (
-          <Campo
+          <CampoDinheiro
             rotulo="Valor"
             prefixo="R$"
             value={v.limiteValor}
             onChangeText={(t) => set('limiteValor', t)}
-            placeholder="0,00"
-            keyboardType="decimal-pad"
             erro={erros.limiteValor}
           />
         ) : null}

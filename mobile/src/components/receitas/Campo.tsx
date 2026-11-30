@@ -1,9 +1,10 @@
-import { StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { cores, raio } from '@/lib/theme';
 
-interface Props extends TextInputProps {
+export interface CampoProps extends TextInputProps {
   rotulo: string;
   compacto?: boolean;
+  aoPressionar?: () => void;
   erro?: string;
   prefixo?: string;
   /** Elemento à direita, dentro do campo (ex.: ícone de calendário). */
@@ -12,20 +13,39 @@ interface Props extends TextInputProps {
   abaixo?: React.ReactNode;
 }
 
-export function Campo({ rotulo, erro, prefixo, acao, abaixo, compacto, style, ...rest }: Props) {
+export function Campo({ rotulo, erro, prefixo, acao, abaixo, compacto, style, aoPressionar, ...rest }: CampoProps) {
   return (
     <View style={[estilos.bloco, compacto && estilos.blocoCompacto]}>
       <Text style={[estilos.rotulo, compacto && estilos.rotuloCompacto]}>{rotulo}</Text>
-      <View style={[estilos.entrada, compacto && estilos.entradaCompacta, erro ? estilos.entradaErro : null]}>
-        {prefixo ? <Text style={[estilos.prefixo, compacto && estilos.prefixoCompacto]}>{prefixo}</Text> : null}
-        <TextInput
-          style={[estilos.input, compacto && estilos.inputCompacto, style]}
-          placeholderTextColor={compacto ? cores.primaria : "#94A3B8"}
+      {aoPressionar ? (
+        <Pressable
+          accessibilityRole="button"
           accessibilityLabel={rotulo}
-          {...rest}
-        />
-        {acao}
-      </View>
+          accessibilityValue={{ text: rest.value || rest.placeholder }}
+          onPress={aoPressionar}
+          disabled={rest.editable === false}
+          style={[estilos.entrada, compacto && estilos.entradaCompacta, erro && estilos.entradaErro]}
+        >
+          <Text style={[
+            estilos.input, compacto && estilos.inputCompacto,
+            !rest.value && { color: compacto ? cores.primaria : '#94A3B8' },
+          ]}>
+            {rest.value || rest.placeholder}
+          </Text>
+          {acao}
+        </Pressable>
+      ) : (
+        <View style={[estilos.entrada, compacto && estilos.entradaCompacta, erro && estilos.entradaErro]}>
+          {prefixo ? <Text style={[estilos.prefixo, compacto && estilos.prefixoCompacto]}>{prefixo}</Text> : null}
+          <TextInput
+            style={[estilos.input, compacto && estilos.inputCompacto, style]}
+            placeholderTextColor={compacto ? cores.primaria : '#94A3B8'}
+            accessibilityLabel={rotulo}
+            {...rest}
+          />
+          {acao}
+        </View>
+      )}
       {abaixo}
       {erro ? (
         <Text style={estilos.erro} accessibilityRole="alert">
