@@ -36,6 +36,13 @@ Para que um caso de uso seja movido para **Pronto para Desenvolvimento**, todos 
 
 Quando um caso de uso depende de outro que ainda não foi concluído, de um requisito que ainda não tem caso de uso ou de um acesso ou ambiente ainda não disponível, a dependência é registrada no próprio caso de uso, com a forma de tratá-la, em vez de ser dispensada com uma justificativa genérica. O checklist técnico é o instrumento que facilita o desenvolvimento nesses casos: o contrato definido nele (modelo de dados, funções de cálculo compartilhadas, formato das mensagens e eventos) é aprovado no início do timebox, e as duas frentes e os casos de uso dependentes trabalham em paralelo sobre esse mesmo contrato, usando dados de teste ou versões simuladas até que a implementação real fique pronta. O que só pode ser verificado depois que a dependência for concluída fica explícito no caso de uso, como integração posterior, e nos testes marcados do checklist, e não impede que o item seja considerado pronto para desenvolvimento. Dependências sem solução definida são registradas como pendência, com a decisão correspondente.
 
+### Versão avaliada e reavaliação
+
+- **Versão avaliada:** o registro do DoR na issue identifica a versão do caso de uso avaliada, pelo commit da página de casos de uso ou pela versão do histórico, e a data de cada validação.
+- **Reavaliação:** uma alteração posterior no fluxo, nas regras, nas dependências ou no escopo do caso de uso exige nova avaliação, registrada na issue com participantes, data, versão e decisão. Correções de redação sem efeito nesses pontos não exigem nova avaliação.
+- **Seleção para o timebox:** as validações feitas depois do início do timebox em que o item foi selecionado são identificadas como posteriores à seleção.
+- **Dependências planejadas:** o registro identifica o contrato aprovado, o que pode ser desenvolvido em paralelo e o que fica sem verificação até a integração real.
+
 ## DoD (Definition of Done) — Filtro de Saída
 
 O **Nível 1** deve ser preenchido pelos responsáveis técnicos antes de solicitar o review e o merge. O **Nível 2 e o Nível 3** só devem ser preenchidos depois de validados com a cliente.
@@ -80,3 +87,4 @@ O **Nível 1** deve ser preenchido pelos responsáveis técnicos antes de solici
 | 1.2 | 23/10/2026 | Corrige o fluxo e a clareza do DoD | Natan França |
 | 1.3 | 31/10/2026 | Corrige gramaticalmente o texto | Natan França |
 | 1.4 | 03/11/2026 | Inclui o histórico de versões | Bruno Duarte |
+| 1.5 | 30/11/2026 | Inclui as regras de versão avaliada, reavaliação, seleção para o timebox e dependências planejadas no DoR (issue #92) | Dante Scarpati |
