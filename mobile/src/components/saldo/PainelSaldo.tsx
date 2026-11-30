@@ -13,7 +13,8 @@ type Resumo = Awaited<ReturnType<typeof consultarResumoMensal>>;
 
 export function PainelSaldo({ inicio, receitas, despesas, compacto = false }: { inicio: string; compacto?: boolean } & TotaisDoMes) {
   const consultaAtual = useRef(0);
-  const [resumo, setResumo] = useState<Resumo | null>(null);
+  const [resultado, setResultado] = useState<{ inicio: string; resumo: Resumo } | null>(null);
+  const resumo = resultado?.inicio === inicio ? resultado.resumo : null;
   const [alertas, setAlertas] = useState<AlertaSaldo[]>([]);
   const [erroAlerta, setErroAlerta] = useState(false);
   const [editandoInicial, setEditandoInicial] = useState(false);
@@ -21,7 +22,6 @@ export function PainelSaldo({ inicio, receitas, despesas, compacto = false }: { 
 
   const recarregar = useCallback(() => {
     const consulta = ++consultaAtual.current;
-    setResumo(null);
     setErro(false);
     setErroAlerta(false);
     consultarAlertas().then(
@@ -29,8 +29,12 @@ export function PainelSaldo({ inicio, receitas, despesas, compacto = false }: { 
       () => { if (consulta === consultaAtual.current) setErroAlerta(true); },
     );
     consultarResumoMensal(inicio, { receitas, despesas }).then(
-      (resultado) => { if (consulta === consultaAtual.current) setResumo(resultado); },
-      () => { if (consulta === consultaAtual.current) setErro(true); },
+      (resultado) => { if (consulta === consultaAtual.current) setResultado({ inicio, resumo: resultado }); },
+      () => {
+        if (consulta !== consultaAtual.current) return;
+        setResultado(null);
+        setErro(true);
+      },
     );
   }, [inicio, receitas, despesas]);
 

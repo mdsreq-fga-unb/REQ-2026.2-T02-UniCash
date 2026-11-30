@@ -13,7 +13,7 @@ import { calcularResumo, FalhaCalculo, MSG_FALHA_CALCULO, type ResumoMensal } fr
 import { instalarBanco } from '../helpers/fakeDb';
 import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
 import { router } from '../helpers/expoRouterMock';
-import { mesAnterior, nomeMes, proximoMes } from '@/features/receitas/dates';
+import { adicionarDias, mesAnterior, nomeMes, primeiroDiaDoMes, proximoMes } from '@/features/receitas/dates';
 
 jest.mock('@/features/tutorial/estado');
 jest.mock('@/features/conta/auth.firebase', () => ({
@@ -52,6 +52,10 @@ const calcular = calcularResumo as jest.Mock;
 const hoje = new Date();
 const atual = { ano: hoje.getFullYear(), mes: hoje.getMonth() + 1 };
 
+const inicioDoMesAtual = primeiroDiaDoMes(atual.ano, atual.mes);
+const receitaDia5 = adicionarDias(inicioDoMesAtual, 4);
+const receitaDia16 = adicionarDias(inicioDoMesAtual, 15);
+
 function resumo(extra: Partial<ResumoMensal> = {}): ResumoMensal {
   return {
     ano: atual.ano,
@@ -60,8 +64,8 @@ function resumo(extra: Partial<ResumoMensal> = {}): ResumoMensal {
     totalDespesasCentavos: 57435,
     saldoCentavos: 92565,
     receitasPorDia: [
-      { data: '2026-10-05', totalCentavos: 100000 },
-      { data: '2026-10-16', totalCentavos: 50000 },
+      { data: receitaDia5, totalCentavos: 100000 },
+      { data: receitaDia16, totalCentavos: 50000 },
     ],
     metas: [],
     semLancamentos: false,
@@ -87,9 +91,19 @@ describe('Tela de resumo financeiro (UC03)', () => {
     expect(screen.getByTestId('total-receitas')).toHaveTextContent('R$ 1.500,00');
     expect(screen.getByTestId('total-despesas')).toHaveTextContent('R$ 574,35');
     expect(screen.getByText('Nenhuma meta no período.')).toBeTruthy();
-    expect(screen.getByTestId('dia-2026-10-05')).toHaveTextContent('Seg, 05/10+ R$ 1.000,00');
-    expect(screen.getByTestId('dia-2026-10-16')).toHaveTextContent('Sex, 16/10+ R$ 500,00');
-    expect(screen.queryByTestId('dia-2026-10-10')).toBeNull();
+    const calendario = screen.getByTestId('calendario-receitas');
+    expect(calendario).toBeTruthy();
+
+    await fireEvent.press(screen.getByTestId(`dia-${receitaDia5}`));
+    expect(screen.getByText('+ R$ 1.000,00')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /1\.000,00 em receitas/, selected: true })).toBeTruthy();
+
+    await fireEvent.press(screen.getByTestId(`dia-${receitaDia16}`));
+    expect(screen.getByText('+ R$ 500,00')).toBeTruthy();
+    expect(screen.queryByText('+ R$ 1.000,00')).toBeNull();
+
+    await fireEvent.press(screen.getByTestId(`dia-${adicionarDias(inicioDoMesAtual, 9)}`));
+    expect(screen.getByText('Nenhuma receita neste dia.')).toBeTruthy();
   });
 
   it('saldo negativo aparece com sinal de menos', async () => {
