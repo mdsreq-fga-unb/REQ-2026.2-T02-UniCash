@@ -71,7 +71,7 @@ A coluna **Evidências registradas** cita apenas o que pode ser conferido: atas,
 | 20/10/2026 a 29/10/2026 | 21/10/2026 a 29/10/2026 | Timebox 3 | Concluída com pendências | Issues de correção da Unidade 2 ([#16](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/16) a [#27](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/27)) abertas em 21/10/2026; ajustes do DoR e do DoD em 23/10/2026; RN09 a RN20 em 26/10/2026 e 27/10/2026; RF65 a RF67 ([D16](decisoes.md#d16)); [UC01 a UC05](casos_de_uso.md) em 27/10/2026 e suas issues ([#28](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/28) a [#32](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/32)) em 28/10/2026; ajuste de requisitos ([#13](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/13), concluída em 28/10/2026); paleta ([D17](decisoes.md#d17)); stack ([D18](decisoes.md#d18)) em 29/10/2026. | O timebox foi usado em ER e decisões de arquitetura: incremento funcional, testes, demonstração e feedback previstos sem registro; ata de revisão do timebox. |
 | 30/10/2026 a 12/11/2026 | 30/10/2026 a 12/11/2026 | Timebox 4 | Concluída com pendências | Firebase ([D19](decisoes.md#d19)); ambiente Expo Go e EAS com CI e CD ([#33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/33)), atualização da stack ([#34](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/34)), arquivos de comunidade ([#35](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/35)) e configuração do GitHub Project ([#36](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/36)), concluídas em 31/10/2026; detalhamento dos UC01 a UC03 em 31/10/2026 e 01/11/2026; [checklists de DoR](evidencias_dor.md); Registro de decisões em 03/11/2026; repaginação do site ([#12](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/12), concluída em 04/11/2026); matriz de rastreabilidade em 04/11/2026; UC06 a UC09 e suas issues ([#43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43) a [#46](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/46)) em 04/11/2026; [D20](decisoes.md#d20) em 05/11/2026; revisão dos RNFs ([D21](decisoes.md#d21), [#21](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/21)). | UC01 ([#28](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/28)) concluído em 16/11/2026 e UC02 ([#29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29)) integrado posteriormente em 19/11/2026 pelo PR #55, ambos no marco Timebox 4; checklist estruturado dos casos de uso; comunicação das [D18](decisoes.md#d18) a [D21](decisoes.md#d21) à cliente; inclusão no catálogo do RF68, citado no UC07; issues da Unidade 2 ainda abertas. |
 | 13/11/2026 a 19/11/2026 | Não iniciada | Revisão e validação | Prevista | Não se aplica. | Revisão do incremento do Timebox 4; estimativa de esforço dos RF59, RF61 e RF62, sem valor no campo Estimate do Kanban (os RF63 e RF64 foram retirados pela [D23](decisoes.md#d23)); repriorização MoSCoW do escopo dos Timeboxes 5 e 6. |
-| 24/11/2026 a 03/12/2026 | 24/11/2026 em diante | Timebox 5 | Em andamento | Incrementos integrados na develop, conforme a tabela de escopo por timebox. | Homologação e ata de revisão a comprovar. |
+| 24/11/2026 a 03/12/2026 | 24/11/2026 em diante | Timebox 5 | Em andamento | Incrementos integrados na develop, conforme a tabela de escopo por timebox. | Demonstração registrada na [R09](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8530988/docs/atas/posts/r09.md), em 29/11/2026; homologação integral e encerramento do timebox a comprovar. |
 | 04/12/2026 a 10/12/2026 | Não iniciada | Implantação (Timebox 6) | Prevista | Não se aplica. | Não se aplica. |
 | 11/12/2026 a 17/12/2026 | Não iniciada | Pós-projeto | Prevista | Não se aplica. | Não se aplica. |
 
@@ -147,7 +147,7 @@ O Kanban é utilizado para visualizar o fluxo de trabalho, identificar gargalos 
 >
 > Os quadros ficam na organização `mdsreq-fga-unb` e só aparecem para quem é membro dela.
 
-### Situação do quadro em 14/11/2026
+### Registro histórico do quadro em 14/11/2026
 
 Como os quadros só aparecem para membros da organização, a situação do [Kanban do timebox](https://github.com/orgs/mdsreq-fga-unb/projects/123/views/6) é registrada aqui a cada fechamento. Os dados abaixo foram exportados do GitHub Project em 14/11/2026.
 
@@ -167,7 +167,7 @@ Como os quadros só aparecem para membros da organização, a situação do [Kan
 
 Depois desta foto, as issues [#18](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/18), [#22](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/22), [#24](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/24) e [#25](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/25) foram fechadas em 15/11/2026 e a [#27](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/27) em 17/11/2026.
 
-### Situação do quadro em 15/11/2026
+### Registro histórico do quadro em 15/11/2026
 
 Nova exportação do GitHub Project, feita em 15/11/2026 para acompanhar a decisão acima:
 
@@ -187,6 +187,33 @@ Depois desta foto, em 17/11/2026, a [#45](https://github.com/mdsreq-fga-unb/REQ-
 
 As revisões de timebox e as validações serão realizadas com a cliente conforme os objetivos de cada ciclo. Os usuários finais considerados para validação são estudantes universitários e representantes de famílias, representados por Maria Vitória e Alana França. As práticas de testes automatizados, integração contínua e revisão por pull request serão mantidas durante os ciclos de desenvolvimento.
 
+### Atualização do acompanhamento em 30/11/2026
+
+As exportações de 14/11 e 15/11 são registros
+históricos e não representam a situação atual
+do Kanban. Seus valores de WIP foram preservados.
+
+| Item | Evidência posterior | Situação |
+| --- | --- | --- |
+| UC02 | [Issue #29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29), [PR #55](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/55) e [PR #73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73) | Issue fechada; incremento integrado; aceite a comprovar |
+| UC06 | [Issue #43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43), [PR #58](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/58) e [PR #76](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/76) | Issue fechada; implementação local e sincronização implementadas; validação real a comprovar |
+| UC04 | [PR #68](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/68) | Incremento integrado |
+| UC05 | [PR #118](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/118) | Incremento integrado |
+| UC08 | [PR #119](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/119) | Incremento integrado |
+| UC09 | [PR #80](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/80) | Incremento integrado |
+| UC10 | [PR #81](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/81) e [R09](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8530988/docs/atas/posts/r09.md) | Incremento integrado; falhas de cadastro e entrada observadas na demonstração |
+| UC12 | [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120) e [R09](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8530988/docs/atas/posts/r09.md) | Incremento integrado; feedback sobre metas de investimento |
+| UC15 | [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) e [R09](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8530988/docs/atas/posts/r09.md) | Incremento integrado; feedback positivo sobre tutorial opcional |
+
+O estado aberto ou fechado de uma issue não equivale
+ao estado de sua coluna no GitHub Project nem ao aceite
+da funcionalidade.
+
+Uma nova exportação do Kanban deve registrar as
+colunas, os responsáveis, os revisores e o WIP atual.
+Sem essa exportação, não se atribuem novos
+valores de WIP nem se presume a eliminação dos gargalos.
+
 ## Evidências de construção
 
 A [seção 4.1](estrategia.md#41-estrategia-priorizada) compromete a equipe com testes automatizados, integração contínua e revisão obrigatória por *pull request*. A publicação do site não comprova essas práticas; a tabela abaixo registra o que já tem evidência no repositório do aplicativo em 17/11/2026.
@@ -198,11 +225,32 @@ A [seção 4.1](estrategia.md#41-estrategia-priorizada) compromete a equipe com 
 | Entrega contínua | O EAS Build gera o APK a cada versão publicada ([PR #33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33)) | Configurada; ainda sem versão publicada do aplicativo |
 | Revisão por pull request | Os PRs [#33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33), [#34](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/34) e [#35](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/35) tiveram revisão registrada. Os PRs [#47](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/47) e [#48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48), do aplicativo, e os PRs de documentação de 31/10 a 03/11 foram integrados sem revisão | **Não cumprida de forma consistente:** falta exigir revisão aprovada e CI verde na proteção das branches `develop` e `main` |
 
+### Evolução das evidências de construção
+
+A tabela anterior retrata 17/11/2026 e deve ser
+interpretada como evidência histórica.
+
+Posteriormente, foram integrados novos incrementos
+com testes automatizados, incluindo UC02, UC03, UC04,
+UC05, UC06, UC08 e UC12. Os respectivos PRs e as
+evidências estão consolidados na
+[matriz de ER](engenharia_de_requisitos.md) e no
+[Escopo do MVP](mvp.md).
+
+O PR #69 apresentou sucesso nas verificações
+de lint, tipos, testes, build e Security Rules.
+Isso não comprova que todos os demais PRs tenham
+atendido aos mesmos critérios.
+
+A [R09](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8530988/docs/atas/posts/r09.md) comprova a demonstração
+e a coleta de feedback em 29/11/2026, mas não
+o aceite integral do incremento.
+
 ### Escopo efetivamente integrado e aceite
 
 O [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69), integrado em 24/11/2026, implementou o resumo financeiro, os totais, o seletor mensal e a lista por dia. Naquela versão, metas e tutorial eram placeholders e a escolha entre lista e calendário aguardava a cliente. O PR relata 74 suítes e 1325 testes aprovados.
 
-A demonstração dos incrementos e a homologacão permanecem sem comprovação documental nesta consulta.
+A [R09](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8530988/docs/atas/posts/r09.md) registra a demonstração do aplicativo em 29/11/2026, com a idealizadora e a representante dos estudantes. A versão exata apresentada e a homologação integral permanecem sem comprovação.
 
 ### Evidências de revisão em 29/11/2026
 
@@ -233,3 +281,4 @@ A integração não comprova sucesso do CI nem aceite da cliente.
 | 1.14 | 17/11/2026 | Reduz a tabela de timeboxes a objetivo, responsáveis, resultado e pendências, apontando para a tabela de situação; atualiza a situação das issues #18, #22, #24, #25, #27 e #28 e do PR #50 (issue #17) | Bruno Duarte |
 | 1.15 | 20/11/2026 | Registra o fechamento das issues #20 e #23 na participação e a atribuição das issues #45 e #46 depois da foto do quadro de 15/11/2026 (issue #17) | Bruno Duarte |
 | 1.16 | 29/11/2026 | Atualiza cronograma e evidencias de revisao (#84) | Evellyn Rocha |
+| 1.17 | 30/11/2026 | Distingue registros historicos do Kanban, atualiza evidencias de construcao e registra a R09 (issue #91) | Evellyn Rocha |
