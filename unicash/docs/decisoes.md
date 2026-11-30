@@ -37,6 +37,7 @@ Esta página reúne as decisões que mudaram o escopo, os requisitos, o processo
 | [D27](#d27) | 27/11/2026 | Abrangência e sincronização das preferências de notificações | [Issue #114](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/114) | Proposta |
 | [D29](#d29) | 27/11/2026 | Limpeza local e exclusão de conta no plano Spark | Revisão da implementação do UC11 | Proposta |
 | [D30](#d30) | 30/11/2026 | Resultado do mês, saldo anterior, saldo acumulado e saldo inicial | [Issue #103](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/103) | Proposta |
+| [D31](#d31) | 30/11/2026 | Limites, indicadores de consumo e alertas de limite | [Issue #113](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/113) | Proposta |
 
 A situação **Proposta** indica uma decisão da equipe que ainda depende de confirmação da cliente.
 
@@ -374,8 +375,22 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Situação da implementação** | O aplicativo apresenta o resultado do mês com o rótulo "Saldo do mês", calcula o saldo anterior como o resultado do mês anterior, exceto no mês de referência, e não apresenta o saldo acumulado. Nos meses anteriores ao mês de referência, apresenta resultado igual a zero, mesmo quando há lançamentos. O alerta de saldo negativo já usa o resultado do mês. A adequação do aplicativo depende da validação desta proposta. |
 | **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes, inclusive dos nomes "Resultado do mês", "Saldo anterior" e "Saldo acumulado". |
 
+### D31 — Limites, indicadores de consumo e alertas de limite { #d31 }
+
+| Campo | Registro |
+| :--- | :--- |
+| **Data** | 30/11/2026 |
+| **Origem** | [Issue #113](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/113). Proposta da equipe. |
+| **Decisão** | Propõe-se: (1) **mês sem receitas:** um limite percentual tem limite efetivo igual a zero; o consumo não é calculado, o indicador informa "Limite indisponível" e nenhum alerta é emitido; quando houver receita no mês, o consumo é recalculado e os alertas são avaliados. (2) **Fronteiras:** o consumo é o gasto dividido pelo limite efetivo, comparado sem arredondamento; as faixas da RN02 são abaixo de 50%, de 50% até abaixo de 80%, de 80% a 90% inclusive e acima de 90%; o alerta de aproximação ocorre com consumo igual ou maior que 80% e o de ultrapassagem com consumo maior que 100%; consumo de exatamente 100% caracteriza limite atingido, conta como aproximação e não como ultrapassagem. (3) **Reemissão:** cada tipo de alerta é emitido no máximo uma vez por mês para cada categoria ou meta de gasto; uma alteração de despesa, de receita (no limite percentual) ou de limite que leve o consumo à faixa de um tipo ainda não emitido no mês gera esse alerta; depois de uma ultrapassagem, o retorno à faixa de 80% a 100% não gera aproximação no mesmo mês; se o consumo diminuir e voltar a atingir uma faixa, o tipo já emitido no mês não se repete; um alerta registrado e ainda não apresentado é revalidado antes da apresentação e descartado se o consumo atual não estiver mais na faixa. (4) **Limites e metas de gasto:** o limite da categoria (RN14, UC06) e a meta de gasto (RF12, UC12) são acompanhamentos independentes, que podem coexistir na mesma categoria; cada um tem seu consumo e seus alertas, com as mesmas regras da RN03, e a mensagem identifica se o alerta se refere à categoria ou à meta. (5) **UC09:** o caso de uso cobre apenas o consumo dos limites de categoria (RF39); o progresso das metas de gasto é apresentado no UC12 (RF36). O nome do caso de uso é mantido. (6) **Compreensão sem depender de cores:** cada indicador apresenta o percentual de consumo, com uma casa decimal (RN21), e um texto por faixa ("Consumo baixo", "Atenção", "Próximo do limite" e "Acima de 90% do limite"), além de "Sem limite" e "Limite indisponível"; a cor complementa essas informações. |
+| **Motivo** | O UC05 e o UC09 deixavam pendente o limite percentual em mês sem receitas, não diferenciavam atingir e ultrapassar 100% e não definiam a reemissão após alterações de despesa ou de limite. O UC09 incluía metas de gasto, embora o RF39 trate do consumo do limite da categoria. |
+| **Alternativas descartadas** | Usar a renda do mês anterior ou um valor zero de consumo no mês sem receitas, o que apresentaria um consumo sem base no mês consultado; emitir novo alerta sempre que o consumo voltar a atingir uma faixa, o que repetiria avisos no mesmo mês; restringir os alertas às categorias, o que alteraria a RN03, o RF37 e o RF38 validados na [D22](#d22). |
+| **Requisitos afetados** | RF37, RF38, RF39; RN02, RN03 e RN14; UC05, UC09 e UC12. |
+| **Situação da implementação** | Para as categorias, o aplicativo já aplica os itens 1 e 2. O item 3 é aplicado, exceto em um caso: se, depois de uma ultrapassagem, o consumo cair abaixo de 80% e voltar à faixa de aproximação no mesmo mês, o aplicativo emite a aproximação, caso ela ainda não tenha sido emitida. No item 6, os textos das faixas já são apresentados, mas o percentual aparece com até duas casas decimais, e não com uma. Os alertas de limite das metas de gasto (item 4) ainda não são emitidos; o UC12 apresenta apenas a situação da meta. |
+| **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes. |
+
 ## Pendências do registro
 
+- **D31:** validar com a cliente e as representantes o tratamento do mês sem receitas, as fronteiras de 100%, a regra de reemissão e os textos das faixas; implementar os alertas de limite das metas de gasto.
 - **D30:** validar com a cliente e as representantes o significado e os nomes do resultado do mês, do saldo anterior e do saldo acumulado; depois da validação, adequar o aplicativo e os testes do UC04 e do UC08.
 
 - **D29:** validar a exigência de conexão para excluir uma conta, confirmar a execução da fila no ambiente-alvo e registrar a política e a evidência de expiração dos backups.
@@ -402,3 +417,4 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | 1.7 | 27/11/2026 | Registra a proposta D27 sobre abrangência e sincronização das preferências de notificações (issue #114) | Evellyn Rocha |
 | 1.8 | 27/11/2026 | Registra a D29 sobre limpeza de dados locais e exclusão de conta no plano Spark | Equipe UniCash |
 | 1.9 | 30/11/2026 | Registra a proposta D30 sobre resultado do mês, saldo anterior, saldo acumulado e saldo inicial (issue #103) | Dante Scarpati |
+| 1.10 | 30/11/2026 | Registra a proposta D31 sobre limites, indicadores de consumo e alertas de limite (issue #113) | Dante Scarpati |

@@ -984,14 +984,14 @@ Os dois vídeos foram gravados no iPhone com Expo Go e estão registrados no [co
 
 1. O usuário registra, edita ou exclui uma despesa ou uma categoria (UC02, UC06), altera um limite ou muda a renda do mês. Quando houver edição ou exclusão de categoria, aplica-se a regra de funcionamento FA09.
 2. O sistema identifica as categorias com limite definido e as metas de gasto que devem ser avaliadas. Aplica as regras de funcionamento FA01 e FA02 para determinar os dados considerados no cálculo. Caso identifique acesso a dados de outro usuário, segue a EX04.
-3. O sistema calcula o consumo do limite de cada categoria com limite e de cada meta de gasto (gasto acumulado do mês ÷ limite efetivo, RN14), conforme o UC09. Quando houver limite percentual, aplica a regra de funcionamento FA03. O cálculo utiliza os dados locais, inclusive quando não houver conexão (FA08). Caso o limite efetivo seja igual a zero, segue a EX01. Em caso de falha no cálculo, segue a EX02.
+3. O sistema calcula o consumo do limite de cada categoria com limite e de cada meta de gasto (gasto acumulado do mês ÷ limite efetivo, RN14), conforme o UC09, para as categorias, e o UC12, para as metas de gasto. Quando houver limite percentual, aplica a regra de funcionamento FA03. O cálculo utiliza os dados locais, inclusive quando não houver conexão (FA08). Caso o limite efetivo seja igual a zero, segue a EX01. Em caso de falha no cálculo, segue a EX02.
 4. O sistema verifica as condições de emissão dos alertas (RN03):
-   - gasto que atinge 80% do limite da categoria ou do valor alvo da meta: alerta de aproximação (RF37);
-   - gasto que supera 100% do limite da categoria ou do valor alvo da meta: alerta de ultrapassagem (RF38).
+   - consumo igual ou maior que 80% do limite da categoria ou do valor alvo da meta: alerta de aproximação (RF37). Consumo de exatamente 100% caracteriza limite atingido e conta como aproximação;
+   - consumo maior que 100% do limite da categoria ou do valor alvo da meta: alerta de ultrapassagem (RF38).
 
    O sistema considera os alertas já emitidos no período (FA04) e a regra de salto direto de abaixo de 80% para acima de 100% (FA05). Caso não exista um novo alerta a emitir, segue o FA11.
 5. O sistema verifica se o tipo "limite" está ativado nas preferências (RF58) e se a permissão de notificações do aparelho está concedida. Caso o tipo esteja desativado, segue o FA06. Caso a permissão esteja negada, segue o FA10.
-6. O sistema apresenta a notificação com apenas os valores envolvidos (gasto, limite e categoria ou meta), sem termos de julgamento, e registra a emissão no período. Em caso de falha na emissão, segue a EX03.
+6. O sistema apresenta a notificação com apenas os valores envolvidos (gasto, limite e categoria ou meta, identificando qual dos dois), sem termos de julgamento, e registra a emissão no período. Em caso de falha na emissão, segue a EX03.
 7. O usuário recebe o alerta. Os indicadores de consumo permanecem disponíveis no aplicativo independentemente das condições de emissão das notificações (UC09, UC14). A avaliação é concluída.
 
 ### Fluxos alternativos
@@ -1048,11 +1048,9 @@ Os dois vídeos foram gravados no iPhone com Expo Go e estão registrados no [co
 2. O sistema interrompe o cálculo do consumo referente ao limite afetado.
 3. O sistema não avalia a emissão de alertas para esse limite.
 
-**Resultado:** o consumo do limite afetado não é calculado e nenhum alerta correspondente é emitido.
+**Resultado:** o consumo do limite afetado não é calculado, o indicador do UC09 informa "Limite indisponível" e nenhum alerta correspondente é emitido (RN14, [D31](decisoes.md#d31)).
 
-**Continuidade:** a avaliação do limite afetado é encerrada. Uma nova avaliação poderá ocorrer quando os dados utilizados no cálculo forem alterados.
-
-**Pendência de validação:** as regras de negócio ainda não definem completamente o comportamento para essa situação (RN14; ver pontos para validação).
+**Continuidade:** a avaliação do limite afetado é encerrada. Quando uma receita for registrada no mês, o consumo é recalculado e os alertas são avaliados a partir do passo 3 do fluxo principal.
 
 #### EX02 - Falha no cálculo do consumo
 
@@ -1103,7 +1101,9 @@ As condições abaixo representam regras de cálculo, emissão de alertas ou fun
 - **FA01 - Categoria sem limite (reclassificado como regra de funcionamento):** o sistema não emite alertas de limite para categorias sem limite definido (RN14). Aplica-se ao passo 2 do fluxo principal.
 - **FA02 - Despesas "Sem categoria" (reclassificado como regra de funcionamento):** despesas sem categoria ficam fora do cálculo de limites por categoria (RN13). Aplica-se aos passos 2 e 3 do fluxo principal.
 - **FA03 - Limite percentual (reclassificado como regra de funcionamento):** o limite efetivo corresponde ao percentual definido sobre a renda do mês (RN14). Aplica-se ao passo 3 do fluxo principal.
-- **FA04 - Alerta já emitido no período (reclassificado como regra de funcionamento):** o sistema não repete um alerta já emitido no mesmo período, conforme a RN03. Aplica-se ao passo 4 do fluxo principal e ao FA11.
+- **FA04 - Alerta já emitido no período (reclassificado como regra de funcionamento):** cada tipo de alerta é emitido no máximo uma vez por mês para cada categoria ou meta de gasto, mesmo que o consumo diminua e volte a atingir a faixa. Depois de uma ultrapassagem, o retorno à faixa de aproximação não gera alerta de aproximação no mesmo mês (RN03). Aplica-se ao passo 4 do fluxo principal e ao FA11.
+- **Alerta registrado e ainda não apresentado:** antes da apresentação, o sistema revalida o consumo atual e descarta o alerta se o consumo não estiver mais na faixa correspondente (RN03). Aplica-se aos passos 5 e 6 do fluxo principal, ao FA10 e à EX03.
+- **Alteração de despesa, receita ou limite:** a alteração que leve o consumo à faixa de um tipo de alerta ainda não emitido no mês gera esse alerta, conforme a RN03. Aplica-se aos passos 1 a 4 do fluxo principal.
 - **FA05 - Salto direto de abaixo de 80% para acima de 100% (reclassificado como regra de funcionamento):** quando atendidas as condições de emissão, o sistema emite apenas o alerta de ultrapassagem (RN03). Aplica-se aos passos 4, 5 e 6 do fluxo principal.
 - **FA07 - Novo período (reclassificado como regra de funcionamento):** o consumo é recalculado para o novo período e os alertas voltam a poder ser emitidos conforme a RN03. A avaliação segue as regras de cálculo e emissão do fluxo principal.
 - **FA08 - Offline (reclassificado como regra de funcionamento):** o cálculo do consumo e os alertas funcionam com os dados locais, independentemente da conexão (RN06). Aplica-se ao cálculo e à avaliação dos alertas.
@@ -1111,7 +1111,9 @@ As condições abaixo representam regras de cálculo, emissão de alertas ou fun
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF37, RF38. Relacionados: RF39 (UC09), RF19 (UC06), RF12, RF15, RF58, RF34.
+- **Funcionais:** RF37, RF38. Relacionados: RF39 (UC09), RF19 (UC06), RF12 e RF36 (UC12), RF15, RF58, RF34.
+
+**Situação da implementação:** o aplicativo emite os alertas de limite para as categorias. Os alertas das metas de gasto ainda não são emitidos ([D31](decisoes.md#d31)).
 - **Não funcionais específicos:** RNF07, RNF08, RNF29, RNF38.
 - **Regras de negócio:** RN03, RN06, RN07, RN13, RN14.
 
@@ -1649,7 +1651,9 @@ As condições abaixo representam regras de validação, persistência e cálcul
 ## UC09 - Monitorar consumo por categoria
 
 **Ator principal:** Usuário.
-**Valor:** o usuário enxerga quanto já gastou de cada limite.
+**Valor:** o usuário enxerga quanto já gastou do limite de cada categoria.
+
+**Escopo:** o caso de uso trata do consumo dos limites de categoria (RF39). O progresso das metas de gasto é apresentado no UC12 (RF36), conforme a [D31](decisoes.md#d31).
 **Requisitos funcionais:** RF39.
 
 ### Pré-condições
@@ -1659,7 +1663,7 @@ As condições abaixo representam regras de validação, persistência e cálcul
 
 #### Condições específicas por operação
 
-- **Cálculo de consumo:** existe uma categoria com limite definido (UC06), própria ou padrão (RN13, RN14), ou uma meta de gasto com valor alvo (RF12).
+- **Cálculo de consumo:** existe uma categoria com limite definido (UC06), própria ou padrão (RN13, RN14).
 - **Cálculo de limite percentual:** o limite efetivo deve permitir o cálculo do consumo. A ausência de receitas é tratada na EX01.
 
 ### Pós-condições
@@ -1670,17 +1674,17 @@ As condições abaixo representam regras de validação, persistência e cálcul
 - **Categoria sem despesas:** quando existe limite definido e o cálculo é possível, o indicador apresenta consumo zero (FA02).
 - **Recálculo:** os indicadores são atualizados após alterações nos dados que afetam o consumo (FA05, FA06, FA08).
 - **Alteração do período:** os indicadores apresentados correspondem ao período selecionado pelo usuário (FA09).
-- **Limite efetivo igual a zero:** o consumo não é calculado (EX01).
+- **Limite efetivo igual a zero:** o consumo não é calculado, e o indicador informa "Limite indisponível" (EX01).
 - **Falha no cálculo:** o sistema informa que o indicador não pôde ser atualizado (EX02).
 
 ### Fluxo principal
 
 1. O usuário acessa o resumo financeiro ou a lista de categorias.
-2. O sistema identifica o período selecionado e as categorias com limite definido e as metas de gasto que devem ser consideradas. Aplica a regra de funcionamento FA01. Caso identifique acesso a dados de outro usuário, segue a EX03. Caso não existam limites ou metas de gasto a apresentar, segue o FA10.
-3. O sistema calcula o gasto acumulado do mês de cada categoria com limite e de cada meta de gasto, utilizando os dados locais (RN06, FA07). Aplica as regras de funcionamento FA02 e FA03, quando pertinentes. Em caso de falha no cálculo, segue a EX02.
+2. O sistema identifica o período selecionado e as categorias com limite definido. Aplica a regra de funcionamento FA01. Caso identifique acesso a dados de outro usuário, segue a EX03. Caso não existam limites a apresentar, segue o FA10.
+3. O sistema calcula o gasto acumulado do mês de cada categoria com limite, utilizando os dados locais (RN06, FA07). Aplica as regras de funcionamento FA02 e FA03, quando pertinentes. Em caso de falha no cálculo, segue a EX02.
 4. O sistema determina o **limite efetivo**: o valor em R$ ou o percentual aplicado sobre a renda mensal (RN14, FA04). Caso o limite efetivo seja igual a zero, segue a EX01. Em caso de falha no cálculo, segue a EX02.
 5. O sistema calcula o consumo do limite (gasto ÷ limite efetivo). Em caso de falha no cálculo, segue a EX02.
-6. O sistema atualiza e apresenta os indicadores visuais conforme as faixas da RN02 (RF39, RNF38).
+6. O sistema atualiza e apresenta, para cada categoria com limite, o percentual de consumo e o texto da faixa, com a cor correspondente da RN02 (RF39, RNF38). A compreensão do indicador não depende apenas da cor.
 7. O usuário consulta os indicadores disponíveis no resumo financeiro ou na lista de categorias, concluindo o objetivo do caso de uso. Caso deseje consultar outro período, segue o FA09.
 
 ### Fluxos alternativos
@@ -1701,7 +1705,7 @@ As condições abaixo representam regras de validação, persistência e cálcul
 
 **Origem:** passo 2 do fluxo principal.
 
-**Condição:** não existem categorias com limites definidos nem metas de gasto com valor alvo a apresentar no período selecionado.
+**Condição:** não existem categorias com limites definidos a apresentar no período selecionado.
 
 1. O sistema identifica a ausência de limites aplicáveis ao cálculo de consumo.
 2. O sistema apresenta a área de consulta sem indicadores de consumo de limite, conforme a regra de funcionamento FA01.
@@ -1721,11 +1725,11 @@ As condições abaixo representam regras de validação, persistência e cálcul
 2. O sistema interrompe o cálculo do consumo referente ao limite afetado.
 3. O sistema não realiza a divisão pelo limite efetivo igual a zero.
 
-**Resultado:** o consumo do limite afetado não é calculado.
+4. O sistema apresenta o indicador da categoria com o texto "Limite indisponível", sem percentual de consumo.
 
-**Continuidade:** o cálculo afetado é encerrado. Uma nova avaliação poderá ocorrer quando os dados utilizados no cálculo forem alterados.
+**Resultado:** o consumo do limite afetado não é calculado, e o indicador informa que o limite está indisponível (RN02, RN14, [D31](decisoes.md#d31)).
 
-**Pendência de validação:** as regras de negócio ainda não definem completamente o comportamento para essa situação (RN14; ver pontos para validação).
+**Continuidade:** o cálculo afetado é encerrado. Quando uma receita for registrada no mês, o consumo é recalculado a partir do passo 2 do fluxo principal.
 
 #### EX02 - Falha no cálculo
 
@@ -1760,7 +1764,7 @@ As condições abaixo representam regras de validação, persistência e cálcul
 As condições abaixo representam regras de cálculo, apresentação ou funcionamento do sistema, e não sequências alternativas de interação. Os identificadores originais são preservados para manter a rastreabilidade.
 
 - **FA01 - Categoria sem limite (reclassificado como regra de funcionamento):** o sistema não exibe indicador de consumo de limite para categorias sem limite definido (RN14). Aplica-se aos passos 2 e 6 do fluxo principal e ao FA10.
-- **FA02 - Categoria sem despesas (reclassificado como regra de funcionamento):** quando existe limite definido e o cálculo é possível, a ausência de despesas resulta em consumo zero, apresentado pelo indicador verde conforme a RN02. Aplica-se aos passos 3, 5 e 6 do fluxo principal.
+- **FA02 - Categoria sem despesas (reclassificado como regra de funcionamento):** quando existe limite definido e o cálculo é possível, a ausência de despesas resulta em consumo zero, apresentado com o texto e o indicador verde da RN02. Aplica-se aos passos 3, 5 e 6 do fluxo principal.
 - **FA03 - Despesas "Sem categoria" (reclassificado como regra de funcionamento):** despesas sem categoria ficam fora do cálculo de limites por categoria (RN13). Aplica-se ao passo 3 do fluxo principal.
 - **FA04 - Limite percentual (reclassificado como regra de funcionamento):** o limite efetivo corresponde ao percentual definido sobre a renda do mês (RN14). Aplica-se ao passo 4 do fluxo principal.
 - **FA05 - Exclusão ou edição reduz o consumo (reclassificado como regra de funcionamento):** após a edição ou exclusão de lançamentos que reduzam o consumo, o sistema atualiza o indicador correspondente (RN07). O recálculo segue as regras dos passos 2 a 6 do fluxo principal.
@@ -2684,7 +2688,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 3. O usuário preenche os campos e solicita o registro.
 4. O sistema valida no aparelho, antes da gravação na base local (RNF04): todos os campos preenchidos; objetivo com 1 a 80 caracteres após remover espaços das pontas (RN10); valor alvo conforme a RN09. Caso algum dado seja inválido, segue a EX01.
 5. O sistema persiste a meta na base local (RN06). Em caso de falha na gravação, segue a EX02.
-6. Na mesma operação, o sistema calcula o valor realizado e a situação da meta. Se for meta de gasto, recalcula também os indicadores e os alertas de limite (UC05, UC09), conforme as regras de funcionamento FA04 e FA05. O registro só é confirmado após a conclusão bem-sucedida da gravação e dos cálculos aplicáveis. Em caso de falha no cálculo, segue a EX02.
+6. Na mesma operação, o sistema calcula o valor realizado e a situação da meta. Se for meta de gasto, avalia também os alertas de limite (UC05), conforme as regras de funcionamento FA04 e FA05. O registro só é confirmado após a conclusão bem-sucedida da gravação e dos cálculos aplicáveis. Em caso de falha no cálculo, segue a EX02.
 7. O sistema encaminha a meta para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
 8. O sistema atualiza a lista de metas, apresentando a nova meta. A operação de registro é concluída.
 
@@ -2700,7 +2704,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 2. O sistema apresenta o formulário preenchido com os dados atuais. Em caso de falha na leitura local, segue a EX07.
 3. O usuário altera um ou mais parâmetros e solicita o salvamento. Caso desista antes da efetivação da operação, segue o FA03.
 4. O sistema valida os dados (RNF04, RN09, RN10). Caso algum dado seja inválido, segue a EX01.
-5. O sistema persiste a alteração localmente e recalcula, na mesma operação, valor realizado, progresso, situação e, se for meta de gasto, indicadores e alertas (UC05, UC09; RN03). Aplica as regras de funcionamento FA04 e FA05. Em caso de falha na gravação ou no recálculo, segue a EX02.
+5. O sistema persiste a alteração localmente e recalcula, na mesma operação, valor realizado, progresso, situação e, se for meta de gasto, a avaliação dos alertas de limite (UC05; RN03). Aplica as regras de funcionamento FA04 e FA05. Em caso de falha na gravação ou no recálculo, segue a EX02.
 6. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
 7. O sistema confirma a edição após a conclusão bem-sucedida da gravação local e dos recálculos aplicáveis. A operação é concluída.
 
@@ -3902,3 +3906,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.25 | 29/11/2026 | Completa a especificacao do tutorial inicial e seus criterios de aceitacao (issue #115) | Evellyn Rocha |
 | 1.26 | 29/11/2026 | Uniformiza as condicoes de sincronizacao dos casos de uso e inclui criterios de aceitacao (issue #111) | Evellyn Rocha |
 | 1.27 | 30/11/2026 | Distingue resultado do mês, saldo anterior e saldo acumulado no UC03, UC04, UC08, UC13 e UC15, conforme a proposta D30 (issue #103) | Dante Scarpati |
+| 1.28 | 30/11/2026 | Define, no UC05 e no UC09, o limite percentual em mês sem receitas, a fronteira de 100%, a reemissão de alertas e os indicadores sem dependência de cores; restringe o UC09 aos limites de categoria (issue #113) | Dante Scarpati |

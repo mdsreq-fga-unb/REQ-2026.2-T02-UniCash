@@ -139,22 +139,32 @@ O criador do grupo começa como Administrador, e o grupo deve ter sempre ao meno
 
 ### RN02: Faixas do indicador de consumo do limite (RF39)
 
-| Consumo do limite da categoria | Indicador |
-|---|---|
-| Abaixo de 50% | Verde |
-| De 50% a 79% | Amarelo |
-| De 80% a 90% | Laranja |
-| Acima de 90% | Vermelho |
+| Consumo do limite da categoria | Indicador | Texto apresentado |
+|---|---|---|
+| Abaixo de 50% | Verde | Consumo baixo |
+| De 50% até abaixo de 80% | Amarelo | Atenção |
+| De 80% a 90%, inclusive | Laranja | Próximo do limite |
+| Acima de 90% | Vermelho | Acima de 90% do limite |
+
+- **Comparação:** o consumo (RN14) é comparado com as faixas sem arredondamento. O percentual exibido segue a RN21 e não altera a faixa.
+- **Compreensão sem depender de cores:** o indicador apresenta o percentual de consumo e o texto da faixa; a cor complementa essas informações (RNF38). Categorias sem limite apresentam "Sem limite", e limites percentuais em mês sem receitas apresentam "Limite indisponível" (RN14).
+- **Origem dos textos:** os textos da tabela são propostas da [D31](decisoes.md#d31), pendentes de validação.
 
 ### RN03: Disparo dos alertas de limite (RF37 e RF38)
 
 Os alertas se aplicam a categorias com limite e a metas de gasto, usando os mesmos percentuais da RN02:
 
-- **Aproximação (RF37):** o gasto atinge 80% do limite da categoria ou do valor alvo da meta de gasto;
-- **Ultrapassagem (RF38):** o gasto supera 100% do limite da categoria ou do valor alvo da meta de gasto;
+- **Aproximação (RF37):** o consumo é igual ou maior que 80% do limite da categoria ou do valor alvo da meta de gasto;
+- **Ultrapassagem (RF38):** o consumo é maior que 100% do limite da categoria ou do valor alvo da meta de gasto;
+- **Limite atingido:** consumo de exatamente 100% conta como aproximação, e não como ultrapassagem;
 - **Salto entre faixas:** se uma única operação fizer o gasto passar de abaixo de 80% para acima de 100%, emite-se apenas um alerta (o de ultrapassagem).
+- **Frequência:** cada tipo de alerta é emitido no máximo uma vez por mês para cada categoria ou meta de gasto. Uma alteração de despesa, de receita (no limite percentual) ou de limite que leve o consumo à faixa de um tipo ainda não emitido no mês gera esse alerta.
+- **Consumo que diminui:** se o consumo diminuir e depois voltar a atingir uma faixa, o tipo já emitido no mês não se repete. Depois de uma ultrapassagem, o retorno à faixa de aproximação não gera alerta de aproximação no mesmo mês.
+- **Alerta ainda não apresentado:** um alerta registrado e ainda não apresentado, por falta de permissão ou por falha na emissão, é revalidado antes da apresentação e descartado se o consumo atual não estiver mais na faixa correspondente.
+- **Mês sem receitas:** limites percentuais não geram alertas enquanto não houver receitas no mês (RN14).
+- **Novo mês:** a avaliação de cada mês é independente, e os alertas podem ser emitidos novamente no mês seguinte.
 
-Cada alerta é emitido uma vez por mês em que a condição ocorre.
+A frequência, o tratamento do consumo que diminui e o limite atingido detalham a regra validada na [D22](decisoes.md#d22) e constam da proposta [D31](decisoes.md#d31).
 
 ### RN04: Política de retenção na exclusão de perfil (RF05)
 
@@ -249,6 +259,8 @@ Saldo, totais, progresso, pontos e selos válidos são recalculados localmente a
 - **Renda mensal:** soma das receitas com data no mês consultado.
 - **Consumo:** corresponde às despesas da categoria no mês divididas pelo limite efetivo.
 - **Categorias sem limite:** não geram alertas nem indicadores de consumo.
+- **Mês sem receitas:** um limite percentual tem limite efetivo igual a zero. O consumo não é calculado, o indicador informa "Limite indisponível" e nenhum alerta é emitido. Quando houver receita no mês, o consumo é recalculado e os alertas são avaliados ([D31](decisoes.md#d31)).
+- **Limite e meta de gasto:** o limite da categoria e a meta de gasto (RF12, UC12) são acompanhamentos independentes e podem coexistir na mesma categoria. Cada um tem seu consumo e seus alertas, avaliados com as regras da RN03 ([D31](decisoes.md#d31)).
 - **Percentuais:** os percentuais de 50%, 70% e 90% citados na entrevista não são aplicados. Valem os percentuais definidos na RN02 e na RN03.
 
 ### RN15: Resultado do mês
@@ -317,6 +329,7 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 - RF65, RF66 e RF67, requisitos latentes de categoria identificados pela equipe na escrita dos casos de uso ([D16](decisoes.md#d16));
 - Inclusão do alerta de saldo negativo (RN18) entre as preferências do RF58;
 - Significado e nomes do resultado do mês, do saldo anterior e do saldo acumulado, com a nova redação do RF34, do RF35, da RN15 e da RN16 ([D30](decisoes.md#d30));
+- Limite percentual em mês sem receitas, fronteira de 100%, reemissão de alertas e textos das faixas do indicador ([D31](decisoes.md#d31));
 - Campos obrigatórios do cadastro (RF01), respeitando a [D12](decisoes.md#d12) (sem CPF nem e-mail) e a definição prevista para os casos de uso;
 - Contas diferentes no mesmo aparelho (RF06, RF59, RF61 e RF62): definir o isolamento dos dados locais por conta, incluindo dados criados durante o uso sem cadastro; o tratamento das alterações ainda não sincronizadas ao encerrar uma sessão ou alternar contas; e a possibilidade de associação ou mesclagem dos dados locais com a conta autenticada. A limpeza prevista no RF05 segue a separação de bases da RN04 e da D29. O tratamento de transferências e mesclagem entre contas permanece pendente de validação.
 - Distinção, no RF12, entre meta de investimento ou poupança e orientação sobre investimentos ([D01](decisoes.md#d01)), preservada a redação vigente;
@@ -358,3 +371,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.27 | 27/11/2026 | Alinha RF05, RN04 e RN06 à exclusão de conta e à limpeza local da D29 | Equipe UniCash |
 | 1.28 | 29/11/2026 | Harmoniza RF59, RF62 e RN06 quanto a persistencia local, elegibilidade, vinculacao e sincronizacao (issue #111) | Evellyn Rocha |
 | 1.29 | 30/11/2026 | Distingue resultado do mês, saldo anterior, saldo acumulado e saldo inicial no RF34, no RF35 e nas RN15 a RN18, conforme a proposta D30 (issue #103) | Dante Scarpati |
+| 1.30 | 30/11/2026 | Define as fronteiras e os textos das faixas da RN02, a frequência e a reemissão dos alertas da RN03, o limite percentual em mês sem receitas e a relação entre limites e metas de gasto na RN14, conforme a proposta D31 (issue #113) | Dante Scarpati |
