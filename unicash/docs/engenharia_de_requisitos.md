@@ -320,6 +320,21 @@ A tabela relaciona cada atividade à sua evidência e à sua situação, incluin
 | — | Desenvolvimento Evolutivo | Análise de tarefas | Ver [cronograma](cronograma.md); atividade pendente, sem execução registrada | Prevista |
 | — | Desenvolvimento Evolutivo | Teste de protótipo com tarefas | Ver [cronograma](cronograma.md); atividade pendente, sem execução registrada | Prevista |
 
+### Evidências de representação e validação dos wireframes
+
+Levantamento realizado em 30/11/2026 (issue #89).
+
+| Item | Evidência ou situação |
+| --- | --- |
+| Artefato disponível | [Wireframe navegável no Figma](https://www.figma.com/design/FCpcvcFIixiiutEYruNAJe/) e sete imagens na [página inicial](index.md#wireframes). |
+| Versão documental consultada | Commits 39add12 e 965a8ad; a versão efetivamente examinada pela cliente não foi identificada. |
+| Planejamento da validação | [R07](atas/posts/r07.md) registra que Dante conduziria o consenso sobre as telas com as participantes. |
+| Participantes efetivos e data | Sem registro localizado da sessão de validação. |
+| Feedback e alterações resultantes | Sem evidência localizada que permita atribuir alterações ao feedback da cliente. |
+| Situação | Prototipação registrada; validação ainda não comprovada documentalmente. |
+
+Para concluir o registro, a equipe deve identificar a versão examinada, a data, os participantes, as tarefas avaliadas, o feedback recebido, as alterações resultantes e o aceite, quando disponíveis.
+
 ## Histórico de versões
 
 | Versão | Data | Descrição | Autor |
@@ -338,3 +353,4 @@ A tabela relaciona cada atividade à sua evidência e à sua situação, incluin
 | 1.11 | 14/11/2026 | Corrige a data da reunião de diagnóstico (R01, 29/08/2026), remove a referência à reunião de 01/09/2026 e retira da seção 5.6 as datas das atividades previstas, mantidas no cronograma (issue #18) | Erick Alves |
 | 1.12 | 14/11/2026 | Liga a análise de riscos à nova página de riscos do projeto nas seções 5.1 e 5.6 (issue #17) | Bruno Duarte |
 | 1.13 | 30/11/2026 | Retira a pendência de rastreabilidade do RF35 no UC08, resolvida pela nova redação do RF35 na proposta D30 (issue #103) | Dante Scarpati |
+| 1.14 | 30/11/2026 | Registra as evidencias dos wireframes e distingue a prototipacao da validacao pela cliente (issue #89) | Evellyn Rocha |

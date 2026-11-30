@@ -808,6 +808,18 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 - **Não funcionais específicos:** RNF07, RNF08, RNF20, RNF29, RNF33, RNF34, RNF38.
 - **Regras de negócio:** RN06, RN07, RN09, RN12.
 
+### Implementação técnica e evidências do UC03
+
+| Funcionalidade | Evidência | Situação |
+| --- | --- | --- |
+| Totais, seletor mensal, receitas por dia e consulta local | [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69) | Integrado na develop |
+| Tutorial no estado vazio (RF55) | [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) | Implementação posterior ao placeholder original |
+| Progresso das metas (RF40) | [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120) | Cálculo real integrado posteriormente |
+| Evolução mensal (UC07) | [PR #122](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/122) | Integrada ao resumo |
+| Lista ou calendário | PR #69 | Lista provisória; decisão da cliente sem registro localizado |
+
+O PR #69 relatou 74 suítes e 1325 testes aprovados. Esses resultados correspondem ao incremento original, e não comprovam a validação integral da especificação atual. A adequação às propostas D30 e D32 e a homologação pela cliente devem ser verificadas separadamente.
+
 ---
 
 
@@ -3971,3 +3983,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.31 | 30/11/2026 | Atualiza o UC10, e a validade das ligações no UC11, com a proposta D34 e a RN23: e-mail na conta opcional, política de senha, validade das ligações sem prazo fixo, falha parcial no cadastro e dados locais (issue #108) | Dante Scarpati |
 | 1.32 | 30/11/2026 | Inclui no UC11 os estados, as mensagens e a comunicação da exclusão de conta e a situação da implementação; inclui no UC10 a EX14, conta com exclusão em andamento (issue #109) | Dante Scarpati |
 | 1.33 | 30/11/2026 | Define no UC16 os estados e as mensagens da sincronização, a diferença entre envio concluído e sincronização completa, a correção de registros recusados, as novas tentativas e a restauração em aparelho com dados locais (issue #112) | Dante Scarpati |
+| 1.34 | 30/11/2026 | Registra as evidencias de implementacao do UC03, os incrementos posteriores e as pendencias de validacao (issue #89) | Evellyn Rocha |

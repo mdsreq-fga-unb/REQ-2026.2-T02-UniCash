@@ -79,7 +79,7 @@ hide:
   <header class="ld-cabecalho ld-revela">
     <span class="ld-rotulo">O app</span>
     <h2>Telas do protótipo</h2>
-    <p>As telas abaixo seguem o wireframe navegável validado com as clientes, já com a paleta Tesouraria Teal definida no RNF38.</p>
+    <p>As telas abaixo seguem o wireframe navegável, com a paleta Tesouraria Teal definida no RNF38. A validação dos wireframes com as clientes permanece sem registro localizado.</p>
   </header>
   <div class="ld-galeria">
     <figure class="ld-revela">
