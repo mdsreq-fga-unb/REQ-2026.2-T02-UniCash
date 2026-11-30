@@ -1,13 +1,15 @@
 /** Textos do UC13 (protótipo CQ1 a CQ6). */
 export const MSG = {
   titulo: 'Conquistas',
-  totalPontos: 'Total de pontos',
+  totalPontos: 'XP total',
+  nivel: (nivel: number) => `Nível ${nivel}`,
+  xpParaProximoNivel: (xp: number) => `${xp} XP para o próximo nível`,
   selosConquistados: (n: number) => `Selos conquistados (${n})`,
-  pontosPorMeta: 'Pontos por meta concluída',
+  pontosPorMeta: 'XP por meta concluída',
   resumoMetas: (n: number, pontos: number) =>
-    n === 0 ? 'Nenhuma meta concluída' : `${n} ${n === 1 ? 'meta concluída' : 'metas concluídas'} · ${pontos} pontos cada`,
+    n === 0 ? 'Nenhuma meta concluída' : `${n} ${n === 1 ? 'meta concluída' : 'metas concluídas'} · ${pontos} XP cada`,
   vazio: 'Nenhuma conquista ainda.',
-  vazioIncentivo: 'Mantenha as contas no verde e conclua suas metas para ganhar selos e pontos.',
+  vazioIncentivo: 'Mantenha as contas no verde e conclua suas metas para ganhar selos e XP.',
   verMetas: 'Ver metas',
   erroLeitura: 'Não foi possível carregar as conquistas.',
   erroLeituraDetalhe: 'Tente novamente.',

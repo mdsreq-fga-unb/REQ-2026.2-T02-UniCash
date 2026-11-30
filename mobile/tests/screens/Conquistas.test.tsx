@@ -37,18 +37,20 @@ beforeEach(() => {
 
 describe('UC13 - área Conquistas', () => {
   describe('US1 - consultar [CQ1, CQ3]', () => {
-    it('mostra total, selos e pontos por meta', async () => {
+    it('mostra XP, nível, selos e XP por meta', async () => {
       consultar.mockResolvedValue(cheio);
       await render(<Conquistas />);
 
       expect(await screen.findByText('300')).toBeTruthy();
-      expect(screen.getByText('3 metas concluídas · 100 pontos cada')).toBeTruthy();
+      expect(screen.getByText('Nível 4')).toBeTruthy();
+      expect(screen.getByText('100 XP para o próximo nível')).toBeTruthy();
+      expect(screen.getByText('3 metas concluídas · 100 XP cada')).toBeTruthy();
       expect(screen.getByText('Selos conquistados (3)')).toBeTruthy();
       expect(screen.getByText('No verde em outubro')).toBeTruthy();
       expect(screen.getByText('31/10')).toBeTruthy();
       expect(screen.getByText('Primeira meta concluída')).toBeTruthy();
-      expect(screen.getByText('Pontos por meta concluída')).toBeTruthy();
-      expect(screen.getByText('Reserva de emergência · +100')).toBeTruthy();
+      expect(screen.getByText('XP por meta concluída')).toBeTruthy();
+      expect(screen.getByText('Reserva de emergência · +100 XP')).toBeTruthy();
       expect(screen.getByText('15/10/2026')).toBeTruthy();
     });
 
@@ -57,9 +59,10 @@ describe('UC13 - área Conquistas', () => {
       await render(<Conquistas />);
 
       expect(await screen.findByText('0')).toBeTruthy();
+      expect(screen.getByText('Nível 1')).toBeTruthy();
       expect(screen.getByText('Nenhuma meta concluída')).toBeTruthy();
       expect(screen.getByText('Nenhuma conquista ainda.')).toBeTruthy();
-      expect(screen.getByText('Mantenha as contas no verde e conclua suas metas para ganhar selos e pontos.')).toBeTruthy();
+      expect(screen.getByText('Mantenha as contas no verde e conclua suas metas para ganhar selos e XP.')).toBeTruthy();
 
       await fireEvent.press(screen.getByRole('button', { name: 'Ver metas' }));
       expect(router.push).toHaveBeenCalledWith('/metas');
