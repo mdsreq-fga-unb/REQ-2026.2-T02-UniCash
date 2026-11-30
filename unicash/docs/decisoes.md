@@ -38,6 +38,7 @@ Esta página reúne as decisões que mudaram o escopo, os requisitos, o processo
 | [D29](#d29) | 27/11/2026 | Limpeza local e exclusão de conta no plano Spark | Revisão da implementação do UC11 | Proposta |
 | [D30](#d30) | 30/11/2026 | Resultado do mês, saldo anterior, saldo acumulado e saldo inicial | [Issue #103](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/103) | Proposta |
 | [D31](#d31) | 30/11/2026 | Limites, indicadores de consumo e alertas de limite | [Issue #113](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/113) | Proposta |
+| [D32](#d32) | 30/11/2026 | Datas das recorrências, edição de séries e lançamentos previstos | [Issue #104](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/104) | Proposta |
 
 A situação **Proposta** indica uma decisão da equipe que ainda depende de confirmação da cliente.
 
@@ -388,8 +389,22 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Situação da implementação** | Para as categorias, o aplicativo já aplica os itens 1 e 2. O item 3 é aplicado, exceto em um caso: se, depois de uma ultrapassagem, o consumo cair abaixo de 80% e voltar à faixa de aproximação no mesmo mês, o aplicativo emite a aproximação, caso ela ainda não tenha sido emitida. No item 6, os textos das faixas já são apresentados, mas o percentual aparece com até duas casas decimais, e não com uma. Os alertas de limite das metas de gasto (item 4) ainda não são emitidos; o UC12 apresenta apenas a situação da meta. |
 | **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes. |
 
+### D32 — Datas das recorrências, edição de séries e lançamentos previstos { #d32 }
+
+| Campo | Registro |
+| :--- | :--- |
+| **Data** | 30/11/2026 |
+| **Origem** | [Issue #104](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/104). Proposta da equipe. |
+| **Decisão** | Propõe-se: (1) **datas inexistentes:** as ocorrências são contadas sempre a partir da data de início da série; em recorrências mensais, quando o dia não existe no mês, a ocorrência cai no último dia do mês e volta ao dia original nos meses em que ele existe (31/01, 28/02, 31/03); em recorrências anuais, 29 de fevereiro cai em 28 de fevereiro nos anos não bissextos. (2) **Edição de série com ocorrências alteradas individualmente:** a alteração "só esta" muda apenas a ocorrência, que continua vinculada à série; a alteração de valor, título ou descrição com alcance "esta e as próximas" ou "todas" substitui esses dados em todas as ocorrências abrangidas, inclusive nas alteradas individualmente, preservando a data de cada uma; a alteração da data ou da repetição com esses alcances refaz a série no trecho abrangido, e as alterações e exclusões individuais anteriores nesse trecho não são preservadas. (3) **Lançamentos previstos:** o lançamento com data posterior à data atual é um lançamento previsto e passa a ser realizado na sua data; os previstos são contabilizados no mês da sua data, no resultado do mês, nos saldos, no consumo dos limites, nos alertas e no progresso das metas, e as listas e o resumo devem identificá-los como "Previsto". |
+| **Motivo** | O UC01 e o UC02 não definiam as datas inexistentes em alguns meses, o efeito de editar uma série depois de alterações individuais nem o significado de um lançamento com data futura, que pode ser confundido com um valor efetivamente recebido ou gasto. |
+| **Alternativas descartadas** | Pular a ocorrência nos meses sem o dia ou transferi-la para o primeiro dia do mês seguinte; preservar as alterações individuais ao editar a série, o que exigiria marcar cada ocorrência alterada e decidir conflitos campo a campo; tratar lançamentos futuros como registros comuns, sem identificação; deixar os previstos fora dos totais até a data, o que mudaria todos os cálculos já implementados. |
+| **Requisitos afetados** | RF07, RF09, RF10, RF15, RF17, RF18 e RF43; RN12 e RN19; UC01, UC02, UC03, UC05, UC09 e UC12. |
+| **Situação da implementação** | O aplicativo já aplica os itens 1 e 2 e já contabiliza os lançamentos com data futura no mês da sua data. Ainda não identifica os lançamentos previstos nas listas nem no resumo. |
+| **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes, inclusive da apresentação dos lançamentos previstos. |
+
 ## Pendências do registro
 
+- **D32:** validar com a cliente e as representantes as regras de datas, a edição de séries e o tratamento dos lançamentos previstos; implementar a identificação "Previsto" nas listas e no resumo.
 - **D31:** validar com a cliente e as representantes o tratamento do mês sem receitas, as fronteiras de 100%, a regra de reemissão e os textos das faixas; implementar os alertas de limite das metas de gasto.
 - **D30:** validar com a cliente e as representantes o significado e os nomes do resultado do mês, do saldo anterior e do saldo acumulado; depois da validação, adequar o aplicativo e os testes do UC04 e do UC08.
 
@@ -418,3 +433,4 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | 1.8 | 27/11/2026 | Registra a D29 sobre limpeza de dados locais e exclusão de conta no plano Spark | Equipe UniCash |
 | 1.9 | 30/11/2026 | Registra a proposta D30 sobre resultado do mês, saldo anterior, saldo acumulado e saldo inicial (issue #103) | Dante Scarpati |
 | 1.10 | 30/11/2026 | Registra a proposta D31 sobre limites, indicadores de consumo e alertas de limite (issue #113) | Dante Scarpati |
+| 1.11 | 30/11/2026 | Registra a proposta D32 sobre datas das recorrências, edição de séries e lançamentos previstos (issue #104) | Dante Scarpati |

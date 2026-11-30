@@ -240,6 +240,7 @@ Saldo, totais, progresso, pontos e selos válidos são recalculados localmente a
 - **Filtros:** permite consulta por data única ou período, com data inicial menor ou igual à data final.
 - **Ordenação:** da data mais recente para a mais antiga.
 - **Datas futuras:** são aceitas e contabilizadas no mês correspondente à própria data do lançamento.
+- **Lançamentos previstos:** o lançamento com data posterior à data atual é previsto e passa a ser realizado na sua data. Os previstos entram no resultado do mês, nos saldos, no consumo dos limites, nos alertas e no progresso das metas do mês da sua data. As listas e o resumo identificam esses lançamentos como "Previsto" ([D32](decisoes.md#d32)).
 - **Gráfico de evolução mensal:** mostra no máximo 6 meses consecutivos. Ao abrir, mostra o mês selecionado (o mês corrente) e os 5 anteriores. Selecionar um mês que já está entre os 6 exibidos não altera o gráfico; selecionar um mês fora deles faz o gráfico passar a mostrar esse mês e os 5 anteriores.
 
 ### RN13: Categorias
@@ -307,6 +308,13 @@ As faixas percentuais e as cores dos indicadores devem ser definidas na configur
 - **Geração de lançamentos:** os lançamentos recorrentes devem ser gerados conforme a periodicidade definida, respeitando a data de início e, quando informada, a data de término.
 - **Integridade:** cada ocorrência deve ser registrada individualmente, para que os totais, saldos, indicadores e alertas sejam calculados corretamente em cada período.
 - **Edição de recorrência:** quando solicitada a edição de uma despesa ou receita, deve-se solicitar se a edição ou exclusão será aplicada a todos os lançamentos registrados, todos os lançamentos futuros ou apenas ao selecionado.
+- **Contagem das ocorrências:** as ocorrências são contadas sempre a partir da data de início da série, e não a partir da ocorrência anterior.
+- **Dia inexistente no mês:** em recorrências mensais, quando o dia não existe no mês, a ocorrência cai no último dia do mês e volta ao dia original nos meses em que ele existe (por exemplo, 31/01, 28/02, 31/03). Em recorrências anuais, 29 de fevereiro cai em 28 de fevereiro nos anos não bissextos.
+- **Alteração de uma ocorrência:** a alteração com alcance "só esta" muda apenas a ocorrência selecionada, que continua vinculada à série.
+- **Alteração de dados da série:** a alteração de valor, título ou descrição com alcance "esta e as próximas" ou "todas" substitui esses dados em todas as ocorrências abrangidas, inclusive nas alteradas individualmente, e preserva a data de cada ocorrência.
+- **Alteração da data ou da repetição:** com alcance "esta e as próximas", a série original termina antes da data mais cedo entre a antiga e a nova, e uma nova série começa na nova data. Com alcance "todas", a série é refeita: sem mudança de data, a partir da data de início original; com mudança de data, seguindo o dia da nova data, com as ocorrências anteriores à editada recalculadas para trás a partir dela. Nos dois casos, as alterações e exclusões individuais anteriores no trecho refeito não são preservadas.
+- **Retirada da repetição:** com alcance "esta e as próximas", a série passa a terminar na ocorrência selecionada. Com alcance "todas", a ocorrência selecionada passa a ser um lançamento único, e as demais são excluídas.
+- **Origem das regras de datas e de edição:** detalhamento proposto na [D32](decisoes.md#d32).
 
 ### RN20: Edição de receitas e despesas
 
@@ -330,6 +338,7 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 - Inclusão do alerta de saldo negativo (RN18) entre as preferências do RF58;
 - Significado e nomes do resultado do mês, do saldo anterior e do saldo acumulado, com a nova redação do RF34, do RF35, da RN15 e da RN16 ([D30](decisoes.md#d30));
 - Limite percentual em mês sem receitas, fronteira de 100%, reemissão de alertas e textos das faixas do indicador ([D31](decisoes.md#d31));
+- Regras de datas das recorrências, edição de séries com ocorrências alteradas e identificação dos lançamentos previstos ([D32](decisoes.md#d32));
 - Campos obrigatórios do cadastro (RF01), respeitando a [D12](decisoes.md#d12) (sem CPF nem e-mail) e a definição prevista para os casos de uso;
 - Contas diferentes no mesmo aparelho (RF06, RF59, RF61 e RF62): definir o isolamento dos dados locais por conta, incluindo dados criados durante o uso sem cadastro; o tratamento das alterações ainda não sincronizadas ao encerrar uma sessão ou alternar contas; e a possibilidade de associação ou mesclagem dos dados locais com a conta autenticada. A limpeza prevista no RF05 segue a separação de bases da RN04 e da D29. O tratamento de transferências e mesclagem entre contas permanece pendente de validação.
 - Distinção, no RF12, entre meta de investimento ou poupança e orientação sobre investimentos ([D01](decisoes.md#d01)), preservada a redação vigente;
@@ -372,3 +381,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.28 | 29/11/2026 | Harmoniza RF59, RF62 e RN06 quanto a persistencia local, elegibilidade, vinculacao e sincronizacao (issue #111) | Evellyn Rocha |
 | 1.29 | 30/11/2026 | Distingue resultado do mês, saldo anterior, saldo acumulado e saldo inicial no RF34, no RF35 e nas RN15 a RN18, conforme a proposta D30 (issue #103) | Dante Scarpati |
 | 1.30 | 30/11/2026 | Define as fronteiras e os textos das faixas da RN02, a frequência e a reemissão dos alertas da RN03, o limite percentual em mês sem receitas e a relação entre limites e metas de gasto na RN14, conforme a proposta D31 (issue #113) | Dante Scarpati |
+| 1.31 | 30/11/2026 | Define os lançamentos previstos na RN12 e as datas inexistentes e a edição de séries na RN19, conforme a proposta D32 (issue #104) | Dante Scarpati |

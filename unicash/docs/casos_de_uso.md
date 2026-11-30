@@ -367,12 +367,14 @@ Cada exceção indica a condição de acionamento, o ponto de origem, o tratamen
 
 As condições abaixo representam regras de funcionamento do sistema, e não sequências alternativas de interação.
 
-- **FA02 - Data futura (reclassificado como regra de funcionamento):** o sistema aceita a data futura e contabiliza a receita no mês correspondente à data informada (RN12). Aplica-se aos passos A4, A6, C4 e C5.
+- **FA02 - Data futura (reclassificado como regra de funcionamento):** o sistema aceita a data futura e contabiliza a receita no mês correspondente à data informada (RN12). A receita é prevista até a sua data e passa a ser realizada nela; a lista a identifica como "Previsto" ([D32](decisoes.md#d32)). Aplica-se aos passos A4, A6, C4 e C5.
 - **FA06 - Edição que muda a data de mês (reclassificado como regra de funcionamento):** quando a edição altera o mês da receita, o sistema recalcula os totais, saldos e indicadores dos meses de origem e de destino (RN07, RN12). Aplica-se ao passo C5.
 - **Geração de receitas recorrentes:** o sistema gera as ocorrências conforme a periodicidade informada, respeitando a data de início e, quando informada, a data de término. Cada ocorrência entra individualmente nos totais, saldos e indicadores (RN19).
 - **Recorrência sem data de término:** o sistema gera as ocorrências até 12 meses à frente e completa a geração sempre que o aplicativo é aberto (RN19).
 - **Identificação das ocorrências:** cada ocorrência tem identificador derivado da série e da data, de modo que a geração não duplica ocorrências, inclusive depois de restaurar os dados da nuvem (RN19, RNF26).
 - **Alcance das operações recorrentes:** a edição ou exclusão respeita o alcance selecionado pelo usuário no FA08, com recálculo dos meses afetados na mesma operação (RN11, RN19).
+- **Dia inexistente no mês:** em recorrências mensais, a ocorrência cai no último dia do mês quando o dia de início não existe nele e volta ao dia original nos meses em que ele existe. Em recorrências anuais, 29 de fevereiro cai em 28 de fevereiro nos anos não bissextos (RN19). Aplica-se a A5 e C5.
+- **Edição de série com ocorrências alteradas individualmente:** a alteração de valor, título ou descrição com alcance "esta e as próximas" ou "todas" substitui esses dados nas ocorrências abrangidas, inclusive nas alteradas individualmente. A alteração da data ou da repetição refaz a série no trecho abrangido, sem preservar as alterações e exclusões individuais anteriores nesse trecho (RN19). Aplica-se a C5, após o FA08.
 
 ### Requisitos e regras associados
 
@@ -686,7 +688,7 @@ Cada exceção indica a condição de acionamento, o ponto de origem, o tratamen
 
 As condições abaixo representam regras de funcionamento do sistema, e não sequências alternativas de interação.
 
-- **FA03 - Data futura (reclassificado como regra de funcionamento):** o sistema aceita a data futura e contabiliza a despesa no mês correspondente à data informada (RN12). Aplica-se aos passos A4, A6 e C3.
+- **FA03 - Data futura (reclassificado como regra de funcionamento):** o sistema aceita a data futura e contabiliza a despesa no mês correspondente à data informada (RN12). A despesa é prevista até a sua data e passa a ser realizada nela; a lista a identifica como "Previsto". A despesa prevista entra no consumo dos limites e pode gerar alertas no mês da sua data ([D32](decisoes.md#d32)). Aplica-se aos passos A4, A6 e C3.
 - **FA06 - Mudança de categoria na edição (reclassificado como regra de funcionamento):** quando a edição altera a categoria da despesa, o sistema recalcula o consumo da categoria antiga e da nova, incluindo os indicadores e alertas afetados. Aplica-se ao passo C3.
 - **Despesa sem categoria:** a despesa permanece registrada como "Sem categoria" e fica fora do cálculo dos limites por categoria (RN13).
 - **Geração de despesas recorrentes:** o sistema gera as ocorrências conforme a periodicidade informada, respeitando a data de início e, quando informada, a data de término. Cada ocorrência entra individualmente nos totais, saldos, limites e alertas (RN19).
@@ -694,6 +696,8 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 - **Identificação das ocorrências:** cada ocorrência tem identificador derivado da série e da data, de modo que a geração não duplica ocorrências, inclusive depois de restaurar os dados da nuvem (RN19, RNF26).
 - **Limite de ocorrências:** a validação rejeita séries com mais de 3.700 ocorrências até o término ou, quando ele estiver em branco, até o horizonte de 12 meses, conforme a EX01.
 - **Alcance das operações recorrentes:** a edição ou exclusão respeita o alcance selecionado pelo usuário no FA08, com recálculo dos meses e categorias afetados na mesma operação (RN11, RN19).
+- **Dia inexistente no mês:** em recorrências mensais, a ocorrência cai no último dia do mês quando o dia de início não existe nele e volta ao dia original nos meses em que ele existe. Em recorrências anuais, 29 de fevereiro cai em 28 de fevereiro nos anos não bissextos (RN19). Aplica-se a A5 e C3.
+- **Edição de série com ocorrências alteradas individualmente:** a alteração de valor, título ou descrição com alcance "esta e as próximas" ou "todas" substitui esses dados nas ocorrências abrangidas, inclusive nas alteradas individualmente. A alteração da data ou da repetição refaz a série no trecho abrangido, sem preservar as alterações e exclusões individuais anteriores nesse trecho (RN19). Aplica-se a C3, após o FA08.
 
 ### Requisitos e regras associados
 
@@ -795,7 +799,7 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 
 - **FA01 - Mês sem receitas (reclassificado como regra de funcionamento):** quando não existem receitas no mês selecionado, o sistema apresenta o total de receitas igual a zero. Aplica-se ao passo 3 do fluxo principal e ao passo 2 do FA06.
 - **FA03 - Consulta offline (reclassificado como regra de funcionamento):** a ausência de conexão não impede a consulta do resumo financeiro. O sistema calcula os valores a partir dos lançamentos da base local (RN06). Aplica-se ao passo 3 do fluxo principal e ao passo 2 do FA06.
-- **FA04 - Mês futuro (reclassificado como regra de funcionamento):** o sistema inclui os lançamentos de data futura no mês correspondente à data registrada (RN12). Aplica-se ao cálculo dos valores do período selecionado.
+- **FA04 - Mês futuro (reclassificado como regra de funcionamento):** o sistema inclui os lançamentos de data futura no mês correspondente à data registrada (RN12). Esses lançamentos são previstos até a sua data, e o resumo os identifica como "Previsto" ([D32](decisoes.md#d32)). Aplica-se ao cálculo dos valores do período selecionado.
 - **FA05 - Lançamento alterado ou excluído (reclassificado como regra de funcionamento):** após alterações ou exclusões de lançamentos, o sistema recalcula o resumo financeiro ao reabrir ou retornar à tela (UC01, UC02). Aplica-se aos cálculos realizados no fluxo principal e no FA06.
 
 ### Requisitos e regras associados
@@ -1107,6 +1111,7 @@ As condições abaixo representam regras de cálculo, emissão de alertas ou fun
 - **FA05 - Salto direto de abaixo de 80% para acima de 100% (reclassificado como regra de funcionamento):** quando atendidas as condições de emissão, o sistema emite apenas o alerta de ultrapassagem (RN03). Aplica-se aos passos 4, 5 e 6 do fluxo principal.
 - **FA07 - Novo período (reclassificado como regra de funcionamento):** o consumo é recalculado para o novo período e os alertas voltam a poder ser emitidos conforme a RN03. A avaliação segue as regras de cálculo e emissão do fluxo principal.
 - **FA08 - Offline (reclassificado como regra de funcionamento):** o cálculo do consumo e os alertas funcionam com os dados locais, independentemente da conexão (RN06). Aplica-se ao cálculo e à avaliação dos alertas.
+- **Despesas previstas:** as despesas com data posterior à data atual entram no consumo do mês da sua data e podem gerar alertas antes de serem realizadas (RN12, [D32](decisoes.md#d32)). Aplica-se aos passos 3 e 4 do fluxo principal.
 - **FA09 - Categoria editada ou excluída (reclassificado como regra de funcionamento):** os alertas são recalculados na mesma operação de edição ou exclusão da categoria (RN13, RN14). Quando a categoria é excluída, seus alertas deixam de existir e as despesas passam a "Sem categoria", ficando fora do cálculo de limites por categoria (RN13). Aplica-se aos passos 1, 2 e 3 do fluxo principal, em conjunto com o UC06.
 
 ### Requisitos e regras associados
@@ -1770,6 +1775,7 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 - **FA05 - Exclusão ou edição reduz o consumo (reclassificado como regra de funcionamento):** após a edição ou exclusão de lançamentos que reduzam o consumo, o sistema atualiza o indicador correspondente (RN07). O recálculo segue as regras dos passos 2 a 6 do fluxo principal.
 - **FA06 - Novo período (reclassificado como regra de funcionamento):** o consumo é recalculado para o novo período selecionado (RN14). Aplica-se ao FA09 e aos cálculos do fluxo principal.
 - **FA07 - Offline (reclassificado como regra de funcionamento):** o cálculo dos indicadores funciona com os dados da base local, independentemente da conexão (RN06). Aplica-se aos passos 2 a 6 do fluxo principal.
+- **Despesas previstas:** as despesas com data posterior à data atual entram no gasto acumulado do mês da sua data (RN12, [D32](decisoes.md#d32)). Aplica-se ao passo 3 do fluxo principal.
 - **FA08 - Categoria editada ou excluída (reclassificado como regra de funcionamento):** os indicadores afetados são recalculados na mesma operação de edição ou exclusão da categoria (RN13, RN14). Quando a categoria é excluída, seu limite e indicador deixam de existir, e as despesas vinculadas passam a "Sem categoria", ficando fora do cálculo de limites por categoria (RN13). Aplica-se aos recálculos realizados em conjunto com o UC06.
 - **Atualização dos indicadores:** o registro, a edição ou a exclusão de despesas ou categorias, a alteração de limites e as mudanças na renda do mês acionam os recálculos aplicáveis (UC01, UC02, UC06). O sistema utiliza as regras de cálculo e apresentação dos passos 2 a 6 do fluxo principal, respeitando as garantias da operação de origem.
 
@@ -3907,3 +3913,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.26 | 29/11/2026 | Uniformiza as condicoes de sincronizacao dos casos de uso e inclui criterios de aceitacao (issue #111) | Evellyn Rocha |
 | 1.27 | 30/11/2026 | Distingue resultado do mês, saldo anterior e saldo acumulado no UC03, UC04, UC08, UC13 e UC15, conforme a proposta D30 (issue #103) | Dante Scarpati |
 | 1.28 | 30/11/2026 | Define, no UC05 e no UC09, o limite percentual em mês sem receitas, a fronteira de 100%, a reemissão de alertas e os indicadores sem dependência de cores; restringe o UC09 aos limites de categoria (issue #113) | Dante Scarpati |
+| 1.29 | 30/11/2026 | Define, no UC01 e no UC02, as datas inexistentes nas recorrências e a edição de séries com ocorrências alteradas; inclui os lançamentos previstos no UC01, UC02, UC03, UC05 e UC09 (issue #104) | Dante Scarpati |
