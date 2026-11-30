@@ -7,6 +7,7 @@ const imagens = {
   categoriaSaude: require('../assets/prototipo/categoriaSaude.png'),
   categoriaLazer: require('../assets/prototipo/categoriaLazer.png'),
   categoriaReserva: require('../assets/prototipo/categoriaReserva.png'),
+  sair: require('../assets/prototipo/sair.png'),
   editarAcao: require('../assets/prototipo/editarAcao.png'),
   carteiraTutorial: require('../assets/prototipo/carteiraTutorial.png'),
   listaTutorial: require('../assets/prototipo/listaTutorial.png'),

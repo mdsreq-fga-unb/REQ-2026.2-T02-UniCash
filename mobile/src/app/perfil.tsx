@@ -22,6 +22,7 @@ export default function Perfil() {
     ? nome.split(/\s+/).slice(0, 2).map((parte) => parte[0]).join('').toUpperCase()
     : ativa ? sessao.email.slice(0, 2).toUpperCase() : null;
   const abrirConta = () => router.push('/conta');
+  const abrirSaida = () => router.push({ pathname: '/conta', params: { sair: '1' } });
 
   return (
     <SafeAreaView style={estilos.tela} edges={['top']}>
@@ -46,6 +47,12 @@ export default function Perfil() {
           >
             <IconePrototipo nome={ativa ? 'editar' : 'direita'} tamanho={16} />
           </Pressable>
+          {ativa && (
+            <Pressable accessibilityRole="button" accessibilityLabel="Sair da conta"
+              onPress={abrirSaida} style={estilos.editar}>
+              <IconePrototipo nome="sair" tamanho={18} />
+            </Pressable>
+          )}
         </View>
 
         <CartaoSincronizacao key={ativa ? `sincronizacao-${sessao.uid}` : 'sincronizacao-local'} contaAtiva={ativa} />
@@ -72,6 +79,7 @@ export default function Perfil() {
           <Linha rotulo="Configurações financeiras" onPress={() => router.push('/configuracoes-financeiras')} />
           <Linha rotulo="Preferências de alertas" onPress={() => router.push('/preferencias-alertas')} />
         </View>
+        {ativa && <Linha rotulo="Sair" icone="sair" onPress={abrirSaida} />}
       </ScrollView>
     </SafeAreaView>
   );
