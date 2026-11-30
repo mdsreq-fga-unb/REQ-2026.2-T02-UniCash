@@ -360,6 +360,27 @@ Levantamento realizado em 30/11/2026 (issue #89).
 
 Para concluir o registro, a equipe deve identificar a versão examinada, a data, os participantes, as tarefas avaliadas, o feedback recebido, as alterações resultantes e o aceite, quando disponíveis.
 
+
+### Atualizacao das atividades de ER em 30/11/2026
+
+Em resposta a [#97](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/97), os periodos previstos
+foram reavaliados no [cronograma](cronograma.md).
+
+O recrutamento e o diario financeiro permanecem
+sem comprovacao localizada. As entrevistas contextuais
+e a analise de tarefas dependem das evidencias anteriores.
+
+A demonstracao de 29/11/2026, registrada na [R09](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8530988/docs/atas/posts/r09.md),
+constitui evidencia de interacao e coleta de feedback,
+mas nao comprova a execucao das tecnicas estruturadas
+nem o atendimento da amostra prevista.
+
+A reprogramacao deve respeitar as dependencias,
+a capacidade da equipe e a disponibilidade dos participantes.
+Qualquer reducao da amostra ou substituicao de tecnica
+deve ser justificada e registrada como decisao,
+sem declarar validacao integral sem evidencia.
+
 ## Histórico de versões
 
 | Versão | Data | Descrição | Autor |
@@ -380,3 +401,4 @@ Para concluir o registro, a equipe deve identificar a versão examinada, a data,
 | 1.13 | 30/11/2026 | Retira a pendência de rastreabilidade do RF35 no UC08, resolvida pela nova redação do RF35 na proposta D30 (issue #103) | Dante Scarpati |
 | 1.14 | 30/11/2026 | Registra as evidencias dos wireframes e distingue a prototipacao da validacao pela cliente (issue #89) | Evellyn Rocha |
 | 1.15 | 30/11/2026 | Concilia evidencias do UC02 e UC06, checklists e feedback da R09 (issue #91) | Evellyn Rocha |
+| 1.16 | 30/11/2026 | Registra a reprogramacao das tecnicas de ER e suas dependencias (issue #97) | Evellyn Rocha |

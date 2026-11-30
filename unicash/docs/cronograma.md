@@ -70,9 +70,9 @@ A coluna **Evidências registradas** cita apenas o que pode ser conferido: atas,
 | 09/10/2026 a 15/10/2026 | 09/10/2026 a 13/10/2026 | Consolidação | Concluída | [DoR e DoD](dor_dod.md) e feedback do grupo CyberSetor em 10/10/2026; processo de ER ([#5](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/5)) e solução proposta ([#2](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/2)), concluídas em 12/10/2026; cronograma ([#6](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/6)), interação ([#7](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/7)) e priorização ([#10](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/10)), concluídas em 13/10/2026; entrega da Unidade II em 13/10/2026. | Nenhuma registrada. |
 | 20/10/2026 a 29/10/2026 | 21/10/2026 a 29/10/2026 | Timebox 3 | Concluída com pendências | Issues de correção da Unidade 2 ([#16](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/16) a [#27](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/27)) abertas em 21/10/2026; ajustes do DoR e do DoD em 23/10/2026; RN09 a RN20 em 26/10/2026 e 27/10/2026; RF65 a RF67 ([D16](decisoes.md#d16)); [UC01 a UC05](casos_de_uso.md) em 27/10/2026 e suas issues ([#28](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/28) a [#32](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/32)) em 28/10/2026; ajuste de requisitos ([#13](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/13), concluída em 28/10/2026); paleta ([D17](decisoes.md#d17)); stack ([D18](decisoes.md#d18)) em 29/10/2026. | O timebox foi usado em ER e decisões de arquitetura: incremento funcional, testes, demonstração e feedback previstos sem registro; ata de revisão do timebox. |
 | 30/10/2026 a 12/11/2026 | 30/10/2026 a 12/11/2026 | Timebox 4 | Concluída com pendências | Firebase ([D19](decisoes.md#d19)); ambiente Expo Go e EAS com CI e CD ([#33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/33)), atualização da stack ([#34](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/34)), arquivos de comunidade ([#35](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/35)) e configuração do GitHub Project ([#36](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/36)), concluídas em 31/10/2026; detalhamento dos UC01 a UC03 em 31/10/2026 e 01/11/2026; [checklists de DoR](evidencias_dor.md); Registro de decisões em 03/11/2026; repaginação do site ([#12](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/12), concluída em 04/11/2026); matriz de rastreabilidade em 04/11/2026; UC06 a UC09 e suas issues ([#43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43) a [#46](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/46)) em 04/11/2026; [D20](decisoes.md#d20) em 05/11/2026; revisão dos RNFs ([D21](decisoes.md#d21), [#21](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/21)). | UC01 ([#28](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/28)) concluído em 16/11/2026 e UC02 ([#29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29)) integrado posteriormente em 19/11/2026 pelo PR #55, ambos no marco Timebox 4; checklist estruturado dos casos de uso; comunicação das [D18](decisoes.md#d18) a [D21](decisoes.md#d21) à cliente; inclusão no catálogo do RF68, citado no UC07; issues da Unidade 2 ainda abertas. |
-| 13/11/2026 a 19/11/2026 | Não iniciada | Revisão e validação | Prevista | Não se aplica. | Revisão do incremento do Timebox 4; estimativa de esforço dos RF59, RF61 e RF62, sem valor no campo Estimate do Kanban (os RF63 e RF64 foram retirados pela [D23](decisoes.md#d23)); repriorização MoSCoW do escopo dos Timeboxes 5 e 6. |
+| 13/11/2026 a 19/11/2026 | Sem registro localizado | Revisão e validação | Prazo encerrado; execucao a comprovar | Sem ata especifica de revisao localizada. | Revisão do incremento do Timebox 4; estimativa de esforço dos RF59, RF61 e RF62, sem valor no campo Estimate do Kanban (os RF63 e RF64 foram retirados pela [D23](decisoes.md#d23)); repriorização MoSCoW do escopo dos Timeboxes 5 e 6. |
 | 24/11/2026 a 03/12/2026 | 24/11/2026 em diante | Timebox 5 | Em andamento | Incrementos integrados na develop, conforme a tabela de escopo por timebox. | Demonstração registrada na [R09](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8530988/docs/atas/posts/r09.md), em 29/11/2026; homologação integral e encerramento do timebox a comprovar. |
-| 04/12/2026 a 10/12/2026 | Não iniciada | Implantação (Timebox 6) | Prevista | Não se aplica. | Não se aplica. |
+| 04/12/2026 a 10/12/2026 | Não iniciada | Implantação (Timebox 6) | Prevista, condicionada aos criterios de entrada | Não se aplica. | Confirmar estabilidade, testes e riscos antes da implantacao. |
 | 11/12/2026 a 17/12/2026 | Não iniciada | Pós-projeto | Prevista | Não se aplica. | Não se aplica. |
 
 ## Planejamento e fechamento dos timeboxes
@@ -104,20 +104,133 @@ O escopo do Timebox 4 corresponde ao marco "Timebox 4" do Kanban. O dos timeboxe
 | Implantação (Timebox 6) | Recorte final do MVP | Sem novos RFs | Todos os casos de uso do recorte | Equipe | Verificação final com o checklist estruturado e correção de pendências |
 | Após o MVP | CP1, CP2, CP6, CP7 | Grupos (CP7); importação de extratos e comprovantes (RF21, RF47 a RF50, RF60) e backup por arquivo (RF63, RF64), retirados do escopo atual; categorias próprias (RF65 a RF67), se não forem validadas | Não se aplica | Não se aplica | Fora do MVP ([D09](decisoes.md#d09), [D23](decisoes.md#d23)) |
 
+
+### Replanejamento do Timebox 5 em 30/11/2026
+
+Proposta elaborada em resposta a [#97](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/97).
+O escopo original permanece como registro do planejamento,
+mas a prioridade restante passa a ser a estabilizacao
+dos incrementos ja integrados.
+
+A capacidade efetiva em horas, a disponibilidade dos
+integrantes e as atribuicoes atuais ainda precisam
+ser confirmadas pela equipe.
+
+#### Prioridades para o encerramento
+
+| Prioridade proposta | Escopo | Resultado esperado |
+| --- | --- | --- |
+| P1 - Nucleo local | UC01, UC02, UC03, UC04, UC06 e UC08 | Persistencia, CRUD, saldo e resumo consistentes |
+| P1 - Integracao financeira | UC05 e UC09 | Limites e consumo por categoria coerentes com as movimentacoes |
+| P2 - Incrementos complementares | UC07, UC12, UC13, UC14 e UC15 | Corrigir defeitos e validar o que ja foi integrado, sem ampliar o escopo |
+| P2 - Conta e sincronizacao | UC10, UC11 e UC16 | Tratar falhas de autenticacao e riscos de integridade e recuperacao |
+
+As prioridades acima organizam a estabilizacao tecnica
+e nao alteram a classificacao MoSCoW aprovada do MVP.
+
+Falhas que ameacem integridade, privacidade ou perda
+de dados devem ser tratadas como bloqueadoras,
+independentemente do caso de uso.
+
+#### Dependencias e trabalho transportado
+
+| Dependencia | Evidencia | Verificacao necessaria |
+| --- | --- | --- |
+| UC02 e UC06 | [PR #55](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/55), [PR #58](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/58), [PR #73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73) e [PR #76](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/76) | CRUD, categorias em uso, historico e persistencia |
+| UC03 e UC04 | [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69) e [PR #68](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/68) | Conciliar alteracoes sobrepostas no resumo e saldo; verificar totais e troca de mes |
+| UC04 e UC08 | [PR #68](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/68) e [PR #119](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/119) | Saldo inicial, mes de referencia e continuidade mensal |
+| UC05 e UC09 | [PR #118](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/118) e [PR #80](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/80) | Limites, percentuais, categorias e alertas |
+| UC10 e UC16 | [PR #81](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/81) e [PR #121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121) | Autenticacao, pendencias, falhas e recuperacao dos dados sincronizados |
+| UC12 e UC15 | [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120), [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) e [R09](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8530988/docs/atas/posts/r09.md) | Tratar feedback das metas e preservar tutorial opcional |
+
+A integracao do UC04 em 26/11 ocorreu depois
+do UC03 em 24/11. A existencia dos merges nao
+comprova a ausencia de regressoes na sobreposicao
+entre os dois incrementos.
+
+#### Distribuicao proposta da capacidade restante
+
+| Data | Atividade prioritaria | Responsabilidade proposta | Entregavel |
+| --- | --- | --- | --- |
+| 30/11 | Triagem, estimativas e dependencias | Equipe | Backlog revisado e responsaveis confirmados |
+| 01/12 | Integracao e estabilizacao do nucleo local | Responsaveis pelos UCs | Fluxos essenciais integrados |
+| 02/12 | Testes de regressao e correcoes | Desenvolvedores e revisores | Resultados e defeitos registrados |
+| 03/12 | Retestes e revisao do timebox | Equipe e cliente, conforme disponibilidade | Evidencias e decisao sobre implantacao |
+
+Como proposta inicial, reservar pelo menos metade
+da capacidade restante para integracao, testes,
+correcoes e retestes. A reserva deve ser ajustada
+apos a confirmacao das horas disponiveis.
+
+Manter o limite de tres itens em In progress.
+Nao iniciar novas funcionalidades enquanto houver
+defeitos bloqueadores no nucleo local.
+
+Se a capacidade for insuficiente, registrar os
+itens transportados, seus riscos e o destino no
+backlog e no Registro de decisoes.
+
+#### Criterios de entrada na implantacao
+
+Antes da implantacao prevista para 04/12/2026:
+
+- Identificar a versao candidata e o commit correspondente.
+- Executar testes automatizados e verificar o CI.
+- Verificar os fluxos essenciais em dispositivo.
+- Registrar e corrigir defeitos bloqueadores.
+- Verificar integridade dos dados e isolamento entre contas.
+- Registrar as limitacoes e os resultados da validacao.
+- Confirmar o recorte de entrega com a cliente.
+
+Caso algum criterio bloqueador nao seja atendido,
+reavaliar a implantacao com a equipe e a cliente.
+Nao considerar a data prevista como evidencia de entrega.
+
 ## Técnicas de ER previstas no processo
 
 As técnicas abaixo constam da [seção 5.1](engenharia_de_requisitos.md), ainda não foram executadas e não têm issue no Kanban. Os períodos são propostos e dependem do recrutamento pela cliente e pelas representantes; se não houver participantes suficientes, o corte é registrado no Registro de decisões. Cada técnica deve ganhar uma issue com responsável antes do início.
 
 | Técnica | Período previsto | Participantes | Responsáveis | Situação |
 | --- | --- | --- | --- | --- |
-| Recrutamento dos participantes | 09/11/2026 a 12/11/2026 | Cliente e representantes dos segmentos | Leonardo | Prevista |
-| Diário financeiro | 13/11/2026 a 19/11/2026 | Cinco estudantes e três representantes de famílias, durante sete dias | Leonardo | Prevista |
-| Entrevista contextual | 24/11/2026 a 26/11/2026 | Dois estudantes e um representante de família, escolhidos entre os participantes do diário | Leonardo e Bruno | Prevista |
-| Análise de tarefas | 26/11/2026 a 27/11/2026 | Equipe | Bruno | Prevista |
-| Teste de protótipo com tarefas | 30/11/2026 a 03/12/2026 | Cinco estudantes e três representantes de famílias | Bruno, na condução, e Leonardo, na observação | Prevista |
-| Questionário | A definir na repriorização de 13/11/2026 a 19/11/2026 | Estudantes e famílias recrutados pelas representantes dos segmentos | Leonardo | Não aplicada |
+| Recrutamento dos participantes | 09/11/2026 a 12/11/2026 | Cliente e representantes dos segmentos | Leonardo | Prazo vencido; recrutamento sem comprovacao localizada |
+| Diário financeiro | 13/11/2026 a 19/11/2026 | Cinco estudantes e três representantes de famílias, durante sete dias | Leonardo | Prazo vencido; execucao nao comprovada |
+| Entrevista contextual | 24/11/2026 a 26/11/2026 | Dois estudantes e um representante de família, escolhidos entre os participantes do diário | Leonardo e Bruno | Prazo vencido; reprogramacao condicionada ao diario |
+| Análise de tarefas | 26/11/2026 a 27/11/2026 | Equipe | Bruno | Prazo vencido; reprogramacao condicionada as evidencias |
+| Teste de protótipo com tarefas | 30/11/2026 a 03/12/2026 | Cinco estudantes e três representantes de famílias | Bruno, na condução, e Leonardo, na observação | Condicionado ao recrutamento e a preparacao das tarefas |
+| Questionário | A definir na repriorização de 13/11/2026 a 19/11/2026 | Estudantes e famílias recrutados pelas representantes dos segmentos | Leonardo | Nao aplicado; nova data a definir, se mantido |
 
 Até 13/11/2026, nenhuma das datas do diário financeiro, da entrevista contextual e da análise de tarefas foi reprogramada. O questionário não foi aplicado como instrumento estruturado: as dúvidas foram esclarecidas na reunião de diagnóstico (R01, 29/08/2026), com gravação no Teams (ver [seção 5.6](engenharia_de_requisitos.md#56-registro-das-decisoes-e-evidencias-de-execucao)).
+
+
+### Reprogramacao das tecnicas de ER
+
+Situacao revisada em 30/11/2026.
+
+Os periodos originais da tabela anterior sao
+preservados para comparacao entre previsao e execucao.
+Nao foram localizadas evidencias suficientes de
+recrutamento ou conclusao do diario financeiro.
+
+| Atividade | Nova previsao proposta | Condicao |
+| --- | --- | --- |
+| Recrutamento | Confirmar ate 01/12 | Disponibilidade da cliente e representantes |
+| Diario financeiro | Sete dias apos recrutamento | Participantes confirmados e instrumento preparado |
+| Entrevista contextual | Apos conclusao do diario | Selecionar participantes e analisar registros |
+| Analise de tarefas | Apos entrevistas | Evidencias de observacao disponiveis |
+| Teste de prototipo | Data a confirmar | Participantes, tarefas e prototipo preparados |
+
+O diario de sete dias nao cabe integralmente
+no restante do Timebox 5 se iniciado agora.
+A equipe deve decidir se transporta a atividade
+ou adota uma tecnica reduzida, registrando
+a justificativa e as limitacoes metodologicas.
+
+A [R09](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8530988/docs/atas/posts/r09.md) registra demonstracao e feedback do aplicativo,
+mas nao substitui o diario financeiro, as entrevistas
+contextuais ou um teste estruturado de prototipo.
+
+O risco R07 permanece relevante enquanto o
+recrutamento e a representatividade nao forem comprovados.
 
 ## Participação registrada dos integrantes
 
@@ -195,9 +308,10 @@ do Kanban. Seus valores de WIP foram preservados.
 
 | Item | Evidência posterior | Situação |
 | --- | --- | --- |
-| UC02 | [Issue #29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29), [PR #55](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/55) e [PR #73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73) | Issue fechada; incremento integrado; aceite a comprovar |
-| UC06 | [Issue #43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43), [PR #58](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/58) e [PR #76](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/76) | Issue fechada; implementação local e sincronização implementadas; validação real a comprovar |
-| UC04 | [PR #68](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/68) | Incremento integrado |
+| UC02 | [Issue #29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29), [PR #55](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/55) e [PR #73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73) | Integrado em 19/11 pelo PR #55 e complementado em 20/11 pelo PR #73; checklist, testes conjuntos e aceite a comprovar |
+| UC06 | [#43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43), [PR #58](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/58), [PR #73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73) e [PR #76](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/76) | Integrado em 20/11 e complementado em 22/11; validacao manual, migration nativa e sincronizacao real a comprovar |
+| UC03 | [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69) | Integrado em 24/11; escolha lista/calendario e regressao com UC04 a comprovar |
+| UC04 | [PR #68](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/68) | Integrado em 26/11; conciliacao e regressao conjunta com UC03 a comprovar |
 | UC05 | [PR #118](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/118) | Incremento integrado |
 | UC08 | [PR #119](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/119) | Incremento integrado |
 | UC09 | [PR #80](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/80) | Incremento integrado |
@@ -282,3 +396,4 @@ A integração não comprova sucesso do CI nem aceite da cliente.
 | 1.15 | 20/11/2026 | Registra o fechamento das issues #20 e #23 na participação e a atribuição das issues #45 e #46 depois da foto do quadro de 15/11/2026 (issue #17) | Bruno Duarte |
 | 1.16 | 29/11/2026 | Atualiza cronograma e evidencias de revisao (#84) | Evellyn Rocha |
 | 1.17 | 30/11/2026 | Distingue registros historicos do Kanban, atualiza evidencias de construcao e registra a R09 (issue #91) | Evellyn Rocha |
+| 1.18 | 30/11/2026 | Atualiza incrementos, dependencias, capacidade do Timebox 5 e previsoes de ER (issue #97) | Evellyn Rocha |
