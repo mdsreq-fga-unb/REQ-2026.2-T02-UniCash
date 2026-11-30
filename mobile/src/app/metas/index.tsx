@@ -3,6 +3,7 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from '
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { IconePrototipo } from '@/components/IconePrototipo';
+import { useSessao } from '@/features/conta/sessao';
 import { cores, raio } from '@/lib/theme';
 import { useMetas } from '@/features/metas/useMetas';
 import { consumirFeedback, type Feedback } from '@/features/metas/feedback';
@@ -91,6 +92,11 @@ function MetaItem({
 
 /** Lista de metas (UC12). */
 export default function ListaMetas() {
+  const sessao = useSessao();
+  return <Conteudo key={sessao.status === 'ativa' ? sessao.uid : 'local'} />;
+}
+
+function Conteudo() {
   const { itens, progressos, carregando, erroLeitura, recarregar } = useMetas();
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const criarMeta = () => router.push('/metas/nova');
