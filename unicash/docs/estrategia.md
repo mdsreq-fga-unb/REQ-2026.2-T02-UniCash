@@ -1,6 +1,6 @@
 # 4 - ESTRATÉGIAS DE ENGENHARIA DE SOFTWARE
 
-As decisões desta seção decorrem de três condições descritas nas seções 1 e 2: os requisitos ainda são instáveis, já tendo o escopo sido ampliado uma vez; a cliente é uma usuária real, acessível com frequência, porém sem formação técnica; e o projeto será conduzido por sete estudantes em um semestre, com disponibilidade limitada pelas demais disciplinas. Como prazo e equipe são fixos, o escopo funcional é a principal variável de ajuste, preservando os critérios de qualidade e os requisitos necessários de segurança e privacidade.
+As decisões desta seção decorrem de três condições descritas nas seções 1 e 2: os requisitos ainda são instáveis, já tendo o escopo sido ampliado uma vez; a cliente é a idealizadora do produto, acessível com frequência, porém sem formação técnica; as necessidades de uso cotidiano também devem ser avaliadas com representantes de estudantes e famílias, conforme o [cenário](cenario.md); e o projeto será conduzido por sete estudantes em um semestre, com disponibilidade limitada pelas demais disciplinas. Como prazo e equipe são fixos, o escopo funcional é a principal variável de ajuste, preservando os critérios de qualidade e os requisitos necessários de segurança e privacidade.
 
 ---
 
@@ -51,12 +51,27 @@ A equipe optou pelo DSDM pela aderência de seus mecanismos de gestão às condi
 
 1. **Controle de prazo, custo e escopo:** O DSDM orienta a manutenção de prazo e custo fixos, utilizando o escopo como variável de ajuste por meio de timeboxes e da priorização MoSCoW (AGILE BUSINESS CONSORTIUM, 2021). No projeto acadêmico, essa lógica se traduz em respeitar o calendário da disciplina e a capacidade de trabalho disponível, mesmo sem orçamento financeiro dedicado. Se a capacidade prevista diminuir, a equipe renegocia funcionalidades de menor prioridade, preservando uma entrega essencial utilizável e seus critérios de qualidade, segurança e privacidade. A composição fixa da equipe não significa produtividade constante; por isso, o planejamento deve considerar as demais atividades acadêmicas.
 2. **Priorização explícita e negociada com a cliente:** As categorias *Must have*, *Should have*, *Could have* e *Won’t have this time* oferecem um vocabulário acessível para discutir o que é indispensável e o que pode ser adiado (MARSICANO, 2026). Os *Must have* definem o núcleo essencial da entrega, enquanto os *Should have* e *Could have* oferecem flexibilidade para acomodar mudanças e semanas de sobrecarga. Essa classificação deve ser revista com a cliente a cada timebox, evitando que a ampliação do escopo comprometa o prazo ou que cortes sejam decididos unilateralmente pela equipe técnica. Requisitos necessários à proteção dos dados e ao atendimento das obrigações aplicáveis integram os critérios mínimos da solução e não devem ser tratados como funcionalidades opcionais.
-3. **Envolvimento contínuo do negócio:** Os papéis de negócio explícitos e os workshops favorecem a participação da cliente nas prioridades e na avaliação dos resultados. Como ela é uma usuária real, acessível e sem formação técnica, protótipos evolutivos e demonstrações dos incrementos facilitam a comunicação e a identificação de divergências de entendimento. O integrante responsável pela interlocução organiza as dúvidas e acompanha os objetivos do produto, mantendo a cliente envolvida nas decisões sobre necessidades e prioridades.
+3. **Envolvimento contínuo do negócio:** Os papéis de negócio explícitos e os workshops favorecem a participação da cliente nas prioridades e na avaliação dos resultados. Como a idealizadora é acessível e não possui formação técnica, protótipos evolutivos e demonstrações facilitam a comunicação. A avaliação das necessidades cotidianas deve envolver também os representantes de estudantes e famílias, sem substituir suas perspectivas pela da idealizadora. O integrante responsável pela interlocução organiza as dúvidas e acompanha os objetivos do produto, mantendo a cliente envolvida nas decisões sobre necessidades e prioridades.
 4. **Estrutura proporcional ao contexto:** O DSDM reúne mecanismos úteis para coordenar a equipe, desde que seus papéis, atividades e documentos sejam dimensionados para o semestre. A documentação enxuta deve registrar objetivos, prioridades, decisões de arquitetura e checklist estruturado, incluindo segurança e privacidade. A redução de formalidades administrativas se justifica pelo porte do projeto e pelos recursos disponíveis; o fato de o produto não executar transações financeiras não elimina as responsabilidades associadas ao tratamento de dados pessoais e financeiros.
 
 O OpenUP permanece uma alternativa viável, pois é leve, adaptável, iterativo e adequado a equipes pequenas (KROLL; MACISAAC, 2006). A existência de fases em ambos os processos não constitui um critério suficiente para preferir um deles. No contexto do UniCash, a preferência pelo DSDM decorre principalmente da combinação explícita entre controle de prazo–custo–escopo, priorização MoSCoW e envolvimento do negócio, mecanismos que correspondem às restrições e à disponibilidade da cliente.
 
 **Kanban:** A escolha decorre da mesma restrição de fundo: com prazo e equipe fixos, a equipe precisa de visibilidade contínua sobre o fluxo para redirecionar esforço a tempo de proteger o escopo *Must have*, algo que o ritmo de duas semanas do timebox, por si só, não garante entre uma revisão e outra. Por não prescrever fases, papéis ou vocabulário próprios, o Kanban se soma ao DSDM sem conflito de governança, funcionando como camada de execução dentro da estrutura de fases e prioridades já estabelecida.
+
+### Validação das consequências do uso local
+
+A idealizadora participa das decisões de escopo e prioridades, enquanto os representantes de estudantes e famílias contribuem com a avaliação das necessidades e da experiência de uso dos respectivos segmentos.
+
+A validação deve verificar se os participantes compreendem que:
+
+- O uso individual não exige conta nem conexão.
+- O armazenamento exclusivamente local não garante recuperação após perda do aparelho, desinstalação ou limpeza dos dados.
+- A sincronização é opcional e a recuperação depende dos registros efetivamente enviados ao servidor.
+- O backup por arquivo permanece fora do MVP.
+
+As limitações estão detalhadas na seção 1.6.4 do [MVP](mvp.md), complementada na issue #95.
+
+A equipe deve registrar a versão avaliada, a data, os participantes, as dúvidas identificadas e as decisões resultantes. A validação específica desses riscos permanece pendente de comprovação.
 
 ## Histórico de versões
 
@@ -75,3 +90,4 @@ O OpenUP permanece uma alternativa viável, pois é leve, adaptável, iterativo 
 | 1.10 | 15/11/2026 | Registra na seção 4.1 a situação da análise de riscos e os riscos da arquitetura local-first (issue #17) | Bruno Duarte |
 | 1.11 | 20/11/2026 | Reduz o item 9 da seção 4.1 ao link para a lista de riscos, sem repetir o conteúdo de Riscos do projeto (issue #17) | Bruno Duarte |
 | 1.12 | 29/11/2026 | Distingue integracao tecnica e homologacao (#84) | Evellyn Rocha |
+| 1.13 | 30/11/2026 | Distingue os papeis da idealizadora e dos representantes e explicita a validacao dos riscos do uso local (issue #83) | Evellyn Rocha |

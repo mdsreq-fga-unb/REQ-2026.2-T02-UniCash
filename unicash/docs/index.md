@@ -12,10 +12,10 @@ hide:
   <div class="ld-hero-texto">
     <span class="ld-selo ld-anima">Gratuito · Código aberto · Funciona sem internet</span>
     <h1 class="ld-anima">Seu dinheiro organizado,<br><span class="ld-destaque">do xerox à formatura.</span></h1>
-    <p class="ld-anima">O UniCash ajuda estudantes universitários e famílias a registrar receitas e despesas, acompanhar limites por categoria e guardar dinheiro para metas, com os dados guardados no próprio celular.</p>
+    <p class="ld-anima">O UniCash foi pensado para ajudar estudantes universitários e famílias a organizar suas finanças, acompanhar gastos e planejar metas. O uso individual funciona com armazenamento no próprio celular, sem exigir conta ou internet.</p>
     <div class="ld-acoes ld-anima">
       <a class="ld-botao ld-botao--primario" href="inicio/">Ver a documentação do projeto <span aria-hidden="true">→</span></a>
-      <a class="ld-botao ld-botao--secundario" href="#telas">Conhecer o app</a>
+      <a class="ld-botao ld-botao--secundario" href="#telas">Conhecer o protótipo</a>
     </div>
     <ul class="ld-numeros ld-anima" aria-label="O projeto em números">
       <li><strong data-contar="66">66</strong><span>requisitos funcionais</span></li>
@@ -68,18 +68,42 @@ hide:
   <div class="ld-recursos">
     <article class="ld-recurso ld-revela"><span class="ld-icone">⚡</span><h3>Registro em poucos toques</h3><p>Lance uma despesa de xerox ou um lanche na cantina em segundos, com categoria e data já sugeridas.</p></article>
     <article class="ld-recurso ld-revela"><span class="ld-icone">🚦</span><h3>Limites em semáforo</h3><p>Cada categoria mostra verde, amarelo, laranja ou vermelho conforme o gasto se aproxima do limite definido.</p></article>
-    <article class="ld-recurso ld-revela"><span class="ld-icone">🎯</span><h3>Metas que dá para ver</h3><p>Acompanhe quanto falta para o notebook, a reserva de emergência ou a viagem de formatura.</p></article>
-    <article class="ld-recurso ld-revela"><span class="ld-icone">📴</span><h3>Funciona sem internet</h3><p>Os dados ficam no aparelho. A conta só é necessária para sincronizar entre dispositivos.</p></article>
+    <article class="ld-recurso ld-revela"><span class="ld-icone">🎯</span><h3>Metas que dá para ver</h3><p>A visão do produto inclui o acompanhamento de metas financeiras. O incremento de metas de gasto e investimento foi integrado ao desenvolvimento pelo UC12, com alertas e validações ainda pendentes.</p></article>
+    <article class="ld-recurso ld-revela"><span class="ld-icone">📴</span><h3>Funciona sem internet</h3><p>Você pode usar o aplicativo sem criar conta. Seus dados ficam no aparelho. Se perder o celular, desinstalar o app ou limpar seus dados, poderá perder os registros que não foram sincronizados. A conta e a sincronização são opcionais.</p></article>
     <article class="ld-recurso ld-revela"><span class="ld-icone">🔒</span><h3>Privacidade de verdade</h3><p>Sem venda de dados, sem pedir dados bancários e com o código aberto para qualquer pessoa conferir.</p></article>
-    <article class="ld-recurso ld-revela"><span class="ld-icone">🏆</span><h3>Conquistas pelo hábito</h3><p>Selos e pontos para quem mantém as contas no verde e registra com constância.</p></article>
+    <article class="ld-recurso ld-revela"><span class="ld-icone">🏆</span><h3>Conquistas pelo hábito</h3><p>Selos, pontos e notificações de conquistas fazem parte do MVP. Um incremento foi integrado pelo UC13, mas os critérios completos de concessão ainda dependem de validação.</p></article>
   </div>
+</section>
+
+<section class="ld-secao" id="situacao-produto">
+  <header class="ld-cabecalho ld-revela">
+    <span class="ld-rotulo">Escopo e desenvolvimento</span>
+    <h2>O que está previsto e o que já foi integrado</h2>
+    <p>Atualizado em 30/11/2026. A visão do produto apresenta os objetivos da solução; o MVP define o recorte priorizado. A integração de código não significa que todas as regras foram implementadas ou aceitas pela cliente.</p>
+  </header>
+  <div class="ld-recursos">
+    <article class="ld-recurso ld-revela">
+      <h3>Núcleo do MVP</h3>
+      <p>Receitas, despesas, categorias, resumo financeiro, saldos, limites e demais requisitos priorizados para uso individual.</p>
+    </article>
+    <article class="ld-recurso ld-revela">
+      <h3>Metas e conquistas</h3>
+      <p>Incrementos de metas (UC12, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120">PR #120</a>) e conquistas (UC13, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/132">PR #132</a>) integrados na develop. O comportamento completo e a homologação permanecem pendentes.</p>
+    </article>
+    <article class="ld-recurso ld-revela">
+      <h3>Recuperação dos dados</h3>
+      <p>A recuperação em outro aparelho depende dos dados efetivamente sincronizados com a conta. Registros pendentes de envio podem ser perdidos. O backup por arquivo e a importação de extratos estão fora do MVP atual.</p>
+    </article>
+  </div>
+  <p class="ld-wireframes-link ld-revela"><a href="mvp/">Consultar o escopo, os incrementos e as pendências do MVP</a></p>
+  <p>A compreensão dos riscos de perda de dados ainda deve ser validada com a cliente e os representantes dos segmentos atendidos.</p>
 </section>
 
 <section class="ld-secao ld-secao--telas" id="telas">
   <header class="ld-cabecalho ld-revela">
     <span class="ld-rotulo">O app</span>
     <h2>Telas do protótipo</h2>
-    <p>As telas abaixo seguem o wireframe navegável, com a paleta Tesouraria Teal definida no RNF38. A validação dos wireframes com as clientes permanece sem registro localizado.</p>
+    <p>As telas ilustrativas desta página, incluindo as imagens da abertura, representam a proposta visual do produto e não comprovam a implementação de cada funcionalidade. Elas seguem o wireframe navegável, com a paleta Tesouraria Teal definida no RNF38. A validação dos wireframes com as clientes permanece sem registro localizado.</p>
   </header>
   <div class="ld-galeria">
     <figure class="ld-revela">
@@ -146,7 +170,7 @@ hide:
     <figure><a class="glightbox" href="images/wireframes/categorias.png" data-gallery="wireframes" data-title="Categorias e orçamento"><img src="images/wireframes/categorias.png" alt="Wireframe de categorias e orçamento" loading="lazy"></a><figcaption>Categorias e orçamento</figcaption></figure>
     <figure><a class="glightbox" href="images/wireframes/metas.png" data-gallery="wireframes" data-title="Metas financeiras"><img src="images/wireframes/metas.png" alt="Wireframe das metas" loading="lazy"></a><figcaption>Metas financeiras</figcaption></figure>
     <figure><a class="glightbox" href="images/wireframes/relatorios.png" data-gallery="wireframes" data-title="Relatórios"><img src="images/wireframes/relatorios.png" alt="Wireframe dos relatórios" loading="lazy"></a><figcaption>Relatórios</figcaption></figure>
-    <figure><a class="glightbox" href="images/wireframes/importacao.png" data-gallery="wireframes" data-title="Importação de extrato"><img src="images/wireframes/importacao.png" alt="Wireframe da importação de extrato" loading="lazy"></a><figcaption>Importação de extrato</figcaption></figure>
+    <figure><a class="glightbox" href="images/wireframes/importacao.png" data-gallery="wireframes" data-title="Importação de extrato"><img src="images/wireframes/importacao.png" alt="Wireframe da importação de extrato" loading="lazy"></a><figcaption>Importação de extrato (wireframe histórico, fora do MVP)</figcaption></figure>
   </div>
   <p class="ld-wireframes-link ld-revela"><a href="https://www.figma.com/design/FCpcvcFIixiiutEYruNAJe/" target="_blank" rel="noopener">Abrir o wireframe navegável no Figma ↗</a></p>
 </section>
