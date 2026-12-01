@@ -29,7 +29,7 @@ export function SecaoDesenvolvimento() {
       setCarregado(true);
       setMensagem({
         tipo: 'sucesso',
-        texto: `Criados: ${resumo.receitas} receitas, ${resumo.despesas} despesas e ${resumo.metas} metas dos últimos 3 meses.`,
+        texto: `Criados: ${resumo.receitas} receitas, ${resumo.despesas} despesas e ${resumo.metas} metas, com meses bons e ruins dos últimos 9 meses.`,
       });
     } catch (erro) {
       console.warn('Falha ao carregar os dados de exemplo.', erro);
