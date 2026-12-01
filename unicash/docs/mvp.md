@@ -129,7 +129,7 @@ O agrupamento acima e uma sintese de escopo, nao altera a situacao dos requisito
 
 ### 1.5 Recorte executável e dependências entre casos de uso { #recorte-executavel }
 
-A ordem de execução segue as dependências de dados entre os casos de uso: a base local de lançamentos e de categorias é pré-requisito dos cálculos; o resumo e os saldos usam os lançamentos; o consumo e os alertas usam as categorias com limite; as metas usam as categorias e alimentam as conquistas; as notificações dependem das preferências; e a conta e a sincronização são condicionais ([D20](decisoes.md#d20)). A tabela registra a fatia de cada caso de uso já integrada na `develop` em 30/11/2026 e as pendências do comportamento completo. Integração não equivale a conclusão: as issues dos casos de uso foram fechadas pela automação do quadro ao integrar o PR, e a equipe confirma a validação de UC01 a UC16 com as clientes. A integração à branch principal e a entrega do APK com CI verde seguem pendentes no [DoD](dor_dod.md).
+A ordem de execução segue as dependências de dados entre os casos de uso: a base local de lançamentos e de categorias é pré-requisito dos cálculos; o resumo e os saldos usam os lançamentos; o consumo e os alertas usam as categorias com limite; as metas usam as categorias e alimentam as conquistas; as notificações dependem das preferências; e a conta e a sincronização são condicionais ([D20](decisoes.md#d20)). A tabela registra a fatia de cada caso de uso já integrada na `develop` em 30/11/2026 e as pendências do comportamento completo. Integração não equivale a conclusão: as issues dos casos de uso foram fechadas pela automação do quadro ao integrar o PR, e a [matriz de validação](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso) registra o resultado por caso de uso. A integração à branch principal e a entrega do APK com CI verde seguem pendentes no [DoD](dor_dod.md).
 
 | Ordem | Caso de uso | Depende de | Fatia integrada | Pendências do comportamento completo | Acompanhamento |
 | --- | --- | --- | --- | --- | --- |
@@ -221,8 +221,8 @@ A mensagem e a compreensão desse risco devem ser avaliadas com a cliente. Não 
 | Escopo assumido | Recorte definido nas seções 1.3 e 1.4. |
 | Implementação | Incrementos identificados pelos PRs e datas das seções 1.5 e 1.6. |
 | Verificação | Testes relatados nos PRs e checklist do UC01, com ressalvas. |
-| Demonstração | Versão, data e participantes da apresentação ainda sem comprovação localizada. |
-| Aceite | Casos de uso validados com as clientes. |
+| Demonstração | [R09](atas/posts/r09.md) e [R10](atas/posts/r10.md) registram as datas, as participantes e os recortes apresentados. As versões demonstradas seguem sem identificação. |
+| Aceite | 15 casos de uso apresentados e aprovados. Somente o UC14 (notificações) segue pendente de avaliação com as clientes. [Situação por caso de uso](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso). |
 
 As pendências técnicas permanecem vinculadas ao backlog da seção 1.5. O encerramento da avaliação depende da identificação das evidências de demonstração e aceite, sem exigir a implementação integral do MVP na Unidade 3.
 

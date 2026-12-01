@@ -88,7 +88,7 @@ As dependências de dados, os disparos automáticos, as condições de acesso e 
 
 Os agrupamentos organizam o escopo por área. O uso financeiro local está disponível sem conta. O UC10 oferece acesso à conta, e as operações de conta do UC11 exigem sessão ativa. O UC16 permite consultar o estado da sincronização; o envio remoto depende das condições descritas no caso de uso.
 
-O diagrama apresenta o escopo funcional. A validação dos 16 casos de uso com as clientes está registrada na [matriz de rastreabilidade](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso).
+O diagrama apresenta o escopo funcional. As demonstrações, o feedback e a situação do aceite dos 16 casos de uso estão registrados na [matriz de rastreabilidade](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso).
 
 As marcações de tempo das demonstrações e dos feedbacks estão no [guia das reuniões R09 e R10](atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso).
 
@@ -855,7 +855,7 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 | Evolução mensal (UC07) | [PR #122](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/122) | Integrada ao resumo |
 | Lista ou calendário | PR #69 | Lista provisória; decisão da cliente sem registro localizado |
 
-O PR #69 relatou 74 suítes e 1325 testes aprovados. Esses resultados correspondem ao incremento original, e não comprovam a validação integral da especificação atual. O UC03 foi validado com as clientes. A adequação às propostas D30 e D32 é acompanhada separadamente.
+O PR #69 relatou 74 suítes e 1325 testes aprovados. Esses resultados correspondem ao incremento original, e não comprovam a validação integral da especificação atual. As atas [R09](atas/posts/r09.md) e [R10](atas/posts/r10.md) registram demonstrações e feedback do UC03. A equipe confirmou a aprovação do UC03 pelas clientes. A adequação às propostas D30 e D32 é acompanhada separadamente.
 
 ---
 
@@ -3985,7 +3985,7 @@ O PR #117 documenta a reutilizacao dos formularios de receita e despesa e o uso 
 - Verificar em dispositivo real o retorno a etapa de origem apos salvar ou cancelar.
 - Confirmar a reabertura desde a primeira etapa, sem retomada automatica.
 
-Os criterios acima representam resultados esperados, nao evidencias de testes executados. O caso de uso foi validado com as clientes.
+Os criterios acima representam resultados esperados, nao evidencias de testes executados. A [R09](atas/posts/r09.md) registra a avaliação positiva de Maria Vitória sobre o tutorial opcional. A equipe confirmou a aprovação do UC15 pelas clientes.
 
 ### Dependências planejadas (DoR)
 
