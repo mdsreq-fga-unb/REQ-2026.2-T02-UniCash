@@ -5,14 +5,11 @@ import { Campo } from '@/components/receitas/Campo';
 import { Aviso } from '@/components/conta/Aviso';
 import { Botao } from '@/components/conta/Botao';
 import { CampoSenha } from '@/components/conta/CampoSenha';
-import { CartaoSemConta } from '@/components/conta/CartaoSemConta';
-import { RodapeSemConta } from '@/components/conta/RodapeSemConta';
 import { TelaConta } from '@/components/conta/TelaConta';
 import { mensagemDoErro } from '@/features/conta/erros';
 import { obterServicoConta } from '@/features/conta/service';
 import { ErroConta } from '@/features/conta/types';
 import { validarEntrada, type ErrosConta } from '@/features/conta/validation';
-import { salvarContinuidadeSemConta } from '@/features/conta/onboarding';
 import { cores } from '@/lib/theme';
 
 /** [A1] Login · acesso opcional — fluxo B (RF02). */
@@ -49,22 +46,14 @@ export default function Entrar() {
 
   return (
     <TelaConta
-      titulo="Entre do seu jeito"
-      subtitulo="Use o UniCash sem login ou entre para sincronizar entre dispositivos."
-      rodape={<RodapeSemConta />}
+      titulo="Entrar na sua conta"
+      subtitulo="Use o mesmo e-mail e senha em qualquer aparelho para ver seus dados sincronizados."
+      onVoltar={voltar}
     >
       {aviso === 'senha-redefinida' ? (
         <Aviso tipo="sucesso" texto="Senha redefinida. Entre com a nova senha." />
       ) : null}
 
-      <CartaoSemConta
-        onContinuar={() => {
-          void salvarContinuidadeSemConta();
-          router.replace('/');
-        }}
-      />
-
-      <Text style={estilos.secao}>OU ENTRE NA SUA CONTA</Text>
       <Campo
         rotulo="E-mail"
         value={email}
@@ -84,24 +73,30 @@ export default function Entrar() {
         autoComplete="current-password"
         erro={erros.senha}
         abaixo={
-          <View style={{ alignSelf: 'flex-start' }}>
+          <View style={{ alignSelf: 'flex-end' }}>
             <Botao rotulo="Esqueci minha senha" tipo="link" onPress={() => router.push('/conta/recuperar-senha')} />
           </View>
         }
       />
-      <Text style={estilos.dica}>É preciso internet para entrar. Sem conexão? Continue sem conta.</Text>
+      <Text style={estilos.dica}>É preciso internet para entrar. Sem conexão? Volte e use sem conta por enquanto.</Text>
 
       {erroGeral ? <Aviso tipo="erro" texto={erroGeral} /> : null}
 
-      <Botao rotulo="Entrar" tipo="contorno" onPress={entrar} carregando={entrando} testID="entrar" />
+      <Botao rotulo="Entrar" onPress={entrar} carregando={entrando} testID="entrar" />
       <View style={{ marginTop: 8 }}>
-        <Botao rotulo="Não tenho conta · Criar conta" tipo="link" onPress={() => router.replace('/conta/cadastro')} />
+        <Botao rotulo="Não tem conta? Criar conta" tipo="link" onPress={() => router.replace('/conta/cadastro')} />
       </View>
     </TelaConta>
   );
 }
 
+
+/** Volta para a tela anterior; aberta direto (sem histórico), vai para as boas-vindas. */
+function voltar() {
+  if (router.canGoBack()) router.back();
+  else router.replace('/conta/boas-vindas');
+}
+
 const estilos = StyleSheet.create({
-  secao: { fontSize: 12, fontWeight: '700', color: cores.textoSecundario, marginBottom: 12, letterSpacing: 0.3 },
   dica: { fontSize: 12, color: cores.textoSecundario, marginBottom: 16, lineHeight: 17 },
 });

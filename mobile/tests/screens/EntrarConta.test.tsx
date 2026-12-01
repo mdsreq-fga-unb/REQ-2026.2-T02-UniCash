@@ -106,16 +106,16 @@ describe('Entrada (fluxo B)', () => {
     expect(router.push).toHaveBeenCalledWith('/conta/recuperar-senha');
   });
 
-  it('FA05: "Continuar sem conta" não chama o serviço', async () => {
+  it('"Voltar" sem histórico leva às boas-vindas sem chamar o serviço', async () => {
     await render(<Entrar />);
-    await fireEvent.press(screen.getByTestId('continuar-sem-conta'));
-    expect(router.replace).toHaveBeenCalledWith('/');
+    await fireEvent.press(screen.getByRole('button', { name: 'Voltar' }));
+    expect(router.replace).toHaveBeenCalledWith('/conta/boas-vindas');
     expect(servico.entrar).not.toHaveBeenCalled();
   });
 
   it('"Criar conta" leva ao cadastro', async () => {
     await render(<Entrar />);
-    await fireEvent.press(screen.getByText('Não tenho conta · Criar conta'));
+    await fireEvent.press(screen.getByText('Não tem conta? Criar conta'));
     expect(router.replace).toHaveBeenCalledWith('/conta/cadastro');
   });
 });

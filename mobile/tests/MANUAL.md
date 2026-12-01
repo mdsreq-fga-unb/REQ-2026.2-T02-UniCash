@@ -3,7 +3,7 @@
 ## Preparação e evidências
 
 1. Anote o commit ou a versão do APK, o aparelho, a versão do sistema e a data. Para Expo Go, execute `npm ci` e `npm start` em `mobile/`. Veja a [configuração do app](../README.md#configurar-o-firebase) para o Firebase. Os cenários com e-mail real exigem o Firebase de desenvolvimento com o provedor E-mail/senha habilitado e as regras desta versão publicadas. Para UC16, também é possível usar o Emulator Suite conforme a [documentação técnica](RASTREABILIDADE.md#uc16--sincronizar-dados).
-2. Comece pelo **UC15** e pelos estados de instalação limpa do **UC14**, do **UC03** e do **UC07**. Use bases e contas de teste. Na tela inicial de cadastro, toque em **Continuar sem conta** para executar os cenários locais. Para validar offline no Expo Go, abra o app e carregue o bundle antes de ativar o modo avião. Para reinstalação e restauração, use uma instalação dedicada a teste ou outro aparelho.
+2. Comece pelo **UC15** e pelos estados de instalação limpa do **UC14**, do **UC03** e do **UC07**. Use bases e contas de teste. Na tela de boas-vindas, toque em **Usar sem conta por enquanto** para executar os cenários locais. Para validar offline no Expo Go, abra o app e carregue o bundle antes de ativar o modo avião. Para reinstalação e restauração, use uma instalação dedicada a teste ou outro aparelho.
 3. Por cenário, registre **Aprovado**, **Falhou**, **Bloqueado** ou **Não executado**, com resultado observado e evidência. Quando houver falha, anote os passos e os dados que você usou. Anexe as evidências à issue ou ao PR correspondente.
 
 | UC e cenário | Resultado | Resultado observado / evidência |
@@ -103,7 +103,7 @@ Use conta de teste confirmada com envio habilitado no [UC10](#uc10--autenticar-u
 
 ## UC03 — Consultar resumo financeiro
 
-Abra o Resumo depois de entrar ou escolher **Continuar sem conta**. Se aparecer a oferta inicial, execute o [UC15](#uc15--conhecer-o-aplicativo-pelo-tutorial) antes.
+Abra o Resumo depois de entrar ou escolher **Usar sem conta por enquanto**. Se aparecer a oferta inicial, execute o [UC15](#uc15--conhecer-o-aplicativo-pelo-tutorial) antes.
 Resultados em `tests/RASTREABILIDADE.md`, seção do UC03.
 
 ### 1. Fluxo principal e alternativos no aparelho
@@ -230,7 +230,7 @@ Antes de começar, cadastre alguns registros locais (receitas e despesas) para c
 ### 2. Entrar, reabrir o app e uso sem conta
 1. Entre com o e-mail A. **Esperado:** vai à tela inicial.
 2. Feche o app por completo e abra de novo. **Esperado:** a sessão continua ativa e os dados locais estão lá.
-3. Em outro aparelho (ou após Sair), use "Continuar sem conta". **Esperado:** o app funciona normalmente só no aparelho (RF61).
+3. Em outro aparelho (ou após Sair), use "Usar sem conta por enquanto" na tela de boas-vindas. **Esperado:** o app funciona normalmente só no aparelho (RF61).
 
 ### 3. Sair e dados locais (RN06, FA03)
 1. Conta → Sair, sem pendências. **Esperado:** "Sessão encerrada" e os dados continuam no aparelho.

@@ -5,7 +5,7 @@ import type { ContaService } from '@/features/conta/types';
 jest.mock('expo-router', () => {
   const { Text } = require('react-native');
   return {
-    router: { replace: jest.fn(), push: jest.fn(), back: jest.fn() },
+    router: { replace: jest.fn(), push: jest.fn(), back: jest.fn(), canGoBack: jest.fn(() => false) },
     useLocalSearchParams: jest.fn(() => ({})),
     Redirect: ({ href }: { href: string }) => <Text>{`redirect:${href}`}</Text>,
   };

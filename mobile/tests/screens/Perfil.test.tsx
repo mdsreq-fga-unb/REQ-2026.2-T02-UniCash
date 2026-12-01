@@ -60,7 +60,8 @@ describe('UC14 - seção Notificações', () => {
   it('a rota Perfil exibe a seção', async () => {
     await render(<Perfil />);
     expect(await screen.findByText(MSG_NOTIFICACOES.titulo)).toBeTruthy();
-    expect(screen.getByText('Usando sem conta')).toBeTruthy();
+    expect(screen.getByText('Modo visitante')).toBeTruthy();
+    expect(screen.queryByText('Usando sem conta')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Ajuda' })).toBeNull();
     expect(screen.getByRole('button', { name: 'Ver tutorial novamente' })).toBeTruthy();
   });

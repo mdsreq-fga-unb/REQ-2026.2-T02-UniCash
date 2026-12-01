@@ -111,7 +111,7 @@ export default function Conta() {
   }
 
   return (
-    <TelaConta titulo="Perfil" subtitulo="Sincronização ativa neste aparelho." onVoltar={() => router.back()}>
+    <TelaConta titulo="Conta e dados" subtitulo="Sincronização ativa neste aparelho." onVoltar={() => router.back()}>
       <View style={estilos.cartao}>
         {nome ? (
           <View style={estilos.dadoNome}>
@@ -125,9 +125,17 @@ export default function Conta() {
 
       {erro ? <Aviso tipo="erro" texto={erro} /> : null}
 
-      <Botao rotulo="Excluir conta" tipo="contorno" onPress={() => setExcluindo(true)} />
-      <Botao rotulo="Editar perfil" onPress={() => setEditando(true)} />
-      <Botao rotulo="Sair" tipo="contorno" onPress={aoAcionarSair} carregando={saindo} testID="sair" />
+      <View style={estilos.acoes}>
+        <Botao rotulo="Editar perfil" onPress={() => setEditando(true)} />
+        <Botao rotulo="Sair" tipo="contorno" onPress={aoAcionarSair} carregando={saindo} testID="sair" />
+      </View>
+
+      {/* Ação irreversível separada das demais, no fim da tela. */}
+      <View style={estilos.zonaPerigo}>
+        <Text style={estilos.zonaPerigoTitulo}>Zona de risco</Text>
+        <Text style={estilos.zonaPerigoTexto}>Apaga sua conta e os dados guardados na nuvem.</Text>
+        <Botao rotulo="Excluir conta" tipo="perigoContorno" onPress={() => setExcluindo(true)} />
+      </View>
 
       <DialogoConta
         testID="dialogo-pendentes"
@@ -160,6 +168,10 @@ const estilos = StyleSheet.create({
     marginBottom: 20,
   },
   dadoNome: { marginBottom: 12 },
+  acoes: { gap: 12 },
+  zonaPerigo: { marginTop: 32, paddingTop: 20, gap: 8, borderTopWidth: 1, borderTopColor: cores.bordaSutil },
+  zonaPerigoTitulo: { fontSize: 15, fontWeight: '600', color: cores.erro },
+  zonaPerigoTexto: { fontSize: 13, lineHeight: 18, color: cores.textoSecundario, marginBottom: 4 },
   rotulo: { fontSize: 12, fontWeight: '600', color: cores.textoSecundario },
   email: { fontSize: 15, fontWeight: '600', color: cores.textoPrincipal, marginTop: 2 },
 });

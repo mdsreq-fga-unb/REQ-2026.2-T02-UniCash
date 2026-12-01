@@ -64,40 +64,48 @@ export default function Perfil() {
 
   return (
     <SafeAreaView style={estilos.tela} edges={['top']}>
-      <Text style={estilos.tituloTela} accessibilityRole="header">Perfil e configurações</Text>
+      <Text style={estilos.tituloTela} accessibilityRole="header">Perfil</Text>
       <ScrollView contentContainerStyle={estilos.conteudo}>
+        {ativa ? (
         <View style={estilos.cartaoUsuario}>
           <View style={estilos.avatar}>
             {iniciais ? <Text style={estilos.iniciais}>{iniciais}</Text> : <IconePrototipo nome="perfil" />}
           </View>
           <View style={estilos.dadosUsuario}>
-            <Text style={estilos.usuario}>{nome ?? (ativa ? 'Minha conta' : 'Usando sem conta')}</Text>
-            {ativa ? <Text style={estilos.textoSuave}>{sessao.email}</Text> : null}
+            <Text style={estilos.usuario}>{nome ?? 'Minha conta'}</Text>
+            <Text style={estilos.textoSuave}>{sessao.email}</Text>
           </View>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={ativa ? 'Editar perfil' : 'Entrar ou criar conta'}
-            onPress={() => {
-              if (ativa) router.push({ pathname: '/conta', params: { editar: '1' } });
-              else abrirConta();
-            }}
+            accessibilityLabel="Editar perfil"
+            onPress={() => router.push({ pathname: '/conta', params: { editar: '1' } })}
             style={estilos.editar}
           >
-            <IconePrototipo nome={ativa ? 'editar' : 'direita'} tamanho={16} />
+            <IconePrototipo nome="editar" tamanho={16} />
           </Pressable>
-          {ativa && (
-            <Pressable accessibilityRole="button" accessibilityLabel="Sair da conta"
-              onPress={abrirSaida} style={estilos.editar}>
-              <IconePrototipo nome="sair" tamanho={18} />
-            </Pressable>
-          )}
         </View>
+        ) : <CartaoVisitante />}
 
-        <CartaoSincronizacao key={`sincronizacao-${chave}`} contaAtiva={ativa} />
+        {ativa ? <CartaoSincronizacao key={`sincronizacao-${chave}`} contaAtiva={ativa} /> : null}
         <SecaoNotificacoes key={`notificacoes-${chave}`} />
+
+        {ativa ? (
+          <View>
+            <Text style={estilos.tituloSecao} accessibilityRole="header">Conta</Text>
+            <Linha rotulo="Conta e dados" onPress={abrirConta} />
+          </View>
+        ) : null}
+
+        <View>
+          <Text style={estilos.tituloSecao} accessibilityRole="header">Finanças</Text>
+          <Linha rotulo="Categorias" onPress={() => router.push('/categorias')} />
+          <Linha rotulo="Configurações financeiras" onPress={() => router.push('/configuracoes-financeiras')} />
+          <Linha rotulo="Preferências de alertas" onPress={() => router.push('/preferencias-alertas')} />
+        </View>
 
         <View>
           <Text style={estilos.tituloSecao} accessibilityRole="header">Geral</Text>
+          <Linha rotulo="Conquistas" testID="abrir-conquistas" onPress={() => router.push('/conquistas')} />
           <EntradaTutorial texto="Ver tutorial novamente"
             renderAcao={({ texto, desabilitada, onPress }) => (
               <Linha rotulo={texto} icone="tutorial" desabilitada={desabilitada} onPress={onPress} />
@@ -106,9 +114,10 @@ export default function Perfil() {
         </View>
 
         {sessao.status === 'sem-sessao' ? (
-          <>
+          <View style={estilos.zonaDados}>
+            <Text style={estilos.tituloSecao} accessibilityRole="header">Dados deste aparelho</Text>
             {versaoLocal > 0 ? <Aviso tipo="sucesso" texto="Os dados deste aparelho foram apagados." /> : null}
-            <Botao rotulo="Apagar dados deste aparelho" tipo="contorno" onPress={() => {
+            <Botao rotulo="Apagar dados deste aparelho" tipo="perigoLink" onPress={() => {
               setErro('');
               setConfirmando(true);
             }} />
@@ -125,26 +134,32 @@ export default function Perfil() {
                     { rotulo: 'Cancelar', tipo: 'link', onPress: () => setConfirmando(false) },
                   ]}
             />
-          </>
+          </View>
         ) : null}
 
-        <View>
-          <Text style={estilos.tituloSecao} accessibilityRole="header">Conta</Text>
-          {ativa
-            ? <Linha rotulo="Conta e dados" onPress={abrirConta} />
-            : <Linha rotulo="Entrar ou criar conta" onPress={abrirConta} />}
-          <Linha rotulo="Conquistas" testID="abrir-conquistas" onPress={() => router.push('/conquistas')} />
-        </View>
-
-        <View>
-          <Text style={estilos.tituloSecao} accessibilityRole="header">Finanças</Text>
-          <Linha rotulo="Categorias" onPress={() => router.push('/categorias')} />
-          <Linha rotulo="Configurações financeiras" onPress={() => router.push('/configuracoes-financeiras')} />
-          <Linha rotulo="Preferências de alertas" onPress={() => router.push('/preferencias-alertas')} />
-        </View>
-        {ativa && <Linha rotulo="Sair" icone="sair" onPress={abrirSaida} />}
+        {ativa && <Linha rotulo="Sair da conta" icone="sair" onPress={abrirSaida} />}
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+/**
+ * Sem conta, o Perfil não finge um usuário: deixa claro que os dados estão só no aparelho
+ * e convida a criar uma conta (ação principal) ou entrar.
+ */
+function CartaoVisitante() {
+  return (
+    <View style={estilos.visitante}>
+      <View style={estilos.selo}>
+        <Text style={estilos.seloTexto}>Modo visitante</Text>
+      </View>
+      <Text accessibilityRole="header" style={estilos.visitanteTitulo}>Seus dados estão só neste aparelho</Text>
+      <Text style={estilos.visitanteTexto}>
+        Crie uma conta para guardar uma cópia na nuvem e usar o UniCash em outros aparelhos.
+      </Text>
+      <Botao rotulo="Criar conta" onPress={() => router.push('/conta/cadastro')} testID="perfil-criar-conta" />
+      <Botao rotulo="Já tenho conta" tipo="link" onPress={() => router.push('/conta/entrar')} />
+    </View>
   );
 }
 
@@ -261,7 +276,16 @@ function Linha({ rotulo, icone, testID, desabilitada, onPress }: {
 
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
-  tituloTela: { fontSize: 18, fontWeight: '600', color: cores.textoPrincipal, paddingHorizontal: 16, paddingVertical: 10 },
+  tituloTela: { fontSize: 22, lineHeight: 28, fontWeight: '600', color: cores.textoPrincipal, paddingHorizontal: 16, paddingVertical: 10 },
+  visitante: { backgroundColor: cores.infoSuave, borderRadius: 16, padding: 16, gap: 8 },
+  selo: {
+    alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 4, borderRadius: raio.pilula,
+    backgroundColor: cores.fundo, borderWidth: 1, borderColor: cores.info,
+  },
+  seloTexto: { fontSize: 12, fontWeight: '600', color: cores.info },
+  visitanteTitulo: { fontSize: 17, lineHeight: 24, fontWeight: '600', color: cores.textoPrincipal },
+  visitanteTexto: { fontSize: 14, lineHeight: 20, color: cores.textoSecundario, marginBottom: 4 },
+  zonaDados: { gap: 4 },
   conteudo: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24, gap: 16 },
   cartaoUsuario: {
     flexDirection: 'row', alignItems: 'center', gap: 12,

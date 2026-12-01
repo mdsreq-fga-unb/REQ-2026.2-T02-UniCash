@@ -7,7 +7,7 @@ interface Props {
   titulo: string;
   subtitulo?: string;
   children: ReactNode;
-  /** Área fixa abaixo do conteúdo (ex.: RodapeSemConta). */
+  /** Área fixa abaixo do conteúdo rolável. */
   rodape?: ReactNode;
   onVoltar?: () => void;
 }

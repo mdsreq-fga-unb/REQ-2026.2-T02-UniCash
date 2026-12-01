@@ -133,16 +133,22 @@ describe('Cadastro (fluxo A)', () => {
     expect(await screen.findByText('Dados recusados pelo servidor.')).toBeTruthy();
   });
 
-  it('FA05: "Continuar sem conta" não cria nada', async () => {
+  it('"Criar conta" é o único botão preenchido; o uso sem conta fica nas boas-vindas', async () => {
     await render(<Cadastro />);
-    await fireEvent.press(screen.getByTestId('continuar-sem-conta'));
-    expect(router.replace).toHaveBeenCalledWith('/');
+    expect(screen.getByTestId('criar-conta')).toBeTruthy();
+    expect(screen.queryByTestId('continuar-sem-conta')).toBeNull();
+  });
+
+  it('"Voltar" sem histórico leva às boas-vindas', async () => {
+    await render(<Cadastro />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Voltar' }));
+    expect(router.replace).toHaveBeenCalledWith('/conta/boas-vindas');
     expect(servico.cadastrar).not.toHaveBeenCalled();
   });
 
   it('"Já tenho conta" leva à entrada', async () => {
     await render(<Cadastro />);
-    await fireEvent.press(screen.getByText('Já tenho conta · Entrar'));
+    await fireEvent.press(screen.getByText('Já tenho conta? Entrar'));
     expect(router.replace).toHaveBeenCalledWith('/conta/entrar');
   });
 });
