@@ -67,8 +67,8 @@ A tabela está ordenada por Característica de Produto.
 | <span id="rf38"></span>**RF38** | **Notificar ultrapassagem do limite:** Emitir alerta quando o gasto superar o limite definido na RN03 para a meta de gasto ou categoria, apresentando apenas os valores envolvidos (gasto, limite e categoria ou meta), sem termos de julgamento, e respeitando as preferências do RF58. | CP3 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md) | Vigente |
 | <span id="rf39"></span>**RF39** | **Exibir indicador de consumo do limite da categoria:** Apresentar, para cada categoria com limite definido, um indicador visual do consumo do limite no período selecionado, conforme as faixas da RN02. | CP3 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md) | Vigente |
 | <span id="rf11"></span>**RF11** | **Calcular total de receitas:** Exibir ao usuário a soma das receitas do período selecionado como valor de entrada correspondente. | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21) | Vigente |
-| <span id="rf34"></span>**RF34** | **Calcular resultado e saldo do mês:** Exibir ao usuário o resultado do mês, igual às receitas menos as despesas registradas no período, e o saldo acumulado ao fim do mês, calculado a partir do saldo inicial, quando informado, e dos resultados mensais (RN15, RN16). | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21), [D30](decisoes.md#d30) | Proposto |
-| <span id="rf35"></span>**RF35** | **Exibir saldo anterior:** Exibir ao usuário, como referência na apresentação do mês, o saldo anterior, correspondente ao saldo acumulado no fim do mês anterior, e permitir informar o saldo inicial com seu mês de referência (RN16). | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21), [D30](decisoes.md#d30) | Proposto |
+| <span id="rf34"></span>**RF34** | **Calcular resultado e saldo do mês:** Exibir ao usuário o resultado do mês, igual às receitas menos as despesas registradas no período, e o saldo acumulado ao fim do mês, calculado a partir do saldo inicial, quando informado, e dos resultados mensais (RN15, RN16). | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21), [D30](decisoes.md#d30), [R10](atas/posts/r10.md) | Vigente |
+| <span id="rf35"></span>**RF35** | **Exibir saldo anterior:** Exibir ao usuário, como referência na apresentação do mês, o saldo anterior, correspondente ao saldo acumulado no fim do mês anterior, e permitir informar o saldo inicial com seu mês de referência (RN16). | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21), [D30](decisoes.md#d30), [R10](atas/posts/r10.md) | Vigente |
 | <span id="rf40"></span>**RF40** | **Gerar resumo financeiro inicial:** Ao abrir o aplicativo, exibir ao usuário o saldo, o total de receitas, o total de despesas e o progresso das metas do período selecionado, sendo o mês corrente o período padrão; quando não houver lançamentos, exibir estado vazio com atalho para o tutorial (RF55). | CP4 | [R04](atas/posts/r04.md), [D21](decisoes.md#d21) | Vigente |
 | <span id="rf41"></span>**RF41** | **Exibir gráfico de despesas:** Exibir ao usuário um gráfico de barras com o total de despesas por categoria no período selecionado, com o valor de cada barra apresentado como rótulo e a categoria identificada na legenda. | CP4 | [R01](atas/posts/r01.md), [D21](decisoes.md#d21) | Vigente |
 | <span id="rf42"></span>**RF42** | **Exibir percentual por categoria:** Exibir ao usuário o percentual do total de despesas do período que cada categoria representa; quando não houver despesas no período, não apresentar percentual. | CP4 | [R04](atas/posts/r04.md), [D21](decisoes.md#d21) | Vigente |
@@ -365,7 +365,7 @@ As faixas percentuais e as cores dos indicadores devem ser definidas na configur
 - **Nome:** o nome "alerta de saldo negativo" é mantido por constar em decisões e casos de uso anteriores, mas o alerta se refere ao resultado do mês, e não ao saldo acumulado ([D30](decisoes.md#d30)).
 - **Frequência:** no máximo uma vez por mês para cada transição de resultado não negativo para negativo. Se o resultado do mês voltar a zero ou a um valor positivo e ficar negativo novamente, um novo alerta será emitido.
 - **Conteúdo:** a mensagem apresenta apenas valores monetários, sem termos de julgamento.
-- **Preferências:** como o RF58 não prevê esse tipo de alerta nas preferências, ele permanece sempre ativo até validação.
+- **Preferências:** o alerta permanece sempre ativo e não aparece entre as preferências do RF58, conforme confirmado na [R10](atas/posts/r10.md).
 
 ### RN19: Recorrência de receitas e despesas
 
@@ -440,8 +440,6 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 - RF57, incluído na revisão da avaliação cruzada para mitigar riscos ([D07](decisoes.md#d07)), ainda sem confirmação da cliente;
 - RF65, RF66 e RF67, requisitos latentes de categoria identificados pela equipe na escrita dos casos de uso ([D16](decisoes.md#d16));
 - Faixa percentual de 1% a 100% da RN14 e normalização dos limites antigos fora dela ([D24](decisoes.md#d24), [issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71));
-- Inclusão do alerta de saldo negativo (RN18) entre as preferências do RF58;
-- Significado e nomes do resultado do mês, do saldo anterior e do saldo acumulado, com a nova redação do RF34, do RF35, da RN15 e da RN16 ([D30](decisoes.md#d30));
 - Limite percentual em mês sem receitas, fronteira de 100%, reemissão de alertas e textos das faixas do indicador ([D31](decisoes.md#d31));
 - Regras de datas das recorrências, edição de séries com ocorrências alteradas e identificação dos lançamentos previstos ([D32](decisoes.md#d32));
 - E-mail e senha no cadastro da conta opcional (RF01), que substituem parcialmente a [D12](decisoes.md#d12), com a política de senha, a confirmação do e-mail e a validade das ligações da RN23 ([D34](decisoes.md#d34));
@@ -495,3 +493,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.36 | 30/11/2026 | Complementa RF67, RN13 e RN14 com a politica proposta de exclusao de categorias (issue #105) | Evellyn Rocha |
 | 1.37 | 30/11/2026 | Complementa RN07, RN22 e RF46 com as regras de conquistas e pontuacao (issue #107) | Evellyn Rocha |
 | 1.38 | 30/11/2026 | Formaliza RF68 como proposta associada a CP4 e ao UC07 (issue #86) | Evellyn Rocha |
+| 1.39 | 01/12/2026 | Passa o RF34 e o RF35 a Vigente e registra o alerta de saldo negativo sempre ativo na RN18, validados na R10 (issue #103) | Dante Scarpati |

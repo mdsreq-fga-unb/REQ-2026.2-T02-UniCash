@@ -36,7 +36,7 @@ Esta página reúne as decisões que mudaram o escopo, os requisitos, o processo
 | [D26](#d26) | 27/11/2026 | Independência das operações de edição de e-mail e senha | [Issue #110](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/110) | Proposta |
 | [D27](#d27) | 27/11/2026 | Abrangência e sincronização das preferências de notificações | [Issue #114](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/114) | Proposta |
 | [D29](#d29) | 27/11/2026 | Limpeza local e exclusão de conta no plano Spark | Revisão da implementação do UC11 | Proposta |
-| [D30](#d30) | 30/11/2026 | Resultado do mês, saldo anterior, saldo acumulado e saldo inicial | [Issue #103](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/103) | Proposta |
+| [D30](#d30) | 30/11/2026 | Resultado do mês, saldo anterior, saldo acumulado e saldo inicial | [Issue #103](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/103) | Vigente: validada na [R10](atas/posts/r10.md), com implementação pendente |
 | [D31](#d31) | 30/11/2026 | Limites, indicadores de consumo e alertas de limite | [Issue #113](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/113) | Proposta |
 | [D32](#d32) | 30/11/2026 | Datas das recorrências, edição de séries e lançamentos previstos | [Issue #104](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/104) | Proposta |
 | [D33](#d33) | 30/11/2026 | Cálculo, situações e conclusão das metas financeiras | [Issue #106](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/106) | Proposta |
@@ -342,6 +342,7 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Alternativas consideradas** | Manter as preferências exclusivamente no aparelho; permitir a desativação do alerta de saldo negativo; utilizar avisos internos também para os tipos limite e conquistas. |
 | **Requisitos afetados** | RF37, RF38, RF46, RF58, RF62; RN18; UC04, UC05, UC13, UC14 e UC16. |
 | **Comunicação** | Proposta registrada na documentação. Pendente de alinhamento com a equipe responsável pelos casos de uso afetados e de validação com a cliente. |
+| **Validação (R10)** | Na [R10](atas/posts/r10.md), as participantes confirmaram que o alerta de saldo negativo fica sempre ligado, sem opção de desativação. Os demais pontos desta proposta continuam pendentes. |
 
 ### D28 — Selos e pontuação do UC13 { #d28 }
 
@@ -423,7 +424,7 @@ permanecem pendentes.
 | **Alternativas descartadas** | Manter o comportamento implementado e apenas descrevê-lo, preservando a mistura entre resultado e saldo; apresentar somente o resultado do mês e o do mês anterior, retirando o saldo inicial do cálculo; basear o alerta de saldo negativo no saldo acumulado, que deixaria de avisar sobre o mês em que as despesas superam as receitas. |
 | **Requisitos afetados** | RF34, RF35, RN15, RN16, RN17 e RN18; UC03, UC04, UC08, UC13 e UC15. |
 | **Situação da implementação** | O aplicativo apresenta o resultado do mês com o rótulo "Saldo do mês", calcula o saldo anterior como o resultado do mês anterior, exceto no mês de referência, e não apresenta o saldo acumulado. Nos meses anteriores ao mês de referência, apresenta resultado igual a zero, mesmo quando há lançamentos. O alerta de saldo negativo já usa o resultado do mês. A adequação do aplicativo depende da validação desta proposta. |
-| **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes, inclusive dos nomes "Resultado do mês", "Saldo anterior" e "Saldo acumulado". |
+| **Comunicação** | Validada na [R10](atas/posts/r10.md): as participantes consideraram claros os nomes "Resultado do mês", "Saldo anterior" e "Saldo acumulado" e confirmaram que o alerta de saldo negativo considera só o resultado do mês e fica sempre ligado. |
 
 ### D31 — Limites, indicadores de consumo e alertas de limite { #d31 }
 
@@ -512,7 +513,7 @@ permanecem pendentes.
 - **D33:** validar com a cliente e as representantes o vínculo da meta de gasto com uma categoria, o valor acumulado informado nas metas de investimento, as situações e a ausência de conclusão nas metas de gasto.
 - **D32:** validar com a cliente e as representantes as regras de datas, a edição de séries e o tratamento dos lançamentos previstos; implementar a identificação "Previsto" nas listas e no resumo.
 - **D31:** validar com a cliente e as representantes o tratamento do mês sem receitas, as fronteiras de 100%, a regra de reemissão e os textos das faixas; implementar os alertas de limite das metas de gasto.
-- **D30:** validar com a cliente e as representantes o significado e os nomes do resultado do mês, do saldo anterior e do saldo acumulado; depois da validação, adequar o aplicativo e os testes do UC04 e do UC08.
+- **D30:** adequar o aplicativo e os testes do UC04 e do UC08 ao saldo acumulado e aos novos nomes ([issue #143](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/143)).
 
 - **D29:** validar a exigência de conexão para excluir uma conta, confirmar a execução da fila no ambiente-alvo e registrar a política e a evidência de expiração dos backups.
 
@@ -523,7 +524,7 @@ permanecem pendentes.
 - Validar com a cliente as decisões propostas [D15](#d15), [D16](#d16) e [D21](#d21);
 - Validar com a cliente a [D25](#d25), que alinha o RF58 ao protótipo.
 - Validar a proposta [D26](#d26) com a equipe responsável pelo UC11 e com a cliente.
-- Validar a proposta [D27](#d27) com a equipe e com a cliente, incluindo a abrangência dos alertas, a possibilidade de desativar o alerta de saldo negativo e a restauração das preferências.
+- Validar a proposta [D27](#d27) com a equipe e com a cliente, incluindo a abrangência dos alertas e a restauração das preferências. O alerta de saldo negativo fica sempre ligado, conforme a R10.
 ## Histórico de versões
 
 | Versão | Data | Descrição | Autor |
@@ -547,3 +548,4 @@ permanecem pendentes.
 | 1.16 | 30/11/2026 | Corrige a situação da D24 para Proposta, porque a faixa de 1% a 100% foi decidida pela equipe e a homologação da cliente está pendente (issue #87) | Dante Scarpati |
 | 1.17 | 30/11/2026 | Complementa D28 com criterios de validade, historico e validacao pendente (issue #107) | Evellyn Rocha |
 | 1.18 | 01/12/2026 | Registra na D35 a implementação pelo PR #137 e a concordância com o prazo de 30 dias na R10 (issue #109) | Dante Scarpati |
+| 1.19 | 01/12/2026 | Registra a validação da D30 na R10 e a confirmação do alerta de saldo negativo sempre ligado na D27 (issue #103) | Dante Scarpati |

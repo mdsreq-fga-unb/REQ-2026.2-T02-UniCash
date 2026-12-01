@@ -966,7 +966,7 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 - **FA06 - Resultado do mês volta a zero ou positivo e fica negativo de novo (reclassificado como regra de funcionamento):** uma nova transição do resultado do mês de não negativo para negativo permite a emissão de um novo alerta (RN18). A permanência do resultado negativo não caracteriza uma nova transição. Aplica-se ao FA09.
 - **FA07 - Mês sem receitas (reclassificado como regra de funcionamento):** o indicador de cor é preto (RN17). Aplica-se ao passo 6 do fluxo principal.
 - **Alteração do saldo inicial:** quando o UC08 registra ou altera o saldo inicial, o saldo anterior e o saldo acumulado são recalculados conforme a RN16. O resultado de cada mês, o indicador e os alertas já emitidos não são alterados ([D30](decisoes.md#d30)). Aplica-se aos passos 3 e 5 do fluxo principal.
-- **FA08 - Preferências de notificação (reclassificado como regra de funcionamento):** o alerta de saldo negativo permanece ativo dentro do aplicativo, mesmo quando os tipos configuráveis do RF58 estiverem desativados ou a permissão de notificações do aparelho estiver negada. A possibilidade de desativar esse alerta permanece pendente de validação com a cliente (RN18, UC14). Aplica-se ao passo 3 do FA09.
+- **FA08 - Preferências de notificação (reclassificado como regra de funcionamento):** o alerta de saldo negativo permanece ativo dentro do aplicativo, mesmo quando os tipos configuráveis do RF58 estiverem desativados ou a permissão de notificações do aparelho estiver negada. Na [R10](atas/posts/r10.md), as participantes confirmaram que esse alerta fica sempre ligado (RN18, UC14). Aplica-se ao passo 3 do FA09.
 
 ### Requisitos e regras associados
 
@@ -3739,7 +3739,6 @@ Os cenários abaixo representam os resultados esperados, incluindo as propostas 
 ### Pontos para validação
 
 - **D25:** a união de aproximação e ultrapassagem em um único tipo e o estado inicial desativado seguem o protótipo e precisam de validação com a cliente.
-- **Alerta de saldo negativo (RN18):** a inclusão desse tipo nas preferências está pendente de validação com a cliente.
 - **Preferências e sincronização (issue #114):** propõe-se incluir as preferências do aplicativo entre os dados sincronizados e restaurados da conta, sem incluir as permissões do sistema operacional. A proposta deve ser validada com a equipe e com a cliente, considerando a integração com o UC16.
 - **Itens do protótipo fora do catálogo:** "Lembrete diário de registro", "Aviso de mês sem movimentação" e "Prazos de metas" não têm requisito e ficam fora do escopo; "Atividade dos grupos" depende do CP7, fora do MVP (D25).
 
@@ -4368,3 +4367,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.36 | 30/11/2026 | Detalha conclusao de metas, selos, pontuacao e 22 criterios de aceitacao (issue #107) | Evellyn Rocha |
 | 1.37 | 30/11/2026 | Complementa vinculos de recorrencia e rastreabilidade (issue #116) | Evellyn Rocha |
 | 1.38 | 01/12/2026 | Atualiza no UC11 a situação da exclusão de conta após o PR #137 e registra o prazo de 30 dias aceito na R10 (issue #109) | Dante Scarpati |
+| 1.39 | 01/12/2026 | Registra no UC04 e no UC14 a confirmação, na R10, de que o alerta de saldo negativo fica sempre ligado (issue #103) | Dante Scarpati |
