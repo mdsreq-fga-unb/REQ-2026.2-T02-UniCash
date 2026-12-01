@@ -91,13 +91,13 @@ const estilos = StyleSheet.create({
   },
   diaSelecionado: { backgroundColor: cores.superficie, borderColor: cores.primaria },
   numero: { color: cores.textoPrincipal, fontSize: 14 },
-  numeroComReceita: { color: cores.sucesso, fontWeight: '700' },
+  numeroComReceita: { color: cores.receita, fontWeight: '700' },
   marcador: { width: 5, height: 5, borderRadius: raio.pilula },
-  marcadorComReceita: { backgroundColor: cores.sucesso },
+  marcadorComReceita: { backgroundColor: cores.receita },
   detalhe: {
     flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between',
     borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: cores.bordaSutil, paddingTop: 8,
   },
   texto: { fontSize: 13, color: cores.textoSecundario },
-  valor: { fontSize: 14, color: cores.sucesso, fontWeight: '700' },
+  valor: { fontSize: 14, color: cores.receita, fontWeight: '700' },
 });

@@ -359,7 +359,7 @@ const estilos = StyleSheet.create({
   valor: {
     fontSize: 32,
     fontWeight: '800',
-    color: cores.erro,
+    color: cores.despesa,
     marginTop: 4,
   },
   tag: {

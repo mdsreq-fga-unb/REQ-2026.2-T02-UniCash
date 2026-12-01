@@ -9,8 +9,8 @@ import { cores, raio } from '@/lib/theme';
 export type TipoLancamento = 'despesa' | 'receita';
 
 const opcoes: { tipo: TipoLancamento; titulo: string; descricao: string; icone: NomeIconeSistema; cor: string; fundo: string }[] = [
-  { tipo: 'despesa', titulo: 'Despesa', descricao: 'Dinheiro que saiu', icone: 'despesa', cor: cores.erro, fundo: cores.erroSuave },
-  { tipo: 'receita', titulo: 'Receita', descricao: 'Dinheiro que entrou', icone: 'receita', cor: cores.sucesso, fundo: cores.sucessoSuave },
+  { tipo: 'despesa', titulo: 'Despesa', descricao: 'Dinheiro que saiu', icone: 'despesa', cor: cores.despesa, fundo: cores.despesaSuave },
+  { tipo: 'receita', titulo: 'Receita', descricao: 'Dinheiro que entrou', icone: 'receita', cor: cores.receita, fundo: cores.receitaSuave },
 ];
 
 /**

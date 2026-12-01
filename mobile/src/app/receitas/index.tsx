@@ -227,7 +227,7 @@ const estilos = StyleSheet.create({
     marginBottom: 6,
   },
   totalRotulo: { fontSize: 12, color: cores.textoSecundario },
-  totalValor: { fontSize: 18, fontWeight: '800', color: cores.sucesso, marginTop: 2 },
+  totalValor: { fontSize: 18, fontWeight: '800', color: cores.receita, marginTop: 2 },
   dica: { fontSize: 12, color: cores.textoSecundario, textAlign: 'center', marginTop: 16 },
   vazio: { alignItems: 'center', paddingVertical: 40 },
   vazioTitulo: { fontSize: 16, fontWeight: '700', color: cores.textoPrincipal },

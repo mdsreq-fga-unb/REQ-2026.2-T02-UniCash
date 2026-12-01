@@ -167,7 +167,7 @@ const estilos = StyleSheet.create({
   },
   avatarTexto: { color: cores.primaria, fontWeight: '700', fontSize: 20 },
   nome: { fontSize: 16, fontWeight: '700', color: cores.textoPrincipal, textAlign: 'center' },
-  valor: { fontSize: 32, fontWeight: '800', color: cores.sucesso, marginTop: 4 },
+  valor: { fontSize: 32, fontWeight: '800', color: cores.receita, marginTop: 4 },
   tag: {
     borderWidth: 1,
     borderColor: cores.bordaSutil,

@@ -281,7 +281,7 @@ function Conteudo() {
         renderItem={({ item, index }) => item.tipo === 'dia' ? (
           <View style={estilos.dia} accessibilityRole="header">
             <Text style={estilos.diaRotulo}>{rotuloDoDia(item.data)}</Text>
-            <Text style={[estilos.diaSaldo, item.saldoCentavos < 0 ? estilos.erro : estilos.receita]}>
+            <Text style={[estilos.diaSaldo, item.saldoCentavos < 0 ? estilos.despesa : estilos.receita]}>
               {item.saldoCentavos < 0 ? '−' : '+'} {formatarBRL(Math.abs(item.saldoCentavos))}
             </Text>
           </View>
@@ -354,7 +354,7 @@ function Conteudo() {
                 </View>
                 <View style={estilos.total}>
                   <Text style={estilos.totalRotulo}>Despesas</Text>
-                  <Text style={[estilos.totalValor, estilos.erro]}>
+                  <Text style={[estilos.totalValor, estilos.despesa]}>
                     − {formatarBRL(despesas.reduce((total, item) => total + item.valor_centavos, 0))}
                   </Text>
                 </View>
@@ -493,7 +493,8 @@ const estilos = StyleSheet.create({
   total: { flex: 1, backgroundColor: cores.superficie, borderRadius: 8, padding: 10 },
   totalRotulo: { color: cores.textoSecundario, fontSize: 12 },
   totalValor: { fontSize: 15, fontWeight: '600' },
-  receita: { color: cores.sucesso },
+  receita: { color: cores.receita },
+  despesa: { color: cores.despesa },
   erro: { color: cores.erro },
   link: { color: cores.primaria, fontWeight: '600' },
   aviso: { color: cores.textoPrincipal, backgroundColor: cores.infoSuave, padding: 10, borderRadius: raio.campo },

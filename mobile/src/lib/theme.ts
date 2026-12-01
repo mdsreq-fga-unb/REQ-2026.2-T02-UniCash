@@ -4,7 +4,8 @@
  * Harmonia por construção (espaço OKLCH, perceptualmente uniforme):
  * - Cores fortes (ação e estados): mesma luminosidade L ≈ 0,52 e croma 0,13–0,15 (limitado ao
  *   sRGB); só o matiz muda. Em relação ao teal da marca (223°): receita/sucesso em verde-água
- *   análogo (165°), despesa/erro em coral quase complementar (32°) e alerta em âmbar (62°).
+ *   análogo (165°), erro em coral (32°) e alerta em mostarda (85°). Receita e despesa usam
+ *   o par complementar do teal (ver `receita`/`despesa`).
  * - Fundos suaves: L = 0,97 e croma 0,02, no mesmo matiz da cor forte correspondente.
  * - Neutros: tingidos com o matiz azul da marca (243°–250°), em degraus de luminosidade.
  *
@@ -38,16 +39,23 @@ export const cores = {
   // Estados (L 0,52)
   sucesso: '#007D58', // 165°, verde-água análogo ao teal; 5,15:1 (4,77:1 sobre `sucessoSuave`)
   sucessoSuave: '#E9FAF2',
-  alerta: '#9C5400', // 62°; 5,70:1 (5,23:1 sobre `alertaSuave`)
-  alertaSuave: '#FFF3E8',
+  alerta: '#876200', // 85°, mostarda (distinto do laranja de despesa); 5,56:1 (5,09:1 sobre `alertaSuave`)
+  alertaSuave: '#FEF4DF',
   erro: '#B2422E', // 32°, coral quase complementar ao teal; 5,66:1 (5,14:1 sobre `erroSuave`); texto inverso sobre ela: 5,66:1
   erroSuave: '#FFF1EE',
   info: '#007594',
   infoSuave: '#E7F8FF', // `info` sobre ela: 4,85:1
 
+  // Lançamentos: par complementar do teal da marca (224°) — receita no próprio teal, despesa no
+  // laranja queimado do lado oposto do círculo (45°). Vermelho fica só para erro e exclusão.
+  receita: '#007594', // 5,29:1; texto inverso sobre ela: 5,29:1
+  receitaSuave: '#E7F8FF', // `receita` sobre ela: 4,85:1
+  despesa: '#B2511E', // L 0,55; 5,14:1; texto inverso sobre ela: 5,14:1
+  despesaSuave: '#FFF2EC', // `despesa` sobre ela: 4,69:1
+
   // Gráficos e progresso (componentes de UI, ≥ 3:1)
-  graficoReceita: '#007D58', // 5,15:1
-  graficoDespesa: '#072E48', // 14,06:1
+  graficoReceita: '#007594', // = receita; 5,29:1
+  graficoDespesa: '#B2511E', // = despesa; 5,14:1
   trilha: '#C7D2DE', // L 0,86; `primaria` sobre ela: 3,45:1
 
   // Véu atrás de modais e folhas inferiores (marinho translúcido)
@@ -57,8 +65,8 @@ export const cores = {
   sobreEscuro: '#FFFFFF', // 14,06:1
   sobreEscuroSuave: '#B5DFF0', // 9,90:1; 7,15:1 sobre `sobreEscuroCartao`
   sobreEscuroCartao: 'rgba(255,255,255,0.08)', // resulta em ~#1B4560
-  receitaSobreEscuro: '#87E8BF', // 9,59:1; 6,93:1 sobre `sobreEscuroCartao`
-  despesaSobreEscuro: '#FCA391', // 7,22:1; 5,22:1 sobre `sobreEscuroCartao`
+  receitaSobreEscuro: '#92DFF2', // teal claro; 9,41:1; 6,80:1 sobre `sobreEscuroCartao`
+  despesaSobreEscuro: '#FFB796', // laranja claro; 8,35:1; 6,03:1 sobre `sobreEscuroCartao`
 };
 
 /**
@@ -99,16 +107,16 @@ export const paletaCategorias = {
  */
 export const paletaConquistas = {
   'no-verde': { cor: '#007D58', anel: '#C3F5DE' }, // mesmo verde de `sucesso`; anel L 0,93
-  'primeira-meta': { cor: '#9C5400', anel: '#FFE2C9' }, // mesmo âmbar de `alerta`; anel L 0,93
+  'primeira-meta': { cor: '#876200', anel: '#FCE8B8' }, // mesmo mostarda de `alerta`; anel L 0,93
 };
 
 /**
- * Identidade de cada tipo de lançamento: despesa em vermelho, receita em verde.
- * Texto `forte` sobre `suave`: despesa 5,91:1, receita 4,79:1; texto inverso sobre `forte` ≥ 5:1.
+ * Identidade de cada tipo de lançamento: receita no teal da marca, despesa no laranja complementar.
+ * Texto `forte` sobre `suave`: receita 4,85:1, despesa 4,69:1; texto inverso sobre `forte` ≥ 5:1.
  */
 export const identidadeLancamento = {
-  despesa: { forte: cores.erro, suave: cores.erroSuave },
-  receita: { forte: cores.sucesso, suave: cores.sucessoSuave },
+  despesa: { forte: cores.despesa, suave: cores.despesaSuave },
+  receita: { forte: cores.receita, suave: cores.receitaSuave },
 };
 
 export const raio = { campo: 10, botao: 10, cartao: 12, pilula: 999 };

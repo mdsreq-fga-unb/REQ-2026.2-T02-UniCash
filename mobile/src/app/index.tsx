@@ -318,13 +318,13 @@ function Conteudo({ resumo, mostrarTotais, animarEntrada = false }: {
         <View style={estilos.linha}>
           <View style={estilos.cartao}>
             <Text style={estilos.rotulo}>Receitas</Text>
-            <Text style={[estilos.valor, { color: cores.sucesso }]} testID="total-receitas">
+            <Text style={[estilos.valor, { color: cores.receita }]} testID="total-receitas">
               {formatarBRL(resumo.totalReceitasCentavos)}
             </Text>
           </View>
           <View style={estilos.cartao}>
             <Text style={estilos.rotulo}>Despesas</Text>
-            <Text style={[estilos.valor, { color: cores.erro }]} testID="total-despesas">
+            <Text style={[estilos.valor, { color: cores.despesa }]} testID="total-despesas">
               {formatarBRL(resumo.totalDespesasCentavos)}
             </Text>
           </View>
@@ -602,7 +602,7 @@ const estilos = StyleSheet.create({
     borderTopColor: cores.bordaSutil,
   },
   diaRotulo: { fontSize: 14, color: cores.textoPrincipal },
-  diaValor: { fontSize: 14, fontWeight: '700', color: cores.sucesso },
+  diaValor: { fontSize: 14, fontWeight: '700', color: cores.receita },
   botaoContorno: { ...botao.medidas, flexGrow: 1,
     flexBasis: 140,
     borderColor: cores.primaria,

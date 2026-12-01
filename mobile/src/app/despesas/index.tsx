@@ -455,7 +455,7 @@ const estilos = StyleSheet.create({
   totalValor: {
     fontSize: 18,
     fontWeight: '800',
-    color: cores.erro,
+    color: cores.despesa,
     marginTop: 2,
   },
   dica: {

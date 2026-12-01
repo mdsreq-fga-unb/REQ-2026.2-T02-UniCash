@@ -78,6 +78,6 @@ const estilos = StyleSheet.create({
     marginTop: 4,
   },
   chipTexto: { fontSize: 10, color: cores.textoSecundario },
-  valor: { fontSize: 14, fontWeight: '700', color: cores.sucesso, marginLeft: 8 },
+  valor: { fontSize: 14, fontWeight: '700', color: cores.receita, marginLeft: 8 },
   seta: { fontSize: 20, color: cores.textoTerciario, marginLeft: 6 },
 });

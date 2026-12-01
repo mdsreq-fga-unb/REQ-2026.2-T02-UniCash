@@ -111,7 +111,7 @@ const estilos = StyleSheet.create({
   valor: {
     fontSize: 14,
     fontWeight: '700',
-    color: cores.erro,
+    color: cores.despesa,
     marginLeft: 8,
   },
   seta: { fontSize: 20, color: cores.textoTerciario, marginLeft: 6 },

@@ -150,8 +150,8 @@ function ValorAnimado({ centavos, contar }: { centavos: number; contar: boolean 
 }
 
 function Totais({ receitas, despesas, escuro = false }: TotaisDoMes & { escuro?: boolean }) {
-  const corReceita = escuro ? cores.receitaSobreEscuro : cores.sucesso;
-  const corDespesa = escuro ? cores.despesaSobreEscuro : cores.erro;
+  const corReceita = escuro ? cores.receitaSobreEscuro : cores.receita;
+  const corDespesa = escuro ? cores.despesaSobreEscuro : cores.despesa;
   return (
     <View style={styles.totais}>
       <View style={[styles.totalCartao, escuro && styles.totalCartaoEscuro]}>
