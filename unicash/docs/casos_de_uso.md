@@ -836,7 +836,7 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 | Evolução mensal (UC07) | [PR #122](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/122) | Integrada ao resumo |
 | Lista ou calendário | PR #69 | Lista provisória; decisão da cliente sem registro localizado |
 
-O PR #69 relatou 74 suítes e 1325 testes aprovados. Esses resultados correspondem ao incremento original, e não comprovam a validação integral da especificação atual. A adequação às propostas D30 e D32 e a homologação pela cliente devem ser verificadas separadamente.
+O PR #69 relatou 74 suítes e 1325 testes aprovados. Esses resultados correspondem ao incremento original, e não comprovam a validação integral da especificação atual. O UC03 foi validado com as clientes. A adequação às propostas D30 e D32 é acompanhada separadamente.
 
 ---
 
@@ -3966,7 +3966,7 @@ O PR #117 documenta a reutilizacao dos formularios de receita e despesa e o uso 
 - Verificar em dispositivo real o retorno a etapa de origem apos salvar ou cancelar.
 - Confirmar a reabertura desde a primeira etapa, sem retomada automatica.
 
-Os criterios acima representam resultados esperados, nao evidencias de testes executados. A homologacao permanece pendente.
+Os criterios acima representam resultados esperados, nao evidencias de testes executados. O caso de uso foi validado com as clientes.
 
 ### Dependências planejadas (DoR)
 

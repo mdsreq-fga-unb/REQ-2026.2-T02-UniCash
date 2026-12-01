@@ -118,6 +118,8 @@ Os protótipos de baixa e média fidelidade desenvolvidos no Figma devem ser ava
 
 Como referência para os testes de usabilidade, o projeto prevê a participação mínima de cinco estudantes e três representantes de famílias em cada ciclo relevante de design.
 
+O recrutamento externo não foi viável. A equipe validou os protótipos somente com as clientes, com retorno restrito aos itens apresentados. A usabilidade com o público externo permanece sem avaliação direta. Consulte a [situação da validação](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso).
+
 ### 3. Validação da solução
 
 A validação da solução deve considerar se as funcionalidades desenvolvidas correspondem aos requisitos definidos e aos itens do checklist estruturado acordado.

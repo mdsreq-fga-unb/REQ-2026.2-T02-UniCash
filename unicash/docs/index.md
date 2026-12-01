@@ -88,7 +88,7 @@ hide:
     </article>
     <article class="ld-recurso ld-revela">
       <h3>Metas e conquistas</h3>
-      <p>Incrementos de metas (UC12, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120">PR #120</a>) e conquistas (UC13, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/132">PR #132</a>) integrados na develop. O comportamento completo e a homologação permanecem pendentes.</p>
+      <p>Incrementos de metas (UC12, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120">PR #120</a>) e conquistas (UC13, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/132">PR #132</a>) integrados na develop. Os casos de uso foram validados com as clientes. As pendências de implementação estão registradas no escopo do MVP.</p>
     </article>
     <article class="ld-recurso ld-revela">
       <h3>Recuperação dos dados</h3>

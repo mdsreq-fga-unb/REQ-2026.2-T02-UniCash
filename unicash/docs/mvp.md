@@ -129,7 +129,7 @@ O agrupamento acima e uma sintese de escopo, nao altera a situacao dos requisito
 
 ### 1.5 Recorte executável e dependências entre casos de uso { #recorte-executavel }
 
-A ordem de execução segue as dependências de dados entre os casos de uso: a base local de lançamentos e de categorias é pré-requisito dos cálculos; o resumo e os saldos usam os lançamentos; o consumo e os alertas usam as categorias com limite; as metas usam as categorias e alimentam as conquistas; as notificações dependem das preferências; e a conta e a sincronização são condicionais ([D20](decisoes.md#d20)). A tabela registra a fatia de cada caso de uso já integrada na `develop` em 30/11/2026 e as pendências do comportamento completo. Integração não equivale a conclusão: as issues dos casos de uso foram fechadas pela automação do quadro ao integrar o PR, e todas as fatias ainda dependem da homologação com a cliente (Nível 2 do [DoD](dor_dod.md)).
+A ordem de execução segue as dependências de dados entre os casos de uso: a base local de lançamentos e de categorias é pré-requisito dos cálculos; o resumo e os saldos usam os lançamentos; o consumo e os alertas usam as categorias com limite; as metas usam as categorias e alimentam as conquistas; as notificações dependem das preferências; e a conta e a sincronização são condicionais ([D20](decisoes.md#d20)). A tabela registra a fatia de cada caso de uso já integrada na `develop` em 30/11/2026 e as pendências do comportamento completo. Integração não equivale a conclusão: as issues dos casos de uso foram fechadas pela automação do quadro ao integrar o PR, e a equipe confirma a validação de UC01 a UC16 com as clientes. A integração à branch principal e a entrega do APK com CI verde seguem pendentes no [DoD](dor_dod.md).
 
 | Ordem | Caso de uso | Depende de | Fatia integrada | Pendências do comportamento completo | Acompanhamento |
 | --- | --- | --- | --- | --- | --- |
@@ -222,7 +222,7 @@ A mensagem e a compreensão desse risco devem ser avaliadas com a cliente. Não 
 | Implementação | Incrementos identificados pelos PRs e datas das seções 1.5 e 1.6. |
 | Verificação | Testes relatados nos PRs e checklist do UC01, com ressalvas. |
 | Demonstração | Versão, data e participantes da apresentação ainda sem comprovação localizada. |
-| Aceite | Homologação pela cliente pendente de registro. |
+| Aceite | Casos de uso validados com as clientes. |
 
 As pendências técnicas permanecem vinculadas ao backlog da seção 1.5. O encerramento da avaliação depende da identificação das evidências de demonstração e aceite, sem exigir a implementação integral do MVP na Unidade 3.
 
