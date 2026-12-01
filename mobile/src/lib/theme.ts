@@ -2,9 +2,9 @@
  * Tokens de cor semânticos da paleta Tesouraria Teal (RNF38).
  *
  * Harmonia por construção (espaço OKLCH, perceptualmente uniforme):
- * - Cores fortes (ação e estados): mesma luminosidade L = 0,52 e croma alvo 0,13 (limitado ao
- *   sRGB); só o matiz muda — teal 223°, verde 150°, vermelho 27°, âmbar 62°. Assim nenhuma
- *   "pesa" mais que a outra lado a lado.
+ * - Cores fortes (ação e estados): mesma luminosidade L ≈ 0,52 e croma 0,13–0,15 (limitado ao
+ *   sRGB); só o matiz muda. Em relação ao teal da marca (223°): receita/sucesso em verde-água
+ *   análogo (165°), despesa/erro em coral quase complementar (32°) e alerta em âmbar (62°).
  * - Fundos suaves: L = 0,97 e croma 0,02, no mesmo matiz da cor forte correspondente.
  * - Neutros: tingidos com o matiz azul da marca (243°–250°), em degraus de luminosidade.
  *
@@ -36,17 +36,17 @@ export const cores = {
   bordaSutil: '#DFE5EC', // L 0,92, decorativa
 
   // Estados (L 0,52)
-  sucesso: '#1D7D3E', // 150°; 5,18:1 (4,77:1 sobre `sucessoSuave`)
-  sucessoSuave: '#ECF9EE',
+  sucesso: '#007D58', // 165°, verde-água análogo ao teal; 5,15:1 (4,77:1 sobre `sucessoSuave`)
+  sucessoSuave: '#E9FAF2',
   alerta: '#9C5400', // 62°; 5,70:1 (5,23:1 sobre `alertaSuave`)
   alertaSuave: '#FFF3E8',
-  erro: '#A7463E', // 27°; 5,85:1 (5,32:1 sobre `erroSuave`); texto inverso sobre ela: 5,85:1
-  erroSuave: '#FFF1EF',
+  erro: '#B2422E', // 32°, coral quase complementar ao teal; 5,66:1 (5,14:1 sobre `erroSuave`); texto inverso sobre ela: 5,66:1
+  erroSuave: '#FFF1EE',
   info: '#007594',
   infoSuave: '#E7F8FF', // `info` sobre ela: 4,85:1
 
   // Gráficos e progresso (componentes de UI, ≥ 3:1)
-  graficoReceita: '#1D7D3E', // 5,18:1
+  graficoReceita: '#007D58', // 5,15:1
   graficoDespesa: '#072E48', // 14,06:1
   trilha: '#C7D2DE', // L 0,86; `primaria` sobre ela: 3,45:1
 
@@ -57,8 +57,8 @@ export const cores = {
   sobreEscuro: '#FFFFFF', // 14,06:1
   sobreEscuroSuave: '#B5DFF0', // 9,90:1; 7,15:1 sobre `sobreEscuroCartao`
   sobreEscuroCartao: 'rgba(255,255,255,0.08)', // resulta em ~#1B4560
-  receitaSobreEscuro: '#9CE6AB', // 9,59:1; 6,93:1 sobre `sobreEscuroCartao`
-  despesaSobreEscuro: '#F8A59B', // 7,26:1; 5,25:1 sobre `sobreEscuroCartao`
+  receitaSobreEscuro: '#87E8BF', // 9,59:1; 6,93:1 sobre `sobreEscuroCartao`
+  despesaSobreEscuro: '#FCA391', // 7,22:1; 5,22:1 sobre `sobreEscuroCartao`
 };
 
 /**
@@ -67,10 +67,10 @@ export const cores = {
  * Usada como texto e marcador sobre `fundo`; todas ≥ 7:1.
  */
 export const escalaConsumo = {
-  baixo: '#196632', // 150°; 7,03:1
+  baixo: '#006746', // 165°; 6,93:1
   atencao: '#744D00', // 80°; 7,49:1
   proximo: '#853F13', // 48°; 7,73:1
-  acima: '#883932', // 27°; 7,84:1
+  acima: '#883A2C', // 32°; 7,81:1
   semReferencia: '#222222', // sem receitas no mês
 };
 
@@ -98,7 +98,7 @@ export const paletaCategorias = {
  * Cores dos selos de conquista (UC13), derivadas dos estados. Ícone em `textoInverso` sobre `cor`: ≥ 5:1.
  */
 export const paletaConquistas = {
-  'no-verde': { cor: '#1D7D3E', anel: '#CCF4D3' }, // mesmo verde de `sucesso`; anel L 0,93
+  'no-verde': { cor: '#007D58', anel: '#C3F5DE' }, // mesmo verde de `sucesso`; anel L 0,93
   'primeira-meta': { cor: '#9C5400', anel: '#FFE2C9' }, // mesmo âmbar de `alerta`; anel L 0,93
 };
 
