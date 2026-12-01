@@ -1,20 +1,8 @@
-export interface Feedback {
-  tipo: 'sucesso' | 'erro';
-  texto: string;
-}
+import { consumirFeedback, setFeedback, type Feedback } from '@/lib/feedback';
 
-let atual: Feedback | null = null;
+/** Usa o mesmo canal de confirmação do app (com "Desfazer" quando houver). */
+export { consumirFeedback, setFeedback, type Feedback };
 
 export const META_CRIADA: Feedback = { tipo: 'sucesso', texto: 'Meta criada no dispositivo.' };
 export const META_SALVA: Feedback = { tipo: 'sucesso', texto: 'Alterações salvas no dispositivo.' };
 export const META_EXCLUIDA: Feedback = { tipo: 'sucesso', texto: 'Meta excluída.' };
-
-export function setFeedback(f: Feedback) {
-  atual = f;
-}
-
-export function consumirFeedback(): Feedback | null {
-  const f = atual;
-  atual = null;
-  return f;
-}

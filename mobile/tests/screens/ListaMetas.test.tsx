@@ -165,7 +165,8 @@ describe('Lista de metas (UC12)', () => {
   it('consome o feedback ao voltar de outra tela', async () => {
     setFeedback(META_CRIADA);
     await render(<ListaMetas />);
-    expect(await screen.findByText('✓  Meta criada no dispositivo.')).toBeTruthy();
+    // Sucesso vira aviso no rodapé (com "Desfazer" quando houver).
+    expect(await screen.findByText('Meta criada no dispositivo.')).toBeTruthy();
   });
 
   it('não mostra o vazio durante o carregamento', async () => {

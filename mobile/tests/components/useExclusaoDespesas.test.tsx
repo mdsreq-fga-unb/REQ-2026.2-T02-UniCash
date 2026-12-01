@@ -188,10 +188,12 @@ describe('useExclusaoDespesas', () => {
         );
       });
 
-      expect(feedbackMock).toHaveBeenCalledWith({
+      // Confirmação com o nome; "Desfazer" só quando a exclusão é de uma única despesa.
+      expect(feedbackMock).toHaveBeenCalledWith(expect.objectContaining({
         tipo: 'sucesso',
-        texto: 'Despesa excluída.',
-      });
+        texto: expect.stringMatching(/^Despesa “.+” excluída\.$/),
+      }));
+      expect(typeof feedbackMock.mock.lastCall![0].desfazer).toBe(escopo === 'esta' ? 'function' : 'undefined');
 
       expect(sincronizarEmSegundoPlano).toHaveBeenCalledTimes(1);
       expect(dismissMock).toHaveBeenCalledWith('/despesas');

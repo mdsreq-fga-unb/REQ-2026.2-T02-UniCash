@@ -29,7 +29,6 @@ import {
   sincronizarPendentes,
 } from '@/features/receitas/sync';
 import {
-  consumirFeedback,
   type Feedback,
 } from '@/lib/feedback';
 import type { FiltroDespesa } from '@/features/despesas/types';
@@ -37,6 +36,7 @@ import { lerMesDeParametros } from '@/features/receitas/dates';
 import Animated from 'react-native-reanimated';
 import { useEntradaUnica } from '@/lib/movimento';
 import { BotaoVoltar, estilosCabecalho } from '@/components/ui/BotaoVoltar';
+import { useConfirmacaoDeRetorno } from '@/components/ui/useAvisoDesfazer';
 
 function filtroMesCorrente(): FiltroDespesa {
   const hoje = new Date();
@@ -69,6 +69,8 @@ function Conteudo() {
   });
   const [categoria, setCategoria] = useState<string | null>(categoriaParam);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  // Confirmação de criar, editar ou excluir, com "Desfazer" quando houver; erros seguem no aviso do topo.
+  const confirmacao = useConfirmacaoDeRetorno({ distanciaDoRodape: 88, aoReceberErro: setFeedback });
   const parametroAplicado = useRef<string | null>(categoriaParam);
 
   const {
@@ -119,7 +121,6 @@ function Conteudo() {
         setCategoria(categoriaParam);
       }
 
-      setFeedback(consumirFeedback());
       void atualizarPendentes();
 
       if (primeiraFocada.current) {
@@ -347,6 +348,7 @@ function Conteudo() {
       >
         <Text style={estilos.fabTexto}>+</Text>
       </Pressable>
+      {confirmacao.aviso}
     </SafeAreaView>
   );
 }

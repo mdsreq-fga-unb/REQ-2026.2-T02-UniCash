@@ -71,7 +71,7 @@ describe('Nova meta (UC12)', () => {
       valorAcumuladoCentavos: null,
     });
     await waitFor(() => expect(router.dismissTo).toHaveBeenCalledWith('/metas'));
-    expect(consumirFeedback()).toEqual(META_CRIADA);
+    expect(consumirFeedback()).toMatchObject({ tipo: META_CRIADA.tipo, texto: 'Meta “Viagem” criada.', desfazer: expect.any(Function) });
     expect(consumirFeedback()).toBeNull();
   });
 

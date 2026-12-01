@@ -7,7 +7,7 @@ import { cores, raio, botao } from '@/lib/theme';
 import { FiltroReceitas } from '@/components/receitas/FiltroReceitas';
 import { ReceitaItem } from '@/components/receitas/ReceitaItem';
 import { formatarBRL } from '@/features/receitas/money';
-import { consumirFeedback, type Feedback } from '@/lib/feedback';
+import { type Feedback } from '@/lib/feedback';
 import { ouvirBaseAtualizada } from '@/lib/baseAtualizada';
 import { contarPendentes } from '@/features/receitas/pendencias';
 import { useReceitas } from '@/features/receitas/useReceitas';
@@ -22,6 +22,7 @@ import { lerMesDeParametros } from '@/features/receitas/dates';
 import Animated from 'react-native-reanimated';
 import { useEntradaUnica } from '@/lib/movimento';
 import { BotaoVoltar, estilosCabecalho } from '@/components/ui/BotaoVoltar';
+import { useConfirmacaoDeRetorno } from '@/components/ui/useAvisoDesfazer';
 
 function filtroMesCorrente(): Filtro {
   const n = new Date();
@@ -44,6 +45,8 @@ function Conteudo() {
   });
   const { itens, total, carregando, erroLeitura, recarregar } = useReceitas(filtro);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  // Confirmação de criar, editar ou excluir, com "Desfazer" quando houver; erros seguem no aviso do topo.
+  const confirmacao = useConfirmacaoDeRetorno({ distanciaDoRodape: 88, aoReceberErro: setFeedback });
   const [pendentes, setPendentes] = useState(0);
 
   const atualizarPendentes = useCallback(async () => {
@@ -64,7 +67,6 @@ function Conteudo() {
     useCallback(() => {
       let ativo = true;
 
-      setFeedback(consumirFeedback());
       void recarregar();
       void atualizarPendentes();
 
@@ -189,6 +191,7 @@ function Conteudo() {
       >
         <Text style={estilos.fabTexto}>+</Text>
       </Pressable>
+      {confirmacao.aviso}
     </SafeAreaView>
   );
 }

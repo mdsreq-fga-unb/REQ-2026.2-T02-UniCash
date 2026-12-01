@@ -10,6 +10,7 @@ import {
   criarMeta,
   desfazerValorGuardado,
   editarMeta,
+  restaurarMetaExcluida,
   excluirMeta,
   listarMetas,
 } from '@/features/metas/service';
@@ -34,6 +35,16 @@ describe('Serviço de metas (UC12)', () => {
   });
 
   const metas = () => banco.sqlite.prepare('SELECT * FROM metas ORDER BY id').all() as any[];
+
+  it('"Desfazer" da exclusão restaura a meta e marca para sincronizar', async () => {
+    const id = await criarMeta(input());
+    await excluirMeta(id);
+    expect(await listarMetas()).toHaveLength(0);
+
+    await restaurarMetaExcluida(id);
+    expect((await listarMetas()).map((m) => m.id)).toEqual([id]);
+    expect(metas()[0]).toMatchObject({ excluido_em: null, sync_status: 'pendente' });
+  });
 
   describe('aporte rápido (valor guardado)', () => {
     it('soma aportes e "Desfazer" subtrai só o último, sem ficar negativo', async () => {

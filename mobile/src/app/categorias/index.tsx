@@ -5,7 +5,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useSessao } from '@/features/conta/sessao';
 import { cores, raio, botao } from '@/lib/theme';
 import { useCategorias } from '@/features/categorias/useCategorias';
-import { consumirFeedback, type Feedback } from '@/features/categorias/feedback';
+import { type Feedback } from '@/features/categorias/feedback';
 import { centesimosParaTextoPercentual } from '@/features/categorias/formato';
 import { formatarBRL } from '@/features/receitas/money';
 import { MSG_CAT, mensagemConflitoSemeadura } from '@/features/categorias/validation';
@@ -14,6 +14,7 @@ import { useConsumoMensal } from '@/features/consumo/useConsumoMensal';
 import { IndicadorCategoria, IndicadoresConsumo, type EstadoConsumo } from '@/components/consumo/IndicadoresConsumo';
 import type { Categoria } from '@/features/categorias/types';
 import { BotaoVoltar, estilosCabecalho } from '@/components/ui/BotaoVoltar';
+import { useConfirmacaoDeRetorno } from '@/components/ui/useAvisoDesfazer';
 
 /** Texto do limite (RF65/RF66). */
 function textoLimite(c: Categoria): string {
@@ -78,6 +79,8 @@ export default function ListaCategorias() {
 function Conteudo() {
   const { itens, carregando, erroLeitura, erroSemeadura, conflitosSemeadura, recarregar } = useCategorias();
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  // Confirmação de criar, editar ou excluir, com "Desfazer" quando houver; erros seguem no aviso do topo.
+  const confirmacao = useConfirmacaoDeRetorno({ distanciaDoRodape: 24, aoReceberErro: setFeedback });
 
   const [periodo, setPeriodo] = useState(() => hojeISO().slice(0, 7));
   const { estado: consumo, tentarNovamente } = useConsumoMensal(periodo, !carregando && !erroLeitura);
@@ -92,7 +95,6 @@ function Conteudo() {
   // Ao voltar de outra tela: mensagem pendente (uma única vez) e recarrega (EX05).
   useFocusEffect(
     useCallback(() => {
-      setFeedback(consumirFeedback());
       void recarregar();
     }, [recarregar]),
   );
@@ -211,6 +213,7 @@ function Conteudo() {
       >
         <Text style={estilos.fabTexto}>+</Text>
       </Pressable>
+      {confirmacao.aviso}
     </SafeAreaView>
   );
 }

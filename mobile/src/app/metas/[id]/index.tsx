@@ -8,7 +8,8 @@ import { AporteRapido } from '@/components/metas/AporteRapido';
 import { useAvisoDesfazer } from '@/components/ui/useAvisoDesfazer';
 import { OpcoesModal } from '@/components/receitas/OpcoesModal';
 import { useMeta, type ReferenciaMes } from '@/features/metas/useMetas';
-import { desfazerValorGuardado, excluirMeta } from '@/features/metas/service';
+import { desfazerValorGuardado, excluirMeta, restaurarMetaExcluida } from '@/features/metas/service';
+import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
 import { MSG_META } from '@/features/metas/validation';
 import { META_EXCLUIDA, setFeedback } from '@/features/metas/feedback';
 import { formatarPercentual, rotuloSync, rotuloTipoMeta } from '@/features/metas/formato';
@@ -67,7 +68,15 @@ export default function DetalheMeta() {
     try {
       await excluirMeta(id);
       sincronizarEmSegundoPlano();
-      setFeedback(META_EXCLUIDA);
+      setFeedback({
+        ...META_EXCLUIDA,
+        texto: meta ? `Meta “${meta.objetivo}” excluída.` : META_EXCLUIDA.texto,
+        desfazer: async () => {
+          await restaurarMetaExcluida(id);
+          sincronizarEmSegundoPlano();
+          avisarBaseAtualizada();
+        },
+      });
       router.dismissTo('/metas');
     } catch {
       setErroGeral(MSG_META.falhaExcluir);

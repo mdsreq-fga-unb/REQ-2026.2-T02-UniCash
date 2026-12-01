@@ -5,7 +5,9 @@ import { OpcoesModal } from '@/components/receitas/OpcoesModal';
 import {
   excluirDespesa,
   DespesaIndisponivel,
+  restaurarDespesaExcluida,
 } from '@/features/despesas/service';
+import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
 import { formatarBR } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import { setFeedback } from '@/lib/feedback';
@@ -46,7 +48,17 @@ export function useExclusaoDespesas(alvo: AlvoExclusaoDespesa | null, rotaLista:
     try {
       await excluirDespesa(alvo.id, escopo);
       sincronizarEmSegundoPlano(); // falha aqui não afeta a exclusão (EX03)
-      setFeedback({ tipo: 'sucesso', texto: 'Despesa excluída.' });
+      // Só esta despesa: "Desfazer" restaura. Exclusões de série (próximas/todas) não têm desfazer.
+      const alvoExcluido = alvo;
+      setFeedback({
+        tipo: 'sucesso',
+        texto: `Despesa “${alvoExcluido.titulo}” excluída.`,
+        desfazer: escopo === 'esta' ? async () => {
+          await restaurarDespesaExcluida(alvoExcluido.id);
+          sincronizarEmSegundoPlano();
+          avisarBaseAtualizada();
+        } : undefined,
+      });
     } catch (e) {
       setFeedback({
         tipo: 'erro',

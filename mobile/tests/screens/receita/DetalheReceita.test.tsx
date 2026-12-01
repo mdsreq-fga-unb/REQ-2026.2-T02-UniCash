@@ -111,7 +111,9 @@ describe('Detalhe da receita (fluxo B3, protótipo M4)', () => {
 
       await waitFor(() => expect(excluir).toHaveBeenCalledWith('abc', 'esta'));
       await waitFor(() => expect(router.dismissTo).toHaveBeenCalledWith('/receitas'));
-      expect(consumirFeedback()).toEqual({ tipo: 'sucesso', texto: 'Receita excluída.' });
+      const feedback = consumirFeedback();
+      expect(feedback).toMatchObject({ tipo: 'sucesso', texto: expect.stringMatching(/^Receita “.+” excluída\.$/) });
+      expect(typeof feedback?.desfazer).toBe('function');
     });
 
     it('série: pergunta o alcance e a confirmação informa o alcance escolhido', async () => {

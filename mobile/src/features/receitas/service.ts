@@ -359,3 +359,16 @@ export function excluirReceita(id: string, escopo: EscopoSerie = 'esta') {
     if (rec) await encerrarSerieAntes(tx, rec, atual.data, ts);
   });
 }
+
+/**
+ * Desfaz uma exclusão recente ("Desfazer" do aviso): tira a lápide e marca para sincronizar,
+ * para que a restauração também chegue à nuvem.
+ */
+export function restaurarReceitaExcluida(id: string): Promise<void> {
+  return transacao(async (tx) => {
+    await tx.runAsync(
+      `UPDATE receitas SET excluido_em = NULL, sync_status = 'pendente', atualizado_em = ? WHERE id = ?`,
+      [agora(), id],
+    );
+  });
+}

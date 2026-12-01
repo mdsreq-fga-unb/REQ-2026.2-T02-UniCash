@@ -5,6 +5,7 @@ import { MetaForm } from '@/components/metas/MetaForm';
 import {
   CategoriaMetaIndisponivel,
   criarMeta,
+  excluirMeta,
   FalhaPersistenciaMeta,
 } from '@/features/metas/service';
 import { EntradaMetaInvalida, MSG_META } from '@/features/metas/validation';
@@ -12,6 +13,7 @@ import { META_CRIADA, setFeedback } from '@/features/metas/feedback';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 import type { MetaInput } from '@/features/metas/types';
 import { cores } from '@/lib/theme';
+import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
 
 export default function NovaMeta() {
   // tutorial=1: aberto pela etapa de meta do tutorial (UC15); salvar volta para a etapa.
@@ -24,9 +26,17 @@ export default function NovaMeta() {
     setSalvando(true);
     setErroGeral(null);
     try {
-      await criarMeta(dados);
+      const idCriada = await criarMeta(dados);
       sincronizarEmSegundoPlano();
-      setFeedback(META_CRIADA);
+      setFeedback({
+        ...META_CRIADA,
+        texto: `Meta “${dados.objetivo}” criada.`,
+        desfazer: async () => {
+          await excluirMeta(idCriada);
+          sincronizarEmSegundoPlano();
+          avisarBaseAtualizada();
+        },
+      });
       if (tutorial === '1') router.back();
       else router.dismissTo('/metas');
     } catch (e) {

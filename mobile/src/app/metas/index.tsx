@@ -6,7 +6,7 @@ import { IconePrototipo } from '@/components/IconePrototipo';
 import { useSessao } from '@/features/conta/sessao';
 import { cores, raio, botao } from '@/lib/theme';
 import { useMetas } from '@/features/metas/useMetas';
-import { consumirFeedback, type Feedback } from '@/features/metas/feedback';
+import { type Feedback } from '@/features/metas/feedback';
 import { MSG_META } from '@/features/metas/validation';
 import type { Meta } from '@/features/metas/types';
 import type { ProgressoMeta } from '@/features/metas/progresso';
@@ -24,7 +24,7 @@ import Animated from 'react-native-reanimated';
 import { useEntradaUnica } from '@/lib/movimento';
 import { BarraProgresso } from '@/components/ui/BarraProgresso';
 import { AporteRapido } from '@/components/metas/AporteRapido';
-import { useAvisoDesfazer } from '@/components/ui/useAvisoDesfazer';
+import { useAvisoDesfazer, useConfirmacaoDeRetorno } from '@/components/ui/useAvisoDesfazer';
 import { desfazerValorGuardado } from '@/features/metas/service';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 import { DicaContextual } from '@/components/onboarding/DicaContextual';
@@ -123,6 +123,8 @@ function Conteudo() {
   const { itens, progressos, carregando, erroLeitura, recarregar } = useMetas();
   const avisos = useAvisoDesfazer({ distanciaDoRodape: 88 });
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  // Confirmação de criar, editar ou excluir, com "Desfazer" quando houver; erros seguem no aviso do topo.
+  const confirmacao = useConfirmacaoDeRetorno({ distanciaDoRodape: 88, aoReceberErro: setFeedback });
   const criarMeta = () => router.push('/metas/nova');
   const investimentosAtivos = itens.flatMap((meta) => {
     const progresso = progressos?.[meta.id];
@@ -138,7 +140,6 @@ function Conteudo() {
 
   useFocusEffect(
     useCallback(() => {
-      setFeedback(consumirFeedback());
       void recarregar();
     }, [recarregar]),
   );
@@ -253,6 +254,7 @@ function Conteudo() {
           <Text style={estilos.novaMetaTexto}>Nova meta</Text>
         </Pressionavel>
       ) : null}
+      {confirmacao.aviso}
     </SafeAreaView>
   );
 }

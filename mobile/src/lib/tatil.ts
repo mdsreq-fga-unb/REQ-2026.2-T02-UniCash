@@ -2,9 +2,14 @@ import * as Haptics from 'expo-haptics';
 import { Platform } from 'react-native';
 
 /** Retorno tátil discreto. Falhas (aparelho sem motor de vibração, web) são ignoradas. */
-function tocar(acao: () => Promise<void>) {
+function tocar(acao: () => Promise<void> | undefined) {
   if (Platform.OS === 'web') return;
-  acao().catch(() => {});
+  // Nunca deixa uma falha do motor de vibração interromper a ação que pediu o retorno.
+  try {
+    void Promise.resolve(acao()).catch(() => {});
+  } catch {
+    // sem retorno tátil neste aparelho
+  }
 }
 
 export const tatil = {

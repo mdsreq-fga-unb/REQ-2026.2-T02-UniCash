@@ -13,6 +13,7 @@ import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 import { MSG } from '@/features/receitas/validation';
 import type { EscopoSerie, FormValores, Receita, ReceitaInput } from '@/features/receitas/types';
 import { cores } from '@/lib/theme';
+import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
 
 export default function EditarReceita() {
   const { id, origem } = useLocalSearchParams<{ id: string; origem?: string }>();
@@ -76,8 +77,21 @@ export default function EditarReceita() {
     setSalvando(true);
     setErro(null);
     try {
+      // Lançamento único editado: "Desfazer" regrava os valores anteriores.
+      const anterior: ReceitaInput | null = receita && !receita.recorrencia_id && !dados.recorrencia ? {
+        data: receita.data, titulo: receita.titulo, valorCentavos: receita.valor_centavos,
+        descricao: receita.descricao, recorrencia: null,
+      } : null;
       await editarReceita(id, dados, escopo);
-      setFeedback({ tipo: 'sucesso', texto: 'Salvo no dispositivo. Sincronização pendente.' });
+      setFeedback({
+        tipo: 'sucesso',
+        texto: `Receita “${dados.titulo}” atualizada.`,
+        desfazer: anterior ? async () => {
+          await editarReceita(id, anterior, 'esta');
+          sincronizarEmSegundoPlano();
+          avisarBaseAtualizada();
+        } : undefined,
+      });
       sincronizarEmSegundoPlano();
       router.dismissTo(rotaLista);
     } catch (e) {
