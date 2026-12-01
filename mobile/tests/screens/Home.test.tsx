@@ -43,9 +43,9 @@ describe('Home (navegação da UC06)', () => {
     (calcularResumo as jest.Mock).mockReturnValue(new Promise(() => {}));
   });
 
-  it('abre o cadastro na primeira inicialização sem sessão', async () => {
+  it('abre as boas-vindas na primeira inicialização sem sessão', async () => {
     await render(<Home />);
-    expect(await screen.findByText('redirect:/conta/cadastro')).toBeTruthy();
+    expect(await screen.findByText('redirect:/conta/boas-vindas')).toBeTruthy();
   });
 
   it('abre a tela de Conquistas pelo atalho do Resumo', async () => {
