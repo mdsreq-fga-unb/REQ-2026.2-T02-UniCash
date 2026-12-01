@@ -44,9 +44,9 @@ export const estilos = StyleSheet.create({
     borderWidth: 1, borderColor: cores.bordaSutil },
   termo: { color: cores.textoPrincipal, fontWeight: '700', fontSize: 16 },
   erro: { color: cores.erro, fontSize: 16 },
-  botao: { ...botao.medidas, borderColor: cores.primaria },
-  botaoTexto: { ...botao.texto, color: cores.primaria, textAlign: 'center' },
-  principal: { backgroundColor: cores.primaria },
+  botao: { ...botao.medidas, borderColor: cores.bordaControle },
+  botaoTexto: { ...botao.texto, color: cores.textoPrincipal, textAlign: 'center' },
+  principal: { backgroundColor: cores.primaria, borderColor: cores.primaria },
   principalTexto: { color: cores.textoInverso },
   desabilitado: { opacity: 0.6 },
 });

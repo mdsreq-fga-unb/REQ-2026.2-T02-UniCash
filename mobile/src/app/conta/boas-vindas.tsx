@@ -50,7 +50,7 @@ export default function BoasVindas() {
           {pontos.map((ponto, indice) => (
             <Animated.View key={ponto.texto} entering={entrada(indice + 2)} style={estilos.ponto}>
               <View style={estilos.pontoIcone}>
-                <Icone nome={ponto.icone} tamanho={20} cor={cores.primaria} />
+                <Icone nome={ponto.icone} tamanho={20} cor={cores.textoPrincipal} />
               </View>
               <Text style={estilos.pontoTexto}>{ponto.texto}</Text>
             </Animated.View>
@@ -88,7 +88,7 @@ const estilos = StyleSheet.create({
   pontos: { gap: 16 },
   ponto: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   pontoIcone: {
-    width: 44, height: 44, borderRadius: raio.pilula, backgroundColor: cores.primariaSuave,
+    width: 44, height: 44, borderRadius: raio.pilula, backgroundColor: cores.neutroSuave,
     alignItems: 'center', justifyContent: 'center',
   },
   pontoTexto: { flex: 1, fontSize: 15, lineHeight: 22, color: cores.textoSecundario },

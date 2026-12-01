@@ -116,11 +116,11 @@ const estilos = StyleSheet.create({
   linha: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     minHeight: 44, minWidth: 64, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center',
-    borderRadius: raio.pilula, backgroundColor: cores.primaria,
+    borderRadius: raio.pilula, backgroundColor: cores.neutroSuave,
   },
-  chipPressionado: { backgroundColor: cores.primariaPressionada },
-  chipTexto: { fontSize: 15, fontWeight: '600', color: cores.textoInverso, fontVariant: ['tabular-nums'] },
-  chipOutro: { backgroundColor: cores.primariaSuave },
-  chipOutroTexto: { fontSize: 15, fontWeight: '600', color: cores.primariaPressionada },
+  chipPressionado: { backgroundColor: cores.bordaSutil },
+  chipTexto: { fontSize: 15, fontWeight: '600', color: cores.textoPrincipal, fontVariant: ['tabular-nums'] },
+  chipOutro: { backgroundColor: cores.fundo, borderWidth: 1, borderColor: cores.bordaSutil },
+  chipOutroTexto: { fontSize: 15, fontWeight: '600', color: cores.textoPrincipal },
   inativo: { opacity: 0.6 },
 });

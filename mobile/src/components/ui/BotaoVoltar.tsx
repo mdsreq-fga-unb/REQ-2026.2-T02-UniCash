@@ -17,7 +17,7 @@ export function BotaoVoltar({ onPress }: { onPress?: () => void }) {
       onPress={onPress ?? (() => (router.canGoBack() ? router.back() : router.replace('/')))}
       style={({ pressed }) => [estilos.botao, pressed && estilos.pressionado]}
     >
-      <Icone nome="voltar" tamanho={24} cor={cores.primaria} />
+      <Icone nome="voltar" tamanho={24} cor={cores.textoPrincipal} />
     </Pressable>
   );
 }
@@ -29,5 +29,5 @@ export const estilosCabecalho = StyleSheet.create({
 
 const estilos = StyleSheet.create({
   botao: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center', borderRadius: raio.pilula },
-  pressionado: { backgroundColor: cores.primariaSuave },
+  pressionado: { backgroundColor: cores.neutroSuave },
 });

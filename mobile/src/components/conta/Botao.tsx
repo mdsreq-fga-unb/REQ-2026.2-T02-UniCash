@@ -17,7 +17,8 @@ export function Botao({ rotulo, onPress, tipo = 'primario', carregando, desabili
   const inativo = desabilitado || carregando;
   const corTexto = tipo === 'primario' || tipo === 'perigo'
     ? cores.textoInverso
-    : tipo === 'perigoLink' || tipo === 'perigoContorno' ? cores.erro : cores.primaria;
+    : tipo === 'perigoLink' || tipo === 'perigoContorno' ? cores.erro
+    : tipo === 'contorno' ? cores.textoPrincipal : cores.primaria;
   return (
     <Pressionavel
       testID={testID}
@@ -42,7 +43,7 @@ const estilos = StyleSheet.create({
   base: { ...botao.medidas },
   primario: { backgroundColor: cores.primaria },
   perigo: { backgroundColor: cores.erro },
-  contorno: { backgroundColor: cores.fundo, borderColor: cores.primaria },
+  contorno: { backgroundColor: cores.fundo, borderColor: cores.bordaControle },
   link: { paddingVertical: 10, minHeight: 44 },
   perigoLink: { paddingVertical: 10, minHeight: 44 },
   perigoContorno: { backgroundColor: cores.fundo, borderColor: cores.erro },

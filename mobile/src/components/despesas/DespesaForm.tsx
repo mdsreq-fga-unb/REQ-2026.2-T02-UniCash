@@ -584,7 +584,7 @@ const estilos = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   opcao: { minHeight: 44, justifyContent: 'center', padding: 10, borderRadius: raio.campo },
-  opcaoSelecionada: { backgroundColor: cores.primariaSuave },
+  opcaoSelecionada: { backgroundColor: cores.neutroSuave },
   modalCartao: {
     maxHeight: '85%',
     backgroundColor: cores.fundo,

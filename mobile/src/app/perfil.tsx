@@ -296,10 +296,10 @@ const estilos = StyleSheet.create({
     borderWidth: 1, borderColor: cores.bordaSutil, borderRadius: raio.cartao, padding: 14,
   },
   avatar: {
-    width: 52, height: 52, borderRadius: 26, backgroundColor: cores.primariaSuave,
+    width: 52, height: 52, borderRadius: 26, backgroundColor: cores.neutroSuave,
     alignItems: 'center', justifyContent: 'center',
   },
-  iniciais: { fontSize: 19, fontWeight: '600', color: cores.primaria },
+  iniciais: { fontSize: 19, fontWeight: '600', color: cores.textoPrincipal },
   dadosUsuario: { flex: 1 },
   usuario: { fontSize: 15, fontWeight: '600', color: cores.textoPrincipal },
   editar: { minHeight: 44, minWidth: 36, justifyContent: 'center', alignItems: 'center' },

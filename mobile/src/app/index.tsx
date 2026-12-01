@@ -476,7 +476,7 @@ function Atalhos({ onRelatorios }: { onRelatorios?: () => void }) {
 function Atalho({ rotulo, icone, onPress }: { rotulo: string; icone: NomeIconeSistema; onPress: () => void }) {
   return (
     <Pressionavel accessibilityRole="button" accessibilityLabel={rotulo} onPress={onPress} style={estilos.atalho}>
-      <Icone nome={icone} tamanho={18} cor={cores.primaria} />
+      <Icone nome={icone} tamanho={18} cor={cores.textoPrincipal} />
       <Text style={estilos.atalhoTexto} numberOfLines={1}>{rotulo}</Text>
     </Pressionavel>
   );
@@ -557,9 +557,9 @@ const estilos = StyleSheet.create({
   atalhos: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 20 },
   atalho: {
     flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 14,
-    borderRadius: raio.pilula, backgroundColor: cores.primariaSuave,
+    borderRadius: raio.pilula, backgroundColor: cores.neutroSuave,
   },
-  atalhoTexto: { color: cores.primariaPressionada, fontSize: 14, fontWeight: '600' },
+  atalhoTexto: { color: cores.textoPrincipal, fontSize: 14, fontWeight: '600' },
   tituloGrupo: { fontSize: 17, lineHeight: 24, fontWeight: '600', color: cores.textoPrincipal, marginTop: 12, marginBottom: 12 },
   acoes: {
     flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 12,
@@ -574,7 +574,7 @@ const estilos = StyleSheet.create({
     shadowColor: cores.primaria, shadowOpacity: 0.25, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 3,
   },
   acaoPrincipalTexto: { color: cores.textoInverso, fontSize: 15, fontWeight: '600' },
-  acaoSecundaria: { backgroundColor: cores.primariaTom },
+  acaoSecundaria: { backgroundColor: cores.primariaSuave },
   acaoSecundariaTexto: { color: cores.primariaPressionada, fontSize: 15, fontWeight: '600' },
   falha: { alignItems: 'stretch', paddingVertical: 24 },
   linha: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 12 },

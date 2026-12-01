@@ -58,7 +58,7 @@ const estilos = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: cores.primariaSuave,
+    backgroundColor: cores.neutroSuave,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,

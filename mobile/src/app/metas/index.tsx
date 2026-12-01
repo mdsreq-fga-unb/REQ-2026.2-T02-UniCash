@@ -289,7 +289,7 @@ const estilos = StyleSheet.create({
   progressoPendente: { fontSize: 12, color: cores.textoSecundario },
   vazio: { alignItems: 'center', paddingVertical: 40, gap: 10 },
   vazioIcone: {
-    width: 80, height: 80, borderRadius: 40, backgroundColor: cores.primariaSuave, alignItems: 'center', justifyContent: 'center',
+    width: 80, height: 80, borderRadius: 40, backgroundColor: cores.neutroSuave, alignItems: 'center', justifyContent: 'center',
   },
   vazioTitulo: { fontSize: 17, fontWeight: '600', color: cores.textoPrincipal },
   vazioTexto: { fontSize: 14, lineHeight: 20, color: cores.textoSecundario, textAlign: 'center' },

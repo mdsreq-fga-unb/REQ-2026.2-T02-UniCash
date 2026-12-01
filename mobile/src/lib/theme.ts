@@ -1,72 +1,67 @@
 /**
- * Tokens de cor semânticos da paleta Tesouraria Teal (RNF38).
+ * Tokens de cor semânticos — paleta "teal sóbrio" (evolução da Tesouraria Teal, RNF38).
  *
- * Harmonia por construção (espaço OKLCH, perceptualmente uniforme):
- * - Cores fortes (ação e estados): mesma luminosidade L ≈ 0,52 e croma 0,13–0,15 (limitado ao
- *   sRGB); só o matiz muda. Em relação ao teal da marca (223°): receita/sucesso em verde-água
- *   análogo (165°), erro em coral (32°) e alerta em mostarda (85°). Receita e despesa usam
- *   o par complementar do teal (ver `receita`/`despesa`).
- * - Fundos suaves: L = 0,97 e croma 0,02, no mesmo matiz da cor forte correspondente.
- * - Neutros: tingidos com o matiz azul da marca (243°–250°), em degraus de luminosidade.
+ * Regra: uma única cor de marca (teal), usada só onde há ação principal ou estado ativo;
+ * a estrutura (textos, cartão de saldo, chips, superfícies) é grafite neutro. Receita e despesa
+ * são as únicas outras cores, em tons fechados que não competem com o teal. Vermelho só em erro.
  *
- * Cada token tem um papel; escolha pelo papel, não pela aparência. Contrastes medidos
- * sobre `fundo` (#FFFFFF), salvo quando indicado; todos atendem WCAG 2.2 AA.
+ * Contrastes medidos sobre `fundo` (#FFFFFF), salvo indicação; todos atendem WCAG 2.2 AA.
  * - `primaria` é a cor de ação. Texto informativo usa `textoPrincipal/Secundario/Terciario`.
- * - `bordaControle` contorna campos e controles (≥ 3:1, WCAG 1.4.11); `bordaSutil` é decorativa.
+ * - `bordaControle` contorna campos e controles (≥ 3:1); `bordaSutil` é decorativa.
  */
 export const cores = {
-  // Marca e ação (matiz 223°)
-  primaria: '#007594', // 5,29:1; texto inverso sobre ela: 5,29:1
-  primariaPressionada: '#005D77', // L 0,44; texto inverso sobre ela: 7,41:1
-  primariaSuave: '#E7F8FF', // `primaria` sobre ela: 4,85:1
-  primariaTom: '#C6F0FF', // seleção (indicador de aba); ícone `primaria` 4,36:1, texto `primariaPressionada` 6,11:1
-  secundaria: '#072E48', // marinho da marca (L 0,29, matiz 243°)
+  // Marca e ação (teal só aqui)
+  primaria: '#0F6E7A', // 5,95:1; texto inverso sobre ela: 5,95:1
+  primariaPressionada: '#0A4C55', // 8,28:1 sobre `primariaSuave`
+  primariaSuave: '#E4F0F1', // botão secundário tonal; `primaria` sobre ela: 5,11:1
+  primariaTom: '#E4F0F1', // indicador da aba ativa (decorativo; o ícone ativo é `primaria`)
+  secundaria: '#1E2326', // grafite: cartão de saldo e superfícies escuras
 
   // Superfícies
   fundo: '#FFFFFF',
-  superficie: '#F8FAFD', // L 0,985
+  superficie: '#F6F7F8',
+  neutroSuave: '#EEF0F1', // chips e atalhos neutros; `textoPrincipal` sobre ela: 13,88:1
 
-  // Texto (neutros tingidos de azul)
-  textoPrincipal: '#072E48', // 14,06:1
-  textoSecundario: '#475768', // L 0,45; 7,09:1 sobre `superficie`
-  textoTerciario: '#657383', // L 0,55; 4,85:1 (4,63:1 sobre `superficie`)
+  // Texto (grafite)
+  textoPrincipal: '#1E2326', // 15,87:1
+  textoSecundario: '#5A6268', // 5,79:1 sobre `superficie`
+  textoTerciario: '#697177', // 4,97:1 (4,63:1 sobre `superficie`): placeholder e metadados
   textoInverso: '#FFFFFF',
 
   // Bordas
-  bordaControle: '#657383', // 4,85:1
-  bordaSutil: '#DFE5EC', // L 0,92, decorativa
+  bordaControle: '#697177', // 4,97:1
+  bordaSutil: '#E3E6E8', // decorativa
 
-  // Estados (L 0,52)
-  sucesso: '#007D58', // 165°, verde-água análogo ao teal; 5,15:1 (4,77:1 sobre `sucessoSuave`)
-  sucessoSuave: '#E9FAF2',
-  alerta: '#876200', // 85°, mostarda (distinto do laranja de despesa); 5,56:1 (5,09:1 sobre `alertaSuave`)
+  // Estados
+  sucesso: '#0F766E', // 5,47:1 (4,84:1 sobre `sucessoSuave`)
+  sucessoSuave: '#E6F4F2',
+  alerta: '#876200', // mostarda; 5,56:1 (5,09:1 sobre `alertaSuave`)
   alertaSuave: '#FEF4DF',
-  erro: '#B2422E', // 32°, coral quase complementar ao teal; 5,66:1 (5,14:1 sobre `erroSuave`); texto inverso sobre ela: 5,66:1
-  erroSuave: '#FFF1EE',
-  info: '#007594',
-  infoSuave: '#E7F8FF', // `info` sobre ela: 4,85:1
+  erro: '#B42318', // vermelho só para erro e exclusão; 6,57:1 (5,92:1 sobre `erroSuave`)
+  erroSuave: '#FEF0EE',
+  info: '#0F6E7A',
+  infoSuave: '#E4F0F1', // `info` sobre ela: 5,11:1
 
-  // Lançamentos: par complementar do teal da marca (224°) — receita no próprio teal, despesa no
-  // laranja queimado do lado oposto do círculo (45°). Vermelho fica só para erro e exclusão.
-  receita: '#007594', // 5,29:1; texto inverso sobre ela: 5,29:1
-  receitaSuave: '#E7F8FF', // `receita` sobre ela: 4,85:1
-  despesa: '#B2511E', // L 0,55; 5,14:1; texto inverso sobre ela: 5,14:1
-  despesaSuave: '#FFF2EC', // `despesa` sobre ela: 4,69:1
+  // Lançamentos: tons fechados que convivem com o teal da marca
+  receita: '#0F766E', // verde-petróleo; 5,47:1 (4,84:1 sobre `receitaSuave`)
+  receitaSuave: '#E6F4F2',
+  despesa: '#B4472E', // terracota; 5,41:1 (4,74:1 sobre `despesaSuave`)
+  despesaSuave: '#FBEDE9',
 
   // Gráficos e progresso (componentes de UI, ≥ 3:1)
-  graficoReceita: '#007594', // = receita; 5,29:1
-  graficoDespesa: '#B2511E', // = despesa; 5,14:1
-  trilha: '#C7D2DE', // L 0,86; `primaria` sobre ela: 3,45:1
+  graficoReceita: '#0F766E', // = receita
+  graficoDespesa: '#B4472E', // = despesa
+  trilha: '#D3D8DB', // `primaria` sobre ela: 4,14:1; `receita`: 3,81:1
 
-  // Véu atrás de modais e folhas inferiores (marinho translúcido)
-  veu: 'rgba(7,46,72,0.55)',
+  // Véu atrás de modais e folhas inferiores (grafite translúcido)
+  veu: 'rgba(30,35,38,0.55)',
 
-  // Sobre a superfície escura `secundaria` (cartão de saldo): L 0,80–0,88
-  sobreEscuro: '#FFFFFF', // 14,06:1
-  sobreEscuroSuave: '#B5DFF0', // 9,90:1; 7,15:1 sobre `sobreEscuroCartao`
-  sobreEscuroCartao: 'rgba(255,255,255,0.08)', // resulta em ~#1B4560
-  receitaSobreEscuro: '#92DFF2', // teal claro; 9,41:1; 6,80:1 sobre `sobreEscuroCartao`
-  despesaSobreEscuro: '#FFB796', // laranja claro; 8,35:1; 6,03:1 sobre `sobreEscuroCartao`
+  // Sobre a superfície escura `secundaria` (cartão de saldo, grafite)
+  sobreEscuro: '#FFFFFF', // 15,87:1
+  sobreEscuroSuave: '#C8CDD0', // 9,90:1; 7,97:1 sobre `sobreEscuroCartao`
+  sobreEscuroCartao: 'rgba(255,255,255,0.08)', // resulta em ~#2E3336
+  receitaSobreEscuro: '#7FD8CC', // 9,52:1; 7,67:1 sobre `sobreEscuroCartao`
+  despesaSobreEscuro: '#FFAE96', // 8,87:1; 7,15:1 sobre `sobreEscuroCartao`
 };
 
 /**
@@ -106,7 +101,7 @@ export const paletaCategorias = {
  * Cores dos selos de conquista (UC13), derivadas dos estados. Ícone em `textoInverso` sobre `cor`: ≥ 5:1.
  */
 export const paletaConquistas = {
-  'no-verde': { cor: '#007D58', anel: '#C3F5DE' }, // mesmo verde de `sucesso`; anel L 0,93
+  'no-verde': { cor: '#0F766E', anel: '#C9EDE8' }, // mesmo verde-petróleo de `sucesso`
   'primeira-meta': { cor: '#876200', anel: '#FCE8B8' }, // mesmo mostarda de `alerta`; anel L 0,93
 };
 

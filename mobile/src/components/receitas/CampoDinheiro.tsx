@@ -111,9 +111,9 @@ const estilos = StyleSheet.create({
   atalhos: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: -4, marginBottom: 16 },
   atalho: {
     minHeight: 40, minWidth: 56, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center',
-    borderRadius: raio.pilula, backgroundColor: cores.primariaSuave,
+    borderRadius: raio.pilula, backgroundColor: cores.neutroSuave,
   },
-  atalhoTexto: { fontSize: 14, fontWeight: '600', color: cores.primariaPressionada, fontVariant: ['tabular-nums'] },
+  atalhoTexto: { fontSize: 14, fontWeight: '600', color: cores.textoPrincipal, fontVariant: ['tabular-nums'] },
   zerar: { backgroundColor: 'transparent' },
   zerarTexto: { fontSize: 14, fontWeight: '600', color: cores.textoSecundario },
 });
