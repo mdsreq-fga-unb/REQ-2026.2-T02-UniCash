@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/releases/tag/v1.0.0"><strong>Baixar APK</strong></a> ·
   <a href="https://mdsreq-fga-unb.github.io/REQ-2026.2-T02-UniCash/"><strong>Documentação</strong></a> ·
   <a href="mobile/README.md">App mobile</a> ·
   <a href=".github/CONTRIBUTING.md">Como contribuir</a>
@@ -33,6 +34,14 @@ A visão do produto, os requisitos (funcionais, não funcionais e regras de neg�
 | [`.github/`](.github/) | CI/CD, templates de issue e PR, políticas do repositório |
 | `docker-compose.yml` | ambiente de desenvolvimento do app em container |
 | `.env.example` | modelo das variáveis de ambiente (Docker e Firebase); o `.env` real não vai para o git |
+
+## Baixar o UniCash para Android
+
+1. Abra a [release v1.0.0 no GitHub](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/releases/tag/v1.0.0).
+2. Na seção **Assets**, baixe o arquivo `.apk`.
+3. Abra o arquivo no seu celular Android e siga as instruções de instalação.
+
+O APK também está disponível na [página do build no Expo](https://expo.dev/accounts/sevenspecs/projects/unicash/builds/fbf7aaf9-0654-488f-9f0a-172e5b54e920).
 
 ## Rodar o app
 
