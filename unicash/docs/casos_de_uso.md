@@ -838,6 +838,7 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 - **FA03 - Consulta offline (reclassificado como regra de funcionamento):** a ausência de conexão não impede a consulta do resumo financeiro. O sistema calcula os valores a partir dos lançamentos da base local (RN06). Aplica-se ao passo 3 do fluxo principal e ao passo 2 do FA06.
 - **FA04 - Mês futuro (reclassificado como regra de funcionamento):** o sistema inclui os lançamentos de data futura no mês correspondente à data registrada (RN12). Esses lançamentos são previstos até a sua data, e o resumo os identifica como "Previsto" ([D32](decisoes.md#d32)). Aplica-se ao cálculo dos valores do período selecionado.
 - **FA05 - Lançamento alterado ou excluído (reclassificado como regra de funcionamento):** após alterações ou exclusões de lançamentos, o sistema recalcula o resumo financeiro ao reabrir ou retornar à tela (UC01, UC02). Aplica-se aos cálculos realizados no fluxo principal e no FA06.
+- **Apresentação das receitas por dia:** na [R10](atas/posts/r10.md), a cliente preferiu o calendário para consultar as receitas do mês. O aplicativo ainda apresenta uma lista por dia, adotada de forma provisória ([issue #144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/144)). Aplica-se ao passo 4 do fluxo principal e ao passo 3 do FA06.
 
 ### Requisitos e regras associados
 
@@ -4369,3 +4370,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.39 | 01/12/2026 | Registra no UC04 e no UC14 a confirmação, na R10, de que o alerta de saldo negativo fica sempre ligado (issue #103) | Dante Scarpati |
 | 1.40 | 01/12/2026 | Atualiza o FA04 do UC05 para a regra de nova travessia, conforme a R10 e a D31 (issue #113) | Dante Scarpati |
 | 1.41 | 01/12/2026 | Atualiza o UC12 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10 (issue #106) | Dante Scarpati |
+| 1.42 | 01/12/2026 | Registra no UC03 a preferência pelo calendário manifestada na R10 | Dante Scarpati |
