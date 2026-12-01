@@ -24,7 +24,7 @@ import { nomeCategoriaPorId } from '@/features/despesas/categorias';
 import type { Despesa } from '@/features/despesas/types';
 import { useExclusaoDespesas } from '@/components/despesas/useExclusaoDespesas';
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 
 const UNIDADE: Record<string, [string, string]> = {
   dia: ['dia', 'dias'],
@@ -327,12 +327,8 @@ const estilos = StyleSheet.create({
     padding: 24,
   },
   erroTexto: { color: cores.erro, textAlign: 'center' },
-  tentar: {
-    marginTop: 12,
-    padding: 12,
-    backgroundColor: cores.primaria,
-    borderRadius: raio.botao,
-  },
+  tentar: { ...botao.medidas, marginTop: 12,
+    backgroundColor: cores.primaria },
   cabecalho: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -422,20 +418,9 @@ const estilos = StyleSheet.create({
     fontWeight: '700',
     fontSize: 14,
   },
-  destrutivo: {
-    borderWidth: 1.5,
-    borderColor: cores.secundaria,
-    borderRadius: 8,
-    minHeight: 44,
+  destrutivo: { ...botao.medidas, borderColor: cores.secundaria,
     flexDirection: 'row',
     gap: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 16,
-  },
-  destrutivoTexto: {
-    color: cores.textoPrincipal,
-    fontWeight: '700',
-    fontSize: 14,
-  },
+    marginTop: 16 },
+  destrutivoTexto: { ...botao.texto, color: cores.textoPrincipal },
 });

@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native';
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, identidadeLancamento, raio } from '@/lib/theme';
+import { cores, identidadeLancamento, raio, botao } from '@/lib/theme';
 import { Icone } from '@/components/ui/Icone';
 import { Campo } from './Campo';
 import { CampoData } from './CampoData';
@@ -284,10 +284,10 @@ const estilos = StyleSheet.create({
   erro: { color: cores.erro, fontSize: 12, marginTop: 4 },
   erroGeral: { color: cores.erro, fontSize: 14, fontWeight: '600', marginTop: 12 },
   rodape: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: cores.bordaSutil },
-  salvar: { backgroundColor: cores.primaria, borderRadius: raio.botao, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
-  salvarTexto: { color: cores.textoInverso, fontWeight: '700', fontSize: 15 },
-  secundario: { alignItems: 'center', paddingVertical: 14 },
-  secundarioTexto: { color: cores.primaria, fontWeight: '600', fontSize: 14 },
+  salvar: { ...botao.medidas, backgroundColor: cores.primaria, marginTop: 4 },
+  salvarTexto: { ...botao.texto, color: cores.textoInverso },
+  secundario: { ...botao.medidas },
+  secundarioTexto: { ...botao.texto, color: cores.primaria },
   modalFundo: { flex: 1, backgroundColor: cores.veu, justifyContent: 'flex-end' },
   modalCartao: { backgroundColor: cores.fundo, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, paddingBottom: 28 },
   modalTitulo: { fontSize: 18, fontWeight: '700', color: cores.textoPrincipal, marginBottom: 14 },

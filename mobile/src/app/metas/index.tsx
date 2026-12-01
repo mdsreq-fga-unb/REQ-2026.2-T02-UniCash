@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { IconePrototipo } from '@/components/IconePrototipo';
 import { useSessao } from '@/features/conta/sessao';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { useMetas } from '@/features/metas/useMetas';
 import { consumirFeedback, type Feedback } from '@/features/metas/feedback';
 import { MSG_META } from '@/features/metas/validation';
@@ -292,15 +292,9 @@ const estilos = StyleSheet.create({
   vazioTitulo: { fontSize: 17, fontWeight: '600', color: cores.textoPrincipal },
   vazioTexto: { fontSize: 14, lineHeight: 20, color: cores.textoSecundario, textAlign: 'center' },
   erro: { color: cores.erro, fontSize: 14, textAlign: 'center' },
-  tentar: {
-    marginTop: 12,
-    borderWidth: 1.5,
-    borderColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-  },
-  tentarTexto: { color: cores.primaria, fontWeight: '700' },
+  tentar: { ...botao.medidas, marginTop: 12,
+    borderColor: cores.primaria },
+  tentarTexto: { ...botao.texto, color: cores.primaria },
   tentarBanner: {
     alignSelf: 'flex-start',
     backgroundColor: cores.fundo,
@@ -310,12 +304,9 @@ const estilos = StyleSheet.create({
     marginTop: 8,
   },
   tentarBannerTexto: { color: cores.erro, fontWeight: '700', fontSize: 13 },
-  criar: {
-    alignSelf: 'stretch', alignItems: 'center', backgroundColor: cores.primaria,
-    borderRadius: 8, minHeight: 44, marginTop: 14, paddingHorizontal: 8,
-    flexDirection: 'row', justifyContent: 'center', gap: 8,
-  },
-  criarTexto: { color: cores.textoInverso, fontWeight: '600', textAlign: 'center', flexShrink: 1 },
+  criar: { ...botao.medidas, alignSelf: 'stretch', backgroundColor: cores.primaria, marginTop: 14,
+    flexDirection: 'row', gap: 8 },
+  criarTexto: { ...botao.texto, color: cores.textoInverso, textAlign: 'center', flexShrink: 1 },
   iconeBranco: { tintColor: cores.textoInverso },
   novaMeta: {
     position: 'absolute', right: 16, bottom: 16, height: 56, paddingHorizontal: 20, gap: 8, flexDirection: 'row',

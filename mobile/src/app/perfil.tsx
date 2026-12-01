@@ -16,7 +16,7 @@ import { useSessao } from '@/features/conta/sessao';
 import { mensagensSincronizacao } from '@/features/sincronizacao/contrato';
 import { alterarSincronizacaoAutomatica, syncService } from '@/features/sincronizacao/service';
 import { useEstadoSincronizacao } from '@/features/sincronizacao/useEstadoSincronizacao';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 
 const dataHora = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
@@ -310,10 +310,8 @@ const estilos = StyleSheet.create({
     paddingVertical: 4, paddingHorizontal: 8, overflow: 'hidden',
   },
   erroPreferencia: { color: cores.erro, fontSize: 13 },
-  botaoSync: {
-    flexDirection: 'row', minHeight: 44, alignItems: 'center', justifyContent: 'center', gap: 8,
-    backgroundColor: cores.fundo, borderWidth: 1, borderColor: cores.bordaControle, borderRadius: raio.botao,
-  },
+  botaoSync: { ...botao.medidas, flexDirection: 'row', gap: 8,
+    backgroundColor: cores.fundo, borderColor: cores.bordaControle },
   tituloSecao: { fontSize: 16, fontWeight: '600', color: cores.textoPrincipal },
   linha: {
     minHeight: 44, alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 8,

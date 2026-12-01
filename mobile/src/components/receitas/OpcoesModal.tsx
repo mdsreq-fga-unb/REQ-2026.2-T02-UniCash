@@ -1,5 +1,5 @@
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { cores } from '@/lib/theme';
+import { cores, botao } from '@/lib/theme';
 
 export interface Opcao {
   rotulo: string;
@@ -63,16 +63,10 @@ const estilos = StyleSheet.create({
   cartao: { backgroundColor: cores.fundo, borderRadius: 14, padding: 20 },
   titulo: { fontSize: 18, fontWeight: '700', color: cores.textoPrincipal, marginBottom: 6 },
   mensagem: { fontSize: 14, color: cores.textoSecundario, marginBottom: 18, lineHeight: 20 },
-  botao: {
-    borderWidth: 1.5,
-    borderColor: cores.primaria,
-    borderRadius: 12,
-    paddingVertical: 12,
-    alignItems: 'center',
-    marginTop: 8,
-  },
+  botao: { ...botao.medidas, borderColor: cores.primaria,
+    marginTop: 8 },
   botaoDestrutivo: { backgroundColor: cores.erro, borderColor: cores.erro },
-  botaoTexto: { color: cores.primaria, fontWeight: '600', fontSize: 15 },
+  botaoTexto: { ...botao.texto, color: cores.primaria },
   botaoTextoDestrutivo: { color: cores.textoInverso },
   acoes: { flexDirection: 'row', gap: 10 },
   confirmar: {

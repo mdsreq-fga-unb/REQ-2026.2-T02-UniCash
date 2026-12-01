@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from '
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { useSessao } from '@/features/conta/sessao';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { useCategorias } from '@/features/categorias/useCategorias';
 import { consumirFeedback, type Feedback } from '@/features/categorias/feedback';
 import { centesimosParaTextoPercentual } from '@/features/categorias/formato';
@@ -266,15 +266,9 @@ const estilos = StyleSheet.create({
   vazioTitulo: { fontSize: 16, fontWeight: '700', color: cores.textoPrincipal },
   vazioTexto: { fontSize: 14, color: cores.textoSecundario, marginTop: 6, textAlign: 'center' },
   erro: { color: cores.erro, fontSize: 14, textAlign: 'center' },
-  tentar: {
-    marginTop: 12,
-    borderWidth: 1.5,
-    borderColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-  },
-  tentarTexto: { color: cores.primaria, fontWeight: '700' },
+  tentar: { ...botao.medidas, marginTop: 12,
+    borderColor: cores.primaria },
+  tentarTexto: { ...botao.texto, color: cores.primaria },
   tentarBanner: {
     alignSelf: 'flex-start',
     backgroundColor: cores.fundo,

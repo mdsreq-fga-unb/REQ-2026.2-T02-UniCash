@@ -3,7 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { AporteRapido } from '@/components/metas/AporteRapido';
 import { useAvisoDesfazer } from '@/components/ui/useAvisoDesfazer';
 import { OpcoesModal } from '@/components/receitas/OpcoesModal';
@@ -397,25 +397,12 @@ const estilos = StyleSheet.create({
   setaInativa: { opacity: 0.25 },
   setaTexto: { fontSize: 28, color: cores.primaria, fontWeight: '700', lineHeight: 30 },
   periodoTexto: { fontSize: 15, fontWeight: '700', color: cores.textoPrincipal },
-  botao: {
-    backgroundColor: cores.primaria,
-    borderRadius: 8, minHeight: 44, flexDirection: 'row', gap: 8,
-    alignItems: 'center', justifyContent: 'center', marginTop: 4,
-  },
-  botaoTexto: { color: cores.textoInverso, fontWeight: '700', fontSize: 15 },
-  excluir: {
-    flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', minHeight: 46,
-    borderWidth: 1.5, borderColor: cores.secundaria, borderRadius: 8, marginTop: 16,
-  },
-  excluirTexto: { color: cores.textoPrincipal, fontWeight: '600', fontSize: 15 },
+  botao: { ...botao.medidas, backgroundColor: cores.primaria, flexDirection: 'row', gap: 8, marginTop: 4 },
+  botaoTexto: { ...botao.texto, color: cores.textoInverso },
+  excluir: { ...botao.medidas, flexDirection: 'row', gap: 8, borderColor: cores.secundaria, marginTop: 16 },
+  excluirTexto: { ...botao.texto, color: cores.textoPrincipal },
   erro: { color: cores.erro, fontSize: 14, textAlign: 'center', marginVertical: 8 },
-  tentar: {
-    marginTop: 12,
-    borderWidth: 1.5,
-    borderColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-  },
-  tentarTexto: { color: cores.primaria, fontWeight: '700' },
+  tentar: { ...botao.medidas, marginTop: 12,
+    borderColor: cores.primaria },
+  tentarTexto: { ...botao.texto, color: cores.primaria },
 });

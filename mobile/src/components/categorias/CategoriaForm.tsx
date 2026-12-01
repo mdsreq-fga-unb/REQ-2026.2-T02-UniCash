@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { cores, raio } from '@/lib/theme';
+import { cores, botao } from '@/lib/theme';
 import { Campo } from '../receitas/Campo';
 import { CampoDinheiro } from '../receitas/CampoDinheiro';
 import { Segmentado } from '../receitas/Segmentado';
@@ -224,8 +224,8 @@ const estilos = StyleSheet.create({
   dicaPadrao: { fontSize: 12, color: cores.textoSecundario, marginTop: 6 },
   erroGeral: { color: cores.erro, fontSize: 14, fontWeight: '600', marginTop: 12 },
   rodape: { padding: 20, paddingTop: 12, borderTopWidth: 1, borderTopColor: cores.bordaSutil },
-  salvar: { backgroundColor: cores.primaria, borderRadius: raio.botao, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
-  salvarTexto: { color: cores.textoInverso, fontWeight: '700', fontSize: 15 },
-  secundario: { alignItems: 'center', paddingVertical: 14 },
-  secundarioTexto: { color: cores.primaria, fontWeight: '600', fontSize: 14 },
+  salvar: { ...botao.medidas, backgroundColor: cores.primaria, marginTop: 4 },
+  salvarTexto: { ...botao.texto, color: cores.textoInverso },
+  secundario: { ...botao.medidas },
+  secundarioTexto: { ...botao.texto, color: cores.primaria },
 });

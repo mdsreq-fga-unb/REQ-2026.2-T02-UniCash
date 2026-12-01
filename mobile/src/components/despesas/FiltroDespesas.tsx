@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { CampoData } from '../receitas/CampoData';
 import { Segmentado } from '../receitas/Segmentado';
 import {
@@ -279,15 +279,9 @@ const estilos = StyleSheet.create({
   mes: { fontSize: 16, fontWeight: '700', color: cores.textoPrincipal },
   erro: { color: cores.erro, fontSize: 12, marginTop: 4 },
   botoes: { flexDirection: 'row', gap: 10, padding: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: cores.bordaSutil },
-  limpar: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: cores.bordaControle,
-    borderRadius: 8,
-    paddingVertical: 13,
-    alignItems: 'center',
-  },
-  limparTexto: { color: cores.textoPrincipal, fontWeight: '700' },
+  limpar: { ...botao.medidas, flex: 1,
+    borderColor: cores.bordaControle },
+  limparTexto: { ...botao.texto, color: cores.textoPrincipal },
   aplicar: {
     flex: 1,
     backgroundColor: cores.primaria,

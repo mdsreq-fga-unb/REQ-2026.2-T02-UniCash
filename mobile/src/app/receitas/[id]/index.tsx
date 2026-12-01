@@ -10,7 +10,7 @@ import { setFeedback } from '@/lib/feedback';
 import { MSG } from '@/features/receitas/validation';
 import type { Receita, Recorrencia } from '@/features/receitas/types';
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 
 const UNIDADE: Record<string, [string, string]> = { dia: ['dia', 'dias'], mes: ['mês', 'meses'], ano: ['ano', 'anos'] };
 
@@ -199,16 +199,9 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
   },
   primarioTexto: { color: cores.textoInverso, fontWeight: '700', fontSize: 14 },
-  contorno: {
-    borderWidth: 1.5,
-    borderColor: cores.secundaria,
-    borderRadius: 8,
-    minHeight: 46,
+  contorno: { ...botao.medidas, borderColor: cores.secundaria,
     flexDirection: 'row',
     gap: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 16,
-  },
-  contornoTexto: { color: cores.textoPrincipal, fontWeight: '700', fontSize: 14 },
+    marginTop: 16 },
+  contornoTexto: { ...botao.texto, color: cores.textoPrincipal },
 });

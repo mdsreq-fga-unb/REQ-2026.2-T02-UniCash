@@ -9,7 +9,7 @@ import { avaliarEEmitir } from '@/features/conquistas/emissao';
 import { MSG } from '@/features/conquistas/mensagens';
 import { useConquistas } from '@/features/conquistas/useConquistas';
 import { useSessao } from '@/features/conta/sessao';
-import { cores, raio } from '@/lib/theme';
+import { cores, botao } from '@/lib/theme';
 
 /** UC13 fluxo B: área "Conquistas" (protótipo CQ1, CQ3, CQ4 e CQ6). */
 export default function Conquistas() {
@@ -118,6 +118,6 @@ const estilos = StyleSheet.create({
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 24 },
   mensagem: { fontSize: 16, fontWeight: '600', color: cores.textoPrincipal, textAlign: 'center' },
   detalhe: { fontSize: 14, color: cores.textoSecundario, textAlign: 'center' },
-  botao: { marginTop: 8, backgroundColor: cores.primaria, borderRadius: raio.botao, paddingVertical: 12, paddingHorizontal: 20 },
-  botaoTexto: { color: cores.textoInverso, fontWeight: '600', fontSize: 15 },
+  botao: { ...botao.medidas, marginTop: 8, backgroundColor: cores.primaria },
+  botaoTexto: { ...botao.texto, color: cores.textoInverso },
 });

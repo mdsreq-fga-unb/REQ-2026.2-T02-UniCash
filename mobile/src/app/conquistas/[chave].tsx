@@ -8,7 +8,7 @@ import { MSG } from '@/features/conquistas/mensagens';
 import type { Selo } from '@/features/conquistas/types';
 import { formatarBR, nomeMes } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { Medalha } from '@/components/conquistas/Medalha';
 import { useEntradaUnica } from '@/lib/movimento';
 
@@ -130,6 +130,6 @@ const estilos = StyleSheet.create({
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 24 },
   mensagem: { fontSize: 16, fontWeight: '600', color: cores.textoPrincipal, textAlign: 'center' },
   texto: { fontSize: 14, color: cores.textoSecundario, textAlign: 'center' },
-  botao: { backgroundColor: cores.primaria, borderRadius: raio.botao, paddingVertical: 12, paddingHorizontal: 20, alignItems: 'center' },
-  botaoTexto: { color: cores.textoInverso, fontWeight: '600', fontSize: 15 },
+  botao: { ...botao.medidas, backgroundColor: cores.primaria },
+  botaoTexto: { ...botao.texto, color: cores.textoInverso },
 });

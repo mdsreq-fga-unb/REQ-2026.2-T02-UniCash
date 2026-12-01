@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, identidadeLancamento, raio } from '@/lib/theme';
+import { cores, identidadeLancamento, raio, botao } from '@/lib/theme';
 import { Icone } from '@/components/ui/Icone';
 import { Campo } from '../receitas/Campo';
 import { CampoData } from '../receitas/CampoData';
@@ -573,24 +573,11 @@ const estilos = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: cores.bordaSutil,
   },
-  salvar: {
-    backgroundColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: 4,
-  },
-  salvarTexto: {
-    color: cores.textoInverso,
-    fontWeight: '700',
-    fontSize: 15,
-  },
-  secundario: { alignItems: 'center', paddingVertical: 14 },
-  secundarioTexto: {
-    color: cores.primaria,
-    fontWeight: '600',
-    fontSize: 14,
-  },
+  salvar: { ...botao.medidas, backgroundColor: cores.primaria,
+    marginTop: 4 },
+  salvarTexto: { ...botao.texto, color: cores.textoInverso },
+  secundario: { ...botao.medidas },
+  secundarioTexto: { ...botao.texto, color: cores.primaria },
   modalFundo: {
     flex: 1,
     backgroundColor: cores.veu,

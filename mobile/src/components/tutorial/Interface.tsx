@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 
 export function TelaTutorial({ children, centralizar = true }: { children: ReactNode; centralizar?: boolean }) {
   return (
@@ -26,7 +26,9 @@ export function AcaoTutorial({ texto, onPress, principal, disabled }: {
       onPress={onPress}
       style={[estilos.botao, principal && estilos.principal, disabled && estilos.desabilitado]}
     >
-      <Text style={[estilos.botaoTexto, principal && estilos.principalTexto]}>{texto}</Text>
+      {/* Uma linha só: botões lado a lado ficam sempre com a mesma altura. */}
+      <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}
+        style={[estilos.botaoTexto, principal && estilos.principalTexto]}>{texto}</Text>
     </Pressable>
   );
 }
@@ -42,9 +44,8 @@ export const estilos = StyleSheet.create({
     borderWidth: 1, borderColor: cores.bordaSutil },
   termo: { color: cores.textoPrincipal, fontWeight: '700', fontSize: 16 },
   erro: { color: cores.erro, fontSize: 16 },
-  botao: { minHeight: 48, borderRadius: raio.botao, padding: 12, justifyContent: 'center',
-    borderWidth: 1, borderColor: cores.primaria },
-  botaoTexto: { color: cores.primaria, fontWeight: '700', textAlign: 'center', fontSize: 16 },
+  botao: { ...botao.medidas, borderColor: cores.primaria },
+  botaoTexto: { ...botao.texto, color: cores.primaria, textAlign: 'center' },
   principal: { backgroundColor: cores.primaria },
   principalTexto: { color: cores.textoInverso },
   desabilitado: { opacity: 0.6 },

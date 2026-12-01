@@ -14,7 +14,7 @@ import { CalendarioReceitas } from '@/components/resumo/CalendarioReceitas';
 import { GastosPorCategoria } from '@/components/resumo/GastosPorCategoria';
 import { SituacaoConexaoResumo } from '@/components/resumo/SituacaoConexaoResumo';
 import { useEstadoSincronizacao } from '@/features/sincronizacao/useEstadoSincronizacao';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { lerMesDeParametros, mesAnterior, nomeMes, primeiroDiaDoMes, proximoMes } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import { MSG_FALHA_CALCULO, type ResumoMensal } from '@/features/resumo/service';
@@ -555,18 +555,11 @@ const estilos = StyleSheet.create({
   },
   diaRotulo: { fontSize: 14, color: cores.textoPrincipal },
   diaValor: { fontSize: 14, fontWeight: '700', color: cores.sucesso },
-  botaoContorno: {
-    flexGrow: 1,
+  botaoContorno: { ...botao.medidas, flexGrow: 1,
     flexBasis: 140,
-    borderWidth: 1.5,
     borderColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    alignItems: 'center',
-    marginTop: 12,
-  },
-  botaoContornoTexto: { color: cores.primaria, fontWeight: '700' },
+    marginTop: 12 },
+  botaoContornoTexto: { ...botao.texto, color: cores.primaria },
   vazio: { alignItems: 'stretch', paddingVertical: 32 },
   vazioTitulo: { fontSize: 16, fontWeight: '700', color: cores.textoPrincipal, textAlign: 'center' },
   vazioTexto: { fontSize: 14, color: cores.textoSecundario, marginTop: 6, textAlign: 'center' },

@@ -21,7 +21,7 @@ import { avisarBaseAtualizada, ouvirBaseAtualizada } from '@/lib/baseAtualizada'
 import { avaliarEEmitir } from '@/features/conquistas/emissao';
 import { aoMudarLancamentos, aoVirarMes } from '@/features/conquistas/gatilhos';
 import { iniciarSincronizacaoAutomatica } from '@/features/sincronizacao/service';
-import { cores, raio } from '@/lib/theme';
+import { cores, botao } from '@/lib/theme';
 
 iniciarConta();
 resetarContinuidadeSemConta();
@@ -250,12 +250,6 @@ const estilos = StyleSheet.create({
   },
   texto: { color: cores.textoSecundario, fontSize: 15, textAlign: 'center' },
   erro: { color: cores.erro, fontSize: 15, textAlign: 'center' },
-  tentar: {
-    borderWidth: 1.5,
-    borderColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-  },
-  tentarTexto: { color: cores.primaria, fontWeight: '700' },
+  tentar: { ...botao.medidas, borderColor: cores.primaria },
+  tentarTexto: { ...botao.texto, color: cores.primaria },
 });

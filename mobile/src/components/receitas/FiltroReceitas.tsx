@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { CampoData } from './CampoData';
 import { Segmentado } from './Segmentado';
 import { formatarBR, mesAnterior, nomeMes, parseBR, proximoMes } from '@/features/receitas/dates';
@@ -181,8 +181,8 @@ const estilos = StyleSheet.create({
   mes: { fontSize: 16, fontWeight: '700', color: cores.textoPrincipal },
   erro: { color: cores.erro, fontSize: 12, marginTop: 4 },
   botoes: { flexDirection: 'row', gap: 12, marginTop: 16 },
-  limpar: { flex: 1, borderWidth: 1.5, borderColor: cores.primaria, borderRadius: raio.botao, paddingVertical: 13, alignItems: 'center' },
-  limparTexto: { color: cores.primaria, fontWeight: '700' },
+  limpar: { ...botao.medidas, flex: 1, borderColor: cores.primaria },
+  limparTexto: { ...botao.texto, color: cores.primaria },
   aplicar: { flex: 2, backgroundColor: cores.primaria, borderRadius: raio.botao, paddingVertical: 13, alignItems: 'center' },
   aplicarTexto: { color: cores.textoInverso, fontWeight: '700' },
 });

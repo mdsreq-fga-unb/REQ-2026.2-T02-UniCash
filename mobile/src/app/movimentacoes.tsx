@@ -31,7 +31,7 @@ import { intervaloDoFiltro } from '@/features/receitas/useReceitas';
 import { ouvirBaseAtualizada } from '@/lib/baseAtualizada';
 import { type Feedback } from '@/lib/feedback';
 import { useSessao } from '@/features/conta/sessao';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import Animated from 'react-native-reanimated';
 import { useEntradaUnica } from '@/lib/movimento';
 import { DicaContextual } from '@/components/onboarding/DicaContextual';
@@ -502,15 +502,9 @@ const estilos = StyleSheet.create({
   },
   vazioTitulo: { color: cores.textoPrincipal, fontSize: 17, fontWeight: '600', textAlign: 'center' },
   vazioTexto: { color: cores.textoSecundario, fontSize: 14, textAlign: 'center' },
-  limpar: {
-    alignSelf: 'stretch', marginHorizontal: 24, minHeight: 46, borderWidth: 1, borderColor: cores.bordaControle,
-    borderRadius: 8, alignItems: 'center', justifyContent: 'center',
-  },
-  registrar: {
-    flexDirection: 'row', gap: 8, alignSelf: 'stretch', marginHorizontal: 24, minHeight: 44,
-    borderRadius: 8, backgroundColor: cores.primaria, alignItems: 'center', justifyContent: 'center',
-  },
-  registrarTexto: { color: cores.textoInverso, fontSize: 15, fontWeight: '600' },
+  limpar: { ...botao.medidas, alignSelf: 'stretch', marginHorizontal: 24, borderColor: cores.bordaControle },
+  registrar: { ...botao.medidas, flexDirection: 'row', gap: 8, alignSelf: 'stretch', marginHorizontal: 24, backgroundColor: cores.primaria },
+  registrarTexto: { ...botao.texto, color: cores.textoInverso },
   vazio: { alignItems: 'center', gap: 16, paddingVertical: 24 },
   adicionar: {
     position: 'absolute', right: 16, bottom: 16, height: 56, paddingHorizontal: 20, gap: 8, flexDirection: 'row',

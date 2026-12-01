@@ -6,7 +6,7 @@ import { ItemInterruptor } from '@/components/perfil/ItemInterruptor';
 import { useSessao } from '@/features/conta/sessao';
 import { mensagensSincronizacao, type CodigoSincronizacao, type EstadoSincronizacao } from '@/features/sincronizacao/contrato';
 import { alterarSincronizacaoAutomatica, syncService } from '@/features/sincronizacao/service';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 
 const rotulos: Record<EstadoSincronizacao['status'], string> = {
   sincronizado: 'Sincronizado',
@@ -205,10 +205,7 @@ const estilos = StyleSheet.create({
     gap: 6, padding: 12, backgroundColor: cores.superficie,
     borderColor: cores.bordaSutil, borderWidth: 1, borderRadius: raio.cartao,
   },
-  botao: {
-    alignItems: 'center', justifyContent: 'center', minHeight: 48,
-    padding: 12, borderRadius: raio.botao, backgroundColor: cores.primaria,
-  },
-  botaoTexto: { color: cores.textoInverso, fontSize: 16, fontWeight: '700', textAlign: 'center' },
+  botao: { ...botao.medidas, backgroundColor: cores.primaria },
+  botaoTexto: { ...botao.texto, color: cores.textoInverso, textAlign: 'center' },
   separador: { height: 8 },
 });

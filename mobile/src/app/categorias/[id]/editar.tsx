@@ -17,7 +17,7 @@ import { solicitarSemeaduraAposExclusao } from '@/features/categorias/semeaduraP
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 import { EntradaCategoriaInvalida, MSG_CAT } from '@/features/categorias/validation';
 import type { Categoria, CategoriaInput } from '@/features/categorias/types';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 
 /** Limite da linha do banco para o formato do formulário (centavos/centésimos preservados). */
 function limiteInicial(c: Categoria): CategoriaInput['limite'] {
@@ -223,15 +223,9 @@ export default function EditarCategoria() {
 const estilos = StyleSheet.create({
   centro: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: cores.fundo, padding: 24 },
   erro: { color: cores.erro, fontSize: 14, textAlign: 'center' },
-  tentar: {
-    marginTop: 12,
-    borderWidth: 1.5,
-    borderColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-  },
-  tentarTexto: { color: cores.primaria, fontWeight: '700' },
+  tentar: { ...botao.medidas, marginTop: 12,
+    borderColor: cores.primaria },
+  tentarTexto: { ...botao.texto, color: cores.primaria },
   bannerErro: {
     backgroundColor: cores.erro,
     borderRadius: raio.cartao,
@@ -250,12 +244,8 @@ const estilos = StyleSheet.create({
     marginTop: 8,
   },
   tentarBannerTexto: { color: cores.erro, fontWeight: '700', fontSize: 13 },
-  excluir: {
-    alignItems: 'center',
-    paddingVertical: 14,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: cores.bordaSutil,
-  },
-  excluirTexto: { color: cores.erro, fontWeight: '600', fontSize: 15 },
+  excluir: { ...botao.medidas, borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: cores.bordaSutil },
+  excluirTexto: { ...botao.texto, color: cores.erro },
   excluirTextoDesabilitado: { opacity: 0.5 },
 });

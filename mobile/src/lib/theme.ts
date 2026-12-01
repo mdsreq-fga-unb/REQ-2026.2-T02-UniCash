@@ -105,3 +105,22 @@ export const identidadeLancamento = {
 };
 
 export const raio = { campo: 10, botao: 10, cartao: 12, pilula: 999 };
+
+/**
+ * Medidas únicas de botão: todos os botões de ação têm a mesma altura (48 pt), raio e peso.
+ * A borda existe em todos (transparente nos preenchidos), para que preenchido e contorno
+ * fiquem exatamente do mesmo tamanho lado a lado.
+ */
+export const botao = {
+  medidas: {
+    minHeight: 48,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: 'transparent',
+    paddingHorizontal: 20,
+    paddingVertical: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  texto: { fontSize: 15, fontWeight: '600' },
+} as const;

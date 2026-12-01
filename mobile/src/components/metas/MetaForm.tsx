@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { Campo } from '@/components/receitas/Campo';
 import { CampoData } from '@/components/receitas/CampoData';
 import { CampoDinheiro } from '@/components/receitas/CampoDinheiro';
@@ -315,14 +315,9 @@ const estilos = StyleSheet.create({
   categoriaChipTexto: { fontSize: 13, color: cores.textoPrincipal },
   categoriaChipTextoAtivo: { color: cores.textoInverso, fontWeight: '600' },
   rodape: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: cores.bordaSutil },
-  salvar: {
-    backgroundColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 14,
-    alignItems: 'center',
-    marginTop: 4,
-  },
-  salvarTexto: { color: cores.textoInverso, fontWeight: '700', fontSize: 15 },
-  secundario: { alignItems: 'center', paddingVertical: 14 },
-  secundarioTexto: { color: cores.primaria, fontWeight: '600', fontSize: 14 },
+  salvar: { ...botao.medidas, backgroundColor: cores.primaria,
+    marginTop: 4 },
+  salvarTexto: { ...botao.texto, color: cores.textoInverso },
+  secundario: { ...botao.medidas },
+  secundarioTexto: { ...botao.texto, color: cores.primaria },
 });

@@ -14,7 +14,7 @@ import { EntradaMetaInvalida, MSG_META } from '@/features/metas/validation';
 import { META_SALVA, setFeedback } from '@/features/metas/feedback';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 import type { Meta, MetaInput } from '@/features/metas/types';
-import { cores, raio } from '@/lib/theme';
+import { cores, botao } from '@/lib/theme';
 
 export default function EditarMeta() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -126,13 +126,7 @@ const estilos = StyleSheet.create({
     padding: 24,
   },
   erro: { color: cores.erro, fontSize: 14, textAlign: 'center' },
-  tentar: {
-    marginTop: 12,
-    borderWidth: 1.5,
-    borderColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-  },
-  tentarTexto: { color: cores.primaria, fontWeight: '700' },
+  tentar: { ...botao.medidas, marginTop: 12,
+    borderColor: cores.primaria },
+  tentarTexto: { ...botao.texto, color: cores.primaria },
 });
