@@ -404,7 +404,9 @@ Os casos de uso UC01 a UC16 já existem e a matriz detalhada foi iniciada por ca
 
 ### Situação da validação por caso de uso
 
-As atas [R09](atas/posts/r09.md) (29/11/2026) e [R10](atas/posts/r10.md) (30/11/2026) registram demonstrações e comentários de Leinad Santos França e Maria Vitória. A versão ou o commit exibido em cada sessão não foi registrado. A coluna de commits identifica os incrementos no repositório. A equipe confirmou que 15 casos de uso foram apresentados e aprovados pelas clientes. Somente o UC14 ficou pendente de avaliação em aparelho. As atas registram os trechos localizados e a confirmação da equipe complementa o resultado por caso de uso. O recrutamento de estudantes e representantes de famílias para o teste estruturado não ocorreu.
+A equipe confirmou a aprovação de 15 dos 16 casos de uso com base nos feedbacks positivos de Leinad Santos França e Maria Vitória durante as demonstrações registradas nas atas [R09](atas/posts/r09.md) (29/11/2026) e [R10](atas/posts/r10.md) (30/11/2026). A tabela abaixo reúne os trechos localizados nas atas e a confirmação da equipe por caso de uso.
+
+Todos os 16 casos de uso estão integrados à branch `main`, incluindo o UC14 (Configurar notificações), cujo teste de aceitação pelas clientes (UAT) em aparelho ficou pendente. A coluna de commits identifica os incrementos no repositório. As atas não identificam a versão ou o commit exibido em cada sessão. O recrutamento de estudantes e representantes de famílias para o teste estruturado não ocorreu.
 
 | Caso de uso | Commit do incremento | Evidência | Situação |
 | --- | --- | --- | --- |
