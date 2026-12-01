@@ -189,7 +189,7 @@ describe('Layout raiz: gate de inicialização', () => {
     await render(<RootLayout />);
 
     expect(estadoNavegador.stackProps).toContainEqual(
-      expect.objectContaining({ screenOptions: { headerShown: false } }),
+      expect.objectContaining({ screenOptions: expect.objectContaining({ headerShown: false }) }),
     );
     expect(screen.getByText('Preparando seus dados locais…')).toBeTruthy();
 

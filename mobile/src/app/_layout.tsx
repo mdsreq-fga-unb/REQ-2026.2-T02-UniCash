@@ -1,10 +1,12 @@
 import { useNotificacoesDeLimite } from '@/features/alertas/useNotificacoesDeLimite';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AppState, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, Stack } from 'expo-router';
 import * as Notifications from 'expo-notifications';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { MenuInferior } from '@/components/navegacao/MenuInferior';
+import { AberturaLogo } from '@/components/ui/AberturaLogo';
 import { BancoPronto } from '@/db/Preparacao';
 import { getDb } from '@/db/database';
 import { iniciarConta } from '@/features/conta';
@@ -76,6 +78,9 @@ const TELAS_COM_BANCO = [
   'conquistas/index',
   'conquistas/[chave]',
 ] as const;
+
+/** Rotas da barra inferior: trocar entre elas não é avançar na navegação. */
+const ABAS = new Set<string>(['movimentacoes', 'metas/index', 'perfil']);
 
 // O Stack é montado desde a primeira renderização; a âncora continua sendo a Home.
 export const unstable_settings = { anchor: 'index' };
@@ -166,44 +171,40 @@ export default function RootLayout() {
   }, [estado]);
 
   return (
-    <View style={estilos.raiz}>
+    <GestureHandlerRootView style={estilos.raiz}>
       {/* O Stack nunca é desmontado; Stack.Protected é o gate das rotas com SQLite. */}
       <BancoPronto.Provider value={estado === 'pronto'}>
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="index" />
+        {/* Telas de detalhe entram deslizando da direita; abas trocam com esmaecimento curto. */}
+        <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', animationDuration: 280 }}>
+          <Stack.Screen name="index" options={{ animation: 'fade', animationDuration: 180 }} />
           <Stack.Protected guard={estado === 'pronto'} redirectTo="/">
-            <Stack.Screen name="tutorial" options={{ gestureEnabled: false }} />
+            <Stack.Screen name="tutorial" />
             {TELAS_COM_BANCO.map((nome) => (
-              <Stack.Screen key={nome} name={nome} />
+              <Stack.Screen key={nome} name={nome}
+                options={ABAS.has(nome) ? { animation: 'fade', animationDuration: 180 } : undefined} />
             ))}
           </Stack.Protected>
         </Stack>
         {estado === 'pronto' && <MenuInferior />}
       </BancoPronto.Provider>
 
-      {estado !== 'pronto' ? (
+      {/* Abertura com o logo: continua a splash nativa e some quando os dados locais ficam prontos. */}
+      {estado !== 'erro' ? <AberturaLogo pronto={estado === 'pronto'} /> : null}
+
+      {estado === 'erro' ? (
         <View style={estilos.gate} accessibilityViewIsModal>
-          {estado === 'preparando' ? (
-            <>
-              <ActivityIndicator color={cores.primaria} />
-              <Text style={estilos.texto}>Preparando seus dados locais…</Text>
-            </>
-          ) : (
-            <>
-              <Text style={estilos.erro}>Não foi possível preparar os dados locais.</Text>
-              <Pressable
-                onPress={preparar}
-                style={estilos.tentar}
-                accessibilityRole="button"
-                accessibilityLabel="Tentar novamente"
-              >
-                <Text style={estilos.tentarTexto}>Tentar novamente</Text>
-              </Pressable>
-            </>
-          )}
+          <Text style={estilos.erro}>Não foi possível preparar os dados locais.</Text>
+          <Pressable
+            onPress={preparar}
+            style={estilos.tentar}
+            accessibilityRole="button"
+            accessibilityLabel="Tentar novamente"
+          >
+            <Text style={estilos.tentarTexto}>Tentar novamente</Text>
+          </Pressable>
         </View>
       ) : null}
-    </View>
+    </GestureHandlerRootView>
   );
 }
 
