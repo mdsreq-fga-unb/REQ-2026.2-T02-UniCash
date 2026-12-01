@@ -31,8 +31,10 @@ export function SecaoDesenvolvimento() {
         tipo: 'sucesso',
         texto: `Criados: ${resumo.receitas} receitas, ${resumo.despesas} despesas e ${resumo.metas} metas dos últimos 3 meses.`,
       });
-    } catch {
-      setMensagem({ tipo: 'erro', texto: 'Não foi possível carregar os dados de exemplo.' });
+    } catch (erro) {
+      console.warn('Falha ao carregar os dados de exemplo.', erro);
+      const detalhe = erro instanceof Error ? erro.message : String(erro);
+      setMensagem({ tipo: 'erro', texto: `Não foi possível carregar os dados de exemplo. ${detalhe}` });
     } finally {
       setCarregando(false);
     }

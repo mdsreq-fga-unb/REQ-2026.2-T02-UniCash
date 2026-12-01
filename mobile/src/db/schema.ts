@@ -10,7 +10,14 @@ import { PERCENTUAL_MAX_CENTESIMOS, PERCENTUAL_MIN_CENTESIMOS } from '@/features
 export const PRAGMAS_SQL = `
     PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
+    PRAGMA busy_timeout = 5000;
   `;
+
+/**
+ * Espera pelo lock de escrita em vez de falhar na hora com "database is locked". Vale por
+ * conexão, então também é aplicado em cada transação exclusiva (ver database.ts).
+ */
+export const PRAGMA_ESPERA_LOCK = 'PRAGMA busy_timeout = 5000;';
 
 /**
  * Limite técnico seguro para percentuais em centésimos (Number.MAX_SAFE_INTEGER).
