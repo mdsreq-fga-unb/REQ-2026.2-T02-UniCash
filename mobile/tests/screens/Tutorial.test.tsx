@@ -122,7 +122,7 @@ it('abre cada tela de destino e preserva a etapa para continuar quando voltar', 
   for (const [indice, [acao, rota]] of ([
     ['Registrar receita', destinos['registrar-receita']],
     ['Registrar despesa', destinos['registrar-despesa']],
-    ['Ver exemplo de meta', '/tutorial/criar-meta'],
+    ['Criar uma meta', destinos['criar-meta']],
     ['Ver meu resumo', '/tutorial/resumo'],
   ] as const).entries()) {
     if (indice > 0) await tocar('Avançar');

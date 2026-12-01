@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { MetaForm } from '@/components/metas/MetaForm';
 import {
   CategoriaMetaIndisponivel,
@@ -14,6 +14,8 @@ import type { MetaInput } from '@/features/metas/types';
 import { cores } from '@/lib/theme';
 
 export default function NovaMeta() {
+  // tutorial=1: aberto pela etapa de meta do tutorial (UC15); salvar volta para a etapa.
+  const { tutorial } = useLocalSearchParams<{ tutorial?: string }>();
   const [salvando, setSalvando] = useState(false);
   const [erroGeral, setErroGeral] = useState<string | null>(null);
 
@@ -25,7 +27,8 @@ export default function NovaMeta() {
       await criarMeta(dados);
       sincronizarEmSegundoPlano();
       setFeedback(META_CRIADA);
-      router.dismissTo('/metas');
+      if (tutorial === '1') router.back();
+      else router.dismissTo('/metas');
     } catch (e) {
       if (e instanceof EntradaMetaInvalida || e instanceof CategoriaMetaIndisponivel) {
         setErroGeral(e.message);

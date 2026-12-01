@@ -30,7 +30,7 @@ export const etapas = [
     texto: 'Escolha um objetivo, quanto você quer guardar e até quando. Assim você pode acompanhar quanto falta.',
     termos: ['meta'],
     destino: 'criar-meta',
-    acao: 'Ver exemplo de meta',
+    acao: 'Criar uma meta',
   },
   {
     id: 'resumo',
@@ -51,6 +51,6 @@ export const etapas = [
 export const destinos = {
   'registrar-receita': { pathname: '/receitas/nova', params: { tutorial: '1' } },
   'registrar-despesa': { pathname: '/despesas/nova', params: { tutorial: '1' } },
-  'criar-meta': '/tutorial/criar-meta',
+  'criar-meta': { pathname: '/metas/nova', params: { tutorial: '1' } },
   resumo: '/tutorial/resumo',
 } as const;

@@ -6,7 +6,7 @@ import {
 } from '@/features/metas/service';
 import { EntradaMetaInvalida, MSG_META } from '@/features/metas/validation';
 import { META_CRIADA, consumirFeedback } from '@/features/metas/feedback';
-import { router } from '../helpers/expoRouterMock';
+import { router, useLocalSearchParams } from '../helpers/expoRouterMock';
 
 jest.mock('expo-router', () => require('../helpers/expoRouterMock'));
 jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
@@ -40,7 +40,20 @@ async function preencher(objetivo = 'Viagem') {
 describe('Nova meta (UC12)', () => {
   beforeEach(() => {
     jest.resetAllMocks();
+    (useLocalSearchParams as jest.Mock).mockReturnValue({});
     consumirFeedback();
+  });
+
+  it('aberta pelo tutorial, salva a meta de verdade e volta para a etapa', async () => {
+    (useLocalSearchParams as jest.Mock).mockReturnValue({ tutorial: '1' });
+    criar.mockResolvedValue('id-tutorial');
+    await render(<NovaMeta />);
+    await preencher('Notebook');
+    await salvar();
+
+    await waitFor(() => expect(router.back).toHaveBeenCalledTimes(1));
+    expect(criar).toHaveBeenCalledWith(expect.objectContaining({ objetivo: 'Notebook' }));
+    expect(router.dismissTo).not.toHaveBeenCalled();
   });
 
   it('cria meta e volta para a lista', async () => {
