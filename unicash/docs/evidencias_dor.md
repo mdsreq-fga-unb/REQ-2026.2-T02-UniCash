@@ -66,7 +66,7 @@ A partir desta revisão, o registro do DoR segue as regras de versão avaliada e
 
 ## UC03: lista ou calendário
 
-O [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69) adotou a lista de receitas por dia de forma provisória, com a decisão entre lista e calendário pendente com a cliente. A escolha não era necessária para a fatia selecionada: o RF11 pede a soma das receitas do período, e o UC03 apresenta, além dela, as receitas de cada dia com lançamento, o que a lista atende. A equipe assumiu a lista como solução provisória, e a forma de apresentação deve ser reavaliada na validação do UC03 com a cliente.
+O [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69) adotou a lista de receitas por dia de forma provisória, com a decisão entre lista e calendário pendente com a cliente. A escolha não era necessária para a fatia selecionada: o RF11 pede a soma das receitas do período, e o UC03 apresenta, além dela, as receitas de cada dia com lançamento, o que a lista atende. A equipe assumiu a lista como solução provisória. Na [R10](atas/posts/r10.md), a cliente Leinad preferiu o calendário para consultar as receitas do mês; a implementação do calendário é acompanhada na [issue #144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/144).
 
 ## Histórico de versões
 
@@ -74,3 +74,4 @@ O [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69) ado
 |---|---|---|---|
 | 1.0 | 03/11/2026 | Adiciona as evidências da Definition of Ready do UC01 ao UC03 | Natan França |
 | 1.1 | 30/11/2026 | Inclui as versões avaliadas e as alterações posteriores do UC01 ao UC03 e do UC08, as dependências planejadas e a decisão provisória do UC03 (issue #92) | Dante Scarpati |
+| 1.2 | 01/12/2026 | Registra a preferência pelo calendário no UC03, manifestada na R10 | Dante Scarpati |

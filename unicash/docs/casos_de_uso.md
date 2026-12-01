@@ -838,6 +838,7 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 - **FA03 - Consulta offline (reclassificado como regra de funcionamento):** a ausência de conexão não impede a consulta do resumo financeiro. O sistema calcula os valores a partir dos lançamentos da base local (RN06). Aplica-se ao passo 3 do fluxo principal e ao passo 2 do FA06.
 - **FA04 - Mês futuro (reclassificado como regra de funcionamento):** o sistema inclui os lançamentos de data futura no mês correspondente à data registrada (RN12). Esses lançamentos são previstos até a sua data, e o resumo os identifica como "Previsto" ([D32](decisoes.md#d32)). Aplica-se ao cálculo dos valores do período selecionado.
 - **FA05 - Lançamento alterado ou excluído (reclassificado como regra de funcionamento):** após alterações ou exclusões de lançamentos, o sistema recalcula o resumo financeiro ao reabrir ou retornar à tela (UC01, UC02). Aplica-se aos cálculos realizados no fluxo principal e no FA06.
+- **Apresentação das receitas por dia:** na [R10](atas/posts/r10.md), a cliente preferiu o calendário para consultar as receitas do mês. O aplicativo ainda apresenta uma lista por dia, adotada de forma provisória ([issue #144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/144)). Aplica-se ao passo 4 do fluxo principal e ao passo 3 do FA06.
 
 ### Requisitos e regras associados
 
@@ -966,7 +967,7 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 - **FA06 - Resultado do mês volta a zero ou positivo e fica negativo de novo (reclassificado como regra de funcionamento):** uma nova transição do resultado do mês de não negativo para negativo permite a emissão de um novo alerta (RN18). A permanência do resultado negativo não caracteriza uma nova transição. Aplica-se ao FA09.
 - **FA07 - Mês sem receitas (reclassificado como regra de funcionamento):** o indicador de cor é preto (RN17). Aplica-se ao passo 6 do fluxo principal.
 - **Alteração do saldo inicial:** quando o UC08 registra ou altera o saldo inicial, o saldo anterior e o saldo acumulado são recalculados conforme a RN16. O resultado de cada mês, o indicador e os alertas já emitidos não são alterados ([D30](decisoes.md#d30)). Aplica-se aos passos 3 e 5 do fluxo principal.
-- **FA08 - Preferências de notificação (reclassificado como regra de funcionamento):** o alerta de saldo negativo permanece ativo dentro do aplicativo, mesmo quando os tipos configuráveis do RF58 estiverem desativados ou a permissão de notificações do aparelho estiver negada. A possibilidade de desativar esse alerta permanece pendente de validação com a cliente (RN18, UC14). Aplica-se ao passo 3 do FA09.
+- **FA08 - Preferências de notificação (reclassificado como regra de funcionamento):** o alerta de saldo negativo permanece ativo dentro do aplicativo, mesmo quando os tipos configuráveis do RF58 estiverem desativados ou a permissão de notificações do aparelho estiver negada. Na [R10](atas/posts/r10.md), as participantes confirmaram que esse alerta fica sempre ligado (RN18, UC14). Aplica-se ao passo 3 do FA09.
 
 ### Requisitos e regras associados
 
@@ -1042,7 +1043,7 @@ Os dois vídeos foram gravados no iPhone com Expo Go e estão registrados no [co
    - consumo igual ou maior que 80% do limite da categoria ou do valor alvo da meta: alerta de aproximação (RF37). Consumo de exatamente 100% caracteriza limite atingido e conta como aproximação;
    - consumo maior que 100% do limite da categoria ou do valor alvo da meta: alerta de ultrapassagem (RF38).
 
-   O sistema considera os alertas já emitidos no período (FA04) e a regra de salto direto de abaixo de 80% para acima de 100% (FA05). Caso não exista um novo alerta a emitir, segue o FA11.
+   O sistema considera a regra de nova travessia (FA04) e a regra de salto direto de abaixo de 80% para acima de 100% (FA05). Caso não exista um novo alerta a emitir, segue o FA11.
 5. O sistema verifica se o tipo "limite" está ativado nas preferências (RF58) e se a permissão de notificações do aparelho está concedida. Caso o tipo esteja desativado, segue o FA06. Caso a permissão esteja negada, segue o FA10.
 6. O sistema apresenta a notificação com apenas os valores envolvidos (gasto, limite e categoria ou meta, identificando qual dos dois), sem termos de julgamento, e registra a emissão no período. Em caso de falha na emissão, segue a EX03.
 7. O usuário recebe o alerta. Os indicadores de consumo permanecem disponíveis no aplicativo independentemente das condições de emissão das notificações (UC09, UC14). A avaliação é concluída.
@@ -1154,9 +1155,9 @@ As condições abaixo representam regras de cálculo, emissão de alertas ou fun
 - **FA01 - Categoria sem limite (reclassificado como regra de funcionamento):** o sistema não emite alertas de limite para categorias sem limite definido (RN14). Aplica-se ao passo 2 do fluxo principal.
 - **FA02 - Despesas "Sem categoria" (reclassificado como regra de funcionamento):** despesas sem categoria ficam fora do cálculo de limites por categoria (RN13). Aplica-se aos passos 2 e 3 do fluxo principal.
 - **FA03 - Limite percentual (reclassificado como regra de funcionamento):** o limite efetivo corresponde ao percentual definido sobre a renda do mês (RN14). Aplica-se ao passo 3 do fluxo principal.
-- **FA04 - Alerta já emitido no período (reclassificado como regra de funcionamento):** cada tipo de alerta é emitido no máximo uma vez por mês para cada categoria ou meta de gasto, mesmo que o consumo diminua e volte a atingir a faixa. Depois de uma ultrapassagem, o retorno à faixa de aproximação não gera alerta de aproximação no mesmo mês (RN03). Aplica-se ao passo 4 do fluxo principal e ao FA11.
+- **FA04 - Nova travessia no período (reclassificado como regra de funcionamento):** um novo alerta é emitido a cada nova travessia de limiar no mês: a aproximação, quando o consumo passa de abaixo de 80% para 80% ou mais; a ultrapassagem, quando passa de até 100% para acima de 100%. A permanência na faixa não gera novo alerta, e o retorno da ultrapassagem para a faixa de 80% a 100% não gera aproximação (RN03, [D31](decisoes.md#d31), [R10](atas/posts/r10.md)). Aplica-se ao passo 4 do fluxo principal e ao FA11.
 - **Alerta registrado e ainda não apresentado:** antes da apresentação, o sistema revalida o consumo atual e descarta o alerta se o consumo não estiver mais na faixa correspondente (RN03). Aplica-se aos passos 5 e 6 do fluxo principal, ao FA10 e à EX03.
-- **Alteração de despesa, receita ou limite:** a alteração que leve o consumo à faixa de um tipo de alerta ainda não emitido no mês gera esse alerta, conforme a RN03. Aplica-se aos passos 1 a 4 do fluxo principal.
+- **Alteração de despesa, receita ou limite:** a alteração que provoque uma nova travessia de limiar gera o alerta correspondente, conforme a RN03. Aplica-se aos passos 1 a 4 do fluxo principal.
 - **FA05 - Salto direto de abaixo de 80% para acima de 100% (reclassificado como regra de funcionamento):** quando atendidas as condições de emissão, o sistema emite apenas o alerta de ultrapassagem (RN03). Aplica-se aos passos 4, 5 e 6 do fluxo principal.
 - **FA07 - Novo período (reclassificado como regra de funcionamento):** o consumo é recalculado para o novo período e os alertas voltam a poder ser emitidos conforme a RN03. A avaliação segue as regras de cálculo e emissão do fluxo principal.
 - **FA08 - Offline (reclassificado como regra de funcionamento):** o cálculo do consumo e os alertas funcionam com os dados locais, independentemente da conexão (RN06). Aplica-se ao cálculo e à avaliação dos alertas.
@@ -2857,7 +2858,8 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 - **Validade da ligação (RF04, RN23):** a ligação de confirmação do novo e-mail segue a mesma regra das ligações do UC10: prazo definido pelo serviço de autenticação, sem prazo fixo no aplicativo ([D34](decisoes.md#d34)).
 - **Operação da fila (RN04):** validar a primeira execução do workflow na branch padrão com a identidade do ambiente-alvo. A política e a evidência de expiração dos backups ainda precisam ser verificadas.
 - **Estados e mensagens da exclusão ([D35](decisoes.md#d35)):** validar os textos das mensagens e a ausência de aviso individual da conclusão.
-- **Situação da implementação:** a exclusão de conta e a limpeza local do modo sem conta não estão implementadas na branch de desenvolvimento; o [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135) entregou apenas a edição do perfil.
+- **Situação da implementação:** a edição do perfil foi integrada pelo [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135), e a exclusão de conta, a limpeza local do modo sem conta e o bloqueio da entrada durante a exclusão (EX14 do UC10), pelo [PR #137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/137), em 30/11/2026. A publicação das regras no Firebase e a primeira execução da fila de remoção ainda não foram registradas.
+- **Prazo de remoção ([R10](atas/posts/r10.md)):** a cliente Leinad concordou com o prazo de até 30 dias para a remoção dos dados do servidor depois da solicitação.
 - **Administrador único (RN04):** só se aplica quando os grupos forem implementados (D09).
 - **Independência das operações de edição (issue #110):** a revisão propõe separar a alteração de e-mail da alteração de senha, evitando inconsistências em caso de falhas parciais. A solução deve ser alinhada com a equipe responsável pela implementação do UC11. Os cenários de teste documentados representam resultados esperados e ainda precisam ser verificados na implementação.
 
@@ -2939,9 +2941,9 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 #### A - Registrar meta (RF12)
 
 1. O usuário aciona "Nova meta".
-2. O sistema apresenta o formulário com objetivo, valor alvo, prazo e tipo (gasto ou investimento). Para meta de gasto, solicita a categoria; para meta de investimento, oferece o valor acumulado opcional (RN22).
+2. O sistema apresenta o formulário com objetivo, valor alvo, prazo e tipo (gasto ou investimento). Para meta de investimento, oferece o valor acumulado opcional (RN22).
 3. O usuário preenche os campos e solicita o registro.
-4. O sistema valida no aparelho, antes da gravação na base local (RNF04): objetivo, tipo, valor alvo e prazo preenchidos; objetivo com 1 a 80 caracteres após remover espaços das pontas (RN10); valor alvo conforme a RN09; prazo igual ou posterior à data de criação, que é o início da vigência; categoria ativa, na meta de gasto; valor acumulado igual ou maior que zero, quando informado, na meta de investimento (RN22). Caso algum dado seja inválido, segue a EX01.
+4. O sistema valida no aparelho, antes da gravação na base local (RNF04): objetivo, tipo, valor alvo e prazo preenchidos; objetivo com 1 a 80 caracteres após remover espaços das pontas (RN10); valor alvo conforme a RN09; prazo igual ou posterior à data de criação, que é o início da vigência; valor acumulado igual ou maior que zero, quando informado, na meta de investimento (RN22). Caso algum dado seja inválido, segue a EX01.
 5. O sistema persiste a meta na base local (RN06). Em caso de falha na gravação, segue a EX02.
 6. Na mesma operação, o sistema calcula o valor realizado e a situação da meta. Se for meta de gasto, avalia também os alertas de limite (UC05), conforme as regras de funcionamento FA04 e FA05. O registro só é confirmado após a conclusão bem-sucedida da gravação e dos cálculos aplicáveis. Em caso de falha no cálculo, segue a EX02.
 7. O sistema encaminha a meta para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
@@ -3037,8 +3039,6 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 - Prazo anterior ao início da meta: "O prazo deve ser igual ou posterior ao início da meta."
 - Tipo não informado: "Selecione o tipo da meta."
 - Tentativa de alterar o tipo na edição: "O tipo da meta não pode ser alterado após a criação."
-- Meta de gasto sem categoria: "Selecione uma categoria para a meta de gasto."
-- Categoria excluída ou indisponível: "A categoria selecionada não está disponível. Escolha outra categoria ativa."
 - Valor acumulado negativo ou com mais de duas casas decimais: "O valor acumulado deve ser zero ou maior, com no máximo duas casas decimais."
 - Valor acumulado acima do limite: "O valor acumulado máximo permitido é R$ 999.999.999,99."
 
@@ -3124,13 +3124,13 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 As condições abaixo representam regras de cálculo, apresentação ou funcionamento do sistema, e não sequências alternativas de interação. Os identificadores originais são preservados para manter a rastreabilidade.
 
-- **FA04 - Meta de gasto (reclassificado como regra de funcionamento):** o valor alvo é o limite usado nos alertas de aproximação (80%) e de ultrapassagem (100%), emitidos uma vez por mês, conforme as condições da RN03 e do UC05. Aplica-se aos passos A6 e C5 e aos recálculos dos indicadores e alertas aplicáveis.
+- **FA04 - Meta de gasto (reclassificado como regra de funcionamento):** o valor alvo é o limite usado nos alertas de aproximação (80%) e de ultrapassagem (100%), emitidos a cada nova travessia de limiar, conforme as condições da RN03 e do UC05. Aplica-se aos passos A6 e C5 e aos recálculos dos indicadores e alertas aplicáveis.
 - **FA05 - Meta de investimento (reclassificado como regra de funcionamento):** metas de investimento não geram alertas de limite, pois a RN03 se aplica somente às metas de gasto. Aplica-se aos passos A6 e C5.
 - **FA06 - Valor realizado igual ou acima do valor alvo (reclassificado como regra de funcionamento):** quando o valor realizado alcança ou supera o valor alvo, o valor restante apresentado é zero, e o percentual pode passar de 100%. A meta de investimento fica "Alcançada"; a meta de gasto fica com "Limite atingido" ou "Limite ultrapassado" no mês (RN22). Aplica-se ao passo B2.
 - **FA07 - Lançamento alterado ou excluído (reclassificado como regra de funcionamento):** após alterações ou exclusões de despesas, o valor realizado, o progresso e a situação das metas de gasto afetadas são recalculados (UC02). As metas de investimento não dependem dos lançamentos (RN22). As regras de cálculo são as mesmas utilizadas nos fluxos de registro, edição e acompanhamento.
 - **FA08 - Prazo já vencido ou sem lançamentos (reclassificado como regra de funcionamento):** o sistema apresenta o progresso com os valores existentes, sem bloquear a operação pela ausência de lançamentos ou pela existência de prazo vencido. A situação do prazo passa a "Prazo vencido" no dia seguinte ao prazo, independentemente da situação do progresso. A meta de gasto vencida fica encerrada e mantém os meses da vigência consultáveis (RN22). Aplica-se ao passo B2.
-- **Dados insuficientes para o cálculo:** a meta de gasto sem categoria ativa e a meta de investimento sem valor acumulado informado apresentam "Progresso indisponível", em vez de um valor zero (RN22). A exclusão da categoria vinculada leva a meta de gasto a essa situação até a escolha de uma nova categoria. Aplica-se ao passo 2 do fluxo principal e ao passo B2.
-- **Alteração de valor alvo, prazo, categoria ou valor acumulado:** a alteração recalcula progresso, situação, alertas de limite da meta de gasto e pontuação da meta de investimento na mesma operação (RN22). Aplica-se ao passo C5.
+- **Dados insuficientes para o cálculo:** a meta de investimento sem valor acumulado informado apresenta "Progresso indisponível", em vez de um valor zero (RN22). Aplica-se ao passo 2 do fluxo principal e ao passo B2.
+- **Alteração de valor alvo, prazo ou valor acumulado:** a alteração recalcula progresso, situação, alertas de limite da meta de gasto e pontuação da meta de investimento na mesma operação (RN22). Aplica-se ao passo C5.
 - **Integridade da operação:** a gravação ou exclusão da meta e os recálculos aplicáveis são realizados na mesma operação, sem permitir alterações parciais em caso de falha (RN11, RNF05, EX02).
 - **Efeito na pontuação (D28, UC13):** apenas metas de investimento no estado `alcancada` contribuem para o total de pontos. A exclusão da meta ou a perda desse estado retira os pontos correspondentes no recálculo. A regra permanece vinculada à validação da D28.
 
@@ -3179,7 +3179,8 @@ das propostas D28 e D33.
 
 ### Pontos para validação
 
-- **Regras das metas (RN22, [D33](decisoes.md#d33)):** validar com a cliente e as representantes o vínculo da meta de gasto com uma categoria, o valor acumulado informado nas metas de investimento, as situações do progresso e do prazo e a ausência de conclusão nas metas de gasto.
+- **Regras das metas (RN22, [D33](decisoes.md#d33)):** a meta de gasto ampla, sobre o total de despesas, e as duas formas de registrar o valor guardado foram confirmadas na [R10](atas/posts/r10.md). Falta validar as situações do progresso e do prazo e a ausência de conclusão nas metas de gasto.
+- **Situação da implementação:** o aplicativo ainda exige uma categoria na meta de gasto e mostra as mensagens de categoria no formulário ([issue #158](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/158)).
 - **Efeito na pontuação (RF45, UC13):** apenas metas de investimento no estado `alcancada` contribuem para o total. A exclusão da meta ou a perda desse estado retira os pontos correspondentes no recálculo (D28).
 - **Alertas das metas de gasto (RN03, [D31](decisoes.md#d31)):** a regra é mantida, mas o aplicativo ainda não emite esses alertas.
 
@@ -3738,7 +3739,6 @@ Os cenários abaixo representam os resultados esperados, incluindo as propostas 
 ### Pontos para validação
 
 - **D25:** a união de aproximação e ultrapassagem em um único tipo e o estado inicial desativado seguem o protótipo e precisam de validação com a cliente.
-- **Alerta de saldo negativo (RN18):** a inclusão desse tipo nas preferências está pendente de validação com a cliente.
 - **Preferências e sincronização (issue #114):** propõe-se incluir as preferências do aplicativo entre os dados sincronizados e restaurados da conta, sem incluir as permissões do sistema operacional. A proposta deve ser validada com a equipe e com a cliente, considerando a integração com o UC16.
 - **Itens do protótipo fora do catálogo:** "Lembrete diário de registro", "Aviso de mês sem movimentação" e "Prazos de metas" não têm requisito e ficam fora do escopo; "Atividade dos grupos" depende do CP7, fora do MVP (D25).
 
@@ -4366,3 +4366,8 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.35 | 30/11/2026 | Detalha exclusao de categorias, efeitos historicos, integridade e criterios de aceitacao (issue #105) | Evellyn Rocha |
 | 1.36 | 30/11/2026 | Detalha conclusao de metas, selos, pontuacao e 22 criterios de aceitacao (issue #107) | Evellyn Rocha |
 | 1.37 | 30/11/2026 | Complementa vinculos de recorrencia e rastreabilidade (issue #116) | Evellyn Rocha |
+| 1.38 | 01/12/2026 | Atualiza no UC11 a situação da exclusão de conta após o PR #137 e registra o prazo de 30 dias aceito na R10 (issue #109) | Dante Scarpati |
+| 1.39 | 01/12/2026 | Registra no UC04 e no UC14 a confirmação, na R10, de que o alerta de saldo negativo fica sempre ligado (issue #103) | Dante Scarpati |
+| 1.40 | 01/12/2026 | Atualiza o FA04 do UC05 para a regra de nova travessia, conforme a R10 e a D31 (issue #113) | Dante Scarpati |
+| 1.41 | 01/12/2026 | Atualiza o UC12 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10 (issue #106) | Dante Scarpati |
+| 1.42 | 01/12/2026 | Registra no UC03 a preferência pelo calendário manifestada na R10 | Dante Scarpati |

@@ -67,8 +67,8 @@ A tabela está ordenada por Característica de Produto.
 | <span id="rf38"></span>**RF38** | **Notificar ultrapassagem do limite:** Emitir alerta quando o gasto superar o limite definido na RN03 para a meta de gasto ou categoria, apresentando apenas os valores envolvidos (gasto, limite e categoria ou meta), sem termos de julgamento, e respeitando as preferências do RF58. | CP3 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md) | Vigente |
 | <span id="rf39"></span>**RF39** | **Exibir indicador de consumo do limite da categoria:** Apresentar, para cada categoria com limite definido, um indicador visual do consumo do limite no período selecionado, conforme as faixas da RN02. | CP3 | [R01](atas/posts/r01.md), [R03](atas/posts/r03.md) | Vigente |
 | <span id="rf11"></span>**RF11** | **Calcular total de receitas:** Exibir ao usuário a soma das receitas do período selecionado como valor de entrada correspondente. | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21) | Vigente |
-| <span id="rf34"></span>**RF34** | **Calcular resultado e saldo do mês:** Exibir ao usuário o resultado do mês, igual às receitas menos as despesas registradas no período, e o saldo acumulado ao fim do mês, calculado a partir do saldo inicial, quando informado, e dos resultados mensais (RN15, RN16). | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21), [D30](decisoes.md#d30) | Proposto |
-| <span id="rf35"></span>**RF35** | **Exibir saldo anterior:** Exibir ao usuário, como referência na apresentação do mês, o saldo anterior, correspondente ao saldo acumulado no fim do mês anterior, e permitir informar o saldo inicial com seu mês de referência (RN16). | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21), [D30](decisoes.md#d30) | Proposto |
+| <span id="rf34"></span>**RF34** | **Calcular resultado e saldo do mês:** Exibir ao usuário o resultado do mês, igual às receitas menos as despesas registradas no período, e o saldo acumulado ao fim do mês, calculado a partir do saldo inicial, quando informado, e dos resultados mensais (RN15, RN16). | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21), [D30](decisoes.md#d30), [R10](atas/posts/r10.md) | Vigente |
+| <span id="rf35"></span>**RF35** | **Exibir saldo anterior:** Exibir ao usuário, como referência na apresentação do mês, o saldo anterior, correspondente ao saldo acumulado no fim do mês anterior, e permitir informar o saldo inicial com seu mês de referência (RN16). | CP4 | [R03](atas/posts/r03.md), [D21](decisoes.md#d21), [D30](decisoes.md#d30), [R10](atas/posts/r10.md) | Vigente |
 | <span id="rf40"></span>**RF40** | **Gerar resumo financeiro inicial:** Ao abrir o aplicativo, exibir ao usuário o saldo, o total de receitas, o total de despesas e o progresso das metas do período selecionado, sendo o mês corrente o período padrão; quando não houver lançamentos, exibir estado vazio com atalho para o tutorial (RF55). | CP4 | [R04](atas/posts/r04.md), [D21](decisoes.md#d21) | Vigente |
 | <span id="rf41"></span>**RF41** | **Exibir gráfico de despesas:** Exibir ao usuário um gráfico de barras com o total de despesas por categoria no período selecionado, com o valor de cada barra apresentado como rótulo e a categoria identificada na legenda. | CP4 | [R01](atas/posts/r01.md), [D21](decisoes.md#d21) | Vigente |
 | <span id="rf42"></span>**RF42** | **Exibir percentual por categoria:** Exibir ao usuário o percentual do total de despesas do período que cada categoria representa; quando não houver despesas no período, não apresentar percentual. | CP4 | [R04](atas/posts/r04.md), [D21](decisoes.md#d21) | Vigente |
@@ -159,13 +159,13 @@ Os alertas se aplicam a categorias com limite e a metas de gasto, usando os mesm
 - **Ultrapassagem (RF38):** o consumo é maior que 100% do limite da categoria ou do valor alvo da meta de gasto;
 - **Limite atingido:** consumo de exatamente 100% conta como aproximação, e não como ultrapassagem;
 - **Salto entre faixas:** se uma única operação fizer o gasto passar de abaixo de 80% para acima de 100%, emite-se apenas um alerta (o de ultrapassagem).
-- **Frequência:** cada tipo de alerta é emitido no máximo uma vez por mês para cada categoria ou meta de gasto. Uma alteração de despesa, de receita (no limite percentual) ou de limite que leve o consumo à faixa de um tipo ainda não emitido no mês gera esse alerta.
-- **Consumo que diminui:** se o consumo diminuir e depois voltar a atingir uma faixa, o tipo já emitido no mês não se repete. Depois de uma ultrapassagem, o retorno à faixa de aproximação não gera alerta de aproximação no mesmo mês.
+- **Frequência:** um novo alerta é emitido a cada nova travessia de limiar, inclusive no mesmo mês: a aproximação, sempre que o consumo passa de abaixo de 80% para 80% ou mais; a ultrapassagem, sempre que passa de até 100% para acima de 100%. Enquanto o consumo apenas permanece na faixa, não há novo alerta. Uma alteração de despesa, de receita (no limite percentual) ou de limite pode provocar a travessia.
+- **Consumo que diminui:** depois de uma ultrapassagem, o retorno à faixa de 80% a 100% não é uma travessia de aproximação e não gera alerta. Se o consumo cair abaixo de 80% e voltar a atingir 80%, há nova aproximação.
 - **Alerta ainda não apresentado:** um alerta registrado e ainda não apresentado, por falta de permissão ou por falha na emissão, é revalidado antes da apresentação e descartado se o consumo atual não estiver mais na faixa correspondente.
 - **Mês sem receitas:** limites percentuais não geram alertas enquanto não houver receitas no mês (RN14).
 - **Novo mês:** a avaliação de cada mês é independente, e os alertas podem ser emitidos novamente no mês seguinte.
 
-A frequência, o tratamento do consumo que diminui e o limite atingido detalham a regra validada na [D22](decisoes.md#d22) e constam da proposta [D31](decisoes.md#d31).
+A frequência, o tratamento do consumo que diminui e o limite atingido detalham a regra validada na [D22](decisoes.md#d22) e constam da proposta [D31](decisoes.md#d31). A repetição dos avisos no mês foi aceita na [R10](atas/posts/r10.md).
 
 ### RN04: Política de retenção na exclusão de perfil (RF05)
 
@@ -269,7 +269,7 @@ da D28. Consultar UC12 e UC13.
 - **Filtros:** permite consulta por data única ou período, com data inicial menor ou igual à data final.
 - **Ordenação:** da data mais recente para a mais antiga.
 - **Datas futuras:** são aceitas e contabilizadas no mês correspondente à própria data do lançamento.
-- **Lançamentos previstos:** o lançamento com data posterior à data atual é previsto e passa a ser realizado na sua data. Os previstos entram no resultado do mês, nos saldos, no consumo dos limites, nos alertas e no progresso das metas do mês da sua data. As listas e o resumo identificam esses lançamentos como "Previsto" ([D32](decisoes.md#d32)).
+- **Lançamentos previstos:** o lançamento com data posterior à data atual é previsto e passa a ser realizado na sua data. Os previstos entram no resultado do mês, nos saldos, no consumo dos limites, nos alertas e no progresso das metas do mês da sua data. As listas e o resumo identificam esses lançamentos como "Previsto" ([D32](decisoes.md#d32), confirmado na [R10](atas/posts/r10.md)).
 - **Gráfico de evolução mensal:** mostra no máximo 6 meses consecutivos. Ao abrir, mostra o mês selecionado (o mês corrente) e os 5 anteriores. Selecionar um mês que já está entre os 6 exibidos não altera o gráfico; selecionar um mês fora deles faz o gráfico passar a mostrar esse mês e os 5 anteriores.
 
 ### RN13: Categorias
@@ -320,7 +320,7 @@ Consultar o UC06 e os criterios CA105-01 a CA105-12.
 - **Consumo:** corresponde às despesas da categoria no mês divididas pelo limite efetivo.
 - **Categorias sem limite:** não geram alertas nem indicadores de consumo.
 - **Mês sem receitas:** um limite percentual tem limite efetivo igual a zero. O consumo não é calculado, o indicador informa "Limite indisponível" e nenhum alerta é emitido. Quando houver receita no mês, o consumo é recalculado e os alertas são avaliados ([D31](decisoes.md#d31)).
-- **Limite e meta de gasto:** o limite da categoria e a meta de gasto (RF12, UC12) são acompanhamentos independentes e podem coexistir na mesma categoria. Cada um tem seu consumo e seus alertas, avaliados com as regras da RN03 ([D31](decisoes.md#d31)).
+- **Limite e meta de gasto:** o limite de cada categoria e a meta de gasto (RF12, UC12), que vale para o total de despesas do mês, são acompanhamentos independentes. Cada um tem seu consumo e seus alertas, avaliados com as regras da RN03 ([D31](decisoes.md#d31), [D33](decisoes.md#d33)).
 - **Percentuais:** os percentuais de 50%, 70% e 90% citados na entrevista não são aplicados. Valem os percentuais definidos na RN02 e na RN03.
 
 
@@ -365,7 +365,7 @@ As faixas percentuais e as cores dos indicadores devem ser definidas na configur
 - **Nome:** o nome "alerta de saldo negativo" é mantido por constar em decisões e casos de uso anteriores, mas o alerta se refere ao resultado do mês, e não ao saldo acumulado ([D30](decisoes.md#d30)).
 - **Frequência:** no máximo uma vez por mês para cada transição de resultado não negativo para negativo. Se o resultado do mês voltar a zero ou a um valor positivo e ficar negativo novamente, um novo alerta será emitido.
 - **Conteúdo:** a mensagem apresenta apenas valores monetários, sem termos de julgamento.
-- **Preferências:** como o RF58 não prevê esse tipo de alerta nas preferências, ele permanece sempre ativo até validação.
+- **Preferências:** o alerta permanece sempre ativo e não aparece entre as preferências do RF58, conforme confirmado na [R10](atas/posts/r10.md).
 
 ### RN19: Recorrência de receitas e despesas
 
@@ -381,7 +381,7 @@ As faixas percentuais e as cores dos indicadores devem ser definidas na configur
 - **Alteração de dados da série:** a alteração de valor, título ou descrição com alcance "esta e as próximas" ou "todas" substitui esses dados em todas as ocorrências abrangidas, inclusive nas alteradas individualmente, e preserva a data de cada ocorrência.
 - **Alteração da data ou da repetição:** com alcance "esta e as próximas", a série original termina antes da data mais cedo entre a antiga e a nova, e uma nova série começa na nova data. Com alcance "todas", a série é refeita: sem mudança de data, a partir da data de início original; com mudança de data, seguindo o dia da nova data, com as ocorrências anteriores à editada recalculadas para trás a partir dela. Nos dois casos, as alterações e exclusões individuais anteriores no trecho refeito não são preservadas.
 - **Retirada da repetição:** com alcance "esta e as próximas", a série passa a terminar na ocorrência selecionada. Com alcance "todas", a ocorrência selecionada passa a ser um lançamento único, e as demais são excluídas.
-- **Origem das regras de datas e de edição:** detalhamento proposto na [D32](decisoes.md#d32).
+- **Origem das regras de datas e de edição:** detalhamento proposto na [D32](decisoes.md#d32). Na [R10](atas/posts/r10.md), as participantes confirmaram o último dia do mês para as recorrências mensais.
 
 ### RN20: Edição de receitas e despesas
 
@@ -398,10 +398,10 @@ As faixas percentuais e as cores dos indicadores devem ser definidas na configur
 
 ### RN22: Metas financeiras
 
-- **Campos:** objetivo, tipo (gasto ou investimento), valor alvo e prazo são obrigatórios. A meta de gasto exige exatamente uma categoria ativa, padrão ou própria. A meta de investimento não tem categoria e aceita um valor acumulado opcional, igual ou maior que zero, com os limites da RN09.
+- **Campos:** objetivo, tipo (gasto ou investimento), valor alvo e prazo são obrigatórios. As metas não são vinculadas a categorias. A meta de investimento aceita um valor acumulado opcional, igual ou maior que zero, com os limites da RN09.
 - **Vigência:** começa na data de criação da meta e termina no prazo, ambos inclusivos. O prazo deve ser igual ou posterior ao início.
-- **Meta de gasto:** o valor alvo é um limite mensal. O valor realizado de cada mês é a soma das despesas da categoria vinculada com data no mês e dentro da vigência, inclusive as previstas (RN12). No primeiro e no último mês da vigência, o valor alvo não é rateado. Por padrão, apresenta-se o mês corrente, limitado ao último mês da vigência; os demais meses podem ser consultados e são calculados no momento da consulta, sem armazenamento de histórico.
-- **Meta de investimento:** o valor realizado é o valor acumulado informado pelo usuário, que pode aumentar, diminuir e superar o valor alvo. Os lançamentos não alteram esse valor. A data do último informe é registrada.
+- **Meta de gasto:** o valor alvo é um limite mensal para o total de despesas. O valor realizado de cada mês é a soma de todas as despesas com data no mês e dentro da vigência, de qualquer categoria ou sem categoria, inclusive as previstas (RN12). No primeiro e no último mês da vigência, o valor alvo não é rateado. Por padrão, apresenta-se o mês corrente, limitado ao último mês da vigência; os demais meses podem ser consultados e são calculados no momento da consulta, sem armazenamento de histórico.
+- **Meta de investimento:** o valor realizado é o valor acumulado informado pelo usuário, que pode aumentar, diminuir e superar o valor alvo. O usuário pode informar o novo total guardado ou adicionar um valor guardado, que é somado ao total. Os lançamentos não alteram esse valor. A data do último informe é registrada.
 - **Progresso:** valor realizado ÷ valor alvo, comparado sem arredondamento. O percentual é apresentado com uma casa decimal (RN21) e pode passar de 100%. O valor restante é o valor alvo menos o valor realizado, ou zero quando o valor realizado alcança ou supera o valor alvo.
 - **Situações do progresso:**
 
@@ -413,13 +413,14 @@ As faixas percentuais e as cores dos indicadores devem ser definidas na configur
 | Gasto | Limite ultrapassado | Acima de 100% |
 | Investimento | Em andamento | Abaixo de 100% |
 | Investimento | Alcançada | 100% ou mais |
-| Ambos | Progresso indisponível | Meta sem data de início válida (registros anteriores à RN22), meta de gasto sem categoria ativa ou meta de investimento sem valor acumulado informado |
+| Ambos | Progresso indisponível | Meta sem data de início válida (registros anteriores à RN22) ou meta de investimento sem valor acumulado informado |
 
 - **Prazo:** a situação do prazo é independente da situação do progresso. A meta fica com "Prazo em vigor" até o dia do prazo, inclusive, e com "Prazo vencido" a partir do dia seguinte. A meta vencida continua consultável e não é excluída automaticamente.
 - **Conclusão:** a meta de investimento está concluída enquanto estiver na situação "Alcançada" e deixa de estar quando uma alteração do valor acumulado ou do valor alvo deixa o valor realizado abaixo do alvo. A meta de gasto não tem conclusão: é acompanhada mês a mês, o limite ultrapassado em um mês não afeta os meses seguintes, e, depois do prazo, a meta fica encerrada, com os meses da vigência ainda consultáveis.
-- **Alteração:** o tipo não pode ser alterado depois da criação. A alteração do valor alvo, do prazo, da categoria ou do valor acumulado recalcula, na mesma operação, o progresso, a situação, os alertas de limite da meta de gasto (RN03) e a pontuação da meta de investimento ([D28](decisoes.md#d28)). O prazo alterado deve continuar igual ou posterior ao início.
-- **Exclusão:** a exclusão da meta mantém os lançamentos, descarta os alertas de limite da meta ainda não apresentados e retira os pontos correspondentes e recalcula a validade do selo, preservando-o quando outra meta de investimento continuar alcançada ([D28](decisoes.md#d28)). A exclusão da categoria vinculada desvincula a meta de gasto, que fica com o progresso indisponível até a escolha de uma nova categoria.
-- **Limite da categoria:** a meta de gasto e o limite da categoria vinculada são acompanhados de forma independente (RN14).
+- **Alteração:** o tipo não pode ser alterado depois da criação. A alteração do valor alvo, do prazo ou do valor acumulado recalcula, na mesma operação, o progresso, a situação, os alertas de limite da meta de gasto (RN03) e a pontuação da meta de investimento ([D28](decisoes.md#d28)). O prazo alterado deve continuar igual ou posterior ao início.
+- **Exclusão:** a exclusão da meta mantém os lançamentos, descarta os alertas de limite da meta ainda não apresentados e retira os pontos correspondentes e recalcula a validade do selo, preservando-o quando outra meta de investimento continuar alcançada ([D28](decisoes.md#d28)).
+- **Limites das categorias:** a meta de gasto, que vale para o total de despesas, e os limites das categorias são acompanhados de forma independente (RN14).
+- **Abrangência e formas de registro (R10):** a meta de gasto ampla e as duas formas de registrar o valor guardado foram confirmadas na [R10](atas/posts/r10.md).
 - **Origem:** regras propostas na [D33](decisoes.md#d33).
 
 ### RN23: Conta, senha e confirmação de e-mail
@@ -440,9 +441,7 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 - RF57, incluído na revisão da avaliação cruzada para mitigar riscos ([D07](decisoes.md#d07)), ainda sem confirmação da cliente;
 - RF65, RF66 e RF67, requisitos latentes de categoria identificados pela equipe na escrita dos casos de uso ([D16](decisoes.md#d16));
 - Faixa percentual de 1% a 100% da RN14 e normalização dos limites antigos fora dela ([D24](decisoes.md#d24), [issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71));
-- Inclusão do alerta de saldo negativo (RN18) entre as preferências do RF58;
-- Significado e nomes do resultado do mês, do saldo anterior e do saldo acumulado, com a nova redação do RF34, do RF35, da RN15 e da RN16 ([D30](decisoes.md#d30));
-- Limite percentual em mês sem receitas, fronteira de 100%, reemissão de alertas e textos das faixas do indicador ([D31](decisoes.md#d31));
+- Limite percentual em mês sem receitas, fronteira de 100%, regra de travessia dos alertas e textos das faixas do indicador ([D31](decisoes.md#d31));
 - Regras de datas das recorrências, edição de séries com ocorrências alteradas e identificação dos lançamentos previstos ([D32](decisoes.md#d32));
 - E-mail e senha no cadastro da conta opcional (RF01), que substituem parcialmente a [D12](decisoes.md#d12), com a política de senha, a confirmação do e-mail e a validade das ligações da RN23 ([D34](decisoes.md#d34));
 - Estados, mensagens e comunicação da exclusão de conta na RN04 ([D35](decisoes.md#d35));
@@ -495,3 +494,7 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.36 | 30/11/2026 | Complementa RF67, RN13 e RN14 com a politica proposta de exclusao de categorias (issue #105) | Evellyn Rocha |
 | 1.37 | 30/11/2026 | Complementa RN07, RN22 e RF46 com as regras de conquistas e pontuacao (issue #107) | Evellyn Rocha |
 | 1.38 | 30/11/2026 | Formaliza RF68 como proposta associada a CP4 e ao UC07 (issue #86) | Evellyn Rocha |
+| 1.39 | 01/12/2026 | Passa o RF34 e o RF35 a Vigente e registra o alerta de saldo negativo sempre ativo na RN18, validados na R10 (issue #103) | Dante Scarpati |
+| 1.40 | 01/12/2026 | Revisa a frequência dos alertas da RN03 para nova travessia, conforme a R10 e a D31 (issue #113) | Dante Scarpati |
+| 1.41 | 01/12/2026 | Registra na RN12 e na RN19 as confirmações da R10 sobre lançamentos previstos e recorrências mensais (issue #104) | Dante Scarpati |
+| 1.42 | 01/12/2026 | Revisa a RN22 e a RN14 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10 (issue #106) | Dante Scarpati |
