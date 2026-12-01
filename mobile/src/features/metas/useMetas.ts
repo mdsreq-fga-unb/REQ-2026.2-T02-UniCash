@@ -16,6 +16,7 @@ export function useMetas(calculadora: ValorRealizadoCalculator = calculadoraReal
   const [progressos, setProgressos] = useState<Record<string, ProgressoMeta>>({});
   const [carregando, setCarregando] = useState(true);
   const [erroLeitura, setErroLeitura] = useState(false);
+  const leuLista = useRef(false);
   const montado = useRef(true);
   const emAndamento = useRef<Promise<void> | null>(null);
 
@@ -30,7 +31,7 @@ export function useMetas(calculadora: ValorRealizadoCalculator = calculadoraReal
     if (emAndamento.current) return emAndamento.current;
 
     const tarefa = (async () => {
-      setCarregando(true);
+      if (!leuLista.current) setCarregando(true);
       setErroLeitura(false);
       try {
         const lista = await listarMetas();
@@ -47,6 +48,7 @@ export function useMetas(calculadora: ValorRealizadoCalculator = calculadoraReal
           }),
         );
         if (montado.current) {
+          leuLista.current = true;
           setItens(lista);
           setProgressos(Object.fromEntries(calculados));
         }

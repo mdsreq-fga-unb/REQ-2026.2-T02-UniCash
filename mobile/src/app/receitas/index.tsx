@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useSessao } from '@/features/conta/sessao';
 import { cores, raio } from '@/lib/theme';
 import { FiltroReceitas } from '@/components/receitas/FiltroReceitas';
 import { ReceitaItem } from '@/components/receitas/ReceitaItem';
@@ -25,6 +26,11 @@ function filtroMesCorrente(): Filtro {
 }
 
 export default function ListaReceitas() {
+  const sessao = useSessao();
+  return <Conteudo key={sessao.status === 'ativa' ? sessao.uid : 'local'} />;
+}
+
+function Conteudo() {
   // Vindo do resumo (UC03), abre no mês que estava selecionado lá.
   const params = useLocalSearchParams<{ ano?: string; mes?: string }>();
   const [filtro, setFiltro] = useState<Filtro>(() => {

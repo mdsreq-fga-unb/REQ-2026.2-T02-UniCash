@@ -16,7 +16,11 @@ export function useConsumoMensal(mes: string, habilitado = true) {
 
     function atualizar() {
       const consulta = ++ultimaConsulta;
-      setResultado({ mes, tentativa, estado: { tipo: 'carregando' } });
+      setResultado((anterior) =>
+        anterior?.mes === mes && anterior.tentativa === tentativa && anterior.estado.tipo === 'pronto'
+          ? anterior
+          : { mes, tentativa, estado: { tipo: 'carregando' } },
+      );
       void consultarConsumoMensal(mes, lerTotaisLocais).then(
         (itens) => aplicar({ tipo: 'pronto', itens }),
         () => aplicar({ tipo: 'erro' }),

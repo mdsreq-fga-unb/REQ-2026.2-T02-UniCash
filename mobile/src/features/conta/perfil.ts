@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { doc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
 import { auth, db, firebaseConfigurado } from '@/lib/firebase';
+import { ErroConta } from './types';
 import { comTimeout } from './firebase-erros';
 
 export async function consultarNomeDoPerfil(uid: string): Promise<string | undefined> {
@@ -8,6 +9,11 @@ export async function consultarNomeDoPerfil(uid: string): Promise<string | undef
   const perfil = await comTimeout(getDoc(doc(db, 'usuarios', uid)));
   const nome: unknown = perfil.data()?.nome;
   return typeof nome === 'string' ? nome.trim() || undefined : undefined;
+}
+
+export async function atualizarNomeDoPerfil(uid: string, nome: string): Promise<void> {
+  if (!firebaseConfigurado || auth.currentUser?.uid !== uid) throw new ErroConta('falha');
+  await comTimeout(updateDoc(doc(db, 'usuarios', uid), { nome, atualizado_em: serverTimestamp() }));
 }
 
 /**

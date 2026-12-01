@@ -94,6 +94,7 @@ export function FiltroReceitas({ filtro, onChange }: Props) {
             <Text style={estilos.titulo}>Filtrar receitas</Text>
             <Text style={estilos.secao}>Período</Text>
             <Segmentado
+              ajustarRotulos
               valor={modo}
               onChange={(m) => {
                 setModo(m);

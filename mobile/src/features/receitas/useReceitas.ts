@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { adicionarDias, primeiroDiaDoMes, proximoMes, TODO_O_PERIODO } from './dates';
 import { listarReceitas } from './service';
 import type { Filtro, Receita } from './types';
@@ -14,26 +14,28 @@ export function intervaloDoFiltro(f: Filtro): { inicio: string; fim: string } {
 }
 
 export function useReceitas(filtro: Filtro) {
-  const [itens, setItens] = useState<Receita[]>([]);
-  const [total, setTotal] = useState(0);
-  const [carregando, setCarregando] = useState(true);
-  const [erroLeitura, setErroLeitura] = useState(false);
+  const [resultado, setResultado] = useState<{
+    filtro: Filtro; itens: Receita[]; total: number; erro: boolean;
+  }>();
+  const pedido = useRef(0);
 
   const carregar = useCallback(async () => {
-    setCarregando(true);
-    setErroLeitura(false);
+    const atual = ++pedido.current;
     try {
       const { inicio, fim } = intervaloDoFiltro(filtro);
-      const r = await listarReceitas(inicio, fim);
-      setItens(r.itens);
-      setTotal(r.total);
+      const { itens, total } = await listarReceitas(inicio, fim);
+      if (atual === pedido.current) setResultado({ filtro, itens, total, erro: false });
     } catch {
-      // Qualquer falha de leitura local (EX08) mostra a mesma mensagem de erro.
-      setErroLeitura(true);
-    } finally {
-      setCarregando(false);
+      if (atual === pedido.current) setResultado({ filtro, itens: [], total: 0, erro: true });
     }
   }, [filtro]);
 
-  return { itens, total, carregando, erroLeitura, recarregar: carregar };
+  const dados = resultado?.filtro === filtro ? resultado : undefined;
+  return {
+    itens: dados?.itens ?? [],
+    total: dados?.total ?? 0,
+    carregando: !dados,
+    erroLeitura: dados?.erro ?? false,
+    recarregar: carregar,
+  };
 }

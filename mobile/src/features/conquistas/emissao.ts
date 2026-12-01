@@ -168,6 +168,27 @@ async function executar(deps: DependenciasEmissao): Promise<void> {
   }
 }
 
+const ESPERAS_BANCO_OCUPADO_MS = [100, 300];
+
+async function executarComRetentativa(deps: DependenciasEmissao): Promise<void> {
+  const preferencias = deps.preferencias ?? notificationPreferences;
+  const dono = preferencias.donoAtual().uid;
+
+  for (let tentativa = 0; ; tentativa++) {
+    if (preferencias.donoAtual().uid !== dono) throw new DonoMudou();
+    try {
+      await executar(deps);
+      return;
+    } catch (erro) {
+      const espera = ESPERAS_BANCO_OCUPADO_MS[tentativa];
+      const bancoOcupado = erro instanceof Error &&
+        /database is locked|\bSQLITE_BUSY\b/i.test(erro.message);
+      if (!bancoOcupado || espera === undefined) throw erro;
+      await new Promise<void>((resolver) => setTimeout(resolver, espera));
+    }
+  }
+}
+
 let emAndamento: Promise<void> | null = null;
 let repetir = false;
 
@@ -186,7 +207,7 @@ export function avaliarEEmitir(deps: DependenciasEmissao = {}): Promise<void> {
       do {
         repetir = false;
         try {
-          await executar(deps);
+          await executarComRetentativa(deps);
         } catch (e) {
           // Troca de conta no meio: a avaliação do novo dono vem do aviso de base atualizada.
           if (!(e instanceof DonoMudou)) {

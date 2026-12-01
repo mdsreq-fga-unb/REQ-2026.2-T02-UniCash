@@ -12,10 +12,11 @@ interface Props<T extends string> {
   opcoes: OpcaoSegmento<T>[];
   valor: T;
   variante?: 'compacto' | 'pilulas';
+  ajustarRotulos?: boolean;
   onChange?: (v: T) => void;
 }
 
-export function Segmentado<T extends string>({ opcoes, valor, variante, onChange }: Props<T>) {
+export function Segmentado<T extends string>({ opcoes, valor, variante, ajustarRotulos, onChange }: Props<T>) {
   const pilulas = variante === 'pilulas';
   const compacto = variante === 'compacto';
   return (
@@ -33,11 +34,17 @@ export function Segmentado<T extends string>({ opcoes, valor, variante, onChange
               compacto && estilos.segmentoCompacto,
               pilulas && estilos.pilula,
               pilulas && ativo && estilos.pilulaAtiva,
+              ajustarRotulos && estilos.segmentoAjustavel,
             ]}
             accessibilityRole="button"
             accessibilityState={{ selected: ativo }}
           >
-            <Text style={[estilos.texto, ativo && estilos.textoAtivo, pilulas && ativo && estilos.textoPilulaAtiva]}>{o.rotulo}</Text>
+            <Text
+              numberOfLines={ajustarRotulos ? 1 : undefined}
+              adjustsFontSizeToFit={ajustarRotulos}
+              style={[estilos.texto, ativo && estilos.textoAtivo, pilulas && ativo && estilos.textoPilulaAtiva]}>
+              {o.rotulo}
+            </Text>
           </Pressable>
         );
       })}
@@ -48,6 +55,7 @@ export function Segmentado<T extends string>({ opcoes, valor, variante, onChange
 const estilos = StyleSheet.create({
   caixa: { flexDirection: 'row', backgroundColor: cores.claro, borderRadius: raio.campo, padding: 3 },
   segmento: { flex: 1, paddingVertical: 9, alignItems: 'center', borderRadius: raio.campo - 2, borderWidth: 1.5, borderColor: 'transparent' },
+  segmentoAjustavel: { flex: 0, flexGrow: 1, flexShrink: 1, justifyContent: 'center', paddingHorizontal: 5 },
   ativo: { backgroundColor: cores.branco, borderColor: cores.primaria },
   caixaPilulas: { backgroundColor: 'transparent', padding: 0, gap: 8 },
   segmentoCompacto: { paddingVertical: 7, borderColor: 'transparent' },

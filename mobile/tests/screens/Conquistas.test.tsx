@@ -37,19 +37,38 @@ beforeEach(() => {
 
 describe('UC13 - área Conquistas', () => {
   describe('US1 - consultar [CQ1, CQ3]', () => {
-    it('mostra total, selos e pontos por meta', async () => {
+    it('mostra XP, nível, selos e XP por meta', async () => {
       consultar.mockResolvedValue(cheio);
       await render(<Conquistas />);
 
       expect(await screen.findByText('300')).toBeTruthy();
-      expect(screen.getByText('3 metas concluídas · 100 pontos cada')).toBeTruthy();
+      expect(screen.getByText('Nível 3')).toBeTruthy();
+      expect(screen.getByText('150 XP para o próximo nível')).toBeTruthy();
+      expect(screen.getByText('3 metas concluídas · 100 XP cada')).toBeTruthy();
       expect(screen.getByText('Selos conquistados (3)')).toBeTruthy();
       expect(screen.getByText('No verde em outubro')).toBeTruthy();
       expect(screen.getByText('31/10')).toBeTruthy();
       expect(screen.getByText('Primeira meta concluída')).toBeTruthy();
-      expect(screen.getByText('Pontos por meta concluída')).toBeTruthy();
-      expect(screen.getByText('Reserva de emergência · +100')).toBeTruthy();
+      expect(screen.getByText('XP por meta concluída')).toBeTruthy();
+      expect(screen.getByText('Reserva de emergência · +100 XP')).toBeTruthy();
       expect(screen.getByText('15/10/2026')).toBeTruthy();
+    });
+
+    it.each([
+      [100, 1, 'Bronze', 50],
+      [200, 2, 'Bronze', 100],
+      [300, 3, 'Prata', 150],
+      [500, 4, 'Prata', 100],
+      [600, 5, 'Ouro', 150],
+      [800, 6, 'Ouro', 100],
+    ])('mostra o nível e a medalha para %i XP', async (xp, nivel, medalha, xpRestante) => {
+      consultar.mockResolvedValue({ ...cheio, totalPontos: xp });
+      await render(<Conquistas />);
+
+      expect(await screen.findByText(`Nível ${nivel}`)).toBeTruthy();
+      expect(screen.getByText(new RegExp(medalha))).toBeTruthy();
+      expect(screen.getByText(`${xpRestante} XP para o próximo nível`)).toBeTruthy();
+      expect(screen.getByLabelText(new RegExp(`Nível ${nivel}[.] Medalha de ${medalha}`))).toBeTruthy();
     });
 
     it('estado vazio (FA01)', async () => {
@@ -57,9 +76,10 @@ describe('UC13 - área Conquistas', () => {
       await render(<Conquistas />);
 
       expect(await screen.findByText('0')).toBeTruthy();
+      expect(screen.getByText('Nível 1')).toBeTruthy();
       expect(screen.getByText('Nenhuma meta concluída')).toBeTruthy();
       expect(screen.getByText('Nenhuma conquista ainda.')).toBeTruthy();
-      expect(screen.getByText('Mantenha as contas no verde e conclua suas metas para ganhar selos e pontos.')).toBeTruthy();
+      expect(screen.getByText('Mantenha as contas no verde e conclua suas metas para ganhar selos e XP.')).toBeTruthy();
 
       await fireEvent.press(screen.getByRole('button', { name: 'Ver metas' }));
       expect(router.push).toHaveBeenCalledWith('/metas');

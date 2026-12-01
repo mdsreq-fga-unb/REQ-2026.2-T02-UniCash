@@ -34,10 +34,9 @@ export function intervaloDoFiltro(filtro: FiltroDespesa) {
 }
 
 export function useDespesas(filtro: FiltroDespesa, categoriaId: string | null = null) {
-  const [itens, setItens] = useState<Despesa[]>([]);
-  const [total, setTotal] = useState(0);
-  const [carregando, setCarregando] = useState(true);
-  const [erroLeitura, setErroLeitura] = useState(false);
+  const [resultado, setResultado] = useState<{
+    filtro: FiltroDespesa; categoriaId: string | null; itens: Despesa[]; total: number; erro: boolean;
+  }>();
   const [versao, setVersao] = useState(0);
 
   useEffect(() => {
@@ -46,24 +45,11 @@ export function useDespesas(filtro: FiltroDespesa, categoriaId: string | null = 
     const { inicio, fim } = intervaloDoFiltro(filtro);
 
     (categoriaId ? listarDespesas(inicio, fim, categoriaId) : listarDespesas(inicio, fim))
-      .then((resultado) => {
-        if (cancelado) return;
-
-        setItens(resultado.itens);
-        setTotal(resultado.total);
-        setErroLeitura(false);
+      .then(({ itens, total }) => {
+        if (!cancelado) setResultado({ filtro, categoriaId, itens, total, erro: false });
       })
       .catch(() => {
-        if (cancelado) return;
-
-        setItens([]);
-        setTotal(0);
-        setErroLeitura(true);
-      })
-      .finally(() => {
-        if (!cancelado) {
-          setCarregando(false);
-        }
+        if (!cancelado) setResultado({ filtro, categoriaId, itens: [], total: 0, erro: true });
       });
 
     return () => {
@@ -72,16 +58,15 @@ export function useDespesas(filtro: FiltroDespesa, categoriaId: string | null = 
   }, [filtro, categoriaId, versao]);
 
   const recarregar = useCallback(() => {
-    setCarregando(true);
-    setErroLeitura(false);
     setVersao((atual) => atual + 1);
   }, []);
 
+  const dados = resultado?.filtro === filtro && resultado.categoriaId === categoriaId ? resultado : undefined;
   return {
-    itens,
-    total,
-    carregando,
-    erroLeitura,
+    itens: dados?.itens ?? [],
+    total: dados?.total ?? 0,
+    carregando: !dados,
+    erroLeitura: dados?.erro ?? false,
     recarregar,
   };
 }

@@ -6,6 +6,7 @@ import type { MarcoId } from './types';
  * clientes (ata R07). Trocar aqui não exige mudança no restante do UC13 (FR-005, FR-006).
  */
 export const PONTOS_POR_META = 100;
+export const XP_POR_NIVEL = 150;
 
 /** "2026-10" -> "outubro" */
 export function nomeMesMinusculo(mes: string): string {

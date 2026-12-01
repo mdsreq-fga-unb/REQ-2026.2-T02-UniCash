@@ -21,6 +21,7 @@ import type { Filtro, Receita } from '@/features/receitas/types';
 import { intervaloDoFiltro } from '@/features/receitas/useReceitas';
 import { ouvirBaseAtualizada } from '@/lib/baseAtualizada';
 import { consumirFeedback, type Feedback } from '@/lib/feedback';
+import { useSessao } from '@/features/conta/sessao';
 import { cores, raio } from '@/lib/theme';
 
 type Tipo = 'todas' | 'receita' | 'despesa';
@@ -44,6 +45,11 @@ function normalizar(texto: string) {
 }
 
 export default function Movimentacoes() {
+  const sessao = useSessao();
+  return <Conteudo key={sessao.status === 'ativa' ? sessao.uid : 'local'} />;
+}
+
+function Conteudo() {
   const { ano, mes } = useLocalSearchParams<{ ano?: string; mes?: string }>();
   const [filtro, setFiltro] = useState(() => filtroInicial(ano, mes));
   const [tipo, setTipo] = useState<Tipo>('todas');
@@ -53,7 +59,7 @@ export default function Movimentacoes() {
   const [versao, setVersao] = useState(0);
   const [pendentes, setPendentes] = useState(0);
   const [resultado, setResultado] = useState<{
-    filtro: Filtro; versao: number; receitas: Receita[]; despesas: Despesa[]; erro: boolean;
+    filtro: Filtro; receitas: Receita[]; despesas: Despesa[]; erro: boolean;
   } | null>(null);
   const { itens: categorias, recarregar: recarregarCategorias } = useCategoriasAtivas();
   const atualizar = useCallback(() => setVersao((valor) => valor + 1), []);
@@ -70,10 +76,10 @@ export default function Movimentacoes() {
     const { inicio, fim } = intervaloDoFiltro(filtro);
     void Promise.all([listarReceitas(inicio, fim), listarDespesas(inicio, fim)])
       .then(([receitas, despesas]) => {
-        if (ativo) setResultado({ filtro, versao, receitas: receitas.itens, despesas: despesas.itens, erro: false });
+        if (ativo) setResultado({ filtro, receitas: receitas.itens, despesas: despesas.itens, erro: false });
       })
       .catch(() => {
-        if (ativo) setResultado({ filtro, versao, receitas: [], despesas: [], erro: true });
+        if (ativo) setResultado({ filtro, receitas: [], despesas: [], erro: true });
       });
     void contarPendentes().then((total) => {
       if (ativo) setPendentes(total);
@@ -83,7 +89,7 @@ export default function Movimentacoes() {
     return () => { ativo = false; };
   }, [filtro, versao]);
 
-  const dados = resultado?.filtro === filtro && resultado.versao === versao ? resultado : null;
+  const dados = resultado?.filtro === filtro ? resultado : null;
   const categoriaAtiva = categorias.some((item) => item.id === categoria) ? categoria : null;
   const buscaNormalizada = normalizar(busca);
   const valorBuscado = parseValor(busca);

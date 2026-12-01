@@ -155,6 +155,16 @@ describe('avaliarEEmitir (UC13, RF46)', () => {
     expect(titulos()).toEqual(['Novo selo: No verde em outubro']);
   });
 
+  it('retoma a avaliação após um bloqueio temporário do SQLite', async () => {
+    await rodar();
+    await verde('2026-10-05');
+    (getDb as jest.Mock).mockRejectedValueOnce(new Error('Error code 5: database is locked'));
+
+    await rodar();
+
+    expect(titulos()).toEqual(['Novo selo: No verde em outubro']);
+  });
+
   it('falha da base não lança e nada é gravado pela metade (EX01)', async () => {
     (getDb as jest.Mock).mockRejectedValueOnce(new Error('disco'));
     await expect(rodar()).resolves.toBeUndefined();

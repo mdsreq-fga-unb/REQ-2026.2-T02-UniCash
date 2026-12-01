@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { IconePrototipo, type NomeIcone } from '@/components/IconePrototipo';
+import { CalendarioReceitas } from '@/components/resumo/CalendarioReceitas';
 import { GastosPorCategoria } from '@/components/resumo/GastosPorCategoria';
 import { SituacaoConexaoResumo } from '@/components/resumo/SituacaoConexaoResumo';
 import { useEstadoSincronizacao } from '@/features/sincronizacao/useEstadoSincronizacao';
@@ -10,7 +11,7 @@ import { cores, raio } from '@/lib/theme';
 import { lerMesDeParametros, mesAnterior, nomeMes, primeiroDiaDoMes, proximoMes } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import { MSG_FALHA_CALCULO, type ResumoMensal } from '@/features/resumo/service';
-import { percentualMetaExibido, rotuloDia } from '@/features/resumo/format';
+import { percentualMetaExibido } from '@/features/resumo/format';
 import { formatarPercentual } from '@/features/metas/formato';
 import { useResumo } from '@/features/resumo/useResumo';
 import { ajustarFimDaJanela, MSG_FALHA_EVOLUCAO, type EvolucaoMensal } from '@/features/evolucao/service';
@@ -171,19 +172,6 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
           </Pressable>
         </View>
 
-        {!noTutorial && (
-          <View onLayout={(evento) => { posicaoRelatorios.current = evento.nativeEvent.layout.y; }}>
-            <SecaoEvolucao
-              evolucao={evolucao.evolucao}
-              falhou={evolucao.falhou}
-              fimJanela={fimJanela}
-              selecionado={periodo}
-              onSelecionar={escolherMes}
-              onTentarNovamente={() => void recarregarEvolucao()}
-            />
-          </View>
-        )}
-
         {resumoDoPeriodo && !falhou && (
           <PainelSaldo
             key={inicio}
@@ -210,9 +198,23 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
         ) : null}
 
         {!noTutorial && !resumoDoPeriodo?.semLancamentos && <Atalhos onRelatorios={abrirRelatorios} />}
+
+        {!noTutorial && (
+          <View onLayout={(evento) => { posicaoRelatorios.current = evento.nativeEvent.layout.y; }}>
+            <SecaoEvolucao
+              evolucao={evolucao.evolucao}
+              falhou={evolucao.falhou}
+              fimJanela={fimJanela}
+              selecionado={periodo}
+              onSelecionar={escolherMes}
+              onTentarNovamente={() => void recarregarEvolucao()}
+            />
+          </View>
+        )}
+
         {!noTutorial && resumoDoPeriodo && !resumoDoPeriodo.semLancamentos && (
           <GastosPorCategoria estado={consumo.estado} total={resumoDoPeriodo.totalDespesasCentavos}
-            onRelatorios={abrirRelatorios} onTentarNovamente={consumo.tentarNovamente} />
+            variante="pizza" onTentarNovamente={consumo.tentarNovamente} />
         )}
 
         {!noTutorial && !resumoDoPeriodo?.semLancamentos && (
@@ -255,6 +257,13 @@ function Conteudo({ resumo, mostrarTotais }: { resumo: ResumoMensal; mostrarTota
           </View>
         </View>
       ) : null}
+
+      <CalendarioReceitas
+        key={`${resumo.ano}-${resumo.mes}`}
+        ano={resumo.ano}
+        mes={resumo.mes}
+        receitasPorDia={resumo.receitasPorDia}
+      />
 
       <View style={estilos.secao}>
         <Text style={estilos.secaoTitulo}>Metas do período</Text>
@@ -301,21 +310,6 @@ function Conteudo({ resumo, mostrarTotais }: { resumo: ResumoMensal; mostrarTota
           })
         )}
       </View>
-
-      <View style={estilos.secao}>
-        <Text style={estilos.secaoTitulo}>Receitas por dia</Text>
-        {resumo.receitasPorDia.length === 0 ? (
-          <Text style={estilos.textoSuave}>Nenhuma receita neste mês.</Text>
-        ) : (
-          resumo.receitasPorDia.map((d) => (
-            <View key={d.data} style={estilos.dia} testID={`dia-${d.data}`}>
-              <Text style={estilos.diaRotulo}>{rotuloDia(d.data)}</Text>
-              <Text style={estilos.diaValor}>+ {formatarBRL(d.totalCentavos)}</Text>
-            </View>
-          ))
-        )}
-      </View>
-
     </View>
   );
 }
@@ -471,15 +465,6 @@ const estilos = StyleSheet.create({
   metaTitulo: { fontSize: 14, fontWeight: '600', color: cores.marinho, flexShrink: 1 },
   barra: { height: 8, borderRadius: raio.pilula, backgroundColor: cores.fundoSuave, overflow: 'hidden' },
   barraCheia: { height: 8, backgroundColor: cores.primaria },
-  dia: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: 8,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: cores.borda,
-  },
-  diaRotulo: { fontSize: 14, color: cores.marinho },
-  diaValor: { fontSize: 14, fontWeight: '700', color: cores.sucesso },
   botaoContorno: {
     flexGrow: 1,
     flexBasis: 140,

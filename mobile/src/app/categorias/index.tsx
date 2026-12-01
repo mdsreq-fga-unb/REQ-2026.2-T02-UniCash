@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
+import { useSessao } from '@/features/conta/sessao';
 import { cores, raio } from '@/lib/theme';
 import { useCategorias } from '@/features/categorias/useCategorias';
 import { consumirFeedback, type Feedback } from '@/features/categorias/feedback';
@@ -69,6 +70,11 @@ function CategoriaItem({
 
 /** Fluxo A do UC06: consultar categorias (RF19). */
 export default function ListaCategorias() {
+  const sessao = useSessao();
+  return <Conteudo key={sessao.status === 'ativa' ? sessao.uid : 'local'} />;
+}
+
+function Conteudo() {
   const { itens, carregando, erroLeitura, erroSemeadura, conflitosSemeadura, recarregar } = useCategorias();
   const [feedback, setFeedback] = useState<Feedback | null>(null);
 

@@ -20,10 +20,10 @@ const percentual = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFra
 const diametro = 116;
 const metade = diametro / 2;
 
-export function GastosPorCategoria({ estado, total, onRelatorios, onTentarNovamente }: {
+export function GastosPorCategoria({ estado, total, variante = 'relatorio', onTentarNovamente }: {
   estado: EstadoConsumo;
   total: number;
-  onRelatorios?: () => void;
+  variante?: 'pizza' | 'relatorio';
   onTentarNovamente: () => void;
 }) {
   const gastos = estado.tipo === 'pronto'
@@ -41,7 +41,7 @@ export function GastosPorCategoria({ estado, total, onRelatorios, onTentarNovame
       icone: identidade?.icone,
     };
   });
-  const relatorio = !onRelatorios;
+  const relatorio = variante === 'relatorio';
   // Preserva as categorias padrão na pizza, mesmo com muitas categorias próprias.
   const padroes = categorias.filter((item) => item.categoriaPadrao);
   const proprias = categorias.filter((item) => !item.categoriaPadrao);
@@ -74,11 +74,6 @@ export function GastosPorCategoria({ estado, total, onRelatorios, onTentarNovame
         <Text accessibilityRole="header" style={estilos.titulo}>
           {relatorio ? 'Despesas por categoria' : 'Gastos por categoria'}
         </Text>
-        {onRelatorios && (
-          <Pressable accessibilityRole="button" onPress={onRelatorios} hitSlop={8}>
-            <Text style={estilos.link}>Relatórios ›</Text>
-          </Pressable>
-        )}
       </View>
       {estado.tipo === 'erro' ? (
         <>

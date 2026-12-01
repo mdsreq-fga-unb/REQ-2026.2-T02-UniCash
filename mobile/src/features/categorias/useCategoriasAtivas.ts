@@ -18,6 +18,7 @@ export function useCategoriasAtivas() {
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(false);
 
+  const leuLista = useRef(false);
   const montado = useRef(true);
   const ultimaRequisicao = useRef(0);
 
@@ -39,6 +40,7 @@ export function useCategoriasAtivas() {
       // Ignora respostas de uma requisição obsoleta ou de componente desmontado.
       if (!montado.current || requisicao !== ultimaRequisicao.current) return;
 
+      leuLista.current = true;
       setItens(lista);
       setErro(false);
     } catch {
@@ -63,7 +65,7 @@ export function useCategoriasAtivas() {
   const recarregar = useCallback(() => {
     if (!montado.current) return;
 
-    setCarregando(true);
+    if (!leuLista.current) setCarregando(true);
     setErro(false);
     void carregar();
   }, [carregar]);
