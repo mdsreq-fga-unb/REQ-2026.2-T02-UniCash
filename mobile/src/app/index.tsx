@@ -37,6 +37,9 @@ import { continuarSemContaNestaSessao } from '@/features/conta/onboarding';
 import { consultarNomeDoPerfil } from '@/features/conta/perfil';
 import { PrimeirosPassos } from '@/components/onboarding/PrimeirosPassos';
 import { useConfirmacaoDeRetorno } from '@/components/ui/useAvisoDesfazer';
+import { AporteRapido } from '@/components/metas/AporteRapido';
+import { desfazerValorGuardado } from '@/features/metas/service';
+import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 
 function mesCorrente() {
   const n = new Date();
@@ -238,6 +241,22 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
           </Animated.View>
         )}
 
+        {/* Guardar dinheiro em um toque, sem sair do Resumo: metas de investimento em vigor. */}
+        {!noTutorial && !falhou && resumoDoPeriodo ? (
+          <GuardarNasMetas
+            metas={resumoDoPeriodo.metas}
+            onAporte={(meta, centavos) => {
+              void recarregar();
+              confirmacao.mostrar(`${formatarBRL(centavos)} guardados em “${meta.titulo}”.`, () => {
+                void desfazerValorGuardado(meta.id, centavos)
+                  .then(() => { sincronizarEmSegundoPlano(); return recarregar(); })
+                  .catch(() => confirmacao.mostrar('Não foi possível desfazer. Edite o valor guardado na meta.'));
+              });
+            }}
+            onErro={(mensagem) => confirmacao.mostrar(mensagem)}
+          />
+        ) : null}
+
         {!noTutorial && (
           <Animated.View entering={entrada(2)}
             onLayout={(evento) => { posicaoRelatorios.current = evento.nativeEvent.layout.y; }}>
@@ -362,6 +381,34 @@ function Conteudo({ resumo, mostrarTotais, animarEntrada = false }: {
           })
         )}
       </View>
+    </View>
+  );
+}
+
+/** Metas de investimento em vigor com os botões de aporte rápido (até três, as mais próximas do prazo vêm do resumo). */
+function GuardarNasMetas({ metas, onAporte, onErro }: {
+  metas: ResumoMensal['metas'];
+  onAporte: (meta: ResumoMensal['metas'][number], centavos: number) => void;
+  onErro: (mensagem: string) => void;
+}) {
+  const investimentos = metas
+    .filter((m) => m.tipo === 'investimento' && m.situacaoVigencia === 'em_vigor')
+    .slice(0, 3);
+  if (investimentos.length === 0) return null;
+  return (
+    <View style={estilos.secao} testID="guardar-nas-metas">
+      <Text accessibilityRole="header" style={estilos.secaoTitulo}>Guardar dinheiro</Text>
+      {investimentos.map((m) => (
+        <View key={m.id} style={estilos.guardarMeta}>
+          <View style={estilos.metaTopo}>
+            <Text style={estilos.metaTitulo}>{m.titulo}</Text>
+            <Text style={estilos.textoSuave}>
+              {formatarBRL(m.realizadoCentavos ?? 0)} de {formatarBRL(m.alvoCentavos)}
+            </Text>
+          </View>
+          <AporteRapido metaId={m.id} objetivo={m.titulo} onAporte={(c) => onAporte(m, c)} onErro={onErro} />
+        </View>
+      ))}
     </View>
   );
 }
@@ -544,6 +591,7 @@ const estilos = StyleSheet.create({
   secaoTitulo: { fontSize: 17, lineHeight: 24, fontWeight: '600', color: cores.textoPrincipal },
   textoSuave: { fontSize: 13, color: cores.textoSecundario },
   meta: { gap: 6 },
+  guardarMeta: { gap: 8, paddingTop: 4 },
   metaTopo: { flexDirection: 'row', justifyContent: 'space-between' },
   metaTitulo: { fontSize: 14, fontWeight: '600', color: cores.textoPrincipal, flexShrink: 1 },
   dia: {
