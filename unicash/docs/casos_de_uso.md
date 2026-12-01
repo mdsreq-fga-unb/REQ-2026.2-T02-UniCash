@@ -2940,9 +2940,9 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 #### A - Registrar meta (RF12)
 
 1. O usuário aciona "Nova meta".
-2. O sistema apresenta o formulário com objetivo, valor alvo, prazo e tipo (gasto ou investimento). Para meta de gasto, solicita a categoria; para meta de investimento, oferece o valor acumulado opcional (RN22).
+2. O sistema apresenta o formulário com objetivo, valor alvo, prazo e tipo (gasto ou investimento). Para meta de investimento, oferece o valor acumulado opcional (RN22).
 3. O usuário preenche os campos e solicita o registro.
-4. O sistema valida no aparelho, antes da gravação na base local (RNF04): objetivo, tipo, valor alvo e prazo preenchidos; objetivo com 1 a 80 caracteres após remover espaços das pontas (RN10); valor alvo conforme a RN09; prazo igual ou posterior à data de criação, que é o início da vigência; categoria ativa, na meta de gasto; valor acumulado igual ou maior que zero, quando informado, na meta de investimento (RN22). Caso algum dado seja inválido, segue a EX01.
+4. O sistema valida no aparelho, antes da gravação na base local (RNF04): objetivo, tipo, valor alvo e prazo preenchidos; objetivo com 1 a 80 caracteres após remover espaços das pontas (RN10); valor alvo conforme a RN09; prazo igual ou posterior à data de criação, que é o início da vigência; valor acumulado igual ou maior que zero, quando informado, na meta de investimento (RN22). Caso algum dado seja inválido, segue a EX01.
 5. O sistema persiste a meta na base local (RN06). Em caso de falha na gravação, segue a EX02.
 6. Na mesma operação, o sistema calcula o valor realizado e a situação da meta. Se for meta de gasto, avalia também os alertas de limite (UC05), conforme as regras de funcionamento FA04 e FA05. O registro só é confirmado após a conclusão bem-sucedida da gravação e dos cálculos aplicáveis. Em caso de falha no cálculo, segue a EX02.
 7. O sistema encaminha a meta para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX03. Os conflitos são tratados conforme a regra de funcionamento EX04 e o UC16.
@@ -3038,8 +3038,6 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 - Prazo anterior ao início da meta: "O prazo deve ser igual ou posterior ao início da meta."
 - Tipo não informado: "Selecione o tipo da meta."
 - Tentativa de alterar o tipo na edição: "O tipo da meta não pode ser alterado após a criação."
-- Meta de gasto sem categoria: "Selecione uma categoria para a meta de gasto."
-- Categoria excluída ou indisponível: "A categoria selecionada não está disponível. Escolha outra categoria ativa."
 - Valor acumulado negativo ou com mais de duas casas decimais: "O valor acumulado deve ser zero ou maior, com no máximo duas casas decimais."
 - Valor acumulado acima do limite: "O valor acumulado máximo permitido é R$ 999.999.999,99."
 
@@ -3130,8 +3128,8 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 - **FA06 - Valor realizado igual ou acima do valor alvo (reclassificado como regra de funcionamento):** quando o valor realizado alcança ou supera o valor alvo, o valor restante apresentado é zero, e o percentual pode passar de 100%. A meta de investimento fica "Alcançada"; a meta de gasto fica com "Limite atingido" ou "Limite ultrapassado" no mês (RN22). Aplica-se ao passo B2.
 - **FA07 - Lançamento alterado ou excluído (reclassificado como regra de funcionamento):** após alterações ou exclusões de despesas, o valor realizado, o progresso e a situação das metas de gasto afetadas são recalculados (UC02). As metas de investimento não dependem dos lançamentos (RN22). As regras de cálculo são as mesmas utilizadas nos fluxos de registro, edição e acompanhamento.
 - **FA08 - Prazo já vencido ou sem lançamentos (reclassificado como regra de funcionamento):** o sistema apresenta o progresso com os valores existentes, sem bloquear a operação pela ausência de lançamentos ou pela existência de prazo vencido. A situação do prazo passa a "Prazo vencido" no dia seguinte ao prazo, independentemente da situação do progresso. A meta de gasto vencida fica encerrada e mantém os meses da vigência consultáveis (RN22). Aplica-se ao passo B2.
-- **Dados insuficientes para o cálculo:** a meta de gasto sem categoria ativa e a meta de investimento sem valor acumulado informado apresentam "Progresso indisponível", em vez de um valor zero (RN22). A exclusão da categoria vinculada leva a meta de gasto a essa situação até a escolha de uma nova categoria. Aplica-se ao passo 2 do fluxo principal e ao passo B2.
-- **Alteração de valor alvo, prazo, categoria ou valor acumulado:** a alteração recalcula progresso, situação, alertas de limite da meta de gasto e pontuação da meta de investimento na mesma operação (RN22). Aplica-se ao passo C5.
+- **Dados insuficientes para o cálculo:** a meta de investimento sem valor acumulado informado apresenta "Progresso indisponível", em vez de um valor zero (RN22). Aplica-se ao passo 2 do fluxo principal e ao passo B2.
+- **Alteração de valor alvo, prazo ou valor acumulado:** a alteração recalcula progresso, situação, alertas de limite da meta de gasto e pontuação da meta de investimento na mesma operação (RN22). Aplica-se ao passo C5.
 - **Integridade da operação:** a gravação ou exclusão da meta e os recálculos aplicáveis são realizados na mesma operação, sem permitir alterações parciais em caso de falha (RN11, RNF05, EX02).
 - **Efeito na pontuação (D28, UC13):** apenas metas de investimento no estado `alcancada` contribuem para o total de pontos. A exclusão da meta ou a perda desse estado retira os pontos correspondentes no recálculo. A regra permanece vinculada à validação da D28.
 
@@ -3180,7 +3178,8 @@ das propostas D28 e D33.
 
 ### Pontos para validação
 
-- **Regras das metas (RN22, [D33](decisoes.md#d33)):** validar com a cliente e as representantes o vínculo da meta de gasto com uma categoria, o valor acumulado informado nas metas de investimento, as situações do progresso e do prazo e a ausência de conclusão nas metas de gasto.
+- **Regras das metas (RN22, [D33](decisoes.md#d33)):** a meta de gasto ampla, sobre o total de despesas, e as duas formas de registrar o valor guardado foram confirmadas na [R10](atas/posts/r10.md). Falta validar as situações do progresso e do prazo e a ausência de conclusão nas metas de gasto.
+- **Situação da implementação:** o aplicativo ainda exige uma categoria na meta de gasto e mostra as mensagens de categoria no formulário ([issue #158](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/158)).
 - **Efeito na pontuação (RF45, UC13):** apenas metas de investimento no estado `alcancada` contribuem para o total. A exclusão da meta ou a perda desse estado retira os pontos correspondentes no recálculo (D28).
 - **Alertas das metas de gasto (RN03, [D31](decisoes.md#d31)):** a regra é mantida, mas o aplicativo ainda não emite esses alertas.
 
@@ -4369,3 +4368,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.38 | 01/12/2026 | Atualiza no UC11 a situação da exclusão de conta após o PR #137 e registra o prazo de 30 dias aceito na R10 (issue #109) | Dante Scarpati |
 | 1.39 | 01/12/2026 | Registra no UC04 e no UC14 a confirmação, na R10, de que o alerta de saldo negativo fica sempre ligado (issue #103) | Dante Scarpati |
 | 1.40 | 01/12/2026 | Atualiza o FA04 do UC05 para a regra de nova travessia, conforme a R10 e a D31 (issue #113) | Dante Scarpati |
+| 1.41 | 01/12/2026 | Atualiza o UC12 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10 (issue #106) | Dante Scarpati |

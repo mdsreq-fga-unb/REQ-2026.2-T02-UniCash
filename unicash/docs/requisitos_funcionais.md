@@ -320,7 +320,7 @@ Consultar o UC06 e os criterios CA105-01 a CA105-12.
 - **Consumo:** corresponde às despesas da categoria no mês divididas pelo limite efetivo.
 - **Categorias sem limite:** não geram alertas nem indicadores de consumo.
 - **Mês sem receitas:** um limite percentual tem limite efetivo igual a zero. O consumo não é calculado, o indicador informa "Limite indisponível" e nenhum alerta é emitido. Quando houver receita no mês, o consumo é recalculado e os alertas são avaliados ([D31](decisoes.md#d31)).
-- **Limite e meta de gasto:** o limite da categoria e a meta de gasto (RF12, UC12) são acompanhamentos independentes e podem coexistir na mesma categoria. Cada um tem seu consumo e seus alertas, avaliados com as regras da RN03 ([D31](decisoes.md#d31)).
+- **Limite e meta de gasto:** o limite de cada categoria e a meta de gasto (RF12, UC12), que vale para o total de despesas do mês, são acompanhamentos independentes. Cada um tem seu consumo e seus alertas, avaliados com as regras da RN03 ([D31](decisoes.md#d31), [D33](decisoes.md#d33)).
 - **Percentuais:** os percentuais de 50%, 70% e 90% citados na entrevista não são aplicados. Valem os percentuais definidos na RN02 e na RN03.
 
 
@@ -398,10 +398,10 @@ As faixas percentuais e as cores dos indicadores devem ser definidas na configur
 
 ### RN22: Metas financeiras
 
-- **Campos:** objetivo, tipo (gasto ou investimento), valor alvo e prazo são obrigatórios. A meta de gasto exige exatamente uma categoria ativa, padrão ou própria. A meta de investimento não tem categoria e aceita um valor acumulado opcional, igual ou maior que zero, com os limites da RN09.
+- **Campos:** objetivo, tipo (gasto ou investimento), valor alvo e prazo são obrigatórios. As metas não são vinculadas a categorias. A meta de investimento aceita um valor acumulado opcional, igual ou maior que zero, com os limites da RN09.
 - **Vigência:** começa na data de criação da meta e termina no prazo, ambos inclusivos. O prazo deve ser igual ou posterior ao início.
-- **Meta de gasto:** o valor alvo é um limite mensal. O valor realizado de cada mês é a soma das despesas da categoria vinculada com data no mês e dentro da vigência, inclusive as previstas (RN12). No primeiro e no último mês da vigência, o valor alvo não é rateado. Por padrão, apresenta-se o mês corrente, limitado ao último mês da vigência; os demais meses podem ser consultados e são calculados no momento da consulta, sem armazenamento de histórico.
-- **Meta de investimento:** o valor realizado é o valor acumulado informado pelo usuário, que pode aumentar, diminuir e superar o valor alvo. Os lançamentos não alteram esse valor. A data do último informe é registrada.
+- **Meta de gasto:** o valor alvo é um limite mensal para o total de despesas. O valor realizado de cada mês é a soma de todas as despesas com data no mês e dentro da vigência, de qualquer categoria ou sem categoria, inclusive as previstas (RN12). No primeiro e no último mês da vigência, o valor alvo não é rateado. Por padrão, apresenta-se o mês corrente, limitado ao último mês da vigência; os demais meses podem ser consultados e são calculados no momento da consulta, sem armazenamento de histórico.
+- **Meta de investimento:** o valor realizado é o valor acumulado informado pelo usuário, que pode aumentar, diminuir e superar o valor alvo. O usuário pode informar o novo total guardado ou adicionar um valor guardado, que é somado ao total. Os lançamentos não alteram esse valor. A data do último informe é registrada.
 - **Progresso:** valor realizado ÷ valor alvo, comparado sem arredondamento. O percentual é apresentado com uma casa decimal (RN21) e pode passar de 100%. O valor restante é o valor alvo menos o valor realizado, ou zero quando o valor realizado alcança ou supera o valor alvo.
 - **Situações do progresso:**
 
@@ -413,13 +413,14 @@ As faixas percentuais e as cores dos indicadores devem ser definidas na configur
 | Gasto | Limite ultrapassado | Acima de 100% |
 | Investimento | Em andamento | Abaixo de 100% |
 | Investimento | Alcançada | 100% ou mais |
-| Ambos | Progresso indisponível | Meta sem data de início válida (registros anteriores à RN22), meta de gasto sem categoria ativa ou meta de investimento sem valor acumulado informado |
+| Ambos | Progresso indisponível | Meta sem data de início válida (registros anteriores à RN22) ou meta de investimento sem valor acumulado informado |
 
 - **Prazo:** a situação do prazo é independente da situação do progresso. A meta fica com "Prazo em vigor" até o dia do prazo, inclusive, e com "Prazo vencido" a partir do dia seguinte. A meta vencida continua consultável e não é excluída automaticamente.
 - **Conclusão:** a meta de investimento está concluída enquanto estiver na situação "Alcançada" e deixa de estar quando uma alteração do valor acumulado ou do valor alvo deixa o valor realizado abaixo do alvo. A meta de gasto não tem conclusão: é acompanhada mês a mês, o limite ultrapassado em um mês não afeta os meses seguintes, e, depois do prazo, a meta fica encerrada, com os meses da vigência ainda consultáveis.
-- **Alteração:** o tipo não pode ser alterado depois da criação. A alteração do valor alvo, do prazo, da categoria ou do valor acumulado recalcula, na mesma operação, o progresso, a situação, os alertas de limite da meta de gasto (RN03) e a pontuação da meta de investimento ([D28](decisoes.md#d28)). O prazo alterado deve continuar igual ou posterior ao início.
-- **Exclusão:** a exclusão da meta mantém os lançamentos, descarta os alertas de limite da meta ainda não apresentados e retira os pontos correspondentes e recalcula a validade do selo, preservando-o quando outra meta de investimento continuar alcançada ([D28](decisoes.md#d28)). A exclusão da categoria vinculada desvincula a meta de gasto, que fica com o progresso indisponível até a escolha de uma nova categoria.
-- **Limite da categoria:** a meta de gasto e o limite da categoria vinculada são acompanhados de forma independente (RN14).
+- **Alteração:** o tipo não pode ser alterado depois da criação. A alteração do valor alvo, do prazo ou do valor acumulado recalcula, na mesma operação, o progresso, a situação, os alertas de limite da meta de gasto (RN03) e a pontuação da meta de investimento ([D28](decisoes.md#d28)). O prazo alterado deve continuar igual ou posterior ao início.
+- **Exclusão:** a exclusão da meta mantém os lançamentos, descarta os alertas de limite da meta ainda não apresentados e retira os pontos correspondentes e recalcula a validade do selo, preservando-o quando outra meta de investimento continuar alcançada ([D28](decisoes.md#d28)).
+- **Limites das categorias:** a meta de gasto, que vale para o total de despesas, e os limites das categorias são acompanhados de forma independente (RN14).
+- **Abrangência e formas de registro (R10):** a meta de gasto ampla e as duas formas de registrar o valor guardado foram confirmadas na [R10](atas/posts/r10.md).
 - **Origem:** regras propostas na [D33](decisoes.md#d33).
 
 ### RN23: Conta, senha e confirmação de e-mail
@@ -496,3 +497,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.39 | 01/12/2026 | Passa o RF34 e o RF35 a Vigente e registra o alerta de saldo negativo sempre ativo na RN18, validados na R10 (issue #103) | Dante Scarpati |
 | 1.40 | 01/12/2026 | Revisa a frequência dos alertas da RN03 para nova travessia, conforme a R10 e a D31 (issue #113) | Dante Scarpati |
 | 1.41 | 01/12/2026 | Registra na RN12 e na RN19 as confirmações da R10 sobre lançamentos previstos e recorrências mensais (issue #104) | Dante Scarpati |
+| 1.42 | 01/12/2026 | Revisa a RN22 e a RN14 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10 (issue #106) | Dante Scarpati |
