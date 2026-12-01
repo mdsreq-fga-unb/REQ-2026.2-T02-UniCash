@@ -357,10 +357,10 @@ const estilos = StyleSheet.create({
   titulo: {
     fontSize: 20,
     fontWeight: '700',
-    color: cores.marinho,
+    color: cores.textoPrincipal,
   },
   pendentes: {
-    backgroundColor: cores.fundoSuave,
+    backgroundColor: cores.alertaSuave,
     borderRadius: raio.botao,
     paddingHorizontal: 10,
     paddingVertical: 4,
@@ -368,7 +368,7 @@ const estilos = StyleSheet.create({
   pendentesTexto: {
     fontSize: 12,
     fontWeight: '600',
-    color: cores.textoSuave,
+    color: cores.textoSecundario,
   },
   conteudo: {
     paddingHorizontal: 20,
@@ -390,10 +390,10 @@ const estilos = StyleSheet.create({
     fontWeight: '600',
   },
   feedbackTextoSucesso: {
-    color: cores.branco,
+    color: cores.textoInverso,
   },
   feedbackTextoErro: {
-    color: cores.branco,
+    color: cores.textoInverso,
   },
   chips: {
     flexDirection: 'row',
@@ -419,28 +419,28 @@ const estilos = StyleSheet.create({
   },
   categoriaChip: {
     borderWidth: 1,
-    borderColor: cores.borda,
+    borderColor: cores.bordaControle,
     borderRadius: raio.campo,
     paddingHorizontal: 12,
     paddingVertical: 6,
     marginRight: 8,
-    backgroundColor: cores.branco,
+    backgroundColor: cores.fundo,
   },
   categoriaChipAtivo: {
     backgroundColor: cores.primaria,
     borderColor: cores.primaria,
   },
-  categoriaChipTexto: { fontSize: 12, color: cores.marinho },
-  categoriaChipTextoAtivo: { color: cores.branco, fontWeight: '600' },
+  categoriaChipTexto: { fontSize: 12, color: cores.textoPrincipal },
+  categoriaChipTextoAtivo: { color: cores.textoInverso, fontWeight: '600' },
   total: {
-    backgroundColor: cores.fundoSuave,
+    backgroundColor: cores.superficie,
     borderRadius: raio.cartao,
     padding: 14,
     marginBottom: 6,
   },
   totalRotulo: {
     fontSize: 12,
-    color: cores.textoSuave,
+    color: cores.textoSecundario,
   },
   totalValor: {
     fontSize: 18,
@@ -450,7 +450,7 @@ const estilos = StyleSheet.create({
   },
   dica: {
     fontSize: 12,
-    color: cores.textoSuave,
+    color: cores.textoSecundario,
     textAlign: 'center',
     marginTop: 16,
   },
@@ -461,11 +461,11 @@ const estilos = StyleSheet.create({
   vazioTitulo: {
     fontSize: 16,
     fontWeight: '700',
-    color: cores.marinho,
+    color: cores.textoPrincipal,
   },
   vazioTexto: {
     fontSize: 14,
-    color: cores.textoSuave,
+    color: cores.textoSecundario,
     marginTop: 6,
     textAlign: 'center',
   },
@@ -499,7 +499,7 @@ const estilos = StyleSheet.create({
     elevation: 4,
   },
   fabTexto: {
-    color: cores.branco,
+    color: cores.textoInverso,
     fontSize: 30,
     lineHeight: 34,
     fontWeight: '400',

@@ -261,39 +261,39 @@ function Linha({ rotulo, icone, testID, desabilitada, onPress }: {
 
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
-  tituloTela: { fontSize: 18, fontWeight: '600', color: cores.marinho, paddingHorizontal: 16, paddingVertical: 10 },
+  tituloTela: { fontSize: 18, fontWeight: '600', color: cores.textoPrincipal, paddingHorizontal: 16, paddingVertical: 10 },
   conteudo: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24, gap: 16 },
   cartaoUsuario: {
     flexDirection: 'row', alignItems: 'center', gap: 12,
-    borderWidth: 1, borderColor: cores.borda, borderRadius: raio.cartao, padding: 14,
+    borderWidth: 1, borderColor: cores.bordaSutil, borderRadius: raio.cartao, padding: 14,
   },
   avatar: {
-    width: 52, height: 52, borderRadius: 26, backgroundColor: cores.claro,
+    width: 52, height: 52, borderRadius: 26, backgroundColor: cores.primariaSuave,
     alignItems: 'center', justifyContent: 'center',
   },
   iniciais: { fontSize: 19, fontWeight: '600', color: cores.primaria },
   dadosUsuario: { flex: 1 },
-  usuario: { fontSize: 15, fontWeight: '600', color: cores.marinho },
+  usuario: { fontSize: 15, fontWeight: '600', color: cores.textoPrincipal },
   editar: { minHeight: 44, minWidth: 36, justifyContent: 'center', alignItems: 'center' },
-  textoSuave: { fontSize: 13, color: cores.primaria, lineHeight: 18 },
+  textoSuave: { fontSize: 13, color: cores.textoSecundario, lineHeight: 18 },
   cartaoSync: {
     padding: 14, gap: 8, borderWidth: 1, borderColor: cores.primaria,
-    borderRadius: raio.cartao, backgroundColor: cores.fundoSuave,
+    borderRadius: raio.cartao, backgroundColor: cores.superficie,
   },
   linhaSync: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 },
   status: {
-    color: cores.branco, backgroundColor: cores.primaria, fontSize: 11, borderRadius: raio.pilula,
+    color: cores.textoInverso, backgroundColor: cores.primaria, fontSize: 11, borderRadius: raio.pilula,
     paddingVertical: 4, paddingHorizontal: 8, overflow: 'hidden',
   },
   erroPreferencia: { color: cores.erro, fontSize: 13 },
   botaoSync: {
     flexDirection: 'row', minHeight: 44, alignItems: 'center', justifyContent: 'center', gap: 8,
-    backgroundColor: cores.branco, borderWidth: 1, borderColor: cores.borda, borderRadius: raio.botao,
+    backgroundColor: cores.fundo, borderWidth: 1, borderColor: cores.bordaControle, borderRadius: raio.botao,
   },
-  tituloSecao: { fontSize: 16, fontWeight: '600', color: cores.marinho },
+  tituloSecao: { fontSize: 16, fontWeight: '600', color: cores.textoPrincipal },
   linha: {
     minHeight: 44, alignItems: 'center', flexDirection: 'row', gap: 12, paddingVertical: 8,
-    borderBottomWidth: 1, borderBottomColor: cores.borda,
+    borderBottomWidth: 1, borderBottomColor: cores.bordaSutil,
   },
-  linhaTexto: { flex: 1, fontSize: 15, color: cores.marinho },
+  linhaTexto: { flex: 1, fontSize: 15, color: cores.textoPrincipal },
 });

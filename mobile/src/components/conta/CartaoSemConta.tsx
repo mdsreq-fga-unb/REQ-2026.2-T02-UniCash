@@ -18,13 +18,13 @@ export function CartaoSemConta({ onContinuar }: { onContinuar: () => void }) {
 const estilos = StyleSheet.create({
   cartao: {
     borderWidth: 1,
-    borderColor: cores.borda,
+    borderColor: cores.bordaSutil,
     borderRadius: raio.cartao,
-    backgroundColor: cores.branco,
+    backgroundColor: cores.fundo,
     padding: 14,
     gap: 8,
     marginBottom: 16,
   },
-  titulo: { fontSize: 14, fontWeight: '700', color: cores.marinho },
-  texto: { fontSize: 13, color: cores.primaria, lineHeight: 18, marginBottom: 6 },
+  titulo: { fontSize: 14, fontWeight: '700', color: cores.textoPrincipal },
+  texto: { fontSize: 13, color: cores.textoSecundario, lineHeight: 18, marginBottom: 6 },
 });

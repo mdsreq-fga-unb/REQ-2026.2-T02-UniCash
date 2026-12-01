@@ -62,5 +62,5 @@ export function CampoDinheiro({ value, onChangeText, permiteNegativo, opcional, 
 
 const estilos = StyleSheet.create({
   sinal: { minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'center' },
-  textoSinal: { color: cores.primaria, fontSize: 18 },
+  textoSinal: { color: cores.textoSecundario, fontSize: 18 },
 });

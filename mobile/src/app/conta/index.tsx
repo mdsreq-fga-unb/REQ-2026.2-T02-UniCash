@@ -153,13 +153,13 @@ export default function Conta() {
 const estilos = StyleSheet.create({
   cartao: {
     borderWidth: 1,
-    borderColor: cores.borda,
+    borderColor: cores.bordaSutil,
     borderRadius: 12,
-    backgroundColor: cores.fundoSuave,
+    backgroundColor: cores.superficie,
     padding: 14,
     marginBottom: 20,
   },
   dadoNome: { marginBottom: 12 },
-  rotulo: { fontSize: 12, fontWeight: '600', color: cores.primaria },
-  email: { fontSize: 15, fontWeight: '600', color: cores.marinho, marginTop: 2 },
+  rotulo: { fontSize: 12, fontWeight: '600', color: cores.textoSecundario },
+  email: { fontSize: 15, fontWeight: '600', color: cores.textoPrincipal, marginTop: 2 },
 });

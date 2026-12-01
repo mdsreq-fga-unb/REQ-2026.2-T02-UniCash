@@ -339,7 +339,7 @@ export function DespesaForm({
           accessibilityRole="button"
         >
           {salvando ? (
-            <ActivityIndicator color={cores.branco} />
+            <ActivityIndicator color={cores.textoInverso} />
           ) : (
             <Text style={estilos.salvarTexto}>{textoSalvar}</Text>
           )}
@@ -496,32 +496,32 @@ const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
   cabecalho: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 4 },
   voltar: { minWidth: 36, minHeight: 44, justifyContent: 'center', alignItems: 'center' },
-  titulo: { fontSize: 18, fontWeight: '600', color: cores.marinho, flexShrink: 1 },
+  titulo: { fontSize: 18, fontWeight: '600', color: cores.textoPrincipal, flexShrink: 1 },
   conteudo: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24 },
   bloco: { marginBottom: 12 },
-  rotulo: { fontSize: 12, fontWeight: '500', color: cores.primaria, marginBottom: 4 },
+  rotulo: { fontSize: 12, fontWeight: '500', color: cores.textoSecundario, marginBottom: 4 },
   classificacoes: { gap: 8 },
-  resumo: { padding: 14, borderRadius: raio.cartao, borderWidth: 1, borderColor: cores.borda, marginBottom: 12 },
-  resumoTitulo: { fontSize: 14, fontWeight: '700', color: cores.marinho },
-  resumoTexto: { fontSize: 13, color: cores.marinho, marginTop: 4 },
+  resumo: { padding: 14, borderRadius: raio.cartao, borderWidth: 1, borderColor: cores.bordaSutil, marginBottom: 12 },
+  resumoTitulo: { fontSize: 14, fontWeight: '700', color: cores.textoPrincipal },
+  resumoTexto: { fontSize: 13, color: cores.textoPrincipal, marginTop: 4 },
   hoje: { alignSelf: 'flex-start', paddingBottom: 4 },
-  avisoSerie: { fontSize: 12, color: cores.primaria, marginBottom: 12 },
+  avisoSerie: { fontSize: 12, color: cores.textoSecundario, marginBottom: 12 },
   seletor: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: cores.borda,
+    borderColor: cores.bordaControle,
     borderRadius: raio.campo,
     paddingHorizontal: 12,
     paddingVertical: 9,
     minHeight: 44,
     gap: 8,
-    backgroundColor: cores.branco,
+    backgroundColor: cores.fundo,
   },
   seletorErro: { borderColor: cores.erro },
-  seletorTexto: { fontSize: 15, color: cores.marinho, flexShrink: 1 },
-  dica: { fontSize: 12, color: cores.primaria, marginTop: 6 },
+  seletorTexto: { fontSize: 15, color: cores.textoPrincipal, flexShrink: 1 },
+  dica: { fontSize: 12, color: cores.textoSecundario, marginTop: 6 },
   erro: { color: cores.erro, fontSize: 12, marginTop: 4 },
   erroGeral: {
     color: cores.erro,
@@ -533,7 +533,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: cores.borda,
+    borderTopColor: cores.bordaSutil,
   },
   salvar: {
     backgroundColor: cores.primaria,
@@ -543,7 +543,7 @@ const estilos = StyleSheet.create({
     marginTop: 4,
   },
   salvarTexto: {
-    color: cores.branco,
+    color: cores.textoInverso,
     fontWeight: '700',
     fontSize: 15,
   },
@@ -559,10 +559,10 @@ const estilos = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   opcao: { minHeight: 44, justifyContent: 'center', padding: 10, borderRadius: raio.campo },
-  opcaoSelecionada: { backgroundColor: cores.fundoSuave },
+  opcaoSelecionada: { backgroundColor: cores.primariaSuave },
   modalCartao: {
     maxHeight: '85%',
-    backgroundColor: cores.branco,
+    backgroundColor: cores.fundo,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 20,
@@ -571,7 +571,7 @@ const estilos = StyleSheet.create({
   modalTitulo: {
     fontSize: 18,
     fontWeight: '700',
-    color: cores.marinho,
+    color: cores.textoPrincipal,
     marginBottom: 14,
   },
 });

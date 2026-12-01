@@ -158,7 +158,7 @@ function Conteudo() {
               <TextInput
                 accessibilityLabel="Buscar por descrição ou valor"
                 placeholder="Buscar por descrição ou valor"
-                placeholderTextColor={cores.primaria}
+                placeholderTextColor={cores.textoTerciario}
                 value={busca}
                 onChangeText={setBusca}
                 style={estilos.buscaEntrada}
@@ -252,50 +252,50 @@ const estilos = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     paddingHorizontal: 16, paddingVertical: 12, gap: 8,
   },
-  titulo: { fontSize: 18, fontWeight: '600', color: cores.marinho },
+  titulo: { fontSize: 18, fontWeight: '600', color: cores.textoPrincipal },
   conteudo: { paddingHorizontal: 16, paddingBottom: 76 },
   filtros: { gap: 16, marginBottom: 16, paddingTop: 8 },
   busca: {
-    flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderColor: cores.borda,
+    flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderColor: cores.bordaControle,
     borderRadius: raio.campo, minHeight: 42, paddingHorizontal: 12,
   },
-  buscaEntrada: { flex: 1, color: cores.marinho, fontSize: 14, paddingVertical: 8 },
+  buscaEntrada: { flex: 1, color: cores.textoPrincipal, fontSize: 14, paddingVertical: 8 },
   periodoECategorias: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
   rolagemCategorias: { flexGrow: 1, flexBasis: 146, minWidth: 0 },
   categorias: { gap: 8 },
   chip: {
-    borderWidth: 1, borderColor: cores.borda, borderRadius: raio.pilula,
+    borderWidth: 1, borderColor: cores.bordaControle, borderRadius: raio.pilula,
     paddingHorizontal: 12, paddingVertical: 7,
   },
   chipAtivo: { backgroundColor: cores.primaria, borderColor: cores.primaria },
-  chipTexto: { color: cores.marinho, fontSize: 12, fontWeight: '600' },
-  chipTextoAtivo: { color: cores.branco },
+  chipTexto: { color: cores.textoPrincipal, fontSize: 12, fontWeight: '600' },
+  chipTextoAtivo: { color: cores.textoInverso },
   totais: { flexDirection: 'row', gap: 10 },
-  total: { flex: 1, backgroundColor: cores.fundoSuave, borderRadius: 8, padding: 10 },
-  totalRotulo: { color: cores.primaria, fontSize: 12 },
+  total: { flex: 1, backgroundColor: cores.superficie, borderRadius: 8, padding: 10 },
+  totalRotulo: { color: cores.textoSecundario, fontSize: 12 },
   totalValor: { fontSize: 15, fontWeight: '600' },
   receita: { color: cores.sucesso },
   erro: { color: cores.erro },
   link: { color: cores.primaria, fontWeight: '600' },
-  aviso: { color: cores.marinho, backgroundColor: cores.claro, padding: 10, borderRadius: raio.campo },
+  aviso: { color: cores.textoPrincipal, backgroundColor: cores.infoSuave, padding: 10, borderRadius: raio.campo },
   vazioIcone: {
-    width: 80, height: 80, borderRadius: 40, backgroundColor: cores.claro, alignItems: 'center', justifyContent: 'center',
+    width: 80, height: 80, borderRadius: 40, backgroundColor: cores.primariaSuave, alignItems: 'center', justifyContent: 'center',
   },
-  vazioTitulo: { color: cores.marinho, fontSize: 17, fontWeight: '600', textAlign: 'center' },
-  vazioTexto: { color: cores.primaria, fontSize: 14, textAlign: 'center' },
+  vazioTitulo: { color: cores.textoPrincipal, fontSize: 17, fontWeight: '600', textAlign: 'center' },
+  vazioTexto: { color: cores.textoSecundario, fontSize: 14, textAlign: 'center' },
   limpar: {
-    alignSelf: 'stretch', marginHorizontal: 24, minHeight: 46, borderWidth: 1, borderColor: cores.borda,
+    alignSelf: 'stretch', marginHorizontal: 24, minHeight: 46, borderWidth: 1, borderColor: cores.bordaControle,
     borderRadius: 8, alignItems: 'center', justifyContent: 'center',
   },
   registrar: {
     flexDirection: 'row', gap: 8, alignSelf: 'stretch', marginHorizontal: 24, minHeight: 44,
     borderRadius: 8, backgroundColor: cores.primaria, alignItems: 'center', justifyContent: 'center',
   },
-  registrarTexto: { color: cores.branco, fontSize: 15, fontWeight: '600' },
+  registrarTexto: { color: cores.textoInverso, fontSize: 15, fontWeight: '600' },
   vazio: { alignItems: 'center', gap: 16, paddingVertical: 24 },
   adicionar: {
     position: 'absolute', right: 16, bottom: 16, width: 56, height: 56,
     backgroundColor: cores.primaria, borderRadius: 28, alignItems: 'center', justifyContent: 'center',
   },
-  iconeBranco: { tintColor: cores.branco },
+  iconeBranco: { tintColor: cores.textoInverso },
 });

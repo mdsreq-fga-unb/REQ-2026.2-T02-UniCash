@@ -13,7 +13,7 @@ export function RodapeSemConta() {
 }
 
 const estilos = StyleSheet.create({
-  rodape: { padding: 16, borderTopWidth: 1, borderTopColor: cores.borda, backgroundColor: cores.fundo },
-  titulo: { fontSize: 13, fontWeight: '700', color: cores.marinho },
-  texto: { fontSize: 12, color: cores.primaria, marginTop: 4, lineHeight: 17 },
+  rodape: { padding: 16, borderTopWidth: 1, borderTopColor: cores.bordaSutil, backgroundColor: cores.fundo },
+  titulo: { fontSize: 13, fontWeight: '700', color: cores.textoPrincipal },
+  texto: { fontSize: 12, color: cores.textoSecundario, marginTop: 4, lineHeight: 17 },
 });

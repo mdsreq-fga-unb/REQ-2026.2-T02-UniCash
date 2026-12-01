@@ -180,7 +180,7 @@ export function ReceitaForm({
           style={[estilos.salvar, salvando && { opacity: 0.6 }]}
           accessibilityRole="button"
         >
-          {salvando ? <ActivityIndicator color={cores.branco} /> : <Text style={estilos.salvarTexto}>{textoSalvar}</Text>}
+          {salvando ? <ActivityIndicator color={cores.textoInverso} /> : <Text style={estilos.salvarTexto}>{textoSalvar}</Text>}
         </Pressable>
         {onExcluir ? (
           <Pressable onPress={onExcluir} disabled={salvando} style={estilos.secundario} accessibilityRole="button">
@@ -249,34 +249,34 @@ const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
   cabecalho: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, minHeight: 48, gap: 10 },
   voltar: { width: 28, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  titulo: { fontSize: 18, fontWeight: '700', color: cores.marinho },
+  titulo: { fontSize: 18, fontWeight: '700', color: cores.textoPrincipal },
   conteudo: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24 },
   hojeBotao: { alignSelf: 'flex-start', paddingTop: 6 },
   hoje: { color: cores.primaria, fontSize: 12, fontWeight: '600' },
   bloco: { marginBottom: 14 },
-  rotulo: { fontSize: 13, fontWeight: '600', color: cores.marinho, marginBottom: 6 },
+  rotulo: { fontSize: 13, fontWeight: '600', color: cores.textoPrincipal, marginBottom: 6 },
   seletor: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: cores.borda,
+    borderColor: cores.bordaControle,
     borderRadius: raio.campo,
     paddingHorizontal: 14,
     paddingVertical: 13,
-    backgroundColor: cores.branco,
+    backgroundColor: cores.fundo,
   },
   seletorErro: { borderColor: cores.erro },
-  seletorTexto: { fontSize: 15, color: cores.marinho },
-  dica: { fontSize: 12, color: cores.primaria, marginTop: 6 },
+  seletorTexto: { fontSize: 15, color: cores.textoPrincipal },
+  dica: { fontSize: 12, color: cores.textoSecundario, marginTop: 6 },
   erro: { color: cores.erro, fontSize: 12, marginTop: 4 },
   erroGeral: { color: cores.erro, fontSize: 14, fontWeight: '600', marginTop: 12 },
-  rodape: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: cores.borda },
+  rodape: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: cores.bordaSutil },
   salvar: { backgroundColor: cores.primaria, borderRadius: raio.botao, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
-  salvarTexto: { color: cores.branco, fontWeight: '700', fontSize: 15 },
+  salvarTexto: { color: cores.textoInverso, fontWeight: '700', fontSize: 15 },
   secundario: { alignItems: 'center', paddingVertical: 14 },
   secundarioTexto: { color: cores.primaria, fontWeight: '600', fontSize: 14 },
   modalFundo: { flex: 1, backgroundColor: 'rgba(8,47,73,0.55)', justifyContent: 'flex-end' },
-  modalCartao: { backgroundColor: cores.branco, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, paddingBottom: 28 },
-  modalTitulo: { fontSize: 18, fontWeight: '700', color: cores.marinho, marginBottom: 14 },
+  modalCartao: { backgroundColor: cores.fundo, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, paddingBottom: 28 },
+  modalTitulo: { fontSize: 18, fontWeight: '700', color: cores.textoPrincipal, marginBottom: 14 },
 });

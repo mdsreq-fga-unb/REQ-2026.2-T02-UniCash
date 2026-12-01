@@ -86,7 +86,7 @@ export function PainelSaldo({ inicio, receitas, despesas, compacto = false }: { 
           </Text>
           <Text style={[
             styles.valor,
-            compacto && { color: resumo.saldo < 0 ? cores.erro : resumo.saldo > 0 ? cores.sucesso : cores.marinho },
+            compacto && { color: resumo.saldo < 0 ? cores.erro : resumo.saldo > 0 ? cores.sucesso : cores.textoPrincipal },
           ]} testID="saldo">{formatarBRL(resumo.saldo)}</Text>
           {compacto ? (
             <View style={styles.indicadorCompacto}>
@@ -156,19 +156,19 @@ const styles = StyleSheet.create({
   acaoCompacta: { color: cores.primaria, fontSize: 13, fontWeight: '600' },
   painel: { gap: 12, marginBottom: 12 },
   acao: { color: cores.primaria, fontSize: 18, fontWeight: '600' },
-  cartao: { backgroundColor: cores.fundoSuave, borderColor: cores.borda, borderWidth: 1, borderRadius: raio.cartao, padding: 16, gap: 10 },
-  cartaoCompacto: { backgroundColor: cores.branco, padding: 14, gap: 5 },
+  cartao: { backgroundColor: cores.superficie, borderColor: cores.bordaSutil, borderWidth: 1, borderRadius: raio.cartao, padding: 16, gap: 10 },
+  cartaoCompacto: { backgroundColor: cores.fundo, padding: 14, gap: 5 },
   indicadorCompacto: {
     alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6,
-    paddingHorizontal: 10, paddingVertical: 3, borderRadius: raio.pilula, backgroundColor: cores.fundoSuave,
+    paddingHorizontal: 10, paddingVertical: 3, borderRadius: raio.pilula, backgroundColor: cores.primariaSuave,
   },
   indicadorTexto: { fontSize: 12, flexShrink: 1 },
   marcador: { width: 8, height: 8, borderRadius: 4 },
   totalRotulo: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   totais: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6 },
-  totalCartao: { flexGrow: 1, flexBasis: 120, padding: 10, borderRadius: 8, backgroundColor: cores.fundoSuave },
-  valor: { color: cores.marinho, fontSize: 32, fontWeight: '700' },
+  totalCartao: { flexGrow: 1, flexBasis: 120, padding: 10, borderRadius: 8, backgroundColor: cores.superficie },
+  valor: { color: cores.textoPrincipal, fontSize: 32, fontWeight: '700' },
   indicador: { fontSize: 15, fontWeight: '600' },
-  total: { color: cores.marinho, fontSize: 17, fontWeight: '600' },
-  rotulo: { color: cores.primaria, fontSize: 13 },
+  total: { color: cores.textoPrincipal, fontSize: 17, fontWeight: '600' },
+  rotulo: { color: cores.textoSecundario, fontSize: 13 },
 });

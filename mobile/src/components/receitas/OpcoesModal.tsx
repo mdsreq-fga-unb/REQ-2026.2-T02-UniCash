@@ -59,10 +59,10 @@ export function OpcoesModal({ visivel, titulo, mensagem, opcoes, onCancelar }: P
 }
 
 const estilos = StyleSheet.create({
-  fundo: { flex: 1, backgroundColor: 'rgba(8,47,73,0.44)', justifyContent: 'center', padding: 24 },
-  cartao: { backgroundColor: cores.branco, borderRadius: 14, padding: 20 },
-  titulo: { fontSize: 18, fontWeight: '700', color: cores.marinho, marginBottom: 6 },
-  mensagem: { fontSize: 14, color: cores.primaria, marginBottom: 18, lineHeight: 20 },
+  fundo: { flex: 1, backgroundColor: cores.veu, justifyContent: 'center', padding: 24 },
+  cartao: { backgroundColor: cores.fundo, borderRadius: 14, padding: 20 },
+  titulo: { fontSize: 18, fontWeight: '700', color: cores.textoPrincipal, marginBottom: 6 },
+  mensagem: { fontSize: 14, color: cores.textoSecundario, marginBottom: 18, lineHeight: 20 },
   botao: {
     borderWidth: 1.5,
     borderColor: cores.primaria,
@@ -73,16 +73,16 @@ const estilos = StyleSheet.create({
   },
   botaoDestrutivo: { backgroundColor: cores.erro, borderColor: cores.erro },
   botaoTexto: { color: cores.primaria, fontWeight: '600', fontSize: 15 },
-  botaoTextoDestrutivo: { color: cores.branco },
+  botaoTextoDestrutivo: { color: cores.textoInverso },
   acoes: { flexDirection: 'row', gap: 10 },
   confirmar: {
     flex: 1, backgroundColor: cores.primaria, borderColor: cores.primaria, borderRadius: 8, marginTop: 0,
   },
   cancelarConfirmacao: {
-    flex: 1, borderWidth: 1, borderColor: cores.borda, borderRadius: 8,
+    flex: 1, borderWidth: 1, borderColor: cores.bordaControle, borderRadius: 8,
     minHeight: 46, alignItems: 'center', justifyContent: 'center',
   },
-  cancelarConfirmacaoTexto: { color: cores.marinho, fontSize: 15, fontWeight: '600' },
+  cancelarConfirmacaoTexto: { color: cores.textoPrincipal, fontSize: 15, fontWeight: '600' },
   cancelar: { alignItems: 'center', paddingVertical: 12, marginTop: 4 },
-  cancelarTexto: { color: cores.textoSuave, fontWeight: '600', fontSize: 15 },
+  cancelarTexto: { color: cores.textoSecundario, fontWeight: '600', fontSize: 15 },
 });

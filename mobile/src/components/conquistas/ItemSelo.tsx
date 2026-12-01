@@ -29,11 +29,11 @@ export function ItemSelo({ selo }: { selo: Selo }) {
 }
 
 const estilos = StyleSheet.create({
-  item: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderBottomWidth: 1, borderColor: cores.borda },
-  icone: { width: 36, height: 36, borderRadius: raio.pilula, backgroundColor: cores.claro, alignItems: 'center', justifyContent: 'center' },
-  iconeTexto: { fontSize: 18, color: cores.marinho },
+  item: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, borderBottomWidth: 1, borderColor: cores.bordaSutil },
+  icone: { width: 36, height: 36, borderRadius: raio.pilula, backgroundColor: cores.primariaSuave, alignItems: 'center', justifyContent: 'center' },
+  iconeTexto: { fontSize: 18, color: cores.textoPrincipal },
   textos: { flex: 1, gap: 2 },
-  nome: { fontSize: 15, fontWeight: '600', color: cores.marinho },
-  descricao: { fontSize: 13, color: cores.textoSuave },
-  data: { fontSize: 13, color: cores.textoSuave },
+  nome: { fontSize: 15, fontWeight: '600', color: cores.textoPrincipal },
+  descricao: { fontSize: 13, color: cores.textoSecundario },
+  data: { fontSize: 13, color: cores.textoSecundario },
 });

@@ -28,7 +28,7 @@ export function Campo({ rotulo, erro, prefixo, acao, abaixo, compacto, style, ao
         >
           <Text style={[
             estilos.input, compacto && estilos.inputCompacto,
-            !rest.value && { color: compacto ? cores.primaria : '#94A3B8' },
+            !rest.value && { color: cores.textoTerciario },
           ]}>
             {rest.value || rest.placeholder}
           </Text>
@@ -39,7 +39,7 @@ export function Campo({ rotulo, erro, prefixo, acao, abaixo, compacto, style, ao
           {prefixo ? <Text style={[estilos.prefixo, compacto && estilos.prefixoCompacto]}>{prefixo}</Text> : null}
           <TextInput
             style={[estilos.input, compacto && estilos.inputCompacto, style]}
-            placeholderTextColor={compacto ? cores.primaria : '#94A3B8'}
+            placeholderTextColor={cores.textoTerciario}
             accessibilityLabel={rotulo}
             {...rest}
           />
@@ -58,23 +58,23 @@ export function Campo({ rotulo, erro, prefixo, acao, abaixo, compacto, style, ao
 
 const estilos = StyleSheet.create({
   bloco: { marginBottom: 14 },
-  rotulo: { fontSize: 13, fontWeight: '600', color: cores.marinho, marginBottom: 6 },
+  rotulo: { fontSize: 13, fontWeight: '600', color: cores.textoPrincipal, marginBottom: 6 },
   entrada: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: cores.borda,
+    borderColor: cores.bordaControle,
     borderRadius: raio.campo,
-    backgroundColor: cores.branco,
+    backgroundColor: cores.fundo,
     paddingHorizontal: 14,
   },
   entradaErro: { borderColor: cores.erro },
-  prefixo: { fontSize: 15, color: cores.textoSuave, marginRight: 8 },
-  input: { flex: 1, fontSize: 15, color: cores.marinho, paddingVertical: 12 },
+  prefixo: { fontSize: 15, color: cores.textoSecundario, marginRight: 8 },
+  input: { flex: 1, fontSize: 15, color: cores.textoPrincipal, paddingVertical: 12 },
   blocoCompacto: { marginBottom: 12 },
-  rotuloCompacto: { fontSize: 12, fontWeight: '500', color: cores.primaria, marginBottom: 4 },
+  rotuloCompacto: { fontSize: 12, fontWeight: '500', color: cores.textoSecundario, marginBottom: 4 },
   entradaCompacta: { paddingHorizontal: 12, minHeight: 44 },
-  prefixoCompacto: { color: cores.primaria },
+  prefixoCompacto: { color: cores.textoSecundario },
   inputCompacto: { paddingVertical: 10 },
   erro: { color: cores.erro, fontSize: 12, marginTop: 4 },
 });

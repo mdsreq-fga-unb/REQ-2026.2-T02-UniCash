@@ -1,13 +1,13 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { ConsumoMensal } from '@/features/consumo/consulta';
 import { formatarBRL } from '@/features/receitas/money';
-import { cores } from '@/lib/theme';
+import { cores, escalaConsumo } from '@/lib/theme';
 
 const apresentacao = {
-  verde: { cor: '#166534', texto: 'Consumo baixo' },
-  amarela: { cor: '#854D0E', texto: 'Atenção' },
-  laranja: { cor: '#9A3412', texto: 'Próximo do limite' },
-  vermelha: { cor: '#B91C1C', texto: 'Acima de 90% do limite' },
+  verde: { cor: escalaConsumo.baixo, texto: 'Consumo baixo' },
+  amarela: { cor: escalaConsumo.atencao, texto: 'Atenção' },
+  laranja: { cor: escalaConsumo.proximo, texto: 'Próximo do limite' },
+  vermelha: { cor: escalaConsumo.acima, texto: 'Acima de 90% do limite' },
 };
 
 const percentual = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
@@ -64,6 +64,6 @@ export function IndicadorCategoria({ item }: { item: ConsumoMensal[number] }) {
 
 const styles = StyleSheet.create({
   lista: { gap: 12 },
-  nome: { color: cores.marinho, fontWeight: '600' },
+  nome: { color: cores.textoPrincipal, fontWeight: '600' },
   acao: { color: cores.primaria, fontWeight: '600' },
 });

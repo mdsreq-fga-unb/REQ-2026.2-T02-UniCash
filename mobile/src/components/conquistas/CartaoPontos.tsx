@@ -32,10 +32,10 @@ export function CartaoPontos({ total, metas, pontosPorMeta }: { total: number; m
 }
 
 const estilos = StyleSheet.create({
-  cartao: { backgroundColor: cores.fundoSuave, borderWidth: 1, borderColor: cores.borda, borderRadius: raio.cartao, padding: 16, gap: 4 },
-  rotulo: { fontSize: 14, color: cores.textoSuave },
-  total: { fontSize: 32, fontWeight: '700', color: cores.marinho },
+  cartao: { backgroundColor: cores.superficie, borderWidth: 1, borderColor: cores.bordaSutil, borderRadius: raio.cartao, padding: 16, gap: 4 },
+  rotulo: { fontSize: 14, color: cores.textoSecundario },
+  total: { fontSize: 32, fontWeight: '700', color: cores.textoPrincipal },
   linhaNivel: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: 8 },
-  medalha: { fontSize: 14, fontWeight: '600', color: cores.marinho },
-  detalhe: { fontSize: 14, color: cores.textoSuave },
+  medalha: { fontSize: 14, fontWeight: '600', color: cores.textoPrincipal },
+  detalhe: { fontSize: 14, color: cores.textoSecundario },
 });

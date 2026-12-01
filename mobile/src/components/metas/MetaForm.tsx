@@ -268,7 +268,7 @@ export function MetaForm({
           accessibilityLabel={textoSalvar}
         >
           {salvando ? (
-            <ActivityIndicator color={cores.branco} />
+            <ActivityIndicator color={cores.textoInverso} />
           ) : (
             <Text style={estilos.salvarTexto}>{textoSalvar}</Text>
           )}
@@ -290,11 +290,11 @@ const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
   cabecalho: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, minHeight: 48, gap: 10 },
   voltar: { width: 28, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  titulo: { fontSize: 18, fontWeight: '700', color: cores.marinho },
+  titulo: { fontSize: 18, fontWeight: '700', color: cores.textoPrincipal },
   conteudo: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24 },
   bloco: { marginBottom: 14 },
-  rotulo: { fontSize: 13, fontWeight: '600', color: cores.marinho, marginBottom: 6 },
-  dica: { fontSize: 12, color: cores.primaria, marginTop: 6 },
+  rotulo: { fontSize: 13, fontWeight: '600', color: cores.textoPrincipal, marginBottom: 6 },
+  dica: { fontSize: 12, color: cores.textoSecundario, marginTop: 6 },
   erro: { color: cores.erro, fontSize: 12, marginTop: 4 },
   erroGeral: { color: cores.erro, fontSize: 14, fontWeight: '600', marginTop: 12 },
   categoriaOpcoes: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
@@ -304,16 +304,16 @@ const estilos = StyleSheet.create({
   avisoCategoriaAtual: { fontSize: 12, color: cores.erro, marginBottom: 8, lineHeight: 17 },
   categoriaChip: {
     borderWidth: 1,
-    borderColor: cores.borda,
+    borderColor: cores.bordaControle,
     borderRadius: raio.campo,
     paddingHorizontal: 12,
     paddingVertical: 8,
-    backgroundColor: cores.branco,
+    backgroundColor: cores.fundo,
   },
   categoriaChipAtivo: { backgroundColor: cores.primaria, borderColor: cores.primaria },
-  categoriaChipTexto: { fontSize: 13, color: cores.marinho },
-  categoriaChipTextoAtivo: { color: cores.branco, fontWeight: '600' },
-  rodape: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: cores.borda },
+  categoriaChipTexto: { fontSize: 13, color: cores.textoPrincipal },
+  categoriaChipTextoAtivo: { color: cores.textoInverso, fontWeight: '600' },
+  rodape: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: cores.bordaSutil },
   salvar: {
     backgroundColor: cores.primaria,
     borderRadius: raio.botao,
@@ -321,7 +321,7 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     marginTop: 4,
   },
-  salvarTexto: { color: cores.branco, fontWeight: '700', fontSize: 15 },
+  salvarTexto: { color: cores.textoInverso, fontWeight: '700', fontSize: 15 },
   secundario: { alignItems: 'center', paddingVertical: 14 },
   secundarioTexto: { color: cores.primaria, fontWeight: '600', fontSize: 14 },
 });

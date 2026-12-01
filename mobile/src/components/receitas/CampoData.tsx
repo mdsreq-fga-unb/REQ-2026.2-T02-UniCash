@@ -98,9 +98,9 @@ export function CampoData({ value, onChangeText, mesReferencia, onLimpar, ...cam
 }
 
 const estilos = StyleSheet.create({
-  fundo: { flex: 1, justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.4)', padding: 16 },
-  painel: { backgroundColor: cores.branco, borderRadius: raio.campo, padding: 12, alignSelf: 'center', width: '100%', maxWidth: 480 },
-  dica: { color: cores.marinho, padding: 8 },
+  fundo: { flex: 1, justifyContent: 'center', backgroundColor: cores.veu, padding: 16 },
+  painel: { backgroundColor: cores.fundo, borderRadius: raio.campo, padding: 12, alignSelf: 'center', width: '100%', maxWidth: 480 },
+  dica: { color: cores.textoPrincipal, padding: 8 },
   acoes: { flexDirection: 'row', justifyContent: 'flex-end', flexWrap: 'wrap' },
   botao: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 10 },
   textoBotao: { color: cores.primaria, fontWeight: '600' },

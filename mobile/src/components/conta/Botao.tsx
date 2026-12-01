@@ -14,7 +14,7 @@ interface Props {
 
 export function Botao({ rotulo, onPress, tipo = 'primario', carregando, desabilitado, testID }: Props) {
   const inativo = desabilitado || carregando;
-  const corTexto = tipo === 'primario' || tipo === 'perigo' ? cores.branco : cores.primaria;
+  const corTexto = tipo === 'primario' || tipo === 'perigo' ? cores.textoInverso : cores.primaria;
   return (
     <Pressable
       testID={testID}
@@ -38,7 +38,7 @@ const estilos = StyleSheet.create({
   base: { alignItems: 'center', justifyContent: 'center', borderRadius: raio.botao, paddingVertical: 14, minHeight: 48 },
   primario: { backgroundColor: cores.primaria },
   perigo: { backgroundColor: cores.erro },
-  contorno: { backgroundColor: cores.branco, borderWidth: 1, borderColor: cores.primaria },
+  contorno: { backgroundColor: cores.fundo, borderWidth: 1, borderColor: cores.primaria },
   link: { paddingVertical: 10, minHeight: 44 },
   texto: { fontSize: 15, fontWeight: '700' },
   textoLink: { fontWeight: '600', fontSize: 14 },

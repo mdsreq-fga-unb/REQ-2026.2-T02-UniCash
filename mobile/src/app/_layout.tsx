@@ -247,7 +247,7 @@ const estilos = StyleSheet.create({
     padding: 24,
     gap: 16,
   },
-  texto: { color: cores.textoSuave, fontSize: 15, textAlign: 'center' },
+  texto: { color: cores.textoSecundario, fontSize: 15, textAlign: 'center' },
   erro: { color: cores.erro, fontSize: 15, textAlign: 'center' },
   tentar: {
     borderWidth: 1.5,

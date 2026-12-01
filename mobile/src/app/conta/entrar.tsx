@@ -102,6 +102,6 @@ export default function Entrar() {
 }
 
 const estilos = StyleSheet.create({
-  secao: { fontSize: 12, fontWeight: '700', color: cores.primaria, marginBottom: 12, letterSpacing: 0.3 },
-  dica: { fontSize: 12, color: cores.primaria, marginBottom: 16, lineHeight: 17 },
+  secao: { fontSize: 12, fontWeight: '700', color: cores.textoSecundario, marginBottom: 12, letterSpacing: 0.3 },
+  dica: { fontSize: 12, color: cores.textoSecundario, marginBottom: 16, lineHeight: 17 },
 });

@@ -80,24 +80,24 @@ export function CalendarioReceitas({
 }
 
 const estilos = StyleSheet.create({
-  secao: { borderWidth: 1, borderColor: cores.borda, borderRadius: raio.cartao, padding: 14, marginBottom: 12, gap: 8 },
-  titulo: { fontSize: 15, fontWeight: '700', color: cores.marinho },
+  secao: { borderWidth: 1, borderColor: cores.bordaSutil, borderRadius: raio.cartao, padding: 14, marginBottom: 12, gap: 8 },
+  titulo: { fontSize: 15, fontWeight: '700', color: cores.textoPrincipal },
   semana: { flexDirection: 'row' },
-  diaDaSemana: { flex: 1, textAlign: 'center', fontSize: 12, color: cores.textoSuave },
+  diaDaSemana: { flex: 1, textAlign: 'center', fontSize: 12, color: cores.textoSecundario },
   celula: { flex: 1 },
   dia: {
     minHeight: 44, justifyContent: 'center', alignItems: 'center', gap: 2,
     borderWidth: 1, borderColor: 'transparent', borderRadius: raio.botao,
   },
-  diaSelecionado: { backgroundColor: cores.fundoSuave, borderColor: cores.primaria },
-  numero: { color: cores.marinho, fontSize: 14 },
+  diaSelecionado: { backgroundColor: cores.superficie, borderColor: cores.primaria },
+  numero: { color: cores.textoPrincipal, fontSize: 14 },
   numeroComReceita: { color: cores.sucesso, fontWeight: '700' },
   marcador: { width: 5, height: 5, borderRadius: raio.pilula },
   marcadorComReceita: { backgroundColor: cores.sucesso },
   detalhe: {
     flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between',
-    borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: cores.borda, paddingTop: 8,
+    borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: cores.bordaSutil, paddingTop: 8,
   },
-  texto: { fontSize: 13, color: cores.textoSuave },
+  texto: { fontSize: 13, color: cores.textoSecundario },
   valor: { fontSize: 14, color: cores.sucesso, fontWeight: '700' },
 });

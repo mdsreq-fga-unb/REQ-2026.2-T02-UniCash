@@ -76,8 +76,8 @@ const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo, padding: 24, gap: 16 },
   acao: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
   link: { color: cores.primaria, fontWeight: '700' },
-  titulo: { fontSize: 24, fontWeight: '700', color: cores.marinho },
+  titulo: { fontSize: 24, fontWeight: '700', color: cores.textoPrincipal },
   linha: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  rotulo: { flexShrink: 1, color: cores.marinho, fontSize: 16 },
+  rotulo: { flexShrink: 1, color: cores.textoPrincipal, fontSize: 16 },
   erro: { color: cores.erro },
 });

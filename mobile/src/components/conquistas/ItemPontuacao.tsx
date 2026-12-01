@@ -14,7 +14,7 @@ export function ItemPontuacao({ pontuacao }: { pontuacao: PontuacaoMeta }) {
 }
 
 const estilos = StyleSheet.create({
-  item: { paddingVertical: 8, gap: 2, borderBottomWidth: 1, borderColor: cores.borda },
-  data: { fontSize: 13, color: cores.textoSuave },
-  texto: { fontSize: 15, color: cores.marinho },
+  item: { paddingVertical: 8, gap: 2, borderBottomWidth: 1, borderColor: cores.bordaSutil },
+  data: { fontSize: 13, color: cores.textoSecundario },
+  texto: { fontSize: 15, color: cores.textoPrincipal },
 });
