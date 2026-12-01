@@ -50,7 +50,8 @@ describe('UC13 - área Conquistas', () => {
       expect(screen.getByText('31/10')).toBeTruthy();
       expect(screen.getByText('Primeira meta concluída')).toBeTruthy();
       expect(screen.getByText('XP por meta concluída')).toBeTruthy();
-      expect(screen.getByText('Reserva de emergência · +100 XP')).toBeTruthy();
+      expect(screen.getByText('Reserva de emergência')).toBeTruthy();
+      expect(screen.getAllByText('+100 XP').length).toBeGreaterThan(0);
       expect(screen.getByText('15/10/2026')).toBeTruthy();
     });
 

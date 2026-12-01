@@ -51,7 +51,8 @@ describe('Lista de metas (UC12)', () => {
     await render(<ListaMetas />);
     expect(await screen.findByText('Nenhuma meta ainda')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Criar primeira meta' })).toBeTruthy();
-    expect(screen.getByLabelText('Nova meta')).toBeTruthy();
+    // Sem metas, há uma única ação de criar (sem botão "Nova meta" duplicado).
+    expect(screen.queryByLabelText('Nova meta')).toBeNull();
   });
 
   it('lista objetivo, tipo, alvo, prazo e estado de sincronização', async () => {

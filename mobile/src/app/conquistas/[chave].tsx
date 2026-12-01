@@ -9,6 +9,8 @@ import type { Selo } from '@/features/conquistas/types';
 import { formatarBR, nomeMes } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import { cores, raio } from '@/lib/theme';
+import { Medalha } from '@/components/conquistas/Medalha';
+import { useEntradaUnica } from '@/lib/movimento';
 
 type Estado = { status: 'carregando' } | { status: 'pronto'; selo: Selo | null } | { status: 'erro' };
 
@@ -65,9 +67,12 @@ function Linha({ rotulo, valor }: { rotulo: string; valor: string }) {
 
 function Conteudo({ selo }: { selo: Selo }) {
   const ref = selo.referencia;
+  // Pico da experiência: a medalha aparece com um leve salto na primeira vez que o selo é aberto.
+  const { animar } = useEntradaUnica(`selo:${selo.chave}`);
   return (
     <ScrollView contentContainerStyle={estilos.conteudo}>
       <View style={estilos.topo}>
+        <Medalha marco={selo.marco} tamanho={104} animarEntrada={animar} />
         <Text style={estilos.nome}>{selo.nome}</Text>
         {selo.data && <Text style={estilos.texto}>{MSG.conquistadoEm(formatarBR(selo.data))}</Text>}
       </View>
@@ -116,7 +121,7 @@ const estilos = StyleSheet.create({
   voltar: { color: cores.primaria, fontSize: 15, fontWeight: '600' },
   tituloTela: { fontSize: 22, fontWeight: '700', color: cores.textoPrincipal },
   conteudo: { padding: 16, gap: 16 },
-  topo: { alignItems: 'center', gap: 4 },
+  topo: { alignItems: 'center', gap: 8, paddingTop: 8 },
   nome: { fontSize: 20, fontWeight: '700', color: cores.textoPrincipal, textAlign: 'center' },
   cartao: { borderWidth: 1, borderColor: cores.bordaSutil, borderRadius: raio.cartao, padding: 16, gap: 10 },
   linha: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },

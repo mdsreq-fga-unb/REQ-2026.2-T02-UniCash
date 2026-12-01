@@ -18,6 +18,16 @@ import {
 import { formatarPercentual } from '@/features/metas/formato';
 import { formatarBR } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
+import { Pressionavel } from '@/components/ui/Pressionavel';
+import { Icone } from '@/components/ui/Icone';
+import Animated from 'react-native-reanimated';
+import { useEntradaUnica } from '@/lib/movimento';
+import { BarraProgresso } from '@/components/ui/BarraProgresso';
+import { AporteRapido } from '@/components/metas/AporteRapido';
+import { useAvisoDesfazer } from '@/components/ui/useAvisoDesfazer';
+import { desfazerValorGuardado } from '@/features/metas/service';
+import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
+import { DicaContextual } from '@/components/onboarding/DicaContextual';
 
 export function rotuloTipo(tipo: Meta['tipo']): string {
   return tipo === 'gasto' ? 'Gasto' : 'Investimento';
@@ -31,17 +41,22 @@ function MetaItem({
   meta,
   progresso,
   onPress,
+  onAporte,
+  onErro,
 }: {
   meta: Meta;
   progresso?: ProgressoMeta;
   onPress: () => void;
+  onAporte: (centavos: number) => void;
+  onErro: (mensagem: string) => void;
 }) {
   const pendente = meta.sync_status === 'pendente';
   const indisponivel = !progresso || progresso.progressoIndisponivel;
   const futura = progresso?.situacaoVigencia === 'futura';
 
   return (
-    <Pressable
+    <Pressionavel
+      escala={0.98}
       onPress={onPress}
       style={estilos.item}
       accessibilityRole="button"
@@ -66,9 +81,12 @@ function MetaItem({
         </>
       ) : (
         <>
-          <View style={estilos.trilha}>
-            <View style={[estilos.progresso, { width: `${Math.min(100, Math.max(0, progresso.percentual!))}%` }]} />
-          </View>
+          <BarraProgresso
+            percentual={progresso.percentual!}
+            cor={meta.tipo === 'gasto'
+              ? (progresso.percentual! >= 100 ? cores.erro : progresso.percentual! >= 80 ? cores.alerta : cores.primaria)
+              : (progresso.percentual! >= 100 ? cores.sucesso : cores.primaria)}
+          />
           <View style={estilos.valores}>
             <Text style={estilos.progressoTexto}>
               {meta.tipo === 'gasto' ? 'Consumo: ' : ''}
@@ -78,6 +96,9 @@ function MetaItem({
           </View>
         </>
       )}
+      {meta.tipo === 'investimento' ? (
+        <AporteRapido metaId={meta.id} objetivo={meta.objetivo} onAporte={onAporte} onErro={onErro} />
+      ) : null}
       <Text style={estilos.itemPrazo}>Prazo: {textoPrazo(meta.prazo)}</Text>
       <Text style={estilos.progressoPendente}>
         {rotuloTipo(meta.tipo)}
@@ -86,7 +107,7 @@ function MetaItem({
       <Text style={[estilos.sync, pendente ? estilos.syncPendente : estilos.syncOk]}>
         {pendente ? 'Pendente de sincronização' : 'Sincronizado'}
       </Text>
-    </Pressable>
+    </Pressionavel>
   );
 }
 
@@ -97,7 +118,10 @@ export default function ListaMetas() {
 }
 
 function Conteudo() {
+  // Itens entram em cascata só na primeira abertura da lista na sessão.
+  const { entrada } = useEntradaUnica('metas');
   const { itens, progressos, carregando, erroLeitura, recarregar } = useMetas();
+  const avisos = useAvisoDesfazer({ distanciaDoRodape: 88 });
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const criarMeta = () => router.push('/metas/nova');
   const investimentosAtivos = itens.flatMap((meta) => {
@@ -122,27 +146,39 @@ function Conteudo() {
   return (
     <SafeAreaView style={estilos.tela} edges={['top']}>
       <View style={estilos.cabecalho}>
-        <Text style={estilos.titulo}>Metas</Text>
-        <Pressable onPress={criarMeta} style={estilos.adicionar} accessibilityRole="button" accessibilityLabel="Nova meta">
-          <IconePrototipo nome="mais" tamanho={22} />
-        </Pressable>
+        <Text accessibilityRole="header" style={estilos.titulo}>Metas</Text>
       </View>
 
       <FlatList
         data={itens}
         keyExtractor={(m) => m.id}
         contentContainerStyle={estilos.conteudo}
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
+          <Animated.View entering={index < 12 ? entrada(index) : undefined}>
           <MetaItem
             meta={item}
             progresso={progressos?.[item.id]}
+            onAporte={(centavos) => {
+              void recarregar();
+              avisos.mostrar(`${formatarBRL(centavos)} guardados em “${item.objetivo}”.`, () => {
+                void desfazerValorGuardado(item.id, centavos)
+                  .then(() => { sincronizarEmSegundoPlano(); return recarregar(); })
+                  .catch(() => avisos.mostrar('Não foi possível desfazer. Edite o valor guardado na meta.'));
+              });
+            }}
+            onErro={(mensagem) => avisos.mostrar(mensagem)}
             onPress={() =>
               router.push({ pathname: '/metas/[id]', params: { id: item.id } })
             }
           />
+          </Animated.View>
         )}
         ListHeaderComponent={
           <>
+            {itens.some((meta) => meta.tipo === 'investimento') ? (
+              <DicaContextual chave="aporte-rapido"
+                texto="Toque em +50, +100 ou +200 para guardar dinheiro na meta na hora. Errou? Use “Desfazer”." />
+            ) : null}
             {feedback ? (
               <View style={[estilos.banner, feedback.tipo === 'erro' ? estilos.bannerErro : estilos.bannerOk]}>
                 <Text style={estilos.bannerTexto}>
@@ -208,13 +244,15 @@ function Conteudo() {
             </View>
           )
         }
-        ListFooterComponent={itens.length > 0 ? (
-          <Pressable onPress={criarMeta} style={estilos.novaMeta} accessibilityRole="button">
-            <IconePrototipo nome="mais" tamanho={18} />
-            <Text style={estilos.novaMetaTexto}>Nova meta</Text>
-          </Pressable>
-        ) : undefined}
       />
+      {avisos.aviso}
+      {/* Uma só entrada para criar: no estado vazio, "Criar primeira meta" já cumpre esse papel. */}
+      {itens.length > 0 ? (
+        <Pressionavel onPress={criarMeta} style={estilos.novaMeta} accessibilityRole="button" accessibilityLabel="Nova meta">
+          <Icone nome="mais" tamanho={22} cor={cores.textoInverso} />
+          <Text style={estilos.novaMetaTexto}>Nova meta</Text>
+        </Pressionavel>
+      ) : null}
     </SafeAreaView>
   );
 }
@@ -225,8 +263,8 @@ const estilos = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     paddingHorizontal: 16, minHeight: 50,
   },
-  titulo: { fontSize: 18, fontWeight: '600', color: cores.textoPrincipal },
-  conteudo: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24 },
+  titulo: { fontSize: 22, lineHeight: 28, fontWeight: '600', color: cores.textoPrincipal },
+  conteudo: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 96 },
   banner: { borderRadius: raio.cartao, padding: 14, marginBottom: 12 },
   bannerOk: { backgroundColor: cores.primaria },
   bannerErro: { backgroundColor: cores.erro },
@@ -272,7 +310,6 @@ const estilos = StyleSheet.create({
     marginTop: 8,
   },
   tentarBannerTexto: { color: cores.erro, fontWeight: '700', fontSize: 13 },
-  adicionar: { minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center' },
   criar: {
     alignSelf: 'stretch', alignItems: 'center', backgroundColor: cores.primaria,
     borderRadius: 8, minHeight: 44, marginTop: 14, paddingHorizontal: 8,
@@ -281,8 +318,9 @@ const estilos = StyleSheet.create({
   criarTexto: { color: cores.textoInverso, fontWeight: '600', textAlign: 'center', flexShrink: 1 },
   iconeBranco: { tintColor: cores.textoInverso },
   novaMeta: {
-    flexDirection: 'row', minHeight: 46, alignItems: 'center', justifyContent: 'center', gap: 8,
-    borderWidth: 1, borderColor: cores.bordaControle, borderRadius: 8,
+    position: 'absolute', right: 16, bottom: 16, height: 56, paddingHorizontal: 20, gap: 8, flexDirection: 'row',
+    backgroundColor: cores.primaria, borderRadius: raio.pilula, alignItems: 'center', justifyContent: 'center',
+    shadowColor: cores.primaria, shadowOpacity: 0.3, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6,
   },
-  novaMetaTexto: { color: cores.textoPrincipal, fontSize: 15, fontWeight: '600' },
+  novaMetaTexto: { color: cores.textoInverso, fontSize: 15, fontWeight: '600' },
 });

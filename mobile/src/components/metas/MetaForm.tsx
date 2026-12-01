@@ -155,6 +155,7 @@ export function MetaForm({
         <CampoDinheiro
           compacto
           rotulo="Valor alvo"
+          atalhos={[100, 500, 1000]}
           prefixo={v.tipo === 'gasto' ? 'R$ / mês' : 'R$'}
           value={v.valorAlvo}
           onChangeText={(t) => set('valorAlvo', t)}
