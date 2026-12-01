@@ -14,15 +14,18 @@ interface Props<T extends string> {
   variante?: 'compacto' | 'pilulas';
   ajustarRotulos?: boolean;
   onChange?: (v: T) => void;
+  /** Cor de fundo do segmento ativo, por opção (ex.: despesa vermelha, receita verde). */
+  coresAtivas?: Partial<Record<T, string>>;
 }
 
-export function Segmentado<T extends string>({ opcoes, valor, variante, ajustarRotulos, onChange }: Props<T>) {
+export function Segmentado<T extends string>({ opcoes, valor, variante, ajustarRotulos, onChange, coresAtivas }: Props<T>) {
   const pilulas = variante === 'pilulas';
   const compacto = variante === 'compacto';
   return (
     <View style={[estilos.caixa, pilulas && estilos.caixaPilulas]}>
       {opcoes.map((o) => {
         const ativo = o.valor === valor;
+        const corAtiva = ativo ? coresAtivas?.[o.valor] : undefined;
         return (
           <Pressable
             key={o.valor}
@@ -35,6 +38,7 @@ export function Segmentado<T extends string>({ opcoes, valor, variante, ajustarR
               pilulas && estilos.pilula,
               pilulas && ativo && estilos.pilulaAtiva,
               ajustarRotulos && estilos.segmentoAjustavel,
+              corAtiva ? { backgroundColor: corAtiva, borderColor: corAtiva } : null,
             ]}
             accessibilityRole="button"
             accessibilityState={{ selected: ativo }}
@@ -42,7 +46,8 @@ export function Segmentado<T extends string>({ opcoes, valor, variante, ajustarR
             <Text
               numberOfLines={ajustarRotulos ? 1 : undefined}
               adjustsFontSizeToFit={ajustarRotulos}
-              style={[estilos.texto, ativo && estilos.textoAtivo, pilulas && ativo && estilos.textoPilulaAtiva]}>
+              style={[estilos.texto, ativo && estilos.textoAtivo, pilulas && ativo && estilos.textoPilulaAtiva,
+                corAtiva ? estilos.textoSobreCor : null]}>
               {o.rotulo}
             </Text>
           </Pressable>
@@ -64,4 +69,5 @@ const estilos = StyleSheet.create({
   textoPilulaAtiva: { color: cores.textoInverso },
   texto: { color: cores.textoPrincipal, fontSize: 14 },
   textoAtivo: { fontWeight: '700' },
+  textoSobreCor: { color: cores.textoInverso },
 });

@@ -1,7 +1,8 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
+import { ActivityIndicator, StyleSheet, Text } from 'react-native';
 import { cores, raio } from '@/lib/theme';
+import { Pressionavel } from '@/components/ui/Pressionavel';
 
-type Tipo = 'primario' | 'contorno' | 'link' | 'perigo';
+type Tipo = 'primario' | 'contorno' | 'link' | 'perigo' | 'perigoLink' | 'perigoContorno';
 
 interface Props {
   rotulo: string;
@@ -14,9 +15,11 @@ interface Props {
 
 export function Botao({ rotulo, onPress, tipo = 'primario', carregando, desabilitado, testID }: Props) {
   const inativo = desabilitado || carregando;
-  const corTexto = tipo === 'primario' || tipo === 'perigo' ? cores.textoInverso : cores.primaria;
+  const corTexto = tipo === 'primario' || tipo === 'perigo'
+    ? cores.textoInverso
+    : tipo === 'perigoLink' || tipo === 'perigoContorno' ? cores.erro : cores.primaria;
   return (
-    <Pressable
+    <Pressionavel
       testID={testID}
       onPress={onPress}
       disabled={inativo}
@@ -28,9 +31,9 @@ export function Botao({ rotulo, onPress, tipo = 'primario', carregando, desabili
       {carregando ? (
         <ActivityIndicator color={corTexto} />
       ) : (
-        <Text style={[estilos.texto, { color: corTexto }, tipo === 'link' && estilos.textoLink]}>{rotulo}</Text>
+        <Text style={[estilos.texto, { color: corTexto }, (tipo === 'link' || tipo === 'perigoLink') && estilos.textoLink]}>{rotulo}</Text>
       )}
-    </Pressable>
+    </Pressionavel>
   );
 }
 
@@ -40,6 +43,8 @@ const estilos = StyleSheet.create({
   perigo: { backgroundColor: cores.erro },
   contorno: { backgroundColor: cores.fundo, borderWidth: 1, borderColor: cores.primaria },
   link: { paddingVertical: 10, minHeight: 44 },
+  perigoLink: { paddingVertical: 10, minHeight: 44 },
+  perigoContorno: { backgroundColor: cores.fundo, borderWidth: 1, borderColor: cores.erro },
   texto: { fontSize: 15, fontWeight: '700' },
   textoLink: { fontWeight: '600', fontSize: 14 },
 });
