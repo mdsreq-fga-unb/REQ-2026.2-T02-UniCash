@@ -19,6 +19,7 @@ const simbolos = {
   conquistas: { ios: 'star', iosAtivo: 'star.fill', android: 'emoji_events' },
   relatorios: { ios: 'chart.bar', iosAtivo: 'chart.bar.fill', android: 'bar_chart' },
   fechar: { ios: 'xmark', iosAtivo: 'xmark', android: 'close' },
+  voltar: { ios: 'chevron.left', iosAtivo: 'chevron.left', android: 'arrow_back' },
   abrir: { ios: 'chevron.down', iosAtivo: 'chevron.down', android: 'expand_more' },
   marcado: { ios: 'checkmark', iosAtivo: 'checkmark', android: 'check' },
   subida: { ios: 'chart.line.uptrend.xyaxis', iosAtivo: 'chart.line.uptrend.xyaxis', android: 'trending_up' },

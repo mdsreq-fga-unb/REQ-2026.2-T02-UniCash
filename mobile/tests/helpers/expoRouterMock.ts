@@ -5,6 +5,7 @@ export const router = {
   replace: jest.fn(),
   back: jest.fn(),
   dismissTo: jest.fn(),
+  canGoBack: jest.fn(() => true),
 };
 
 export const usePathname = jest.fn(() => '/');

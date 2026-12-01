@@ -13,6 +13,7 @@ import { adicionarMeses, hojeISO, nomeMes } from '@/features/receitas/dates';
 import { useConsumoMensal } from '@/features/consumo/useConsumoMensal';
 import { IndicadorCategoria, IndicadoresConsumo, type EstadoConsumo } from '@/components/consumo/IndicadoresConsumo';
 import type { Categoria } from '@/features/categorias/types';
+import { BotaoVoltar, estilosCabecalho } from '@/components/ui/BotaoVoltar';
 
 /** Texto do limite (RF65/RF66). */
 function textoLimite(c: Categoria): string {
@@ -99,7 +100,10 @@ function Conteudo() {
   return (
     <SafeAreaView style={estilos.tela} edges={['top']}>
       <View style={estilos.cabecalho}>
-        <Text style={estilos.titulo}>Categorias</Text>
+        <View style={estilosCabecalho.grupo}>
+          <BotaoVoltar />
+          <Text style={estilos.titulo} accessibilityRole="header">Categorias</Text>
+        </View>
       </View>
 
       <FlatList

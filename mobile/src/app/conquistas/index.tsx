@@ -10,6 +10,7 @@ import { MSG } from '@/features/conquistas/mensagens';
 import { useConquistas } from '@/features/conquistas/useConquistas';
 import { useSessao } from '@/features/conta/sessao';
 import { cores, botao } from '@/lib/theme';
+import { BotaoVoltar, estilosCabecalho } from '@/components/ui/BotaoVoltar';
 
 /** UC13 fluxo B: área "Conquistas" (protótipo CQ1, CQ3, CQ4 e CQ6). */
 export default function Conquistas() {
@@ -21,10 +22,8 @@ export default function Conquistas() {
 
   return (
     <SafeAreaView style={estilos.tela} edges={['top', 'bottom']}>
-      <View style={estilos.cabecalho}>
-        <Pressable accessibilityRole="button" onPress={() => router.back()} hitSlop={8}>
-          <Text style={estilos.voltar}>Voltar</Text>
-        </Pressable>
+      <View style={[estilos.cabecalho, estilosCabecalho.grupo]}>
+        <BotaoVoltar />
         <Text style={estilos.tituloTela} accessibilityRole="header">{MSG.titulo}</Text>
       </View>
       {negado ? <AcessoNegado /> : <ConteudoConquistas />}
@@ -109,7 +108,7 @@ function AcessoNegado() {
 
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
-  cabecalho: { gap: 8, paddingHorizontal: 16, paddingTop: 16 },
+  cabecalho: { paddingHorizontal: 16, paddingTop: 8 },
   voltar: { color: cores.primaria, fontSize: 15, fontWeight: '600' },
   tituloTela: { fontSize: 22, fontWeight: '700', color: cores.textoPrincipal },
   conteudo: { padding: 16, gap: 20 },

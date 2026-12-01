@@ -36,6 +36,7 @@ import type { FiltroDespesa } from '@/features/despesas/types';
 import { lerMesDeParametros } from '@/features/receitas/dates';
 import Animated from 'react-native-reanimated';
 import { useEntradaUnica } from '@/lib/movimento';
+import { BotaoVoltar, estilosCabecalho } from '@/components/ui/BotaoVoltar';
 
 function filtroMesCorrente(): FiltroDespesa {
   const hoje = new Date();
@@ -171,7 +172,10 @@ function Conteudo() {
   return (
     <SafeAreaView style={estilos.tela} edges={['top']}>
       <View style={estilos.cabecalho}>
-        <Text style={estilos.titulo}>Despesas</Text>
+        <View style={estilosCabecalho.grupo}>
+          <BotaoVoltar />
+          <Text style={estilos.titulo} accessibilityRole="header">Despesas</Text>
+        </View>
         {pendentes > 0 ? (
           <View style={estilos.pendentes}>
             <Text style={estilos.pendentesTexto}>
