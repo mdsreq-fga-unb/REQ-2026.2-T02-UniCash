@@ -269,7 +269,7 @@ da D28. Consultar UC12 e UC13.
 - **Filtros:** permite consulta por data única ou período, com data inicial menor ou igual à data final.
 - **Ordenação:** da data mais recente para a mais antiga.
 - **Datas futuras:** são aceitas e contabilizadas no mês correspondente à própria data do lançamento.
-- **Lançamentos previstos:** o lançamento com data posterior à data atual é previsto e passa a ser realizado na sua data. Os previstos entram no resultado do mês, nos saldos, no consumo dos limites, nos alertas e no progresso das metas do mês da sua data. As listas e o resumo identificam esses lançamentos como "Previsto" ([D32](decisoes.md#d32)).
+- **Lançamentos previstos:** o lançamento com data posterior à data atual é previsto e passa a ser realizado na sua data. Os previstos entram no resultado do mês, nos saldos, no consumo dos limites, nos alertas e no progresso das metas do mês da sua data. As listas e o resumo identificam esses lançamentos como "Previsto" ([D32](decisoes.md#d32), confirmado na [R10](atas/posts/r10.md)).
 - **Gráfico de evolução mensal:** mostra no máximo 6 meses consecutivos. Ao abrir, mostra o mês selecionado (o mês corrente) e os 5 anteriores. Selecionar um mês que já está entre os 6 exibidos não altera o gráfico; selecionar um mês fora deles faz o gráfico passar a mostrar esse mês e os 5 anteriores.
 
 ### RN13: Categorias
@@ -381,7 +381,7 @@ As faixas percentuais e as cores dos indicadores devem ser definidas na configur
 - **Alteração de dados da série:** a alteração de valor, título ou descrição com alcance "esta e as próximas" ou "todas" substitui esses dados em todas as ocorrências abrangidas, inclusive nas alteradas individualmente, e preserva a data de cada ocorrência.
 - **Alteração da data ou da repetição:** com alcance "esta e as próximas", a série original termina antes da data mais cedo entre a antiga e a nova, e uma nova série começa na nova data. Com alcance "todas", a série é refeita: sem mudança de data, a partir da data de início original; com mudança de data, seguindo o dia da nova data, com as ocorrências anteriores à editada recalculadas para trás a partir dela. Nos dois casos, as alterações e exclusões individuais anteriores no trecho refeito não são preservadas.
 - **Retirada da repetição:** com alcance "esta e as próximas", a série passa a terminar na ocorrência selecionada. Com alcance "todas", a ocorrência selecionada passa a ser um lançamento único, e as demais são excluídas.
-- **Origem das regras de datas e de edição:** detalhamento proposto na [D32](decisoes.md#d32).
+- **Origem das regras de datas e de edição:** detalhamento proposto na [D32](decisoes.md#d32). Na [R10](atas/posts/r10.md), as participantes confirmaram o último dia do mês para as recorrências mensais.
 
 ### RN20: Edição de receitas e despesas
 
@@ -495,3 +495,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.38 | 30/11/2026 | Formaliza RF68 como proposta associada a CP4 e ao UC07 (issue #86) | Evellyn Rocha |
 | 1.39 | 01/12/2026 | Passa o RF34 e o RF35 a Vigente e registra o alerta de saldo negativo sempre ativo na RN18, validados na R10 (issue #103) | Dante Scarpati |
 | 1.40 | 01/12/2026 | Revisa a frequência dos alertas da RN03 para nova travessia, conforme a R10 e a D31 (issue #113) | Dante Scarpati |
+| 1.41 | 01/12/2026 | Registra na RN12 e na RN19 as confirmações da R10 sobre lançamentos previstos e recorrências mensais (issue #104) | Dante Scarpati |
