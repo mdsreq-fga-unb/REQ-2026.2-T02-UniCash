@@ -42,8 +42,8 @@ describe('UC13 - área Conquistas', () => {
       await render(<Conquistas />);
 
       expect(await screen.findByText('300')).toBeTruthy();
-      expect(screen.getByText('Nível 4')).toBeTruthy();
-      expect(screen.getByText('100 XP para o próximo nível')).toBeTruthy();
+      expect(screen.getByText('Nível 3')).toBeTruthy();
+      expect(screen.getByText('150 XP para o próximo nível')).toBeTruthy();
       expect(screen.getByText('3 metas concluídas · 100 XP cada')).toBeTruthy();
       expect(screen.getByText('Selos conquistados (3)')).toBeTruthy();
       expect(screen.getByText('No verde em outubro')).toBeTruthy();
@@ -52,6 +52,23 @@ describe('UC13 - área Conquistas', () => {
       expect(screen.getByText('XP por meta concluída')).toBeTruthy();
       expect(screen.getByText('Reserva de emergência · +100 XP')).toBeTruthy();
       expect(screen.getByText('15/10/2026')).toBeTruthy();
+    });
+
+    it.each([
+      [100, 1, 'Bronze', 50],
+      [200, 2, 'Bronze', 100],
+      [300, 3, 'Prata', 150],
+      [500, 4, 'Prata', 100],
+      [600, 5, 'Ouro', 150],
+      [800, 6, 'Ouro', 100],
+    ])('mostra o nível e a medalha para %i XP', async (xp, nivel, medalha, xpRestante) => {
+      consultar.mockResolvedValue({ ...cheio, totalPontos: xp });
+      await render(<Conquistas />);
+
+      expect(await screen.findByText(`Nível ${nivel}`)).toBeTruthy();
+      expect(screen.getByText(new RegExp(medalha))).toBeTruthy();
+      expect(screen.getByText(`${xpRestante} XP para o próximo nível`)).toBeTruthy();
+      expect(screen.getByLabelText(new RegExp(`Nível ${nivel}[.] Medalha de ${medalha}`))).toBeTruthy();
     });
 
     it('estado vazio (FA01)', async () => {
