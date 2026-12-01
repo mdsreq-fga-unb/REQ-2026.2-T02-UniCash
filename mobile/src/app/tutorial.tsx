@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 
@@ -38,6 +38,14 @@ export default function Tutorial() {
       // EX02: o tutorial poderá ser oferecido de novo na próxima abertura.
     }
     router.dismissTo('/');
+  }, []);
+
+  // Sair pelo gesto de voltar também conta como tutorial oferecido (não reaparece sozinho).
+  useEffect(() => () => {
+    if (encerrarEmAndamento.current) return;
+    void (async () => {
+      try { await registrarTutorialOferecido(); } catch { /* EX02: será oferecido de novo */ }
+    })();
   }, []);
 
   useFocusEffect(useCallback(() => {
@@ -144,7 +152,7 @@ const layout = StyleSheet.create({
   explicacao: { color: cores.textoSecundario, fontSize: 12, lineHeight: 17 },
   rodape: { borderTopWidth: 1, borderTopColor: cores.bordaSutil, padding: 16, paddingTop: 10, gap: 10 },
   indicadores: { flexDirection: 'row', justifyContent: 'center', gap: 8 },
-  ponto: { width: 8, height: 8, borderRadius: 4, backgroundColor: cores.primariaSuave },
+  ponto: { width: 8, height: 8, borderRadius: 4, backgroundColor: cores.trilha },
   pontoAtivo: { backgroundColor: cores.primaria },
   acoes: { flexDirection: 'row', gap: 10 },
   acao: { flex: 1 },
