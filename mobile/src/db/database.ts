@@ -1,7 +1,7 @@
 import * as SQLite from 'expo-sqlite';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { auth } from '@/lib/firebase';
-import { PRAGMA_ESPERA_LOCK, PRAGMAS_SQL } from './schema';
+import { PRAGMA_ESPERA_LOCK, PRAGMAS_SQL, RESERVAR_ESCRITA_SQL } from './schema';
 import { migrarSeNecessario } from './migrations';
 
 const BANCO_SEM_CONTA = 'unicash.db';
@@ -19,7 +19,8 @@ export function nomeBancoDoDono(uid: string): string {
  * Cada `withExclusiveTransactionAsync` do expo-sqlite abre uma conexão própria, sem `busy_timeout`.
  * Gravações em sequência rápida (dados de exemplo, reavaliação de conquistas e alertas depois de
  * cada commit) disputavam o lock e falhavam com "database is locked". Aqui as transações exclusivas
- * do app entram numa fila e cada conexão espera o lock por alguns segundos antes de desistir.
+ * do app entram numa fila, pegam o lock de escrita logo no início e esperam por ele alguns
+ * segundos antes de desistir.
  * Uma transação nunca deve abrir outra dentro dela: use o `tx` recebido.
  */
 function serializarTransacoesExclusivas(db: SQLite.SQLiteDatabase): void {
@@ -29,6 +30,7 @@ function serializarTransacoesExclusivas(db: SQLite.SQLiteDatabase): void {
   db.withExclusiveTransactionAsync = (tarefa) => {
     const vez = fila.then(() => original(async (txn) => {
       await txn.execAsync(PRAGMA_ESPERA_LOCK);
+      await txn.execAsync(RESERVAR_ESCRITA_SQL);
       await tarefa(txn);
     }));
     fila = vez.catch(() => undefined);

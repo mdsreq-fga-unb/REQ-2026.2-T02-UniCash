@@ -37,8 +37,8 @@ describe('Transações exclusivas no aparelho', () => {
     liberarPrimeira();
     await Promise.all([primeira, segunda]);
     expect(mockEventos).toEqual([
-      'PRAGMA busy_timeout = 5000;', 'primeira:início', 'primeira:fim',
-      'PRAGMA busy_timeout = 5000;', 'segunda',
+      'PRAGMA busy_timeout = 5000;', 'UPDATE categorias SET id = id WHERE 0;', 'primeira:início', 'primeira:fim',
+      'PRAGMA busy_timeout = 5000;', 'UPDATE categorias SET id = id WHERE 0;', 'segunda',
     ]);
   });
 

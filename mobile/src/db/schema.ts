@@ -20,6 +20,14 @@ export const PRAGMAS_SQL = `
 export const PRAGMA_ESPERA_LOCK = 'PRAGMA busy_timeout = 5000;';
 
 /**
+ * Escrita que não altera nada, só para a transação pegar o lock de escrita logo no início
+ * (efeito de BEGIN IMMEDIATE, que o expo-sqlite não oferece). Sem isso, uma transação que lê
+ * antes de gravar recebe "database is locked" na hora se outra conexão gravar no meio,
+ * sem passar pelo busy_timeout.
+ */
+export const RESERVAR_ESCRITA_SQL = 'UPDATE categorias SET id = id WHERE 0;';
+
+/**
  * Limite técnico seguro para percentuais em centésimos (Number.MAX_SAFE_INTEGER).
  * Não é um limite de negócio: a faixa definitiva de 1% a 100% é aplicada
  * separadamente por triggers aditivos (DDL_TRIGGER_PERCENTUAL).
