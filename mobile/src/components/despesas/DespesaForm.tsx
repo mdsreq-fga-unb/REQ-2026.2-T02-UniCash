@@ -13,7 +13,8 @@ import {
 } from 'react-native';
 
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, raio } from '@/lib/theme';
+import { cores, identidadeLancamento, raio } from '@/lib/theme';
+import { Icone } from '@/components/ui/Icone';
 import { Campo } from '../receitas/Campo';
 import { CampoData } from '../receitas/CampoData';
 import { CampoDinheiro } from '../receitas/CampoDinheiro';
@@ -101,11 +102,19 @@ export function DespesaForm({
   onExcluir,
   onTrocarTipo,
 }: Props) {
+  const identidade = identidadeLancamento.despesa;
   const [v, setV] = useState<FormValoresDespesa>(
     () => inicial ?? { ...FORM_DESPESA_VAZIO, data: formatarBR(hojeISO()) },
   );
   const [erros, setErros] = useState<ErrosFormDespesa>({});
   const [seletor, setSeletor] = useState<'repeticao' | 'personalizar' | 'termino' | 'categoria' | null>(null);
+  // Já abre os detalhes quando há algo preenchido neles (edição, série ou recorrência).
+  const [detalhesAbertos, setDetalhesAbertos] = useState(() => Boolean(
+    emSerie || v.recorrente || v.descricao.trim() || v.fixaOuVariavel || v.essencial,
+  ));
+  // Um erro de validação em campo oculto abre os detalhes para ele ficar visível.
+  const erroNosDetalhes = Boolean(erros.descricao || erros.intervalo || erros.termino);
+  if (erroNosDetalhes && !detalhesAbertos) setDetalhesAbertos(true);
 
   const {
     itens: categorias,
@@ -170,7 +179,8 @@ export function DespesaForm({
 
   return (
     <View style={estilos.tela}>
-      <View style={estilos.cabecalho}>
+      {/* Faixa na cor do tipo: deixa claro, à primeira vista, se é despesa ou receita. */}
+      <View style={[estilos.cabecalho, estilos.faixa, { backgroundColor: identidade.suave }]}>
         <Pressable
           onPress={onCancelar}
           accessibilityRole="button"
@@ -180,7 +190,10 @@ export function DespesaForm({
           <IconePrototipo nome="voltar" tamanho={16} />
         </Pressable>
 
-        <Text accessibilityRole="header" style={estilos.titulo}>{titulo}</Text>
+        <View style={[estilos.seloTipo, { backgroundColor: identidade.forte }]}>
+          <Icone nome="despesa" tamanho={18} cor={cores.textoInverso} ativo />
+        </View>
+        <Text accessibilityRole="header" style={[estilos.titulo, { color: identidade.forte }]}>{titulo}</Text>
       </View>
 
       <ScrollView
@@ -191,6 +204,7 @@ export function DespesaForm({
           <Segmentado
             variante="compacto"
             valor="despesa"
+            coresAtivas={{ despesa: identidadeLancamento.despesa.forte, receita: identidadeLancamento.receita.forte }}
             opcoes={[
               { valor: 'despesa', rotulo: 'Despesa' },
               { valor: 'receita', rotulo: 'Receita', inerte: !onTrocarTipo },
@@ -201,6 +215,15 @@ export function DespesaForm({
           />
         </View>
 
+        <CampoDinheiro
+          compacto
+          rotulo="Valor"
+          prefixo="R$"
+          atalhos={[10, 50, 100]}
+          value={v.valor}
+          onChangeText={(texto) => set('valor', texto)}
+          erro={erros.valor}
+        />
         <Campo
           compacto
           rotulo="Título"
@@ -209,16 +232,11 @@ export function DespesaForm({
           placeholder="Ex.: Conta de energia"
           erro={erros.titulo}
         />
-
-        <CampoDinheiro
-          compacto
-          rotulo="Valor"
-          prefixo="R$"
-          value={v.valor}
-          onChangeText={(texto) => set('valor', texto)}
-          erro={erros.valor}
+        <SeletorDespesa
+          rotulo="Categoria (opcional)"
+          valor={v.categoriaId && categoriaSelecionada ? categoriaSelecionada : 'Selecionar categoria'}
+          onPress={() => setSeletor('categoria')}
         />
-
         <CampoData
           compacto
           rotulo={v.recorrente ? "Data inicial" : "Data"}
@@ -235,87 +253,98 @@ export function DespesaForm({
           )}
         />
 
-        <Campo
-          compacto
-          rotulo={v.recorrente ? "Descrição" : "Descrição (opcional)"}
-          value={v.descricao}
-          onChangeText={(texto) => set('descricao', texto)}
-          placeholder="Detalhes da despesa"
-          multiline
-          erro={erros.descricao}
-        />
+        {/* Divulgação progressiva: o essencial acima; o restante sob demanda. */}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded: detalhesAbertos }}
+          accessibilityLabel={detalhesAbertos ? 'Ocultar mais detalhes' : 'Mais detalhes'}
+          accessibilityHint="Descrição, repetição e classificação"
+          onPress={() => setDetalhesAbertos((aberto) => !aberto)}
+          style={estilos.maisDetalhes}
+        >
+          <Text style={estilos.maisDetalhesTexto}>Mais detalhes</Text>
+          <Text style={estilos.maisDetalhesDica}>
+            {detalhesAbertos ? 'Ocultar' : 'Descrição, repetição e classificação'}
+          </Text>
+        </Pressable>
 
-        <SeletorDespesa
-          rotulo="Repetição (opcional)"
-          acessibilidade="Repetição"
-          valor={repeticao}
-          erro={erros.intervalo}
-          dica={v.recorrente
-            ? repeticaoMensal ? `Repete todo mês no dia ${dia}.` : undefined
-            : 'Opcional · Dias, meses ou anos'}
-          onPress={() => setSeletor('repeticao')}
-        />
-
-        {v.recorrente ? (
+        {detalhesAbertos ? (
           <>
-            <SeletorDespesa
-              rotulo="Término (opcional)"
-              valor={v.termino || 'Sem término'}
-              erro={erros.termino}
-              dica="Você pode definir uma data para a última repetição."
-              onPress={() => setSeletor('termino')}
-            />
-            {dia > 0 && valor.ok && Number(v.intervalo) > 0 ? (
-              <View style={estilos.resumo}>
-                <Text accessibilityRole="header" style={estilos.resumoTitulo}>Resumo da repetição</Text>
-                <Text style={estilos.resumoTexto}>
-                  {formatarBRL(valor.centavos)} {regra}, a partir de {v.data},
-                  {v.termino ? ` até ${v.termino}.` : ' sem data de término.'}
-                </Text>
-                <Text style={estilos.dica}>
-                  Repete o lançamento no UniCash. Não faz débito bancário automático.
-                </Text>
-              </View>
-            ) : null}
+          <Campo
+            compacto
+            rotulo={v.recorrente ? "Descrição" : "Descrição (opcional)"}
+            value={v.descricao}
+            onChangeText={(texto) => set('descricao', texto)}
+            placeholder="Detalhes da despesa"
+            multiline
+            erro={erros.descricao}
+          />
+          <SeletorDespesa
+            rotulo="Repetição (opcional)"
+            acessibilidade="Repetição"
+            valor={repeticao}
+            erro={erros.intervalo}
+            dica={v.recorrente
+              ? repeticaoMensal ? `Repete todo mês no dia ${dia}.` : undefined
+              : 'Opcional · Dias, meses ou anos'}
+            onPress={() => setSeletor('repeticao')}
+          />
+
+          {v.recorrente ? (
+            <>
+              <SeletorDespesa
+                rotulo="Término (opcional)"
+                valor={v.termino || 'Sem término'}
+                erro={erros.termino}
+                dica="Você pode definir uma data para a última repetição."
+                onPress={() => setSeletor('termino')}
+              />
+              {dia > 0 && valor.ok && Number(v.intervalo) > 0 ? (
+                <View style={estilos.resumo}>
+                  <Text accessibilityRole="header" style={estilos.resumoTitulo}>Resumo da repetição</Text>
+                  <Text style={estilos.resumoTexto}>
+                    {formatarBRL(valor.centavos)} {regra}, a partir de {v.data},
+                    {v.termino ? ` até ${v.termino}.` : ' sem data de término.'}
+                  </Text>
+                  <Text style={estilos.dica}>
+                    Repete o lançamento no UniCash. Não faz débito bancário automático.
+                  </Text>
+                </View>
+              ) : null}
+            </>
+          ) : null}
+
+          {emSerie ? (
+            <Text style={estilos.avisoSerie}>
+              Despesa de uma série: mudanças na repetição podem valer para esta,
+              as próximas ou todas as ocorrências.
+            </Text>
+          ) : null}
+          <View style={estilos.bloco}>
+            <Text style={estilos.rotulo}>Classificação (opcional)</Text>
+            <View style={estilos.classificacoes}>
+              <Segmentado
+                variante="pilulas"
+                valor={v.fixaOuVariavel}
+                onChange={(valor) => set('fixaOuVariavel', valor)}
+                opcoes={[
+                  { valor: 'fixa', rotulo: 'Fixa' },
+                  { valor: 'variavel', rotulo: 'Variável' },
+                ]}
+              />
+              <Segmentado
+                variante="pilulas"
+                valor={v.essencial}
+                onChange={(valor) => set('essencial', valor)}
+                opcoes={[
+                  { valor: 'essencial', rotulo: 'Essencial' },
+                  { valor: 'nao_essencial', rotulo: 'Não essencial' },
+                ]}
+              />
+            </View>
+          </View>
           </>
         ) : null}
-
-        {emSerie ? (
-          <Text style={estilos.avisoSerie}>
-            Despesa de uma série: mudanças na repetição podem valer para esta,
-            as próximas ou todas as ocorrências.
-          </Text>
-        ) : null}
-
-        <View style={estilos.bloco}>
-          <Text style={estilos.rotulo}>Categoria</Text>
-          <View style={estilos.classificacoes}>
-            <Segmentado
-              variante="pilulas"
-              valor={v.fixaOuVariavel}
-              onChange={(valor) => set('fixaOuVariavel', valor)}
-              opcoes={[
-                { valor: 'fixa', rotulo: 'Fixa' },
-                { valor: 'variavel', rotulo: 'Variável' },
-              ]}
-            />
-            <Segmentado
-              variante="pilulas"
-              valor={v.essencial}
-              onChange={(valor) => set('essencial', valor)}
-              opcoes={[
-                { valor: 'essencial', rotulo: 'Essencial' },
-                { valor: 'nao_essencial', rotulo: 'Não essencial' },
-              ]}
-            />
-          </View>
-        </View>
-
-        <SeletorDespesa
-          rotulo="Subcategoria (opcional)"
-          valor={v.categoriaId && categoriaSelecionada ? categoriaSelecionada : 'Selecionar subcategoria'}
-          onPress={() => setSeletor('categoria')}
-        />
 
         <Text style={estilos.dica}>
           Salvo primeiro no dispositivo: funciona sem internet.
@@ -334,6 +363,7 @@ export function DespesaForm({
           disabled={salvando}
           style={[
             estilos.salvar,
+            { backgroundColor: identidade.forte },
             salvando && { opacity: 0.6 },
           ]}
           accessibilityRole="button"
@@ -494,12 +524,20 @@ function Opcao({ rotulo, onPress, selecionada }: { rotulo: string; onPress: () =
 
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
-  cabecalho: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 4 },
+  cabecalho: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, gap: 8 },
+  faixa: { paddingVertical: 12, borderBottomLeftRadius: 20, borderBottomRightRadius: 20, marginBottom: 8 },
+  seloTipo: { width: 36, height: 36, borderRadius: raio.pilula, alignItems: 'center', justifyContent: 'center' },
   voltar: { minWidth: 36, minHeight: 44, justifyContent: 'center', alignItems: 'center' },
   titulo: { fontSize: 18, fontWeight: '600', color: cores.textoPrincipal, flexShrink: 1 },
   conteudo: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24 },
   bloco: { marginBottom: 12 },
   rotulo: { fontSize: 12, fontWeight: '500', color: cores.textoSecundario, marginBottom: 4 },
+  maisDetalhes: {
+    minHeight: 52, justifyContent: 'center', gap: 2, paddingHorizontal: 14, marginBottom: 16,
+    borderRadius: 12, backgroundColor: cores.superficie,
+  },
+  maisDetalhesTexto: { fontSize: 15, fontWeight: '600', color: cores.primaria },
+  maisDetalhesDica: { fontSize: 13, color: cores.textoSecundario },
   classificacoes: { gap: 8 },
   resumo: { padding: 14, borderRadius: raio.cartao, borderWidth: 1, borderColor: cores.bordaSutil, marginBottom: 12 },
   resumoTitulo: { fontSize: 14, fontWeight: '700', color: cores.textoPrincipal },
@@ -555,7 +593,7 @@ const estilos = StyleSheet.create({
   },
   modalFundo: {
     flex: 1,
-    backgroundColor: 'rgba(8,47,73,0.55)',
+    backgroundColor: cores.veu,
     justifyContent: 'flex-end',
   },
   opcao: { minHeight: 44, justifyContent: 'center', padding: 10, borderRadius: raio.campo },

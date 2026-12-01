@@ -59,8 +59,14 @@ function retornoCategorias(
   };
 }
 
+const abrirMaisDetalhes = async () => {
+  const botao = screen.queryByRole('button', { name: 'Mais detalhes' });
+  if (botao) await fireEvent.press(botao);
+};
+
 async function montar(
   props: Partial<React.ComponentProps<typeof DespesaForm>> = {},
+  { abrirDetalhes = true } = {},
 ) {
   const onSalvar = jest.fn();
   const onCancelar = jest.fn();
@@ -79,6 +85,8 @@ async function montar(
   );
 
   const { rerender } = await render(criarElemento());
+  // Descrição, repetição e classificação ficam em "Mais detalhes": os testes trabalham com eles abertos.
+  if (abrirDetalhes) await abrirMaisDetalhes();
 
   return {
     onSalvar,
@@ -116,7 +124,7 @@ async function preencherValido() {
 }
 
 const abrirSubcategoria = () =>
-  fireEvent.press(screen.getByRole('button', { name: 'Subcategoria (opcional)' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Categoria (opcional)' }));
 
 describe('Formulário de despesa', () => {
   beforeEach(() => {
@@ -134,22 +142,20 @@ describe('Formulário de despesa', () => {
     expect(screen.getByLabelText('Valor').props.value).toBe('1.000,00');
   });
 
-  it('mostra os campos principais do formulário', async () => {
-    await montar();
+  it('mostra primeiro o essencial e o restante em "Mais detalhes"', async () => {
+    await montar({}, { abrirDetalhes: false });
 
     expect(screen.getByText('Nova despesa')).toBeTruthy();
-    for (const rotulo of [
-      'Título',
-      'Valor',
-      'Data',
-      'Descrição (opcional)',
-    ]) {
+    for (const rotulo of ['Valor', 'Título', 'Data']) {
       expect(screen.getByLabelText(rotulo)).toBeTruthy();
     }
-
     expect(screen.getByText('Hoje')).toBeTruthy();
-    expect(screen.getByText('Categoria')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Subcategoria (opcional)' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Categoria (opcional)' })).toBeTruthy();
+    expect(screen.queryByLabelText('Descrição (opcional)')).toBeNull();
+
+    await abrirMaisDetalhes();
+    expect(screen.getByLabelText('Descrição (opcional)')).toBeTruthy();
+    expect(screen.getByText('Classificação (opcional)')).toBeTruthy();
     expect(screen.getByText('Repetição (opcional)')).toBeTruthy();
     expect(screen.getByText('Salvo primeiro no dispositivo: funciona sem internet.')).toBeTruthy();
     expect(screen.getByText('Cancelar')).toBeTruthy();

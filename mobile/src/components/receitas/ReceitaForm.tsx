@@ -11,7 +11,8 @@ import {
   View,
 } from 'react-native';
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, raio } from '@/lib/theme';
+import { cores, identidadeLancamento, raio } from '@/lib/theme';
+import { Icone } from '@/components/ui/Icone';
 import { Campo } from './Campo';
 import { CampoData } from './CampoData';
 import { CampoDinheiro } from './CampoDinheiro';
@@ -65,6 +66,7 @@ function resumoRepeticao(v: FormValores): string {
 export function ReceitaForm({
   titulo, textoSalvar, inicial, emSerie, salvando, erroGeral, onSalvar, onCancelar, textoCancelar = 'Cancelar', onExcluir, onTrocarTipo,
 }: Props) {
+  const identidade = identidadeLancamento.receita;
   const [v, setV] = useState<FormValores>(inicial ?? FORM_VAZIO);
   const [erros, setErros] = useState<ErrosForm>({});
   const [repeticaoAberta, setRepeticaoAberta] = useState(false);
@@ -80,11 +82,15 @@ export function ReceitaForm({
 
   return (
     <View style={estilos.tela}>
-      <View style={estilos.cabecalho}>
+      {/* Faixa na cor do tipo: deixa claro, à primeira vista, se é despesa ou receita. */}
+      <View style={[estilos.cabecalho, estilos.faixa, { backgroundColor: identidade.suave }]}>
         <Pressable onPress={onCancelar} accessibilityLabel="Voltar" style={estilos.voltar}>
           <IconePrototipo nome="voltar" tamanho={14} />
         </Pressable>
-        <Text style={estilos.titulo}>{titulo}</Text>
+        <View style={[estilos.seloTipo, { backgroundColor: identidade.forte }]}>
+          <Icone nome="receita" tamanho={18} cor={cores.textoInverso} ativo />
+        </View>
+        <Text accessibilityRole="header" style={[estilos.titulo, { color: identidade.forte }]}>{titulo}</Text>
       </View>
 
       <ScrollView contentContainerStyle={estilos.conteudo} keyboardShouldPersistTaps="handled">
@@ -92,6 +98,7 @@ export function ReceitaForm({
           <Segmentado
             variante="compacto"
             valor="receita"
+            coresAtivas={{ despesa: identidadeLancamento.despesa.forte, receita: identidadeLancamento.receita.forte }}
             opcoes={[
               { valor: 'despesa', rotulo: 'Despesa', inerte: !onTrocarTipo },
               { valor: 'receita', rotulo: 'Receita' },
@@ -102,6 +109,16 @@ export function ReceitaForm({
           />
         </View>
 
+        {/* Valor primeiro: é o dado que a pessoa tem em mente ao registrar. */}
+        <CampoDinheiro
+          compacto
+          rotulo="Valor"
+          prefixo="R$"
+          atalhos={[50, 100, 500]}
+          value={v.valor}
+          onChangeText={(t) => set('valor', t)}
+          erro={erros.valor}
+        />
         <Campo
           compacto
           rotulo="Título"
@@ -109,14 +126,6 @@ export function ReceitaForm({
           onChangeText={(t) => set('titulo', t)}
           placeholder="Freela de design"
           erro={erros.titulo}
-        />
-        <CampoDinheiro
-          compacto
-          rotulo="Valor"
-          prefixo="R$"
-          value={v.valor}
-          onChangeText={(t) => set('valor', t)}
-          erro={erros.valor}
         />
         <CampoData
           compacto
@@ -177,7 +186,8 @@ export function ReceitaForm({
         <Pressable
           onPress={salvar}
           disabled={salvando}
-          style={[estilos.salvar, salvando && { opacity: 0.6 }]}
+          style={[estilos.salvar,
+            { backgroundColor: identidade.forte }, salvando && { opacity: 0.6 }]}
           accessibilityRole="button"
         >
           {salvando ? <ActivityIndicator color={cores.textoInverso} /> : <Text style={estilos.salvarTexto}>{textoSalvar}</Text>}
@@ -247,7 +257,9 @@ export function ReceitaForm({
 
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
-  cabecalho: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, minHeight: 48, gap: 10 },
+  cabecalho: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, minHeight: 48, gap: 8 },
+  faixa: { paddingVertical: 12, borderBottomLeftRadius: 20, borderBottomRightRadius: 20, marginBottom: 8 },
+  seloTipo: { width: 36, height: 36, borderRadius: raio.pilula, alignItems: 'center', justifyContent: 'center' },
   voltar: { width: 28, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   titulo: { fontSize: 18, fontWeight: '700', color: cores.textoPrincipal },
   conteudo: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24 },
@@ -276,7 +288,7 @@ const estilos = StyleSheet.create({
   salvarTexto: { color: cores.textoInverso, fontWeight: '700', fontSize: 15 },
   secundario: { alignItems: 'center', paddingVertical: 14 },
   secundarioTexto: { color: cores.primaria, fontWeight: '600', fontSize: 14 },
-  modalFundo: { flex: 1, backgroundColor: 'rgba(8,47,73,0.55)', justifyContent: 'flex-end' },
+  modalFundo: { flex: 1, backgroundColor: cores.veu, justifyContent: 'flex-end' },
   modalCartao: { backgroundColor: cores.fundo, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, paddingBottom: 28 },
   modalTitulo: { fontSize: 18, fontWeight: '700', color: cores.textoPrincipal, marginBottom: 14 },
 });

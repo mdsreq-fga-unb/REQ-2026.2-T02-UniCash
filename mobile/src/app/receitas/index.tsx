@@ -19,6 +19,8 @@ import {
 import { MSG } from '@/features/receitas/validation';
 import type { Filtro } from '@/features/receitas/types';
 import { lerMesDeParametros } from '@/features/receitas/dates';
+import Animated from 'react-native-reanimated';
+import { useEntradaUnica } from '@/lib/movimento';
 
 function filtroMesCorrente(): Filtro {
   const n = new Date();
@@ -31,6 +33,8 @@ export default function ListaReceitas() {
 }
 
 function Conteudo() {
+  // Itens entram em cascata só na primeira abertura da lista na sessão.
+  const { entrada } = useEntradaUnica('receitas');
   // Vindo do resumo (UC03), abre no mês que estava selecionado lá.
   const params = useLocalSearchParams<{ ano?: string; mes?: string }>();
   const [filtro, setFiltro] = useState<Filtro>(() => {
@@ -141,11 +145,13 @@ function Conteudo() {
             </View>
           </View>
         }
-        renderItem={({ item }) => (
-          <ReceitaItem
-            receita={item}
-            onPress={() => router.push({ pathname: '/receitas/[id]', params: { id: item.id } })}
-          />
+        renderItem={({ item, index }) => (
+          <Animated.View entering={index < 12 ? entrada(index) : undefined}>
+            <ReceitaItem
+              receita={item}
+              onPress={() => router.push({ pathname: '/receitas/[id]', params: { id: item.id } })}
+            />
+          </Animated.View>
         )}
         ListFooterComponent={
           itens.length > 0 ? (
@@ -197,7 +203,8 @@ const estilos = StyleSheet.create({
   pendentes: {
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: cores.primaria,
+    borderColor: cores.alerta,
+    backgroundColor: cores.alertaSuave,
     borderRadius: raio.pilula,
     paddingHorizontal: 10,
     paddingVertical: 4,

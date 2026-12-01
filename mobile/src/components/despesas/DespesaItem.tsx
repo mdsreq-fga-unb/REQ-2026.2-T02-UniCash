@@ -1,19 +1,24 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { cores, raio } from '@/lib/theme';
 import { formatarBR } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import type { Despesa } from '@/features/despesas/types';
+import { Pressionavel } from '@/components/ui/Pressionavel';
+
+import { propsDeAcessibilidade, type AcoesDaLinha } from '@/components/ui/acoesDaLinha';
 
 export function DespesaItem({
   despesa,
   categoriaNome,
   onPress,
   compacto = false,
+  acoes,
 }: {
   despesa: Despesa;
   categoriaNome: string;
   onPress: () => void;
   compacto?: boolean;
+  acoes?: AcoesDaLinha;
 }) {
   const tipo = despesa.fixa_ou_variavel && (despesa.fixa_ou_variavel === 'fixa' ? 'Fixa' : 'Variável');
   const importancia = despesa.essencial === null
@@ -22,7 +27,8 @@ export function DespesaItem({
   const classificacao = [tipo, importancia].filter(Boolean).join(' · ');
 
   return (
-    <Pressable onPress={onPress} style={[estilos.linha, compacto && estilos.linhaCompacta]} accessibilityRole="button">
+    <Pressionavel escala={0.98} onPress={onPress} style={[estilos.linha, compacto && estilos.linhaCompacta]} accessibilityRole="button"
+      {...propsDeAcessibilidade(acoes)}>
       <View style={[estilos.avatar, compacto && estilos.avatarCompacto]}>
         <Text style={estilos.avatarTexto}>
           {despesa.titulo.charAt(0).toUpperCase()}
@@ -57,12 +63,13 @@ export function DespesaItem({
 
       <Text style={estilos.valor}>− {formatarBRL(despesa.valor_centavos)}</Text>
       {!compacto && <Text style={estilos.seta}>›</Text>}
-    </Pressable>
+    </Pressionavel>
   );
 }
 
 const estilos = StyleSheet.create({
   linha: {
+    backgroundColor: cores.fundo, // opaco: cobre as ações reveladas pelo deslizar
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 12,

@@ -1,9 +1,18 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  ActivityIndicator, FlatList, Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { FolhaLancar } from '@/components/lancar/FolhaLancar';
+import { FolhaInferior } from '@/components/ui/FolhaInferior';
+import { Icone } from '@/components/ui/Icone';
+import { Pressionavel } from '@/components/ui/Pressionavel';
+import { LinhaDeslizavel } from '@/components/ui/LinhaDeslizavel';
+import { Snackbar } from '@/components/ui/Snackbar';
+import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
+import { syncService } from '@/features/sincronizacao/service';
+import { tatil } from '@/lib/tatil';
 import { IconePrototipo } from '@/components/IconePrototipo';
 import { DespesaItem } from '@/components/despesas/DespesaItem';
 import { FiltroDespesas } from '@/components/despesas/FiltroDespesas';
@@ -11,21 +20,56 @@ import { ReceitaItem } from '@/components/receitas/ReceitaItem';
 import { Segmentado, type OpcaoSegmento } from '@/components/receitas/Segmentado';
 import { useCategoriasAtivas } from '@/features/categorias/useCategoriasAtivas';
 import { nomeCategoriaPorId } from '@/features/despesas/categorias';
-import { listarDespesas } from '@/features/despesas/service';
+import { excluirDespesa, listarDespesas } from '@/features/despesas/service';
 import type { Despesa } from '@/features/despesas/types';
 import { lerMesDeParametros } from '@/features/receitas/dates';
 import { formatarBRL, parseValor } from '@/features/receitas/money';
 import { contarPendentes } from '@/features/receitas/pendencias';
-import { listarReceitas } from '@/features/receitas/service';
+import { excluirReceita, listarReceitas } from '@/features/receitas/service';
 import type { Filtro, Receita } from '@/features/receitas/types';
 import { intervaloDoFiltro } from '@/features/receitas/useReceitas';
 import { ouvirBaseAtualizada } from '@/lib/baseAtualizada';
 import { consumirFeedback, type Feedback } from '@/lib/feedback';
 import { useSessao } from '@/features/conta/sessao';
 import { cores, raio } from '@/lib/theme';
+import Animated from 'react-native-reanimated';
+import { useEntradaUnica } from '@/lib/movimento';
+import { DicaContextual } from '@/components/onboarding/DicaContextual';
 
 type Tipo = 'todas' | 'receita' | 'despesa';
 type Movimento = { tipo: 'receita'; dado: Receita } | { tipo: 'despesa'; dado: Despesa };
+type Linha = Movimento | { tipo: 'dia'; data: string; saldoCentavos: number };
+
+const formatoDia = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' });
+
+/** "Hoje", "Ontem" ou "qua., 12 de nov." para o cabeçalho de cada dia. */
+function rotuloDoDia(dataISO: string) {
+  const [ano, mes, dia] = dataISO.split('-').map(Number);
+  const data = new Date(ano, mes - 1, dia);
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  const diferenca = Math.round((hoje.getTime() - data.getTime()) / 86_400_000);
+  if (diferenca === 0) return 'Hoje';
+  if (diferenca === 1) return 'Ontem';
+  const texto = formatoDia.format(data);
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
+/** Intercala um cabeçalho por dia (com o saldo do dia) entre os lançamentos já ordenados. */
+function agruparPorDia(movimentos: Movimento[]): Linha[] {
+  const linhas: Linha[] = [];
+  for (const movimento of movimentos) {
+    const ultimoDia = [...linhas].reverse().find((linha) => linha.tipo === 'dia');
+    const sinal = movimento.tipo === 'receita' ? 1 : -1;
+    if (ultimoDia?.tipo === 'dia' && ultimoDia.data === movimento.dado.data) {
+      ultimoDia.saldoCentavos += sinal * movimento.dado.valor_centavos;
+    } else {
+      linhas.push({ tipo: 'dia', data: movimento.dado.data, saldoCentavos: sinal * movimento.dado.valor_centavos });
+    }
+    linhas.push(movimento);
+  }
+  return linhas;
+}
 
 const tipos: OpcaoSegmento<Tipo>[] = [
   { valor: 'todas', rotulo: 'Todas' },
@@ -50,12 +94,16 @@ export default function Movimentacoes() {
 }
 
 function Conteudo() {
+  // Itens entram em cascata só na primeira abertura da lista na sessão.
+  const { entrada } = useEntradaUnica('movimentacoes');
   const { ano, mes } = useLocalSearchParams<{ ano?: string; mes?: string }>();
   const [filtro, setFiltro] = useState(() => filtroInicial(ano, mes));
   const [tipo, setTipo] = useState<Tipo>('todas');
   const [categoria, setCategoria] = useState<string | null>(null);
   const [busca, setBusca] = useState('');
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [escolhendo, setEscolhendo] = useState(false);
+  const [escolhendoCategoria, setEscolhendoCategoria] = useState(false);
   const [versao, setVersao] = useState(0);
   const [pendentes, setPendentes] = useState(0);
   const [resultado, setResultado] = useState<{
@@ -63,6 +111,94 @@ function Conteudo() {
   } | null>(null);
   const { itens: categorias, recarregar: recarregarCategorias } = useCategoriasAtivas();
   const atualizar = useCallback(() => setVersao((valor) => valor + 1), []);
+
+  // Exclusão por gesto: some da lista na hora e só é gravada após 5 s, se não houver "Desfazer".
+  const [ocultos, setOcultos] = useState<ReadonlySet<string>>(new Set());
+  const [desfazivel, setDesfazivel] = useState<{ chave: string; texto: string } | null>(null);
+  const [menu, setMenu] = useState<Movimento | null>(null);
+  const exclusoesPendentes = useRef(new Map<string, { espera: ReturnType<typeof setTimeout>; gravar: () => void }>());
+
+  useEffect(() => {
+    const pendentesAgora = exclusoesPendentes.current;
+    // Ao sair da tela, as exclusões ainda pendentes são gravadas na hora.
+    return () => pendentesAgora.forEach(({ espera, gravar }) => { clearTimeout(espera); gravar(); });
+  }, []);
+
+  const chaveDe = (m: Movimento) => `${m.tipo}:${m.dado.id}`;
+
+  // Puxar para atualizar: com conta, sincroniza antes de recarregar; sem conta, só recarrega a base local.
+  const contaAtiva = useSessao().status === 'ativa';
+  const [atualizando, setAtualizando] = useState(false);
+  async function puxarParaAtualizar() {
+    setAtualizando(true);
+    try {
+      if (contaAtiva) await syncService.sincronizarAgora();
+    } catch {
+      // Sem rede: a lista local continua valendo; o estado da sincronização aparece no Perfil.
+    } finally {
+      atualizar();
+      setAtualizando(false);
+    }
+  }
+
+  function abrirEdicao(m: Movimento) {
+    router.push({
+      pathname: m.tipo === 'receita' ? '/receitas/[id]/editar' : '/despesas/[id]/editar',
+      params: { id: m.dado.id, origem: 'movimentacoes' },
+    });
+  }
+
+  function abrirDetalhe(m: Movimento) {
+    router.push({
+      pathname: m.tipo === 'receita' ? '/receitas/[id]' : '/despesas/[id]',
+      params: { id: m.dado.id, origem: 'movimentacoes' },
+    });
+  }
+
+  function excluirComDesfazer(m: Movimento) {
+    // Lançamentos de uma série pedem o alcance (esta, próximas, todas): o detalhe já faz isso.
+    if (m.dado.recorrencia_id) {
+      abrirDetalhe(m);
+      return;
+    }
+    const chave = chaveDe(m);
+    const nome = m.tipo === 'receita' ? 'Receita' : 'Despesa';
+    const gravar = () => {
+      exclusoesPendentes.current.delete(chave);
+      void (m.tipo === 'receita' ? excluirReceita(m.dado.id) : excluirDespesa(m.dado.id))
+        .then(() => {
+          sincronizarEmSegundoPlano();
+          atualizar();
+        })
+        .catch(() => {
+          setOcultos((atuais) => { const novos = new Set(atuais); novos.delete(chave); return novos; });
+          setFeedback({ tipo: 'erro', texto: `Não foi possível excluir a ${nome.toLowerCase()}. Tente novamente.` });
+        });
+      setDesfazivel((atual) => (atual?.chave === chave ? null : atual));
+    };
+    tatil.leve();
+    setOcultos((atuais) => new Set(atuais).add(chave));
+    setDesfazivel({ chave, texto: `${nome} “${m.dado.titulo}” excluída.` });
+    exclusoesPendentes.current.set(chave, { espera: setTimeout(gravar, 5000), gravar });
+  }
+
+  function desfazer() {
+    if (!desfazivel) return;
+    const pendente = exclusoesPendentes.current.get(desfazivel.chave);
+    if (pendente) clearTimeout(pendente.espera);
+    exclusoesPendentes.current.delete(desfazivel.chave);
+    const chave = desfazivel.chave;
+    setOcultos((atuais) => { const novos = new Set(atuais); novos.delete(chave); return novos; });
+    setDesfazivel(null);
+  }
+
+  function acoesDe(m: Movimento) {
+    return {
+      onEditar: () => abrirEdicao(m),
+      onExcluir: () => excluirComDesfazer(m),
+      onLongPress: () => { tatil.leve(); setMenu(m); },
+    };
+  }
 
   useEffect(() => ouvirBaseAtualizada(atualizar), [atualizar]);
   useFocusEffect(useCallback(() => {
@@ -107,6 +243,8 @@ function Conteudo() {
   if (tipo !== 'receita') despesas.forEach((dado) => movimentos.push({ tipo: 'despesa', dado }));
   movimentos.sort((a, b) => b.dado.data.localeCompare(a.dado.data)
     || b.dado.criado_em.localeCompare(a.dado.criado_em));
+  const linhas = agruparPorDia(movimentos.filter((m) => !ocultos.has(chaveDe(m))));
+  const nomeCategoriaAtiva = categorias.find((item) => item.id === categoriaAtiva)?.nome;
 
   function novaDespesa() {
     router.push({ pathname: '/despesas/nova', params: { origem: 'movimentacoes' } });
@@ -122,32 +260,52 @@ function Conteudo() {
       <View style={estilos.cabecalho}>
         <Text accessibilityRole="header" style={estilos.titulo}>Movimentações</Text>
         {pendentes > 0 && (
-          <Pressable accessibilityRole="button" onPress={() => router.push('/sincronizacao')}>
-            <Text style={estilos.link}>{pendentes} {pendentes === 1 ? 'pendente' : 'pendentes'}</Text>
+          <Pressable accessibilityRole="button" accessibilityLabel={`${pendentes} ${pendentes === 1 ? 'alteração pendente' : 'alterações pendentes'}. Abrir sincronização`}
+            onPress={() => router.push('/sincronizacao')} style={estilos.pendentes} hitSlop={8}>
+            <Text style={estilos.pendentesTexto}>{pendentes} {pendentes === 1 ? 'pendente' : 'pendentes'}</Text>
           </Pressable>
         )}
       </View>
       <FlatList
         keyboardShouldPersistTaps="handled"
-        data={movimentos}
-        keyExtractor={({ tipo: tipoItem, dado }) => `${tipoItem}:${dado.id}`}
+        data={linhas}
+        refreshControl={(
+          <RefreshControl refreshing={atualizando} onRefresh={() => void puxarParaAtualizar()}
+            colors={[cores.primaria]} tintColor={cores.primaria}
+            title={contaAtiva ? 'Sincronizando…' : 'Atualizando…'} titleColor={cores.textoSecundario} />
+        )}
+        keyExtractor={(linha) => linha.tipo === 'dia' ? `dia:${linha.data}` : `${linha.tipo}:${linha.dado.id}`}
         contentContainerStyle={estilos.conteudo}
-        renderItem={({ item }) => item.tipo === 'receita' ? (
-          <ReceitaItem compacto receita={item.dado} onPress={() => router.push({
-            pathname: '/receitas/[id]', params: { id: item.dado.id, origem: 'movimentacoes' },
-          })} />
+        renderItem={({ item, index }) => item.tipo === 'dia' ? (
+          <View style={estilos.dia} accessibilityRole="header">
+            <Text style={estilos.diaRotulo}>{rotuloDoDia(item.data)}</Text>
+            <Text style={[estilos.diaSaldo, item.saldoCentavos < 0 ? estilos.erro : estilos.receita]}>
+              {item.saldoCentavos < 0 ? '−' : '+'} {formatarBRL(Math.abs(item.saldoCentavos))}
+            </Text>
+          </View>
         ) : (
-          <DespesaItem
-            compacto
-            despesa={item.dado}
-            categoriaNome={nomeCategoriaPorId(item.dado.categoria_id, categorias)}
-            onPress={() => router.push({
-              pathname: '/despesas/[id]', params: { id: item.dado.id, origem: 'movimentacoes' },
-            })}
-          />
+          <Animated.View entering={index < 12 ? entrada(index) : undefined}>
+            <LinhaDeslizavel onEditar={() => abrirEdicao(item)} onExcluir={() => excluirComDesfazer(item)}>
+              {item.tipo === 'receita' ? (
+                <ReceitaItem compacto receita={item.dado} acoes={acoesDe(item)} onPress={() => abrirDetalhe(item)} />
+              ) : (
+                <DespesaItem
+                  compacto
+                  despesa={item.dado}
+                  categoriaNome={nomeCategoriaPorId(item.dado.categoria_id, categorias)}
+                  acoes={acoesDe(item)}
+                  onPress={() => abrirDetalhe(item)}
+                />
+              )}
+            </LinhaDeslizavel>
+          </Animated.View>
         )}
         ListHeaderComponent={
           <View style={estilos.filtros}>
+            {linhas.length > 0 ? (
+              <DicaContextual chave="deslizar-lancamento"
+                texto="Deslize um lançamento para a esquerda para excluir, ou para a direita para editar. Toque e segure para ver as opções." />
+            ) : null}
             {feedback && (
               <Text accessibilityRole="alert" style={[
                 estilos.aviso, feedback.tipo === 'erro' && estilos.erro,
@@ -167,22 +325,17 @@ function Conteudo() {
             <View style={estilos.periodoECategorias}>
               <FiltroDespesas filtro={filtro} onChange={setFiltro} titulo="Filtrar movimentações" />
               {tipo !== 'receita' && (
-                <ScrollView horizontal keyboardShouldPersistTaps="handled"
-                  style={estilos.rolagemCategorias} contentContainerStyle={estilos.categorias}>
-                  {[{ id: null, nome: 'Todas as categorias' }, ...categorias].map(({ id, nome }) => (
-                    <Pressable
-                      key={id ?? 'todas'}
-                      accessibilityRole="button"
-                      accessibilityState={{ selected: categoriaAtiva === id }}
-                      style={[estilos.chip, categoriaAtiva !== null && categoriaAtiva === id && estilos.chipAtivo]}
-                      onPress={() => setCategoria(id)}
-                    >
-                      <Text style={[estilos.chipTexto, categoriaAtiva !== null && categoriaAtiva === id && estilos.chipTextoAtivo]}>
-                        {nome}
-                      </Text>
-                    </Pressable>
-                  ))}
-                </ScrollView>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={`Categoria: ${nomeCategoriaAtiva ?? 'todas'}. Alterar filtro`}
+                  onPress={() => setEscolhendoCategoria(true)}
+                  style={[estilos.chip, categoriaAtiva !== null && estilos.chipAtivo]}
+                >
+                  <Text style={[estilos.chipTexto, categoriaAtiva !== null && estilos.chipTextoAtivo]} numberOfLines={1}>
+                    {nomeCategoriaAtiva ?? 'Todas as categorias'}
+                  </Text>
+                  <Icone nome="abrir" tamanho={16} cor={categoriaAtiva !== null ? cores.textoInverso : cores.textoSecundario} />
+                </Pressable>
               )}
             </View>
             <Segmentado variante="compacto" opcoes={tipos} valor={tipo} onChange={(novo) => {
@@ -236,12 +389,58 @@ function Conteudo() {
           </View>
         )}
       />
-      <Pressable
+      <Pressionavel
         accessibilityRole="button" accessibilityLabel="Novo lançamento"
-        onPress={novoLancamento} style={estilos.adicionar}
+        onPress={() => { tatil.leve(); setEscolhendo(true); }} style={estilos.adicionar}
       >
-        <IconePrototipo nome="mais" tamanho={26} style={estilos.iconeBranco} />
-      </Pressable>
+        <Icone nome="mais" tamanho={22} cor={cores.textoInverso} />
+        <Text style={estilos.adicionarTexto}>Lançar</Text>
+      </Pressionavel>
+      <FolhaInferior visivel={menu !== null} titulo={menu?.dado.titulo ?? ''} onFechar={() => setMenu(null)}>
+        {menu ? (
+          <>
+            <Pressable accessibilityRole="button" style={estilos.opcaoCategoria}
+              onPress={() => { const alvo = menu; setMenu(null); abrirEdicao(alvo); }}>
+              <Text style={estilos.opcaoCategoriaTexto}>Editar</Text>
+            </Pressable>
+            <Pressable accessibilityRole="button" style={estilos.opcaoCategoria}
+              onPress={() => { const alvo = menu; setMenu(null); excluirComDesfazer(alvo); }}>
+              <Text style={[estilos.opcaoCategoriaTexto, estilos.erro]}>Excluir</Text>
+            </Pressable>
+          </>
+        ) : null}
+      </FolhaInferior>
+      {desfazivel ? (
+        <Snackbar texto={desfazivel.texto} acao="Desfazer" onAcao={desfazer} distanciaDoRodape={88} />
+      ) : null}
+      <FolhaInferior visivel={escolhendoCategoria} titulo="Filtrar por categoria" rotuloFechar="Fechar"
+        onFechar={() => setEscolhendoCategoria(false)}>
+        <ScrollView style={estilos.listaCategorias} keyboardShouldPersistTaps="handled">
+          {[{ id: null, nome: 'Todas as categorias' }, ...categorias].map(({ id, nome }) => {
+            const selecionada = categoriaAtiva === id;
+            return (
+              <Pressable
+                key={id ?? 'todas'}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: selecionada, checked: selecionada }}
+                onPress={() => { setCategoria(id); setEscolhendoCategoria(false); }}
+                style={[estilos.opcaoCategoria, selecionada && estilos.opcaoCategoriaAtiva]}
+              >
+                <Text style={[estilos.opcaoCategoriaTexto, selecionada && estilos.opcaoCategoriaTextoAtivo]}>{nome}</Text>
+                {selecionada ? <Icone nome="marcado" tamanho={20} cor={cores.primaria} /> : null}
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      </FolhaInferior>
+      <FolhaLancar
+        visivel={escolhendo}
+        onFechar={() => setEscolhendo(false)}
+        onEscolher={(escolha) => {
+          setEscolhendo(false);
+          router.push({ pathname: escolha === 'receita' ? '/receitas/nova' : '/despesas/nova', params: { origem: 'movimentacoes' } });
+        }}
+      />
     </SafeAreaView>
   );
 }
@@ -252,8 +451,8 @@ const estilos = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     paddingHorizontal: 16, paddingVertical: 12, gap: 8,
   },
-  titulo: { fontSize: 18, fontWeight: '600', color: cores.textoPrincipal },
-  conteudo: { paddingHorizontal: 16, paddingBottom: 76 },
+  titulo: { fontSize: 22, lineHeight: 28, fontWeight: '600', color: cores.textoPrincipal },
+  conteudo: { paddingHorizontal: 16, paddingBottom: 96 },
   filtros: { gap: 16, marginBottom: 16, paddingTop: 8 },
   busca: {
     flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderColor: cores.bordaControle,
@@ -261,12 +460,29 @@ const estilos = StyleSheet.create({
   },
   buscaEntrada: { flex: 1, color: cores.textoPrincipal, fontSize: 14, paddingVertical: 8 },
   periodoECategorias: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
-  rolagemCategorias: { flexGrow: 1, flexBasis: 146, minWidth: 0 },
-  categorias: { gap: 8 },
   chip: {
-    borderWidth: 1, borderColor: cores.bordaControle, borderRadius: raio.pilula,
-    paddingHorizontal: 12, paddingVertical: 7,
+    flexShrink: 1, minHeight: 40, flexDirection: 'row', alignItems: 'center', gap: 4,
+    borderWidth: 1, borderColor: cores.bordaControle, borderRadius: raio.pilula, paddingHorizontal: 14,
   },
+  pendentes: {
+    paddingHorizontal: 10, paddingVertical: 4, borderRadius: raio.pilula,
+    backgroundColor: cores.alertaSuave, borderWidth: 1, borderStyle: 'dashed', borderColor: cores.alerta,
+  },
+  pendentesTexto: { color: cores.alerta, fontSize: 12, fontWeight: '600' },
+  dia: {
+    flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline',
+    paddingTop: 16, paddingBottom: 4,
+  },
+  diaRotulo: { fontSize: 13, fontWeight: '600', color: cores.textoSecundario },
+  diaSaldo: { fontSize: 13, fontWeight: '600' },
+  listaCategorias: { flexGrow: 0 },
+  opcaoCategoria: {
+    minHeight: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
+    paddingHorizontal: 12, borderRadius: 12,
+  },
+  opcaoCategoriaAtiva: { backgroundColor: cores.primariaSuave },
+  opcaoCategoriaTexto: { fontSize: 15, color: cores.textoPrincipal },
+  opcaoCategoriaTextoAtivo: { fontWeight: '600', color: cores.primariaPressionada },
   chipAtivo: { backgroundColor: cores.primaria, borderColor: cores.primaria },
   chipTexto: { color: cores.textoPrincipal, fontSize: 12, fontWeight: '600' },
   chipTextoAtivo: { color: cores.textoInverso },
@@ -294,8 +510,10 @@ const estilos = StyleSheet.create({
   registrarTexto: { color: cores.textoInverso, fontSize: 15, fontWeight: '600' },
   vazio: { alignItems: 'center', gap: 16, paddingVertical: 24 },
   adicionar: {
-    position: 'absolute', right: 16, bottom: 16, width: 56, height: 56,
-    backgroundColor: cores.primaria, borderRadius: 28, alignItems: 'center', justifyContent: 'center',
+    position: 'absolute', right: 16, bottom: 16, height: 56, paddingHorizontal: 20, gap: 8, flexDirection: 'row',
+    backgroundColor: cores.primaria, borderRadius: raio.pilula, alignItems: 'center', justifyContent: 'center',
+    shadowColor: cores.primaria, shadowOpacity: 0.3, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6,
   },
+  adicionarTexto: { color: cores.textoInverso, fontSize: 15, fontWeight: '600' },
   iconeBranco: { tintColor: cores.textoInverso },
 });

@@ -34,6 +34,8 @@ import {
 } from '@/lib/feedback';
 import type { FiltroDespesa } from '@/features/despesas/types';
 import { lerMesDeParametros } from '@/features/receitas/dates';
+import Animated from 'react-native-reanimated';
+import { useEntradaUnica } from '@/lib/movimento';
 
 function filtroMesCorrente(): FiltroDespesa {
   const hoje = new Date();
@@ -51,6 +53,8 @@ export default function ListaDespesas() {
 }
 
 function Conteudo() {
+  // Itens entram em cascata só na primeira abertura da lista na sessão.
+  const { entrada } = useEntradaUnica('despesas');
   const params = useLocalSearchParams<{ categoriaId?: string; ano?: string; mes?: string }>();
   const categoriaParam =
     typeof params.categoriaId === 'string' && params.categoriaId.length > 0
@@ -270,17 +274,19 @@ function Conteudo() {
             </View>
           </View>
         }
-        renderItem={({ item }) => (
-          <DespesaItem
-            despesa={item}
-            categoriaNome={nomeCategoriaPorId(item.categoria_id, categorias)}
-            onPress={() =>
-              router.push({
-                pathname: '/despesas/[id]',
-                params: { id: item.id },
-              })
-            }
-          />
+        renderItem={({ item, index }) => (
+          <Animated.View entering={index < 12 ? entrada(index) : undefined}>
+            <DespesaItem
+              despesa={item}
+              categoriaNome={nomeCategoriaPorId(item.categoria_id, categorias)}
+              onPress={() =>
+                router.push({
+                  pathname: '/despesas/[id]',
+                  params: { id: item.id },
+                })
+              }
+            />
+          </Animated.View>
         )}
         ListFooterComponent={
           itens.length > 0 ? (
@@ -368,7 +374,7 @@ const estilos = StyleSheet.create({
   pendentesTexto: {
     fontSize: 12,
     fontWeight: '600',
-    color: cores.textoSecundario,
+    color: cores.alerta,
   },
   conteudo: {
     paddingHorizontal: 20,

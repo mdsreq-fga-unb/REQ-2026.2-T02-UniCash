@@ -1,16 +1,22 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { cores, raio } from '@/lib/theme';
 import { formatarBR } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import type { Receita } from '@/features/receitas/types';
+import { Pressionavel } from '@/components/ui/Pressionavel';
 
-export function ReceitaItem({ receita, onPress, compacto = false }: {
+import { propsDeAcessibilidade, type AcoesDaLinha } from '@/components/ui/acoesDaLinha';
+
+
+export function ReceitaItem({ receita, onPress, compacto = false, acoes }: {
   receita: Receita;
   onPress: () => void;
   compacto?: boolean;
+  acoes?: AcoesDaLinha;
 }) {
   return (
-    <Pressable onPress={onPress} style={[estilos.linha, compacto && estilos.linhaCompacta]} accessibilityRole="button">
+    <Pressionavel escala={0.98} onPress={onPress} style={[estilos.linha, compacto && estilos.linhaCompacta]} accessibilityRole="button"
+      {...propsDeAcessibilidade(acoes)}>
       <View style={[estilos.avatar, compacto && estilos.avatarCompacto]}>
         <Text style={estilos.avatarTexto}>{receita.titulo.charAt(0).toUpperCase()}</Text>
       </View>
@@ -32,12 +38,13 @@ export function ReceitaItem({ receita, onPress, compacto = false }: {
       </View>
       <Text style={estilos.valor}>+ {formatarBRL(receita.valor_centavos)}</Text>
       {!compacto && <Text style={estilos.seta}>›</Text>}
-    </Pressable>
+    </Pressionavel>
   );
 }
 
 const estilos = StyleSheet.create({
   linha: {
+    backgroundColor: cores.fundo, // opaco: cobre as ações reveladas pelo deslizar
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 12,

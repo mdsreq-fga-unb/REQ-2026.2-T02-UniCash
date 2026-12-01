@@ -72,7 +72,7 @@ const emSerie = () => ({
 });
 
 const abrirSubcategoria = () =>
-  fireEvent.press(screen.getByRole('button', { name: 'Subcategoria (opcional)' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Categoria (opcional)' }));
 
 describe('Editar despesa', () => {
   beforeEach(() => {
