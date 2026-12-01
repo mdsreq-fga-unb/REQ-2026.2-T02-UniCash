@@ -139,9 +139,9 @@ markdown_extensions:
 nav:
   - Início:
       - Produto: index.md
-      - Documentação: inicio.md
 
   - Projeto:
+      - Documentação: inicio.md
       - Cenário atual: cenario.md
       - Solução proposta: solucao.md
       - Intervenção social: intervencao.md
