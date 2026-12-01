@@ -206,5 +206,4 @@ A integracao nao comprova todos os cenarios
 de teste, e a aprovacao tecnica nao comprova
 o aceite da cliente.
 
-As evidencias por UC permanecem na matriz
-detalhada de Engenharia de Requisitos.
+A [matriz detalhada por caso de uso](../engenharia_de_requisitos.md#matriz-detalhada-por-caso-de-uso) vincula cada caso à sua [evidência de validação](../engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso). Os trechos das demonstrações estão na [R09](../atas/posts/r09.md#feedback-e-encaminhamentos) e na [R10](../atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso).
