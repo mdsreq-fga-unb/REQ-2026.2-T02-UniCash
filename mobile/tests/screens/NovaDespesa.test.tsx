@@ -178,9 +178,11 @@ describe('Tela de nova despesa', () => {
     );
 
     await waitFor(() => {
+      // Confirmação específica: o quê e quanto. Sem id (mock), não há "Desfazer".
       expect(setFeedback).toHaveBeenCalledWith({
         tipo: 'sucesso',
-        texto: 'Despesa cadastrada com sucesso!',
+        texto: 'Despesa “Conta de energia” de R$ 150,00 registrada.',
+        desfazer: undefined,
       });
       expect(router.back).toHaveBeenCalledTimes(1);
     });

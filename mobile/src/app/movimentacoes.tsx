@@ -29,12 +29,13 @@ import { excluirReceita, listarReceitas } from '@/features/receitas/service';
 import type { Filtro, Receita } from '@/features/receitas/types';
 import { intervaloDoFiltro } from '@/features/receitas/useReceitas';
 import { ouvirBaseAtualizada } from '@/lib/baseAtualizada';
-import { consumirFeedback, type Feedback } from '@/lib/feedback';
+import { type Feedback } from '@/lib/feedback';
 import { useSessao } from '@/features/conta/sessao';
 import { cores, raio } from '@/lib/theme';
 import Animated from 'react-native-reanimated';
 import { useEntradaUnica } from '@/lib/movimento';
 import { DicaContextual } from '@/components/onboarding/DicaContextual';
+import { useConfirmacaoDeRetorno } from '@/components/ui/useAvisoDesfazer';
 
 type Tipo = 'todas' | 'receita' | 'despesa';
 type Movimento = { tipo: 'receita'; dado: Receita } | { tipo: 'despesa'; dado: Despesa };
@@ -201,8 +202,9 @@ function Conteudo() {
   }
 
   useEffect(() => ouvirBaseAtualizada(atualizar), [atualizar]);
+  // Confirmação de cadastro com "Desfazer"; erros continuam no aviso do topo da lista.
+  const confirmacao = useConfirmacaoDeRetorno({ distanciaDoRodape: 88, aoReceberErro: setFeedback });
   useFocusEffect(useCallback(() => {
-    setFeedback(consumirFeedback());
     void recarregarCategorias();
     atualizar();
   }, [atualizar, recarregarCategorias]));
@@ -410,6 +412,7 @@ function Conteudo() {
           </>
         ) : null}
       </FolhaInferior>
+      {confirmacao.aviso}
       {desfazivel ? (
         <Snackbar texto={desfazivel.texto} acao="Desfazer" onAcao={desfazer} distanciaDoRodape={88} />
       ) : null}

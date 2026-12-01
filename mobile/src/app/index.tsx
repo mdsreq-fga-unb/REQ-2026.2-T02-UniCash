@@ -36,6 +36,7 @@ import { useSessao } from '@/features/conta/sessao';
 import { continuarSemContaNestaSessao } from '@/features/conta/onboarding';
 import { consultarNomeDoPerfil } from '@/features/conta/perfil';
 import { PrimeirosPassos } from '@/components/onboarding/PrimeirosPassos';
+import { useConfirmacaoDeRetorno } from '@/components/ui/useAvisoDesfazer';
 
 function mesCorrente() {
   const n = new Date();
@@ -76,6 +77,8 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
   const rolagem = useRef<ComponentRef<typeof ScrollView>>(null);
   // Cascata só na primeira abertura do Resumo na sessão.
   const { animar: animarEntrada, entrada } = useEntradaUnica(noTutorial ? 'resumo-tutorial' : 'resumo');
+  // Ao voltar de um cadastro: "Despesa … registrada" com "Desfazer", acima dos botões de lançar.
+  const confirmacao = useConfirmacaoDeRetorno({ distanciaDoRodape: 92, ativo: !noTutorial });
   const posicaoRelatorios = useRef(0);
   const { estado: sincronizacao } = useEstadoSincronizacao(!noTutorial);
   const abrirRelatorios = () => rolagem.current?.scrollTo({ y: posicaoRelatorios.current });
@@ -274,6 +277,7 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
         )}
       </ScrollView>
       {!noTutorial && <AcoesDeLancamento />}
+      {confirmacao.aviso}
     </SafeAreaView>
   );
 }

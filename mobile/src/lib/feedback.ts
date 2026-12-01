@@ -3,6 +3,8 @@ import { tatil } from '@/lib/tatil';
 export interface Feedback {
   tipo: 'sucesso' | 'erro';
   texto: string;
+  /** Desfaz a ação confirmada (ex.: exclui o lançamento recém-criado). */
+  desfazer?: () => Promise<void>;
 }
 
 let atual: Feedback | null = null;

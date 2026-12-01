@@ -291,14 +291,17 @@ async function criarSerie(
 // ---------------------------------------------------------------- cadastro
 
 /** Registra uma despesa única ou uma série recorrente. */
-export function registrarDespesa(d: DespesaInput) {
+/** Registra a despesa. Devolve o id da despesa única, ou null quando cria uma série. */
+export function registrarDespesa(d: DespesaInput): Promise<string | null> {
   return transacao(async (tx) => {
     const ts = agora();
 
     if (d.recorrencia) {
       await criarSerie(tx, d as DadosSerie, ts);
-      return;
+      return null;
     }
+
+    const id = gerarId();
 
     await tx.runAsync(
       `INSERT INTO despesas
@@ -307,7 +310,7 @@ export function registrarDespesa(d: DespesaInput) {
          excluido_em, criado_em, atualizado_em)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, 'pendente', NULL, ?, ?)`,
       [
-        gerarId(),
+        id,
         d.valorCentavos,
         d.data,
         d.titulo,
@@ -319,6 +322,7 @@ export function registrarDespesa(d: DespesaInput) {
         ts,
       ],
     );
+    return id;
   });
 }
 
