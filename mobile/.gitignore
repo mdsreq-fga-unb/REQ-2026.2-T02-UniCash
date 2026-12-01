@@ -32,6 +32,7 @@ yarn-error.*
 
 # local env files
 .env*.local
+.env
 
 # typescript
 *.tsbuildinfo
@@ -45,3 +46,9 @@ example
 # editor config
 .vscode/*
 !.vscode/extensions.json
+
+coverage/
+# Maestro: prints e vídeos gerados (anexar ao PR)
+.maestro/artefatos/
+# Log do emulador do Firestore (npm run test:rules)
+firestore-debug.log
