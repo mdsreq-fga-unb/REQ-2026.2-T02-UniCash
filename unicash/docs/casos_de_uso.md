@@ -9,26 +9,43 @@ A representação utiliza uma adaptação da notação de casos de uso da UML em
 As linhas contínuas representam associações entre o ator e os casos de uso. A relação de inclusão indica comportamento obrigatório incorporado ao caso de uso de origem.
 
 ```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 28}}}%%
 flowchart LR
     U(("👤<br/>Usuário"))
 
     subgraph UniCash["Sistema UniCash"]
-        UC01([UC01<br/>Gerenciar receitas])
-        UC02([UC02<br/>Gerenciar despesas])
-        UC03([UC03<br/>Consultar resumo financeiro])
-        UC04([UC04<br/>Gerenciar saldo mensal])
-        UC05([UC05<br/>Monitorar limites de gastos])
-        UC06([UC06<br/>Gerenciar categorias])
-        UC07([UC07<br/>Consultar evolução mensal])
-        UC08([UC08<br/>Gerenciar saldo inicial])
-        UC09([UC09<br/>Monitorar consumo por categoria])
-        UC10([UC10<br/>Autenticar usuário])
-        UC11([UC11<br/>Gerenciar perfil])
-        UC12([UC12<br/>Gerenciar metas financeiras])
-        UC13([UC13<br/>Acompanhar conquistas e pontuação])
-        UC14([UC14<br/>Configurar notificações])
-        UC15([UC15<br/>Consultar tutorial inicial])
-        UC16([UC16<br/>Acompanhar sincronização])
+        %% As ligações invisíveis abaixo distribuem os casos em três colunas.
+            UC01([UC01<br/>Gerenciar receitas])
+            UC02([UC02<br/>Gerenciar despesas])
+            UC06([UC06<br/>Gerenciar categorias])
+            UC08([UC08<br/>Gerenciar saldo inicial])
+            UC12([UC12<br/>Gerenciar metas financeiras])
+            UC03([UC03<br/>Consultar resumo financeiro])
+            UC04([UC04<br/>Gerenciar saldo mensal])
+            UC05([UC05<br/>Monitorar limites de gastos])
+            UC07([UC07<br/>Consultar evolução mensal])
+            UC09([UC09<br/>Monitorar consumo por categoria])
+            UC13([UC13<br/>Acompanhar conquistas e pontuação])
+            UC10([UC10<br/>Autenticar usuário])
+            UC11([UC11<br/>Gerenciar perfil])
+            UC16([UC16<br/>Acompanhar sincronização])
+            UC14([UC14<br/>Configurar notificações])
+            UC15([UC15<br/>Consultar tutorial inicial])
+
+        UC01 ~~~ UC05
+        UC02 ~~~ UC09
+        UC06 ~~~ UC10
+        UC08 ~~~ UC14
+        UC12 ~~~ UC13
+        UC05 ~~~ UC11
+        UC05 ~~~ UC13
+        UC09 ~~~ UC16
+        UC10 ~~~ UC11
+        UC14 ~~~ UC16
+
+        UC03 -.->|"«include»"| UC04
+        UC15 -.->|"«extend»"| UC03
+        UC15 -.->|"«extend»"| UC07
     end
 
     U --- UC01
@@ -47,8 +64,6 @@ flowchart LR
     U --- UC14
     U --- UC15
     U --- UC16
-
-    UC03 -.->|"«include»"| UC04
 ```
 
 ### Revisão dos relacionamentos
@@ -60,6 +75,8 @@ Os relacionamentos foram avaliados considerando os objetivos, os fluxos e as con
 | UC04 e UC01 | Remover inclusão | O cálculo do saldo utiliza receitas existentes, sem exigir a execução das operações de gerenciamento de receitas. |
 | UC04 e UC02 | Remover inclusão | O cálculo do saldo utiliza despesas existentes, sem exigir a execução das operações de gerenciamento de despesas. |
 | UC03 e UC04 | Manter inclusão | A obtenção e apresentação do saldo integra o fluxo obrigatório de consulta do resumo financeiro. |
+| UC15 → UC03 | Adicionar extensão | No estado sem lançamentos, o usuário pode acionar o atalho e iniciar o tutorial. O resumo continua disponível se o usuário dispensar o tutorial. |
+| UC15 → UC07 | Adicionar extensão | No estado sem lançamentos, o usuário pode iniciar o tutorial pelo atalho ou continuar a consulta de evolução mensal. |
 | UC05 e UC09 | Remover inclusão | O cálculo de consumo é compartilhado, mas a emissão de alertas não exige a execução completa da consulta de consumo pelo usuário. |
 | UC07 e UC03 | Remover extensão | A localização da evolução mensal na tela de resumo representa organização da interface, não uma extensão obrigatoriamente caracterizada. |
 | UC08 e UC04 | Remover extensão | O saldo inicial fornece uma referência para os saldos afetados, caracterizando dependência de dados e regras de cálculo. |
@@ -69,9 +86,11 @@ Os relacionamentos foram avaliados considerando os objetivos, os fluxos e as con
 
 As dependências de dados, os disparos automáticos, as condições de acesso e a navegação entre telas permanecem descritos nas especificações individuais, sem serem representados indevidamente como relações de inclusão ou extensão.
 
-O uso financeiro local não exige autenticação. As operações dependentes de conta, conexão ou sincronização seguem as condições estabelecidas nas respectivas especificações.
+Os agrupamentos organizam o escopo por área. O uso financeiro local está disponível sem conta. O UC10 oferece acesso à conta, e as operações de conta do UC11 exigem sessão ativa. O UC16 permite consultar o estado da sincronização; o envio remoto depende das condições descritas no caso de uso.
 
-A presença de um caso de uso no diagrama indica que ele pertence ao escopo documentado, não que esteja implementado, testado ou homologado.
+O diagrama apresenta o escopo funcional. A validação dos 16 casos de uso com as clientes está registrada na [matriz de rastreabilidade](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso).
+
+As marcações de tempo das demonstrações e dos feedbacks estão no [guia das reuniões R09 e R10](atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso).
 
 <div class="pagina-casos-de-uso" markdown="1">
 
