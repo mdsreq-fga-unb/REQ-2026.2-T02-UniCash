@@ -487,8 +487,9 @@ permanecem pendentes.
 | **Motivo** | O UC11 já definia o registro do pedido com conexão e a limpeza local após o recebimento, mas não diferenciava os estados da exclusão, não definia as mensagens de cada estado nem a forma de o usuário saber da conclusão ou da falha. |
 | **Alternativas descartadas** | Avisar a conclusão por e-mail, que exigiria um serviço de envio fora do plano gratuito do Firebase; permitir a entrada na conta durante o processamento, o que deixaria o usuário usar uma conta cujas gravações estão bloqueadas; apresentar a exclusão como concluída no recebimento do pedido. |
 | **Requisitos afetados** | RF05, RN04, RNF32; UC10 e UC11. |
-| **Situação da implementação** | A exclusão de conta e a limpeza local do modo sem conta não estão implementadas na branch de desenvolvimento: o [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135) entregou apenas a edição do perfil do UC11. |
+| **Situação da implementação** | A exclusão de conta, a limpeza local do modo sem conta e o bloqueio da entrada durante a exclusão foram implementados no [PR #137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/137), integrado à branch de desenvolvimento em 30/11/2026, com as mensagens desta proposta. A publicação das regras no Firebase e a primeira execução da fila de remoção ainda não foram registradas. |
 | **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes, inclusive dos textos das mensagens e da ausência de aviso individual da conclusão. |
+| **Validação (R10)** | Na [R10](atas/posts/r10.md), a cliente Leinad concordou com o prazo de até 30 dias para a remoção dos dados do servidor depois da solicitação. Os estados, as mensagens e a ausência de aviso individual da conclusão não foram tratados e continuam pendentes. |
 
 ### D36 — Estados, resultados e mensagens da sincronização { #d36 }
 
@@ -506,7 +507,7 @@ permanecem pendentes.
 ## Pendências do registro
 
 - **D36:** validar com a cliente e as representantes os estados, a regra da última sincronização e as mensagens; deixar de apresentar o estado "Pendente" quando não houver conta ou sessão.
-- **D35:** validar com a cliente e as representantes os estados e as mensagens da exclusão de conta e a ausência de aviso individual da conclusão; implementar a exclusão de conta e a limpeza local do modo sem conta.
+- **D35:** o prazo de 30 dias foi aceito na R10; validar os estados, as mensagens e a ausência de aviso individual da conclusão; registrar a publicação das regras e a primeira execução da fila de remoção.
 - **D34:** validar com a cliente e as representantes a exigência de e-mail na conta opcional, que substitui parcialmente a D12; confirmar a política de senha e a validade das ligações sem prazo fixo.
 - **D33:** validar com a cliente e as representantes o vínculo da meta de gasto com uma categoria, o valor acumulado informado nas metas de investimento, as situações e a ausência de conclusão nas metas de gasto.
 - **D32:** validar com a cliente e as representantes as regras de datas, a edição de séries e o tratamento dos lançamentos previstos; implementar a identificação "Previsto" nas listas e no resumo.
@@ -545,3 +546,4 @@ permanecem pendentes.
 | 1.15 | 30/11/2026 | Registra a proposta D36 sobre estados, resultados e mensagens da sincronização (issue #112) | Dante Scarpati |
 | 1.16 | 30/11/2026 | Corrige a situação da D24 para Proposta, porque a faixa de 1% a 100% foi decidida pela equipe e a homologação da cliente está pendente (issue #87) | Dante Scarpati |
 | 1.17 | 30/11/2026 | Complementa D28 com criterios de validade, historico e validacao pendente (issue #107) | Evellyn Rocha |
+| 1.18 | 01/12/2026 | Registra na D35 a implementação pelo PR #137 e a concordância com o prazo de 30 dias na R10 (issue #109) | Dante Scarpati |

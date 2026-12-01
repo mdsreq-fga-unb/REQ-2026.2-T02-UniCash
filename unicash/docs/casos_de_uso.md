@@ -2857,7 +2857,8 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 - **Validade da ligação (RF04, RN23):** a ligação de confirmação do novo e-mail segue a mesma regra das ligações do UC10: prazo definido pelo serviço de autenticação, sem prazo fixo no aplicativo ([D34](decisoes.md#d34)).
 - **Operação da fila (RN04):** validar a primeira execução do workflow na branch padrão com a identidade do ambiente-alvo. A política e a evidência de expiração dos backups ainda precisam ser verificadas.
 - **Estados e mensagens da exclusão ([D35](decisoes.md#d35)):** validar os textos das mensagens e a ausência de aviso individual da conclusão.
-- **Situação da implementação:** a exclusão de conta e a limpeza local do modo sem conta não estão implementadas na branch de desenvolvimento; o [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135) entregou apenas a edição do perfil.
+- **Situação da implementação:** a edição do perfil foi integrada pelo [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135), e a exclusão de conta, a limpeza local do modo sem conta e o bloqueio da entrada durante a exclusão (EX14 do UC10), pelo [PR #137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/137), em 30/11/2026. A publicação das regras no Firebase e a primeira execução da fila de remoção ainda não foram registradas.
+- **Prazo de remoção ([R10](atas/posts/r10.md)):** a cliente Leinad concordou com o prazo de até 30 dias para a remoção dos dados do servidor depois da solicitação.
 - **Administrador único (RN04):** só se aplica quando os grupos forem implementados (D09).
 - **Independência das operações de edição (issue #110):** a revisão propõe separar a alteração de e-mail da alteração de senha, evitando inconsistências em caso de falhas parciais. A solução deve ser alinhada com a equipe responsável pela implementação do UC11. Os cenários de teste documentados representam resultados esperados e ainda precisam ser verificados na implementação.
 
@@ -4366,3 +4367,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.35 | 30/11/2026 | Detalha exclusao de categorias, efeitos historicos, integridade e criterios de aceitacao (issue #105) | Evellyn Rocha |
 | 1.36 | 30/11/2026 | Detalha conclusao de metas, selos, pontuacao e 22 criterios de aceitacao (issue #107) | Evellyn Rocha |
 | 1.37 | 30/11/2026 | Complementa vinculos de recorrencia e rastreabilidade (issue #116) | Evellyn Rocha |
+| 1.38 | 01/12/2026 | Atualiza no UC11 a situação da exclusão de conta após o PR #137 e registra o prazo de 30 dias aceito na R10 (issue #109) | Dante Scarpati |
