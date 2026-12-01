@@ -62,13 +62,14 @@ jobs:
           echo "build_id=$(jq -r '.[0].id' build.json)" >> "$GITHUB_OUTPUT"
 
       - name: Baixar APK
-        run: curl -fsSL "${{ steps.build.outputs.apk_url }}" -o "unicash-${{ github.ref_name }}.apk"
+        run: curl -fsSL "${{ steps.build.outputs.apk_url }}" -o UniCash-Android.apk
 
       - name: Publicar release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ github.ref_name }}" "unicash-${{ github.ref_name }}.apk" \
+          gh release create "${{ github.ref_name }}" UniCash-Android.apk \
+            --verify-tag \
             --title "UniCash ${{ github.ref_name }}" \
             --generate-notes \
-            --notes "APK de teste (perfil preview). Build no EAS: https://expo.dev/accounts/sevenspecs/projects/unicash/builds/${{ steps.build.outputs.build_id }}"
+            --notes "APK para instalação no Android. Build no EAS: https://expo.dev/accounts/sevenspecs/projects/unicash/builds/${{ steps.build.outputs.build_id }}"
