@@ -7,6 +7,7 @@ import { ItemPontuacao } from '@/components/conquistas/ItemPontuacao';
 import { ItemSelo } from '@/components/conquistas/ItemSelo';
 import { avaliarEEmitir } from '@/features/conquistas/emissao';
 import { MSG } from '@/features/conquistas/mensagens';
+import { niveisDosSelos } from '@/features/conquistas/niveis';
 import { useConquistas } from '@/features/conquistas/useConquistas';
 import { useSessao } from '@/features/conta/sessao';
 import { cores, botao } from '@/lib/theme';
@@ -56,6 +57,7 @@ function ConteudoConquistas() {
   }
 
   const { resumo } = estado;
+  const niveis = niveisDosSelos(resumo.selos);
   const semNada = resumo.selos.length === 0 && resumo.pontuacoes.length === 0;
 
   return (
@@ -76,7 +78,7 @@ function ConteudoConquistas() {
             <View>
               <Text style={estilos.secao} accessibilityRole="header">{MSG.selosConquistados(resumo.selos.length)}</Text>
               {resumo.selos.map((s) => (
-                <ItemSelo key={s.chave} selo={s} />
+                <ItemSelo key={s.chave} selo={s} nivel={niveis.get(s.chave) ?? { nivel: 'bronze' }} />
               ))}
             </View>
           )}

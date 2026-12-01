@@ -3,16 +3,21 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { MARCOS } from '@/features/conquistas/config';
-import { consultarSelo } from '@/features/conquistas/consulta';
+import { consultarConquistas } from '@/features/conquistas/consulta';
+import { niveisDosSelos, textoProximoNivel, type NivelDoSelo } from '@/features/conquistas/niveis';
 import { MSG } from '@/features/conquistas/mensagens';
 import type { Selo } from '@/features/conquistas/types';
 import { formatarBR, nomeMes } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import { cores, raio, botao } from '@/lib/theme';
-import { Medalha } from '@/components/conquistas/Medalha';
+import { EtiquetaNivel, Medalha } from '@/components/conquistas/Medalha';
+import { BotaoVoltar, estilosCabecalho } from '@/components/ui/BotaoVoltar';
 import { useEntradaUnica } from '@/lib/movimento';
 
-type Estado = { status: 'carregando' } | { status: 'pronto'; selo: Selo | null } | { status: 'erro' };
+type Estado =
+  | { status: 'carregando' }
+  | { status: 'pronto'; selo: Selo | null; nivel: NivelDoSelo | null }
+  | { status: 'erro' };
 
 /** UC13 B3: detalhe do selo (protótipo CQ2). */
 export default function DetalheSelo() {
@@ -21,8 +26,13 @@ export default function DetalheSelo() {
 
   useEffect(() => {
     let vivo = true;
-    consultarSelo(String(chave))
-      .then((selo) => vivo && setEstado({ status: 'pronto', selo }))
+    // FA08: null quando o marco deixou de valer. O nível depende dos outros selos conquistados.
+    consultarConquistas()
+      .then(({ selos }) => {
+        if (!vivo) return;
+        const selo = selos.find((s) => s.chave === String(chave)) ?? null;
+        setEstado({ status: 'pronto', selo, nivel: selo ? niveisDosSelos(selos).get(selo.chave) ?? null : null });
+      })
       .catch(() => vivo && setEstado({ status: 'erro' }));
     return () => {
       vivo = false;
@@ -31,10 +41,8 @@ export default function DetalheSelo() {
 
   return (
     <SafeAreaView style={estilos.tela} edges={['top', 'bottom']}>
-      <View style={estilos.cabecalho}>
-        <Pressable accessibilityRole="button" onPress={() => router.back()} hitSlop={8}>
-          <Text style={estilos.voltar}>Voltar</Text>
-        </Pressable>
+      <View style={[estilos.cabecalho, estilosCabecalho.grupo]}>
+        <BotaoVoltar />
         <Text style={estilos.tituloTela} accessibilityRole="header">{MSG.detalheTitulo}</Text>
       </View>
       {estado.status === 'erro' && (
@@ -51,7 +59,7 @@ export default function DetalheSelo() {
           </Pressable>
         </View>
       )}
-      {estado.status === 'pronto' && estado.selo && <Conteudo selo={estado.selo} />}
+      {estado.status === 'pronto' && estado.selo && <Conteudo selo={estado.selo} nivel={estado.nivel ?? { nivel: 'bronze' }} />}
     </SafeAreaView>
   );
 }
@@ -65,16 +73,20 @@ function Linha({ rotulo, valor }: { rotulo: string; valor: string }) {
   );
 }
 
-function Conteudo({ selo }: { selo: Selo }) {
+function Conteudo({ selo, nivel }: { selo: Selo; nivel: NivelDoSelo }) {
   const ref = selo.referencia;
   // Pico da experiência: a medalha aparece com um leve salto na primeira vez que o selo é aberto.
   const { animar } = useEntradaUnica(`selo:${selo.chave}`);
   return (
     <ScrollView contentContainerStyle={estilos.conteudo}>
       <View style={estilos.topo}>
-        <Medalha marco={selo.marco} tamanho={104} animarEntrada={animar} />
+        <Medalha marco={selo.marco} nivel={nivel.nivel} tamanho={112} animarEntrada={animar} />
+        <View style={estilos.etiqueta}>
+          <EtiquetaNivel nivel={nivel.nivel} prefixo="Medalha de " />
+        </View>
         <Text style={estilos.nome}>{selo.nome}</Text>
         {selo.data && <Text style={estilos.texto}>{MSG.conquistadoEm(formatarBR(selo.data))}</Text>}
+        {textoProximoNivel(nivel) && <Text style={estilos.proximo}>{textoProximoNivel(nivel)}</Text>}
       </View>
       <View style={estilos.cartao}>
         <Linha rotulo={MSG.marcoAtingido} valor={MARCOS[selo.marco].marcoAtingido} />
@@ -117,11 +129,12 @@ function nomeMesDe(mes: string) {
 
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
-  cabecalho: { gap: 8, paddingHorizontal: 16, paddingTop: 16 },
-  voltar: { color: cores.primaria, fontSize: 15, fontWeight: '600' },
+  cabecalho: { paddingHorizontal: 16, paddingTop: 8 },
   tituloTela: { fontSize: 22, fontWeight: '700', color: cores.textoPrincipal },
   conteudo: { padding: 16, gap: 16 },
   topo: { alignItems: 'center', gap: 8, paddingTop: 8 },
+  etiqueta: { alignItems: 'center', marginTop: 4 },
+  proximo: { fontSize: 13, fontWeight: '600', color: cores.textoPrincipal, textAlign: 'center' },
   nome: { fontSize: 20, fontWeight: '700', color: cores.textoPrincipal, textAlign: 'center' },
   cartao: { borderWidth: 1, borderColor: cores.bordaSutil, borderRadius: raio.cartao, padding: 16, gap: 10 },
   linha: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },

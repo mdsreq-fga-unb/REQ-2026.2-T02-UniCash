@@ -98,11 +98,21 @@ export const paletaCategorias = {
 };
 
 /**
- * Cores dos selos de conquista (UC13), derivadas dos estados. Ícone em `textoInverso` sobre `cor`: ≥ 5:1.
+ * Fita de cada marco de conquista (UC13): identifica o tipo de selo; o metal indica o nível.
  */
 export const paletaConquistas = {
-  'no-verde': { cor: '#0F766E', anel: '#C9EDE8' }, // mesmo verde-petróleo de `sucesso`
-  'primeira-meta': { cor: '#876200', anel: '#FCE8B8' }, // mesmo mostarda de `alerta`; anel L 0,93
+  'no-verde': { fita: '#0F766E' }, // verde-petróleo de `sucesso`
+  'primeira-meta': { fita: '#1E2326' }, // grafite da estrutura
+};
+
+/**
+ * Metais das medalhas. `tinta` é o ícone e o rótulo: sobre `base` ≥ 5:1, sobre `brilho` ≥ 9:1.
+ * `aro` contorna a medalha (≥ 3:1 sobre `fundo`).
+ */
+export const paletaMedalhas = {
+  bronze: { base: '#D08A50', aro: '#8C5428', brilho: '#F0BF94', tinta: '#3D1F08' }, // 5,32:1 · aro 6,15:1
+  prata: { base: '#C5CDD3', aro: '#7A858E', brilho: '#F1F4F6', tinta: '#252C32' }, // 8,79:1 · aro 3,77:1
+  ouro: { base: '#E8B83C', aro: '#9C700C', brilho: '#FBE39A', tinta: '#3E2A00' }, // 7,39:1 · aro 4,43:1
 };
 
 /**
