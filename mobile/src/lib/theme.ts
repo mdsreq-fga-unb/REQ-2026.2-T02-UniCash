@@ -1,98 +1,105 @@
 /**
  * Tokens de cor semânticos da paleta Tesouraria Teal (RNF38).
  *
+ * Harmonia por construção (espaço OKLCH, perceptualmente uniforme):
+ * - Cores fortes (ação e estados): mesma luminosidade L = 0,52 e croma alvo 0,13 (limitado ao
+ *   sRGB); só o matiz muda — teal 223°, verde 150°, vermelho 27°, âmbar 62°. Assim nenhuma
+ *   "pesa" mais que a outra lado a lado.
+ * - Fundos suaves: L = 0,97 e croma 0,02, no mesmo matiz da cor forte correspondente.
+ * - Neutros: tingidos com o matiz azul da marca (243°–250°), em degraus de luminosidade.
+ *
  * Cada token tem um papel; escolha pelo papel, não pela aparência. Contrastes medidos
  * sobre `fundo` (#FFFFFF), salvo quando indicado; todos atendem WCAG 2.2 AA.
- *
- * - `primaria` é a cor de ação (botões, links, aba ativa, foco). Não use em texto
- *   informativo: para isso existem `textoPrincipal`, `textoSecundario` e `textoTerciario`.
- * - `bordaControle` contorna campos e controles (≥ 3:1, WCAG 1.4.11);
- *   `bordaSutil` é só para divisórias e cartões decorativos.
+ * - `primaria` é a cor de ação. Texto informativo usa `textoPrincipal/Secundario/Terciario`.
+ * - `bordaControle` contorna campos e controles (≥ 3:1, WCAG 1.4.11); `bordaSutil` é decorativa.
  */
 export const cores = {
-  // Marca e ação
-  primaria: '#0E7490', // 5,36:1; texto inverso sobre ela: 5,36:1
-  primariaPressionada: '#155E75', // texto inverso sobre ela: 7,27:1
-  primariaSuave: '#ECFEFF', // fundo tonal; `primaria` sobre ela: 5,15:1
-  primariaTom: '#CFFAFE', // destaque de seleção (indicador de aba, chip ativo); `primaria` sobre ela: 4,79:1
-  secundaria: '#082F49', // marinho da marca para superfícies escuras
+  // Marca e ação (matiz 223°)
+  primaria: '#007594', // 5,29:1; texto inverso sobre ela: 5,29:1
+  primariaPressionada: '#005D77', // L 0,44; texto inverso sobre ela: 7,41:1
+  primariaSuave: '#E7F8FF', // `primaria` sobre ela: 4,85:1
+  primariaTom: '#C6F0FF', // seleção (indicador de aba); ícone `primaria` 4,36:1, texto `primariaPressionada` 6,11:1
+  secundaria: '#072E48', // marinho da marca (L 0,29, matiz 243°)
 
   // Superfícies
   fundo: '#FFFFFF',
-  superficie: '#F8FAFC',
+  superficie: '#F8FAFD', // L 0,985
 
-  // Texto
-  textoPrincipal: '#082F49', // 13,88:1
-  textoSecundario: '#475569', // 7,58:1 (7,24:1 sobre `superficie`)
-  textoTerciario: '#64748B', // 4,76:1 (4,55:1 sobre `superficie`): placeholder e metadados
+  // Texto (neutros tingidos de azul)
+  textoPrincipal: '#072E48', // 14,06:1
+  textoSecundario: '#475768', // L 0,45; 7,09:1 sobre `superficie`
+  textoTerciario: '#657383', // L 0,55; 4,85:1 (4,63:1 sobre `superficie`)
   textoInverso: '#FFFFFF',
 
   // Bordas
-  bordaControle: '#64748B', // 4,76:1
-  bordaSutil: '#E2E8F0', // decorativa
+  bordaControle: '#657383', // 4,85:1
+  bordaSutil: '#DFE5EC', // L 0,92, decorativa
 
-  // Estados
-  sucesso: '#15803D', // 5,02:1 (4,79:1 sobre `sucessoSuave`)
-  sucessoSuave: '#F0FDF4',
-  alerta: '#B45309', // 5,02:1 (4,84:1 sobre `alertaSuave`)
-  alertaSuave: '#FFFBEB',
-  erro: '#B91C1C', // 6,47:1 (5,91:1 sobre `erroSuave`); texto inverso sobre ela: 6,47:1
-  erroSuave: '#FEF2F2',
-  info: '#0E7490',
-  infoSuave: '#F0F9FF', // `info` sobre ela: 5,03:1
+  // Estados (L 0,52)
+  sucesso: '#1D7D3E', // 150°; 5,18:1 (4,77:1 sobre `sucessoSuave`)
+  sucessoSuave: '#ECF9EE',
+  alerta: '#9C5400', // 62°; 5,70:1 (5,23:1 sobre `alertaSuave`)
+  alertaSuave: '#FFF3E8',
+  erro: '#A7463E', // 27°; 5,85:1 (5,32:1 sobre `erroSuave`); texto inverso sobre ela: 5,85:1
+  erroSuave: '#FFF1EF',
+  info: '#007594',
+  infoSuave: '#E7F8FF', // `info` sobre ela: 4,85:1
 
   // Gráficos e progresso (componentes de UI, ≥ 3:1)
-  graficoReceita: '#15803D', // 5,02:1
-  graficoDespesa: '#082F49', // 13,88:1
-  trilha: '#CBD5E1', // fundo de barras e indicadores inativos; `primaria` sobre ela: 3,61:1
+  graficoReceita: '#1D7D3E', // 5,18:1
+  graficoDespesa: '#072E48', // 14,06:1
+  trilha: '#C7D2DE', // L 0,86; `primaria` sobre ela: 3,45:1
 
   // Véu atrás de modais e folhas inferiores (marinho translúcido)
-  veu: 'rgba(8,47,73,0.55)',
+  veu: 'rgba(7,46,72,0.55)',
 
-  // Sobre a superfície escura `secundaria` (cartão de saldo)
-  sobreEscuro: '#FFFFFF', // 13,88:1
-  sobreEscuroSuave: '#BAE6FD', // 10,46:1; 7,66:1 sobre `sobreEscuroCartao`
+  // Sobre a superfície escura `secundaria` (cartão de saldo): L 0,80–0,88
+  sobreEscuro: '#FFFFFF', // 14,06:1
+  sobreEscuroSuave: '#B5DFF0', // 9,90:1; 7,15:1 sobre `sobreEscuroCartao`
   sobreEscuroCartao: 'rgba(255,255,255,0.08)', // resulta em ~#1B4560
-  receitaSobreEscuro: '#86EFAC', // 9,88:1; 7,24:1 sobre `sobreEscuroCartao`
-  despesaSobreEscuro: '#FCA5A5', // 7,31:1; 5,35:1 sobre `sobreEscuroCartao`
+  receitaSobreEscuro: '#9CE6AB', // 9,59:1; 6,93:1 sobre `sobreEscuroCartao`
+  despesaSobreEscuro: '#F8A59B', // 7,26:1; 5,25:1 sobre `sobreEscuroCartao`
 };
 
 /**
  * Escala ordinal de consumo do limite e do saldo (do mais folgado ao mais crítico).
- * Usada como cor de texto e marcador sobre `fundo`; todas ≥ 6,4:1.
+ * Mesma luminosidade (L 0,45) e croma (0,11): só o matiz avança do verde ao vermelho.
+ * Usada como texto e marcador sobre `fundo`; todas ≥ 7:1.
  */
 export const escalaConsumo = {
-  baixo: '#166534', // 7,13:1
-  atencao: '#854D0E', // 6,85:1
-  proximo: '#9A3412', // 7,31:1
-  acima: '#B91C1C', // 6,47:1
-  semReferencia: '#171717', // sem receitas no mês
+  baixo: '#196632', // 150°; 7,03:1
+  atencao: '#744D00', // 80°; 7,49:1
+  proximo: '#853F13', // 48°; 7,73:1
+  acima: '#883932', // 27°; 7,84:1
+  semReferencia: '#222222', // sem receitas no mês
 };
 
 /**
- * Paleta categórica dos gráficos de gastos. Ícone em `textoInverso` sobre cada cor ≥ 4,5:1.
+ * Paleta categórica dos gráficos de gastos: mesma luminosidade (L 0,52) e croma alvo, com
+ * matizes espaçados no círculo. Ícone em `textoInverso` sobre cada cor ≥ 5:1.
  */
 export const paletaCategorias = {
   padrao: {
-    casa: '#C2410C',
-    alimentacao: '#15803D',
-    mobilidade: '#2563EB',
-    estudos: '#7E22CE',
-    saude: '#BE123C',
-    lazer: '#DB2777',
-    reserva_financeira: '#A16207',
+    casa: '#A34D16', // 48°
+    alimentacao: '#1D7D3E', // 150°
+    mobilidade: '#3967B3', // 260°
+    estudos: '#7B52A4', // 305°
+    saude: '#A54358', // 10°
+    lazer: '#9B467A', // 345°
+    reserva_financeira: '#8C5F00', // 80°
   },
-  proprias: ['#047A84', '#78350F', '#4338CA', '#3F6212', '#86198F', '#0369A1'],
-  semCategoria: '#64748B',
-  outras: '#292524',
+  // Categorias próprias: L 0,48, matizes intercalados aos das padrão.
+  proprias: ['#006D6D', '#666005', '#535695', '#516720', '#7A487C', '#06658E'],
+  semCategoria: '#657383',
+  outras: '#322D29',
 };
 
 /**
- * Cores dos selos de conquista (UC13). Ícone em `textoInverso` sobre `cor`: ≥ 5:1.
+ * Cores dos selos de conquista (UC13), derivadas dos estados. Ícone em `textoInverso` sobre `cor`: ≥ 5:1.
  */
 export const paletaConquistas = {
-  'no-verde': { cor: '#15803D', anel: '#DCFCE7' },
-  'primeira-meta': { cor: '#B45309', anel: '#FEF3C7' },
+  'no-verde': { cor: '#1D7D3E', anel: '#CCF4D3' }, // mesmo verde de `sucesso`; anel L 0,93
+  'primeira-meta': { cor: '#9C5400', anel: '#FFE2C9' }, // mesmo âmbar de `alerta`; anel L 0,93
 };
 
 /**

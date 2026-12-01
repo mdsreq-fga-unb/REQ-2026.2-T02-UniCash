@@ -1,3 +1,4 @@
+import { escalaConsumo } from '@/lib/theme';
 import { excluirReceita, registrarReceita } from '@/features/receitas/service';
 import { consultarAlertas, dispensarAlerta } from '@/features/saldo/alertas';
 import { consultarResumoMensal, salvarSaldoInicial } from '@/features/saldo/service';
@@ -52,7 +53,7 @@ describe('consulta local do resumo mensal', () => {
       despesas: 4800,
       saldo: 5200,
       saldoAnterior: -1000,
-      indicador: { cor: '#9A3412' },
+      indicador: { cor: escalaConsumo.proximo },
     });
     expect(await consultarResumoMensal('2026-12-01')).toMatchObject({ saldo: 0, saldoAnterior: 5200 });
 
