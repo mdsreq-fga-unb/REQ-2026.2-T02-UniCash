@@ -159,13 +159,13 @@ Os alertas se aplicam a categorias com limite e a metas de gasto, usando os mesm
 - **Ultrapassagem (RF38):** o consumo é maior que 100% do limite da categoria ou do valor alvo da meta de gasto;
 - **Limite atingido:** consumo de exatamente 100% conta como aproximação, e não como ultrapassagem;
 - **Salto entre faixas:** se uma única operação fizer o gasto passar de abaixo de 80% para acima de 100%, emite-se apenas um alerta (o de ultrapassagem).
-- **Frequência:** cada tipo de alerta é emitido no máximo uma vez por mês para cada categoria ou meta de gasto. Uma alteração de despesa, de receita (no limite percentual) ou de limite que leve o consumo à faixa de um tipo ainda não emitido no mês gera esse alerta.
-- **Consumo que diminui:** se o consumo diminuir e depois voltar a atingir uma faixa, o tipo já emitido no mês não se repete. Depois de uma ultrapassagem, o retorno à faixa de aproximação não gera alerta de aproximação no mesmo mês.
+- **Frequência:** um novo alerta é emitido a cada nova travessia de limiar, inclusive no mesmo mês: a aproximação, sempre que o consumo passa de abaixo de 80% para 80% ou mais; a ultrapassagem, sempre que passa de até 100% para acima de 100%. Enquanto o consumo apenas permanece na faixa, não há novo alerta. Uma alteração de despesa, de receita (no limite percentual) ou de limite pode provocar a travessia.
+- **Consumo que diminui:** depois de uma ultrapassagem, o retorno à faixa de 80% a 100% não é uma travessia de aproximação e não gera alerta. Se o consumo cair abaixo de 80% e voltar a atingir 80%, há nova aproximação.
 - **Alerta ainda não apresentado:** um alerta registrado e ainda não apresentado, por falta de permissão ou por falha na emissão, é revalidado antes da apresentação e descartado se o consumo atual não estiver mais na faixa correspondente.
 - **Mês sem receitas:** limites percentuais não geram alertas enquanto não houver receitas no mês (RN14).
 - **Novo mês:** a avaliação de cada mês é independente, e os alertas podem ser emitidos novamente no mês seguinte.
 
-A frequência, o tratamento do consumo que diminui e o limite atingido detalham a regra validada na [D22](decisoes.md#d22) e constam da proposta [D31](decisoes.md#d31).
+A frequência, o tratamento do consumo que diminui e o limite atingido detalham a regra validada na [D22](decisoes.md#d22) e constam da proposta [D31](decisoes.md#d31). A repetição dos avisos no mês foi aceita na [R10](atas/posts/r10.md).
 
 ### RN04: Política de retenção na exclusão de perfil (RF05)
 
@@ -440,7 +440,7 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 - RF57, incluído na revisão da avaliação cruzada para mitigar riscos ([D07](decisoes.md#d07)), ainda sem confirmação da cliente;
 - RF65, RF66 e RF67, requisitos latentes de categoria identificados pela equipe na escrita dos casos de uso ([D16](decisoes.md#d16));
 - Faixa percentual de 1% a 100% da RN14 e normalização dos limites antigos fora dela ([D24](decisoes.md#d24), [issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71));
-- Limite percentual em mês sem receitas, fronteira de 100%, reemissão de alertas e textos das faixas do indicador ([D31](decisoes.md#d31));
+- Limite percentual em mês sem receitas, fronteira de 100%, regra de travessia dos alertas e textos das faixas do indicador ([D31](decisoes.md#d31));
 - Regras de datas das recorrências, edição de séries com ocorrências alteradas e identificação dos lançamentos previstos ([D32](decisoes.md#d32));
 - E-mail e senha no cadastro da conta opcional (RF01), que substituem parcialmente a [D12](decisoes.md#d12), com a política de senha, a confirmação do e-mail e a validade das ligações da RN23 ([D34](decisoes.md#d34));
 - Estados, mensagens e comunicação da exclusão de conta na RN04 ([D35](decisoes.md#d35));
@@ -494,3 +494,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.37 | 30/11/2026 | Complementa RN07, RN22 e RF46 com as regras de conquistas e pontuacao (issue #107) | Evellyn Rocha |
 | 1.38 | 30/11/2026 | Formaliza RF68 como proposta associada a CP4 e ao UC07 (issue #86) | Evellyn Rocha |
 | 1.39 | 01/12/2026 | Passa o RF34 e o RF35 a Vigente e registra o alerta de saldo negativo sempre ativo na RN18, validados na R10 (issue #103) | Dante Scarpati |
+| 1.40 | 01/12/2026 | Revisa a frequência dos alertas da RN03 para nova travessia, conforme a R10 e a D31 (issue #113) | Dante Scarpati |
