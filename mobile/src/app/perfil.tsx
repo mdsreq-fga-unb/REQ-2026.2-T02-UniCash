@@ -17,6 +17,7 @@ import { mensagensSincronizacao } from '@/features/sincronizacao/contrato';
 import { alterarSincronizacaoAutomatica, syncService } from '@/features/sincronizacao/service';
 import { useEstadoSincronizacao } from '@/features/sincronizacao/useEstadoSincronizacao';
 import { cores, raio, botao } from '@/lib/theme';
+import { SecaoDesenvolvimento } from '@/components/dev/SecaoDesenvolvimento';
 
 const dataHora = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
@@ -138,6 +139,9 @@ export default function Perfil() {
         ) : null}
 
         {ativa && <Linha rotulo="Sair da conta" icone="sair" onPress={abrirSaida} />}
+
+        {/* Só em desenvolvimento: dados de exemplo para testar o app. */}
+        {__DEV__ ? <SecaoDesenvolvimento /> : null}
       </ScrollView>
     </SafeAreaView>
   );
