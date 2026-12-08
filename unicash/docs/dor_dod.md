@@ -78,6 +78,26 @@ O **Nível 1** deve ser preenchido pelos responsáveis técnicos antes de solici
 - [ ] O código foi integrado à branch principal sem conflitos.
 - [ ] O CI (`Mobile CI`) está verde na branch principal, e a funcionalidade foi entregue em APK gerado pelo EAS Build (perfil `preview`) via tag `v*` (`Mobile Release`) ou pelo workflow manual `Mobile EAS Build`, com o link do build registrado no PR ou na release. Como o UniCash não tem API própria nem servidor, o "deploy" é esse APK; não há ambiente de Staging separado.
 
+## Estados administrativos, integração e homologação
+
+Os estados abaixo não são equivalentes:
+
+| Estado | O que comprova | O que não comprova |
+| --- | --- | --- |
+| **Done no GitHub Projects** | O cartão foi movido para Done; na configuração atual, isso ocorre quando o PR é mesclado. | Implementação integral, testes completos, homologação, fechamento da issue ou aceite da cliente. |
+| **Implementado na develop** | Há um PR de implementação mesclado na `develop`. | Publicação na `main`, release ou validação de negócio. |
+| **Publicado na main** | O incremento está presente na `main` por ancestralidade de commits. | Correspondência entre APK e commit, homologação ou conclusão da implantação. |
+| **Feedback positivo em R09/R10** | Participantes manifestaram concordância ou avaliação favorável em uma demonstração. | Aprovação formal, homologação dos fluxos completos ou aceite da versão final. |
+| **Aprovação atribuída pela equipe** | A equipe classificou o UC como apresentado e aprovado com base no feedback registrado. | Homologação de negócio, cumprimento dos níveis 2 e 3 do DoD ou aceite da versão entregue. |
+| **DoD Nível 1** | O checklist técnico foi preenchido e as evidências de implementação, testes, persistência, sincronização e rastreabilidade foram anexadas quando aplicáveis. | Aceite da cliente. |
+| **DoD Nível 2** | O UAT foi realizado com a cliente em aparelho real. | Encerramento definitivo e entrega oficial. |
+| **DoD Nível 3** | Code review aprovado, integração sem conflitos e CI verde na `main`, com APK gerado pelo EAS e link do build registrado. | Homologação de negócio se o Nível 2 não estiver comprovado. |
+| **Tag/release/APK** | Existe uma versão publicada e um asset disponível. | Que o APK corresponde ao commit, que o CI testou a tag ou que a cliente homologou. |
+
+A automação do GitHub Projects move o cartão para **Done** quando o PR é mesclado. O hook do site usa **Publicado na main** para indicar presença técnica na branch principal. A documentação do projeto deve tratar esses estados como integração ou encerramento administrativo, nunca como homologação.
+
+O detalhamento da versão `v1.0.0`, das evidências por caso de uso e do fechamento retrospectivo do Timebox 5 está em [Processo, timeboxes e versão entregue](processo_e_entrega.md).
+
 ## Histórico de versões
 
 | Versão | Data | Descrição | Autor |
@@ -88,3 +108,4 @@ O **Nível 1** deve ser preenchido pelos responsáveis técnicos antes de solici
 | 1.3 | 31/10/2026 | Corrige gramaticalmente o texto | Natan França |
 | 1.4 | 03/11/2026 | Inclui o histórico de versões | Bruno Duarte |
 | 1.5 | 30/11/2026 | Inclui as regras de versão avaliada, reavaliação, seleção para o timebox e dependências planejadas no DoR (issue #92) | Dante Scarpati |
+| 1.6 | 08/12/2026 | Distingue encerramento administrativo, integração, publicação e níveis de homologação do DoD (issue #160) | Leonardo Ramiro Alves de Oliveira |

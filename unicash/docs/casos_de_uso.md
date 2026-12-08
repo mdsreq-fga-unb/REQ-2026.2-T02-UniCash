@@ -8,6 +8,8 @@ A representação utiliza uma adaptação da notação de casos de uso da UML em
 
 As linhas contínuas representam associações entre o ator e os casos de uso. A relação de inclusão indica comportamento obrigatório incorporado ao caso de uso de origem.
 
+A situação consolidada de integração à `main`, publicação em tag/release, disponibilização do APK e homologação de cada caso de uso está em [Processo, timeboxes e versão entregue](processo_e_entrega.md). Os quadros de status gerados a partir do GitHub mostram integração técnica e não substituem os níveis da [Definition of Done](dor_dod.md).
+
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 28}}}%%
 flowchart LR
@@ -4371,3 +4373,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.40 | 01/12/2026 | Atualiza o FA04 do UC05 para a regra de nova travessia, conforme a R10 e a D31 (issue #113) | Dante Scarpati |
 | 1.41 | 01/12/2026 | Atualiza o UC12 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10 (issue #106) | Dante Scarpati |
 | 1.42 | 01/12/2026 | Registra no UC03 a preferência pelo calendário manifestada na R10 | Dante Scarpati |
+| 1.43 | 08/12/2026 | Liga a visão geral à consolidação de processo, versão entregue e estados de homologação (issue #160) | Leonardo Ramiro Alves de Oliveira |
