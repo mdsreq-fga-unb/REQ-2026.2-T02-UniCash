@@ -23,9 +23,9 @@ O APK não oferece criptografia própria da base local nem bloqueio de acesso no
 
 | Evidência | Registro | A complementar |
 | --- | --- | --- |
-| Teste em aparelho | A equipe informou que testou o APK da v1.0.0 em um Samsung Galaxy S25 com a atualização mais recente do Android disponível para o aparelho na ocasião. | Data, versão exata do Android e resultados por fluxo. |
+| Teste em aparelho | A equipe informou que testou o APK da v1.0.0 em um Samsung Galaxy S25 com a atualização mais recente do Android disponível na ocasião. O teste ficou sem vídeo ou outro registro do aparelho. | Data, versão exata do Android e resultados por fluxo. |
 | Notificações (UC05/UC14) | O recebimento dos alertas no aparelho segue sem confirmação específica. | Registrar o resultado com notificações permitidas e bloqueadas e verificar os alertas de limite e conquistas conforme as preferências. |
-| Envio às clientes | A equipe informou o envio do APK da v1.0.0 em **08/12/2026**. | Canal, comprovante do envio e retorno sobre instalação, uso e aceite. |
+| Envio e retorno das clientes | A equipe informou o envio do APK da v1.0.0 em **08/12/2026** e relatou que, na entrega, as clientes disseram que o app estava ótimo e atendeu às suas expectativas. | Canal e comprovante do envio, registro direto do retorno e resultados de homologação por fluxo. |
 
 ## UC01 — Gerenciar receitas
 
