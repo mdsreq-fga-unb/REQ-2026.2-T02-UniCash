@@ -188,7 +188,7 @@ Nao considerar a data prevista como evidencia de entrega.
 
 ## Técnicas de ER previstas no processo
 
-As técnicas abaixo constam da [seção 5.1](engenharia_de_requisitos.md), ainda não foram executadas e não têm issue no Kanban. Os períodos são propostos e dependem do recrutamento pela cliente e pelas representantes; se não houver participantes suficientes, o corte é registrado no Registro de decisões. Cada técnica deve ganhar uma issue com responsável antes do início.
+As técnicas abaixo constam da [seção 5.1](engenharia_de_requisitos.md) e não têm issue no Kanban. Os períodos são propostos e dependem do recrutamento pela cliente e pelas representantes; se não houver participantes suficientes, o corte deve ser registrado no Registro de decisões. A situação consolidada, com a distinção entre técnicas executadas, não executadas e sem evidência localizada, está na [seção 5.6](engenharia_de_requisitos.md#sintese-atividades-er). Cada técnica deve ganhar uma issue com responsável antes do início.
 
 | Técnica | Período previsto | Participantes | Responsáveis | Situação |
 | --- | --- | --- | --- | --- |
@@ -196,8 +196,12 @@ As técnicas abaixo constam da [seção 5.1](engenharia_de_requisitos.md), ainda
 | Diário financeiro | 13/11/2026 a 19/11/2026 | Cinco estudantes e três representantes de famílias, durante sete dias | Leonardo | Prazo vencido; execucao nao comprovada |
 | Entrevista contextual | 24/11/2026 a 26/11/2026 | Dois estudantes e um representante de família, escolhidos entre os participantes do diário | Leonardo e Bruno | Prazo vencido; reprogramacao condicionada ao diario |
 | Análise de tarefas | 26/11/2026 a 27/11/2026 | Equipe | Bruno | Prazo vencido; reprogramacao condicionada as evidencias |
-| Teste de protótipo com tarefas | 30/11/2026 a 03/12/2026 (previsto) | Cinco estudantes e três representantes de famílias (previstos) | Natan, na condução, e Leonardo, na observação | Teste externo não realizado por falta de recrutamento. Os protótipos foram validados somente com as clientes. |
+| Teste de protótipo com tarefas | 30/11/2026 a 03/12/2026 (previsto) | Cinco estudantes e três representantes de famílias (previstos) | Natan (condução; ver divergência na [seção 5.6](engenharia_de_requisitos.md#tecnicas-nao-executadas-er)) e Leonardo (observação) | Teste externo não realizado por falta de recrutamento. Os protótipos foram validados somente com as clientes. |
 | Questionário | A definir na repriorização de 13/11/2026 a 19/11/2026 | Estudantes e famílias recrutados pelas representantes dos segmentos | Leonardo | Nao aplicado; nova data a definir, se mantido |
+
+**Divergência de responsável pelo teste de protótipo:** a [seção 5.1](engenharia_de_requisitos.md#desenvolvimento-evolutivo) registra Bruno na condução; esta tabela registra Natan. Não foi localizada ata, issue, comentário ou registro de planejamento que confirme um dos dois. A definição de papéis na [seção 7.1](interacao.md) não atribui a condução do teste a nenhum dos dois. A divergência permanece **pendente de confirmação** e não deve ser usada para atribuir a condução a nenhum dos dois.
+
+**Validação dos protótipos:** esta tabela registra que os protótipos foram validados somente com as clientes; a seção 5.6 de ER registra que não há ata dessa validação. A afirmação da equipe não substitui o registro formal. A existência do protótipo e sua eventual apresentação não comprovam a validação; o detalhamento está na [seção 5.6](engenharia_de_requisitos.md#validacao-prototipos). A conclusão permanece no escopo da issue #164.
 
 Até 13/11/2026, nenhuma das datas do diário financeiro, da entrevista contextual e da análise de tarefas foi reprogramada. O questionário não foi aplicado como instrumento estruturado: as dúvidas foram esclarecidas na reunião de diagnóstico (R01, 29/08/2026), com gravação no Teams (ver [seção 5.6](engenharia_de_requisitos.md#56-registro-das-decisoes-e-evidencias-de-execucao)).
 
@@ -224,6 +228,8 @@ no restante do Timebox 5 se iniciado agora.
 A equipe deve decidir se transporta a atividade
 ou adota uma tecnica reduzida, registrando
 a justificativa e as limitacoes metodologicas.
+
+A proposta de avaliação pós-disponibilização está na [seção 5.6](engenharia_de_requisitos.md#avaliacao-pos-disponibilizacao); ela foi aprovada pela cliente, conforme confirmação de Leonardo, mas sua execução permanece pendente e não substitui as técnicas previstas. O comprovante documental da aprovação deverá ser vinculado posteriormente.
 
 A [R09](atas/posts/r09.md) registra demonstracao e feedback do aplicativo,
 mas nao substitui o diario financeiro, as entrevistas
@@ -397,3 +403,6 @@ A integração não comprova sucesso do CI nem aceite da cliente.
 | 1.16 | 29/11/2026 | Atualiza cronograma e evidencias de revisao (#84) | Evellyn Rocha |
 | 1.17 | 30/11/2026 | Distingue registros historicos do Kanban, atualiza evidencias de construcao e registra a R09 (issue #91) | Evellyn Rocha |
 | 1.18 | 30/11/2026 | Atualiza incrementos, dependencias, capacidade do Timebox 5 e previsoes de ER (issue #97) | Evellyn Rocha |
+| 1.20 | 08/12/2026 | Registra a síntese das técnicas de ER, a divergência de responsável pelo teste de protótipo e a aprovação da proposta de avaliação pós-disponibilização pela cliente, conforme informação de Leonardo (issue #161) | Leonardo Ramiro Alves de Oliveira |
+
+> **Ordenação das versões:** a versão 1.19 deste documento corresponde ao PR #177, ainda aberto. A entrada 1.20 da issue #161 foi numerada depois dela para evitar colisão; a ordem final depende da integração do PR #177.

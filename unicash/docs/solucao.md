@@ -89,6 +89,8 @@ Esses registros sustentam decisões de escopo, como o uso sem conta e sem intern
 
 **Pendência em aberto:** a observação direta de estudantes e famílias ainda não foi feita. Esta pendência só será encerrada quando o diário financeiro ou a entrevista contextual forem executados e o resultado for registrado nesta seção. Até lá, a hipótese de valor do MVP não tem validação com usuários.
 
+Uma alternativa complementar, para depois da disponibilização do aplicativo, está na [proposta de avaliação pós-disponibilização](engenharia_de_requisitos.md#avaliacao-pos-disponibilizacao). A proposta foi aprovada pela cliente, conforme confirmação de Leonardo; a execução permanece pendente e não substitui o diário financeiro nem a entrevista contextual. O comprovante documental da aprovação deverá ser vinculado posteriormente.
+
 Dessa forma, a proposta do UniCash combina características já existentes individualmente no mercado, como gratuidade, código aberto e armazenamento local, com uma experiência voltada à organização financeira individual. Na primeira versão, o valor oferecido é o descrito na hipótese de valor do MVP: registro individual sem conta e sem internet, sem infraestrutura própria a instalar, com semáforo de limites e conquistas. Os grupos de amigos e família ficam para versões posteriores ao MVP e não fazem parte do valor da primeira versão; eles ainda não foram entregues nem validados com usuários.
 
 ## 2.6 Viabilidade da Proposta
@@ -130,3 +132,4 @@ Para garantir a viabilidade técnica, o cumprimento do prazo de desenvolvimento 
 | 1.15 | 14/11/2026 | Separa o escopo atual do catálogo completo na seção 2.6, alinha a CP5 ao uso sem conta e registra a hipótese de valor do MVP (issue #16) | Bruno Duarte |
 | 1.16 | 15/11/2026 | Retira os grupos do diferencial da primeira versão nos comparativos com Securo e Monekin e na conclusão da seção 2.5 e registra a base empírica da hipótese de valor do MVP (issue #16) | Bruno Duarte |
 | 1.17 | 17/11/2026 | Registra na seção 2.5 a observação direta de estudantes e famílias como pendência em aberto e remove da conclusão a menção aos grupos como diferencial (issue #16) | Bruno Duarte |
+| 1.18 | 08/12/2026 | Liga a hipótese de valor do MVP à proposta de avaliação pós-disponibilização, registra a aprovação da proposta pela cliente, conforme informação de Leonardo, e mantém explícita a ausência de observação direta (issue #161) | Leonardo Ramiro Alves de Oliveira |
