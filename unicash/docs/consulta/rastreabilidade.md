@@ -178,8 +178,15 @@ As propostas nao devem ser tratadas como
 decisoes homologadas sem evidencia correspondente.
 
 O diagrama preserva UC01 a UC16.
-A relacao include UC03 para UC04 deve permanecer
-coerente com as especificacoes.
+A revisão da issue #176 removeu as relações formais de
+«include» e «extend» que não tinham justificativa semântica.
+Dependências de cálculo, condições de conta e navegação
+permanecem nas especificações dos casos de uso.
+
+O hook de rastreabilidade reconhece relações UC–UC apenas na
+sintaxe Mermaid. O diagrama atual em PlantUML não possui relações
+formais, portanto não há arestas desse tipo no grafo. A limitação
+do parser é conhecida e não foi alterada nesta issue.
 
 A formalizacao do RF68 como proposta nao altera
 automaticamente a priorizacao do MVP.

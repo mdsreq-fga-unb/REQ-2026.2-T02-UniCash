@@ -1,0 +1,68 @@
+@startuml
+' Gere o SVG e execute scripts/ajustar_rotulo_ator.py para mascarar o rótulo do ator.
+scale 3
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam actorBackgroundColor #FFFFFF
+skinparam actorBorderColor #1F2937
+skinparam usecaseBorderColor #1F2937
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 13
+skinparam wrapWidth 190
+skinparam nodesep 18
+skinparam ranksep 32
+skinparam shadowing false
+skinparam linetype ortho
+
+actor "Usuário" as U
+
+rectangle "Sistema UniCash" {
+  usecase "UC01\nGerenciar receitas" as UC01 #EAF2FB
+  usecase "UC02\nGerenciar despesas" as UC02 #EAF2FB
+  usecase "UC03\nConsultar resumo financeiro" as UC03 #EAF6EC
+  usecase "UC04\nGerenciar saldo mensal" as UC04 #EAF6EC
+  usecase "UC05\nMonitorar limites de gastos" as UC05 #EAF6EC
+  usecase "UC06\nGerenciar categorias" as UC06 #EAF2FB
+  usecase "UC07\nConsultar evolução mensal" as UC07 #EAF6EC
+  usecase "UC08\nGerenciar saldo inicial" as UC08 #EAF6EC
+  usecase "UC09\nMonitorar consumo por categoria" as UC09 #EAF6EC
+  usecase "UC10\nAutenticar usuário" as UC10 #F5ECF8
+  usecase "UC11\nGerenciar perfil" as UC11 #F5ECF8
+  usecase "UC12\nGerenciar metas financeiras" as UC12 #EAF2FB
+  usecase "UC13\nAcompanhar conquistas e pontuação" as UC13 #EAF6EC
+  usecase "UC14\nConfigurar notificações" as UC14 #FFF4E5
+  usecase "UC15\nConsultar tutorial inicial" as UC15 #FFF4E5
+  usecase "UC16\nAcompanhar sincronização" as UC16 #F5ECF8
+}
+
+U -- UC01
+U -- UC02
+U -- UC03
+U -- UC04
+U -- UC05
+U -- UC06
+U -- UC07
+U -- UC08
+U -- UC09
+U -- UC10
+U -- UC11
+U -- UC12
+U -- UC13
+U -- UC14
+U -- UC15
+U -- UC16
+
+legend right
+  **Organização visual**
+  Azul: registro e organização
+  Verde: consultas e monitoramento
+  Laranja: preferências e ajuda
+  Lilás: conta e sincronização (condicional)
+  Cores não representam subsistemas nem atores.
+
+  Sem «include» ou «extend» entre os UCs.
+  Cálculos, conta e navegação permanecem
+  nas especificações de cada caso de uso.
+endlegend
+
+@enduml

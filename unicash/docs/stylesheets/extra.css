@@ -594,3 +594,44 @@ body:has(.pagina-casos-de-uso)
 .md-nav__list .md-nav__list {
     display: none !important;
 }
+
+figure.diagrama-casos-de-uso {
+  width: 100%;
+  max-width: 700px;
+  margin: 1.2rem auto 1.6rem;
+}
+
+figure.diagrama-casos-de-uso > a {
+  display: block;
+}
+
+.diagrama-casos-de-uso img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+}
+
+figure.diagrama-casos-de-uso figcaption {
+  max-width: 100%;
+  margin: 0.5rem auto 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+figure.diagrama-casos-de-uso figcaption a {
+  color: var(--md-typeset-a-color);
+}
+
+@media screen and (max-width: 44.9375em) {
+  .diagrama-casos-de-uso img {
+    padding: 4px;
+  }
+}
