@@ -65,6 +65,5 @@ jobs:
           # Solicita o token nesta etapa para separar falhas de IAM das consultas ao Firestore.
           token_format: access_token
 
-      # Diagnóstico temporário. Restaure --executar quando a consulta estiver validada.
-      - name: Consultar pedidos pendentes (diagnóstico)
-        run: node processar.mjs --projeto "$FIREBASE_PROJECT_ID" --fila
+      - name: Processar pedidos pendentes
+        run: node processar.mjs --projeto "$FIREBASE_PROJECT_ID" --fila --executar
