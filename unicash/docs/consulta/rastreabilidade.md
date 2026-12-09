@@ -46,9 +46,9 @@ flowchart LR
 
 **Issue:** [#116](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/116).
 
-A tabela consolida os vinculos declarados nas
+A tabela consolida os vínculos declarados nas
 [especificacoes dos casos de uso](../casos_de_uso.md).
-Os requisitos relacionados nao equivalem a
+Os requisitos relacionados não equivalem a
 requisitos integralmente atendidos pelo UC.
 
 | UC | RFs principais | RFs relacionados | RNFs citados | RNs |
@@ -74,54 +74,54 @@ Os RNFs condicionais, incluindo RNF22 no UC13,
 devem ser interpretados conforme as condicoes
 das especificacoes originais.
 
-Os RNFs gerais continuam aplicaveis conforme
-o catalogo de requisitos nao funcionais.
+Os RNFs gerais continuam aplicáveis conforme
+o catálogo de requisitos não funcionais.
 
 ### Impactos das revisoes anteriores
 
 | Issue | Artefatos afetados | Impacto |
 | --- | --- | --- |
 | #99 | Diagrama e UC03/UC04 | Relacao include entre resumo e saldo mensal |
-| #100 | UC01, UC02, UC06, UC10, UC11 e UC12 | Delimitacao das operacoes e responsabilidades |
-| #101 | UC01 a UC16 | Fluxos principais, alternativos e excecoes |
+| #100 | UC01, UC02, UC06, UC10, UC11 e UC12 | Delimitacao das operações e responsabilidades |
+| #101 | UC01 a UC16 | Fluxos principais, alternativos e exceções |
 | #102 | UC01 a UC16 | Pre-condicoes e pos-condicoes |
 | #105 | UC02, UC05, UC06 e UC09 | Exclusao de categorias e integridade dos dados |
-| #107 | UC12 e UC13 | Metas, conquistas, pontuacao e recalculos |
-| #110 | UC11 e D26 | Independencia das operacoes de perfil |
+| #107 | UC12 e UC13 | Metas, conquistas, pontuação e recalculos |
+| #110 | UC11 e D26 | Independencia das operações de perfil |
 | #111 | UC16, RF59, RF62 e RN06 | Sincronizacao, conta e dados locais |
 | [#114](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/114) | UC14, D27, RF58 e RN18 | Estado inicial e abrangência das notificações, preferências do aplicativo, permissões do aparelho, alerta de saldo negativo e tratamento das preferências na sincronização e restauração. |
 | #115 | UC15 e RF55 | Tutorial opcional e tratamento dos dados |
-| #86 | RF35, RF68 e matriz de ER | Conciliacao da cobertura funcional |
+| #86 | RF35, RF68 e matriz de ER | Conciliação da cobertura funcional |
 | #175 | UC01 a UC16, RNFs e rastreabilidade | Revisão da delimitação dos objetivos, organização dos fluxos, referências às regras e análise de consistência documental |
 
 ### Historias de usuario e criterios de aceitacao
 
-As historias e os criterios existentes devem
-preservar o objetivo do usuario e refletir
-as operacoes descritas nos casos de uso.
+As histórias e os critérios existentes devem
+preservar o objetivo do usuário e refletir
+as operações descritas nos casos de uso.
 
-| UC | Objetivo a preservar | Criterio ou verificacao afetada |
+| UC | Objetivo a preservar | Critério ou verificação afetada |
 | --- | --- | --- |
-| UC01 | Gerenciar receitas | Cadastro, edicao, exclusao e recorrencia |
-| UC02 | Gerenciar despesas | Categoria, recorrencia e exclusao |
-| UC03 | Consultar resumo | Mes selecionado, totais e ausencia de dados |
+| UC01 | Gerenciar receitas | Cadastro, edicao, exclusão e recorrência |
+| UC02 | Gerenciar despesas | Categoria, recorrência e exclusão |
+| UC03 | Consultar resumo | Mês selecionado, totais e ausência de dados |
 | UC04 | Consultar saldo mensal | Resultado mensal distinto do saldo acumulado |
 | UC05 | Monitorar limites | Percentual, alerta e categoria excluida |
 | UC06 | Gerenciar categorias | CA105-01 a CA105-12 |
-| UC07 | Consultar evolucao | Seis meses, valores zerados e funcionamento local |
+| UC07 | Consultar evolução | Seis meses, valores zerados e funcionamento local |
 | UC08 | Consultar, registrar ou alterar saldo inicial | Consulta sem alteração, valor negativo, mês de referência e recálculo |
 | UC09 | Monitorar consumo | Categoria atual e consistencia dos totais |
-| UC10 | Acessar conta opcional | Confirmacao de e-mail e falhas de autenticacao |
-| UC11 | Gerenciar perfil | Operacoes independentes e exclusao de conta |
+| UC10 | Acessar conta opcional | Confirmacao de e-mail e falhas de autenticação |
+| UC11 | Gerenciar perfil | Operacoes independentes e exclusão de conta |
 | UC12 | Gerenciar metas | Progresso, prazo e regras de investimento |
 | UC13 | Consultar conquistas e pontuação | CA107-01 a CA107-22; concessão e recálculo automáticos |
-| UC14 | Configurar notificacoes | Preferencias, permissoes e persistencia |
+| UC14 | Configurar notificações | Preferências, permissoes e persistência |
 | UC15 | Consultar tutorial | Pular, retomar e distinguir dados demonstrativos |
 | UC16 | Consultar estado e pendências ou solicitar sincronização | Envio manual e automático, falhas, restauração e isolamento |
 
-Esta tabela constitui uma revisao documental
-dos objetivos e criterios afetados. Nao substitui
-as historias existentes no backlog nem comprova
+Esta tabela constitui uma revisão documental
+dos objetivos e critérios afetados. Nao substitui
+as histórias existentes no backlog nem comprova
 sua atualizacao no GitHub Project.
 
 ### Plano de testes de regressão dos fluxos revisados
@@ -129,82 +129,82 @@ sua atualizacao no GitHub Project.
 **Status: planejado, sem execução comprovada nesta revisão.**
 Os cenários abaixo constituem um plano de testes para verificação futura dos fluxos principais, alternativos e de exceção. Não representam resultados de testes executados, aprovação dos cenários ou evidência de homologação.
 
-| UC | Fluxo principal | Alternativo | Excecao |
+| UC | Fluxo principal | Alternativo | Exceção |
 | --- | --- | --- | --- |
 | UC01 | Registrar, consultar, editar e excluir receita | Operação offline | Valor inválido |
 | UC02 | Registrar, consultar, editar e excluir despesa | Operação offline | Falha ao persistir |
-| UC03 | Consultar resumo | Mes sem dados | Falha de consulta |
-| UC04 | Calcular saldo | Ausencia de lancamentos | Falha de calculo |
-| UC05 | Monitorar limite | Categoria sem consumo | Falha de persistencia |
+| UC03 | Consultar resumo | Mês sem dados | Falha de consulta |
+| UC04 | Calcular saldo | Ausência de lançamentos | Falha de cálculo |
+| UC05 | Monitorar limite | Categoria sem consumo | Falha de persistência |
 | UC06 | Gerenciar categoria | Exclusao confirmada | Rollback local |
-| UC07 | Consultar grafico | Mes sem lancamentos | Falha de consulta |
+| UC07 | Consultar gráfico | Mês sem lançamentos | Falha de consulta |
 | UC08 | Consultar e registrar saldo inicial | Alteração de saldo inicial existente | Entrada inválida |
 | UC09 | Consultar consumo | Categoria sem gastos | Falha de consulta |
 | UC10 | Autenticar | Modo sem conta | Credenciais invalidas |
-| UC11 | Alterar perfil | Cancelar operacao | Falha de reautenticacao |
+| UC11 | Alterar perfil | Cancelar operação | Falha de reautenticacao |
 | UC12 | Gerenciar meta | Meta de gasto | Falha ao salvar |
 | UC13 | Consultar conquistas e pontuação | Consultar detalhes de um selo | Falha na leitura local |
-| UC14 | Alterar preferencias | Permissao negada | Falha ao persistir |
+| UC14 | Alterar preferências | Permissao negada | Falha ao persistir |
 | UC15 | Concluir tutorial | Pular tutorial | Falha durante etapa |
 | UC16 | Sincronizar | Operacao offline | Falha parcial |
 
 Os testes devem registrar pre-condicoes,
 dados de entrada, resultado esperado, resultado
-observado, versao e evidencia de execucao.
+observado, versão e evidência de execução.
 
 Consultar a
 [matriz de Engenharia de Requisitos](../engenharia_de_requisitos.md#matriz-detalhada-por-caso-de-uso)
-para os PRs e testes tecnicos ja registrados.
+para os PRs e testes técnicos ja registrados.
 
 ### Decisoes e escopo
 
 | Decisao | Impacto a verificar |
 | --- | --- |
 | D24 | Categorias e limites percentuais |
-| D25 | Preferencias de notificacao |
+| D25 | Preferências de notificação |
 | D26 | Operacoes independentes de perfil |
 | D27 | Recuperacao de metas |
-| D28 | Conquistas e pontuacao |
+| D28 | Conquistas e pontuação |
 | D29 | Exclusao de conta e dados remotos |
 | D30 | Saldo anterior, inicial e acumulado |
 | D31 | Indicadores e alertas |
 | D33 | Regras de metas financeiras |
-| D34 | Conta opcional e autenticacao |
+| D34 | Conta opcional e autenticação |
 
-Consultar o [registro de decisoes](../decisoes.md)
+Consultar o [registro de decisões](../decisoes.md)
 para as justificativas, participantes e situacoes
-de validacao de cada decisao.
+de validação de cada decisão.
 
-As propostas nao devem ser tratadas como
-decisoes homologadas sem evidencia correspondente.
+As propostas não devem ser tratadas como
+decisões homologadas sem evidência correspondente.
 
 O diagrama preserva UC01 a UC16.
 A relacao include UC03 para UC04 deve permanecer
 coerente com as especificacoes.
 
-A formalizacao do RF68 como proposta nao altera
-automaticamente a priorizacao do MVP.
+A formalizacao do RF68 como proposta não altera
+automaticamente a priorização do MVP.
 
-Grupos, classificacao coletiva e funcionalidades
-fora do MVP nao devem ser considerados entregues
-pela existencia de vinculos no grafo.
+Grupos, classificação coletiva e funcionalidades
+fora do MVP não devem ser considerados entregues
+pela existência de vínculos no grafo.
 
 Consultar o [escopo do MVP](../mvp.md)
-para a priorizacao vigente.
+para a priorização vigente.
 
 ### Interpretacao dos estados
 
-| Estado | Evidencia necessaria |
+| Estado | Evidência necessaria |
 | --- | --- |
 | Definido | Requisito ou especificacao documentada |
 | Implementado | Incremento de codigo identificado |
 | Integrado | Merge na branch de integracao |
-| Testado | Resultado de teste associado a versao e cenario |
-| Validado | Registro de validacao com as partes interessadas |
+| Testado | Resultado de teste associado a versão e cenario |
+| Validado | Registro de validação com as partes interessadas |
 
-Os estados nao sao equivalentes.
-A integracao nao comprova todos os cenarios
-de teste, e a aprovacao tecnica nao comprova
+Os estados não são equivalentes.
+A integracao não comprova todos os cenários
+de teste, e a aprovacao técnica não comprova
 o aceite da cliente.
 
 A [matriz detalhada por caso de uso](../engenharia_de_requisitos.md#matriz-detalhada-por-caso-de-uso) vincula cada caso à sua [evidência de validação](../engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso). Os trechos das demonstrações estão na [R09](../atas/posts/r09.md#feedback-e-encaminhamentos) e na [R10](../atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso).

@@ -8,11 +8,11 @@ Este documento apresenta a especificação atualizada do **Minimum Viable Produc
 
 O MVP e organizado em tres niveis de escopo:
 
-- **Nucleo local:** funcionalidades financeiras que devem funcionar no aparelho, sem conta, internet ou Firebase, conforme a [D20](decisoes.md#d20).
-- **Fluxos condicionais:** funcionalidades que dependem de uma decisao de uso de conta, sincronizacao ou confirmacao de requisitos ainda propostos.
+- **Núcleo local:** funcionalidades financeiras que devem funcionar no aparelho, sem conta, internet ou Firebase, conforme a [D20](decisoes.md#d20).
+- **Fluxos condicionais:** funcionalidades que dependem de uma decisão de uso de conta, sincronização ou confirmação de requisitos ainda propostos.
 - **Fora do MVP:** funcionalidades adiadas para releases posteriores.
 
-Essa distincao evita tratar como entrega confirmada um requisito que ainda depende de validacao, sem perder sua rastreabilidade na matriz RF-RNF.
+Essa distinção evita tratar como entrega confirmada um requisito que ainda depende de validação, sem perder sua rastreabilidade na matriz RF-RNF.
 
 A priorização original ([R05 — 25/09/2026](atas/posts/r05.md)) usou a [planilha de priorização do UniCash](https://docs.google.com/spreadsheets/d/1uoo81vAhU673u4y6JfPPllNKDKD-qf1iN6xD9fmMXCw/edit?usp=sharing). As abas **valor**, **esforço** e **resumo** contêm RF01 a RF56. O gráfico desta página cruza as médias em uma matriz 4 × 4 de valor de negócio × esforço técnico. As notas de valor têm a seguinte interpretação:
 
@@ -75,7 +75,7 @@ A célula é determinada pela interseção da faixa de **valor de negócio** (li
 | **2 — moderado** | **Avaliar** viabilidade, contexto e oportunidade | **Entrega futura** | **Entrega futura** | **Baixa prioridade** |
 | **1 — baixo** | **Avaliar** viabilidade, contexto e oportunidade | **Baixa prioridade** | **Baixa prioridade** | **Baixa prioridade** |
 
-Foram priorizados para o MVP os requisitos com valor medio igual ou aproximado a **4** e esforco baixo ou moderado, pois eles entregam alto valor com menor risco e permitem validar rapidamente a proposta central do aplicativo. A planilha classificou como prioridade principal os requisitos de receitas, metas, despesas, saldos, limites, relatorios, gamificacao e onboarding que se encontram nesses quadrantes. Pela [D20](decisoes.md#d20), o armazenamento e o processamento locais sao o caminho principal; cadastro, autenticacao e sincronizacao nao sao dependencias do uso financeiro individual e aparecem como fluxos condicionais.
+Foram priorizados para o MVP os requisitos com valor médio igual ou aproximado a **4** e esforço baixo ou moderado, pois eles entregam alto valor com menor risco e permitem validar rapidamente a proposta central do aplicativo. A planilha classificou como prioridade principal os requisitos de receitas, metas, despesas, saldos, limites, relatórios, gamificação e onboarding que se encontram nesses quadrantes. Pela [D20](decisoes.md#d20), o armazenamento e o processamento locais são o caminho principal; cadastro, autenticação e sincronização não são dependências do uso financeiro individual e aparecem como fluxos condicionais.
 
 ### 1.3 Resultado da priorização
 
@@ -85,12 +85,12 @@ O recorte priorizado contempla:
 | :--- | :--- | :--- |
 | **Núcleo financeiro** | RF07, RF08, RF09, RF10, RF11, RF15, RF16, RF17, RF18, RF34, RF35 | Registrar, consultar, editar e excluir receitas e despesas; calcular totais, o resultado do mês e o saldo acumulado; e apresentar o saldo anterior ([D30](decisoes.md#d30), validada na [R10](atas/posts/r10.md)). |
 | **Metas e acompanhamento** | RF12, RF13, RF14, RF20, RF36 | Criar, editar, excluir e visualizar metas, além de acompanhar o progresso financeiro. |
-| **Acesso e privacidade (condicional)** | RF01, RF02, RF03, RF04, RF05, RF06, RF31 | Cadastrar e autenticar uma conta para sincronizacao, visualizar e editar o perfil, encerrar a sessao, excluir a conta e recuperar a senha por canal verificado. O uso local individual nao depende desse fluxo. |
-| **Categorias, limites e relatorios** | RF19, RF37, RF38, RF39, RF40, RF41, RF42, RF58 | Criar categorias de despesas, configurar preferencias de notificacao, notificar a aproximacao e a ultrapassagem de limites, exibir o indicador de consumo e gerar o resumo e os relatorios. |
-| **Recorrencia e engajamento** | RF32, RF33, RF44, RF45, RF46 | Definir e editar lancamentos recorrentes, conceder conquistas, atribuir pontuacao e notificar conquistas obtidas. |
+| **Acesso e privacidade (condicional)** | RF01, RF02, RF03, RF04, RF05, RF06, RF31 | Cadastrar e autenticar uma conta para sincronização, visualizar e editar o perfil, encerrar a sessão, excluir a conta e recuperar a senha por canal verificado. O uso local individual não depende desse fluxo. |
+| **Categorias, limites e relatórios** | RF19, RF37, RF38, RF39, RF40, RF41, RF42, RF58 | Criar categorias de despesas, configurar preferências de notificação, notificar a aproximação e a ultrapassagem de limites, exibir o indicador de consumo e gerar o resumo e os relatórios. |
+| **Recorrência e engajamento** | RF32, RF33, RF44, RF45, RF46 | Definir e editar lançamentos recorrentes, conceder conquistas, atribuir pontuação e notificar conquistas obtidas. |
 | **Orientação inicial** | RF55 | Apresentar o tutorial inicial para reduzir a curva de aprendizado e apoiar o uso correto do aplicativo. |
 
-O RF59 integra o MVP e formaliza o registro sem conexao, com armazenamento local e envio posterior ao Cloud Firestore quando a sincronizacao estiver ativa. Conforme a [D20](decisoes.md#d20), o funcionamento local nao depende de conta, internet ou Firebase; a sincronizacao em nuvem e opcional. Funcionalidades com menor valor medio, esforco tecnico alto ou dependencias ainda nao resolvidas, como recursos de grupos e automacoes mais avancadas, permanecem fora do nucleo do MVP e podem ser reavaliadas em releases posteriores. Os fluxos de importacao e exportacao listados na tabela de limites foram classificados como Won't have now. A matriz e um apoio a decisao: dependencias, riscos de seguranca, privacidade e integridade financeira tambem foram considerados antes da composicao final do escopo.
+O RF59 integra o MVP e formaliza o registro sem conexão, com armazenamento local e envio posterior ao Cloud Firestore quando a sincronização estiver ativa. Conforme a [D20](decisoes.md#d20), o funcionamento local não depende de conta, internet ou Firebase; a sincronização em nuvem e opcional. Funcionalidades com menor valor médio, esforço técnico alto ou dependências ainda não resolvidas, como recursos de grupos e automações mais avançadas, permanecem fora do núcleo do MVP e podem ser reavaliadas em releases posteriores. Os fluxos de importação e exportação listados na tabela de limites foram classificados como Won't have now. A matriz e um apoio a decisão: dependências, riscos de segurança, privacidade e integridade financeira também foram considerados antes da composição final do escopo.
 
 ### 1.3.1 Conjunto mínimo de RNFs da primeira versão
 
@@ -114,16 +114,16 @@ Quando a sincronização do **RF59** estiver habilitada, também são mínimos p
 
 ### 1.4 Limites do recorte
 
-| Classificacao | Inclui | Condicao |
+| Classificação | Inclui | Condição |
 | :--- | :--- | :--- |
-| **Nucleo confirmado** | RF07, RF08, RF09, RF10, RF11, RF12, RF13, RF14, RF15, RF16, RF17, RF18, RF19, RF20, RF32, RF33, RF34, RF35, RF36, RF37, RF38, RF39, RF40, RF41, RF42, RF44, RF45, RF46, RF55, RF58, RF59 e RF61 | Execucao e persistencia locais, respeitando os RNFs aplicaveis; o RF59 tambem contempla o envio posterior quando a sincronizacao estiver ativa; o RF61 formaliza o uso individual sem conta, conforme a D20. |
-| **Condicional** | RF01, RF02, RF03, RF04, RF05, RF06, RF31 e RF62 | Depende de conta e recuperacao de acesso (RF01 a RF06 e RF31) ou de sincronizacao ativa (RF62); o uso financeiro local nao depende desses fluxos. |
-| **Proposto ou posterior** | RF22, RF23, RF24, RF25, RF26, RF27, RF28, RF29, RF30, RF43, RF51, RF52, RF53, RF56, RF57, RF65, RF66 e RF67 | Requer priorizacao, validacao ou planejamento de release posterior. O RF57 pertence aos grupos (CP7), que ficaram fora do MVP pela D09. O RF43 recebeu valor medio 2 na priorizacao e fica como entrega futura. O RF65, o RF66 e o RF67 foram implementados no UC06, mas continuam Proposto ate a validacao da [D16](decisoes.md#d16) e da [D24](decisoes.md#d24). |
+| **Núcleo confirmado** | RF07, RF08, RF09, RF10, RF11, RF12, RF13, RF14, RF15, RF16, RF17, RF18, RF19, RF20, RF32, RF33, RF34, RF35, RF36, RF37, RF38, RF39, RF40, RF41, RF42, RF44, RF45, RF46, RF55, RF58, RF59 e RF61 | Execução e persistência locais, respeitando os RNFs aplicáveis; o RF59 também contempla o envio posterior quando a sincronização estiver ativa; o RF61 formaliza o uso individual sem conta, conforme a D20. |
+| **Condicional** | RF01, RF02, RF03, RF04, RF05, RF06, RF31 e RF62 | Depende de conta e recuperação de acesso (RF01 a RF06 e RF31) ou de sincronização ativa (RF62); o uso financeiro local não depende desses fluxos. |
+| **Proposto ou posterior** | RF22, RF23, RF24, RF25, RF26, RF27, RF28, RF29, RF30, RF43, RF51, RF52, RF53, RF56, RF57, RF65, RF66 e RF67 | Requer priorização, validação ou planejamento de release posterior. O RF57 pertence aos grupos (CP7), que ficaram fora do MVP pela D09. O RF43 recebeu valor médio 2 na priorização e fica como entrega futura. O RF65, o RF66 e o RF67 foram implementados no UC06, mas continuam Proposto até a validação da [D16](decisoes.md#d16) e da [D24](decisoes.md#d24). |
 | **Fora do MVP (Won't have now)** | RF21, RF47, RF48, RF49, RF50, RF60, RF63 e RF64 | Importação, consolidação, extração, anexos de comprovantes e backup por arquivo foram retirados do escopo atual, conforme a [D23](decisoes.md#d23). |
 
-O agrupamento acima e uma sintese de escopo, nao altera a situacao dos requisitos no catalogo. RF58 e RF59 estao confirmados no MVP. RF37, RF38 e RF46 utilizam as preferencias configuradas no RF58.
+O agrupamento acima e uma síntese de escopo, não altera a situação dos requisitos no catalogo. RF58 e RF59 estão confirmados no MVP. RF37, RF38 e RF46 utilizam as preferências configuradas no RF58.
 
-**Inclusao no recorte e validacao das regras:** estar no nucleo confirmado indica que o requisito pertence ao MVP, nao que todas as suas regras foram validadas pela cliente. Tem redacao ou regras pendentes de validacao: RF37, RF38 e RF39 ([D31](decisoes.md#d31)); RF12, RF13, RF14, RF20 e RF36 ([D33](decisoes.md#d33)); RF44, RF45 e RF46 ([D28](decisoes.md#d28)); RF58 ([D25](decisoes.md#d25) e [D27](decisoes.md#d27)); e, entre os condicionais, RF01 e RF31 ([D34](decisoes.md#d34)) e RF05 ([D29](decisoes.md#d29) e [D35](decisoes.md#d35)). A faixa percentual dos limites de categoria (RN14) depende da homologacao da [D24](decisoes.md#d24).
+**Inclusão no recorte e validação das regras:** estar no núcleo confirmado indica que o requisito pertence ao MVP, não que todas as suas regras foram validadas pela cliente. Tem redação ou regras pendentes de validação: RF37, RF38 e RF39 ([D31](decisoes.md#d31)); RF12, RF13, RF14, RF20 e RF36 ([D33](decisoes.md#d33)); RF44, RF45 e RF46 ([D28](decisoes.md#d28)); RF58 ([D25](decisoes.md#d25) e [D27](decisoes.md#d27)); e, entre os condicionais, RF01 e RF31 ([D34](decisoes.md#d34)) e RF05 ([D29](decisoes.md#d29) e [D35](decisoes.md#d35)). A faixa percentual dos limites de categoria (RN14) depende da homologação da [D24](decisoes.md#d24).
 
 **Requisitos sem nota na priorização:** RF57, RF61 e RF62 não constam da planilha (seção 1.1), assim como RF58, RF59, RF63 e RF64. Sua classificação acima decorre de decisões registradas: RF61 e RF62 pelas [D10](decisoes.md#d10) e [D20](decisoes.md#d20) (uso local sem conta e sincronização opcional), RF57 pela [D09](decisoes.md#d09) (grupos fora do MVP) e RF63 e RF64 pela [D23](decisoes.md#d23). O RF54 foi fundido ao RF21 e não é classificado.
 
@@ -257,7 +257,7 @@ Estes RNFs têm aplicação declarada ao sistema e complementam a tabela por RF.
 | RNF25 | Criptografar dados armazenados | Sistema |
 | RNF28 | Organizar módulos da aplicação | Sistema |
 | RNF30 | Acessar o servidor pela biblioteca oficial | Comunicação com o Firebase, quando utilizada, e versionamento e testes das Security Rules. |
-| RNF34 | Operar sem conexão | Funcionalidades individuais sem rede; o catálogo excetua RF01, RF22 a RF25, RF31 e RF51. No recorte atual, RF01 e RF31 sao fluxos condicionais de conta e recuperação, não operações do núcleo local. |
+| RNF34 | Operar sem conexão | Funcionalidades individuais sem rede; o catálogo excetua RF01, RF22 a RF25, RF31 e RF51. No recorte atual, RF01 e RF31 são fluxos condicionais de conta e recuperação, não operações do núcleo local. |
 | RNF37 | Publicar sob licença livre | Sistema |
 | RNF38 | Aplicar paleta de cores definida | Sistema |
 | RNF39 (proposto) | Proteger acesso local | Sistema; bloqueio opcional pela autenticação do aparelho, sem exigir conta nem conexão. |
@@ -312,7 +312,7 @@ Cada linha contém somente os RNFs que citam aquele RF na coluna **Aplica-se a**
 - **Autenticação e uso local:** pela [D21](decisoes.md#d21), o RNF02 vale apenas na sincronização e no acesso aos dados compartilhados; no recorte do MVP, aplica-se aos RF03 a RF06. O acesso local é tratado pelos RNF25 e RNF39, e a RN06 deixou de ter regra de precedência.
 - **Gamificação individual e classificação em grupo:** RNF22 cita RF45, mas seu prazo de atualização se refere à classificação do grupo (RF30), fora do MVP atual. A relação foi preservada por constar no catálogo; não implica incluir grupos no MVP nem aplicar esse prazo à pontuação exclusivamente local.
 - **Alertas e tutorial:** não há RNF específico associado a RF55 na coluna **Aplica-se a**; valem os transversais. RF37 e RF38 têm vínculo específico com RNF29. As condições de disparo e o conteúdo dos alertas estão nos próprios RFs e na RN03, e não no RNF18, que trata da restauração do backup do servidor.
-- **Preferencias de notificacao:** RF58 e um requisito vigente do MVP e configura as preferências utilizadas pelos RF37, RF38 e RF46.
+- **Preferências de notificação:** RF58 e um requisito vigente do MVP e configura as preferências utilizadas pelos RF37, RF38 e RF46.
 - **Backup e recuperação:** RNF17 e RNF18 tratam apenas dos dados sincronizados no Cloud Firestore e não se aplicam aos RFs do recorte. O backup e a restauração por arquivo (RF63 e RF64) foram retirados do escopo pela [D23](decisoes.md#d23). Pelo RNF40, a recuperação dos dados em aparelho novo ou reinstalado depende de conta e do Cloud Firestore (RF61 e RF62); para quem usa o app sem conta, o escopo atual não prevê recuperação fora do aparelho. Esse ponto deve ser levado à validação com a cliente.
 - **Códigos retirados:** RNF06, RNF13, RNF15 e RNF23 não são usados como requisitos ativos nesta matriz. Seus destinos constam no catálogo.
 
@@ -323,7 +323,7 @@ Cada linha contém somente os RNFs que citam aquele RF na coluna **Aplica-se a**
 | 1.0 | 29/09/2026 | Adiciona escopo do mvp | Natan França |
 | 1.1 | 05/10/2026 | Adiciona matriz de priorização do mvp | Natan França |
 | 1.2 | 05/10/2026 | Altera numeração e corrige requisito que estava em falta | Natan França |
-| 1.3 | 05/10/2026 | Adiciona grafico de esforço x valor | Natan França |
+| 1.3 | 05/10/2026 | Adiciona gráfico de esforço x valor | Natan França |
 | 1.4 | 08/10/2026 | Relaciona os topicos do mvp com os IDs dos requisitos priorizados | Natan França |
 | 1.5 | 27/10/2026 | Corrige cálculo da priorização do MVP | Caio Pacheco |
 | 1.6 | 31/10/2026 | Usa priorizacao.csv como fonte única das notas de priorização | Bruno Duarte |
@@ -332,16 +332,16 @@ Cada linha contém somente os RNFs que citam aquele RF na coluna **Aplica-se a**
 | 1.9 | 04/11/2026 | Corrige a matriz RF–RNF conforme o catálogo atual, separa requisitos transversais e específicos e explicita propostas e pendências de aplicação (issue #19). | Erick Alves |
 | 1.10 | 04/11/2026 | Move o código do gráfico de priorização para arquivo JavaScript carregado pelo MkDocs e inclui orientação para prévias sem suporte a scripts. | Erick Alves |
 | 1.11 | 07/11/2026 | Atualiza a matriz RF–RNF conforme a revisão dos RNFs da D21 (issue #21) | Dante Scarpati |
-| 1.12 | 10/11/2026 | Corrige a classificacao do RF31, alinha o recorte a arquitetura local-first da D20 e explicita fluxos condicionais e limites do MVP. | Equipe UniCash |
+| 1.12 | 10/11/2026 | Corrige a classificação do RF31, alinha o recorte a arquitetura local-first da D20 e explicita fluxos condicionais e limites do MVP. | Equipe UniCash |
 | 1.13 | 10/11/2026 | Inclui o RF59 no MVP como requisito confirmado de registro local e sincronização opcional. | Equipe UniCash |
-| 1.14 | 10/11/2026 | Define o MkDocs como referencia da priorizacao e corrige o RF58 como requisito vigente do nucleo do MVP. | Equipe UniCash |
-| 1.15 | 10/11/2026 | Classifica importacao e exportacao como Won't have now e alinha os limites do MVP. | Equipe UniCash |
+| 1.14 | 10/11/2026 | Define o MkDocs como referência da priorização e corrige o RF58 como requisito vigente do núcleo do MVP. | Equipe UniCash |
+| 1.15 | 10/11/2026 | Classifica importação e exportação como Won't have now e alinha os limites do MVP. | Equipe UniCash |
 | 1.16 | 14/11/2026 | Classifica RF57, RF61 e RF62 na tabela 1.4 e registra a base da classificação dos requisitos sem nota; corrige a recuperação de dados sem conta, que citava o RF63 retirado na D23; informa que o backlog priorizado fica nos campos do GitHub Project; ordena o histórico de versões (issue #24) | Erick Alves |
 | 1.17 | 30/11/2026 | Atualiza os nomes do RF34 e do RF35 e a descrição do núcleo financeiro conforme a proposta D30 (issue #103) | Dante Scarpati |
 | 1.18 | 30/11/2026 | Substitui os intervalos da tabela 1.4 pelos códigos explícitos, inclui o RF43 como entrega futura e indica os requisitos do recorte com regras pendentes de validação (issue #87) | Dante Scarpati |
 | 1.19 | 30/11/2026 | Inclui a seção 1.5, com a ordem de execução, as dependências entre casos de uso, a fatia integrada de cada um e as pendências do comportamento completo (issue #94) | Dante Scarpati |
 | 1.20 | 30/11/2026 | Vincula as pendências da seção 1.5 aos itens criados no backlog (issues #140 a #152) | Dante Scarpati |
-| 1.21 | 30/11/2026 | Documenta a evolucao do MVP, os incrementos integrados, as evidencias e os limites da recuperacao local (issue #95) | Evellyn Rocha |
+| 1.21 | 30/11/2026 | Documenta a evolução do MVP, os incrementos integrados, as evidências e os limites da recuperação local (issue #95) | Evellyn Rocha |
 | 1.22 | 01/12/2026 | Registra na seção 1.5 a exclusão de conta integrada pelo PR #137 (issue #109) | Dante Scarpati |
 | 1.23 | 01/12/2026 | Registra a validação da D30 na R10 no núcleo financeiro e nas seções 1.4 e 1.5 (issue #103) | Dante Scarpati |
 | 1.24 | 01/12/2026 | Inclui na seção 1.5 a repetição dos alertas a cada nova travessia (issue #113) | Dante Scarpati |

@@ -228,33 +228,33 @@ Os vínculos de CP1 a CP6 não constam entre os pontos pendentes de validação 
 
 ### Matriz detalhada por caso de uso
 
-A matriz apresenta uma linha por caso de uso. Os checklists das issues de implementacao e os criterios de aceitacao publicados nos casos de uso constituem as referencias existentes para o detalhamento por item verificavel. O OG e comum a todas as linhas. A coluna CP para OE segue a secao 2.3 da Solucao Proposta. A ausencia de evidencia deve permanecer explicitamente registrada.
+A matriz apresenta uma linha por caso de uso. Os checklists das issues de implementação e os critérios de aceitação publicados nos casos de uso constituem as referencias existentes para o detalhamento por item verificavel. O OG e comum a todas as linhas. A coluna CP para OE segue a secao 2.3 da Solucao Proposta. A ausência de evidência deve permanecer explicitamente registrada.
 
 | UC | Item do backlog | RFs atendidos | CP → OE principal | Checklist | Incremento | Testes | Validação |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| [UC01 — Gerenciar receitas](casos_de_uso.md#uc01-gerenciar-receitas) | [#28](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/28) | RF07, RF08, RF09, RF10 | CP1 → OE1 | Consultar issue de implementacao; cobertura por item a consolidar | [PR #48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48), integrado na `develop` | Consultar evidencias tecnicas do [PR #48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc01). |
+| [UC01 — Gerenciar receitas](casos_de_uso.md#uc01-gerenciar-receitas) | [#28](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/28) | RF07, RF08, RF09, RF10 | CP1 → OE1 | Consultar issue de implementação; cobertura por item a consolidar | [PR #48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48), integrado na `develop` | Consultar evidências técnicas do [PR #48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc01). |
 | [UC02 — Gerenciar despesas](casos_de_uso.md#uc02-gerenciar-despesas) | [#29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29) | RF15, RF16, RF17, RF18 | CP1 → OE1 | Checklist da [#29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29) existente; evidências parcialmente consolidadas | [PR #55](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/55) e [PR #73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73), integrados na `develop` | [PR #55](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/55): 574 testes aprovados na rodada relatada; integração posterior com categorias no [PR #73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc02). |
-| [UC03 — Consultar resumo financeiro](casos_de_uso.md#uc03-consultar-resumo-financeiro) | [#30](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/30) | RF11, RF40 | CP4 → OE3 | Consultar issue de implementacao; cobertura por item a consolidar | [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69), integrado na `develop` em 24/11/2026 | Consultar evidencias tecnicas do [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc03). |
-| [UC04 — Gerenciar saldo mensal](casos_de_uso.md#uc04-gerenciar-saldo-mensal) | [#31](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/31) | RF34, RF35 | CP4 → OE3 | Consultar issue de implementacao; cobertura por item a consolidar | [PR #68](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/68), integrado na `develop` | Consultar evidencias tecnicas do [PR #68](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/68) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc04). |
-| [UC05 — Monitorar limites de gastos](casos_de_uso.md#uc05-monitorar-limites-de-gastos) | [#32](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/32) | RF37, RF38 | CP3 → OE2 | Consultar issue de implementacao; cobertura por item a consolidar | [PR #118](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/118), integrado na `develop` | Consultar evidencias tecnicas do [PR #118](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/118) | Apresentado e aprovado. Recebimento do alerta em aparelho ainda por verificar. [Evidência por caso de uso](#validacao-uc05). |
-| [UC06 — Gerenciar categorias](casos_de_uso.md#uc06-gerenciar-categorias) | [#43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43) | RF19; RF65, RF66 e RF67 (propostos) | CP2 → OE2 | Checklist da [#43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43) parcial; issue fechada; pendências de validação não equivalem a itens concluídos | [PR #58](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/58) + [PR #73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73), integrados à `develop` no merge [9e373e9](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/commit/9e373e9); Complementado pelo [PR #76](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/76), integrado em 22/11/2026; migrations 001–007, categorias/despesas, sincronização e tombstones | `mobile/tests/service/categorias.test.ts`, `tests/db/schema.test.ts`, `tests/db/migrations.test.ts`, `tests/service/sync.test.ts`, `tests/rules/firestore.rules.test.ts` — 1.153 testes/63 suítes, 90 de migrations e 57 de Rules; CI [44703149839](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/44703149839) 2/2 e pós-merge [44704829462](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/44704829462) 2/2; [PR #76](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/76): 1.242 testes em 68 suítes e 70 testes de Security Rules relatados no PR #76; smoke local em Expo Go Android, sem comprovacao de autenticacao e sincronizacao real | Apresentado e aprovado. A #43 ainda registra a situação anterior da homologação. [Evidência por caso de uso](#validacao-uc06). |
-| [UC07 — Consultar evolução mensal](casos_de_uso.md#uc07-consultar-evolucao-mensal) | [#44](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/44) | RF68 (proposto) | CP4 → OE3 | Consultar issue de implementacao; cobertura por item a consolidar | [PR #122](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/122), integrado na `develop` | Consultar evidencias tecnicas do [PR #122](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/122) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc07). |
-| [UC08 — Gerenciar saldo inicial](casos_de_uso.md#uc08-gerenciar-saldo-inicial) | [#45](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/45) | RF35 (proposto, inclui saldo inicial e mes de referencia conforme D30) | CP4 → OE3 | Consultar issue de implementacao; cobertura por item a consolidar | [PR #119](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/119), integrado na `develop` | Consultar evidencias tecnicas do [PR #119](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/119) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc08). |
-| [UC09 — Monitorar consumo por categoria](casos_de_uso.md#uc09-monitorar-consumo-por-categoria) | [#46](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/46) | RF39 | CP3 → OE2 | Consultar issue de implementacao; cobertura por item a consolidar | [PR #80](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/80), integrado na `develop` | Consultar evidencias tecnicas do [PR #80](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/80) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc09). |
-| [UC10 — Autenticar usuário](casos_de_uso.md#uc10-autenticar-usuario) | [#61](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/61) | RF01, RF02, RF06, RF31 | CP5 → OE1 | pendente de consolidacao | [PR #81](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/81), integrado na `develop` | Consultar evidencias do [PR #81](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/81) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc10). |
-| [UC11 — Gerenciar perfil](casos_de_uso.md#uc11-gerenciar-perfil) | [#62](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/62) | RF03, RF04, RF05 | CP5 → OE1 | pendente de consolidacao | [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135), integrado na `develop`; [PR #137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/137), integrado no merge `14e98b7` | Consultar evidencias do [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc11). |
-| [UC12 — Gerenciar metas financeiras](casos_de_uso.md#uc12-gerenciar-metas-financeiras) | [#63](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/63) | RF12, RF13, RF14, RF20, RF36 | CP3 → OE2 | pendente de consolidacao | [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120), integrado na `develop` | Consultar evidencias do [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc12). |
-| [UC13 — Acompanhar conquistas e pontuação](casos_de_uso.md#uc13-acompanhar-conquistas-e-pontuacao) | [#64](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/64) | RF44, RF45, RF46 | CP8 → OE4 (pendente de confirmacao pela cliente) | pendente de consolidacao | [PR #132](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/132), integrado na `develop` | Consultar evidencias do [PR #132](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/132) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc13). |
-| [UC14 — Configurar notificações](casos_de_uso.md#uc14-configurar-notificacoes) | [#65](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/65) | RF58 | CP6 → OE1 | pendente de consolidacao | [PR #127](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/127), integrado na `develop` | Consultar evidencias do [PR #127](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/127) | Avaliação em aparelho e aceite das clientes pendentes. [Evidência por caso de uso](#validacao-uc14). |
-| [UC15 — Consultar tutorial inicial](casos_de_uso.md#uc15-consultar-tutorial-inicial) | [#66](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/66) | RF55 | CP6 → OE1 | pendente de consolidacao | [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117), integrado na `develop` | Consultar evidencias do [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc15). |
-| [UC16 — Acompanhar sincronização](casos_de_uso.md#uc16-acompanhar-sincronizacao) | [#67](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/67) | RF62, RF59 | CP6 → OE1; CP1 → OE1 | pendente de consolidacao | [PR #121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121), integrado na `develop` | Consultar evidencias do [PR #121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121) | Apresentado e aprovado. Sincronização real ainda por comprovar. [Evidência por caso de uso](#validacao-uc16). |
+| [UC03 — Consultar resumo financeiro](casos_de_uso.md#uc03-consultar-resumo-financeiro) | [#30](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/30) | RF11, RF40 | CP4 → OE3 | Consultar issue de implementação; cobertura por item a consolidar | [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69), integrado na `develop` em 24/11/2026 | Consultar evidências técnicas do [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc03). |
+| [UC04 — Gerenciar saldo mensal](casos_de_uso.md#uc04-gerenciar-saldo-mensal) | [#31](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/31) | RF34, RF35 | CP4 → OE3 | Consultar issue de implementação; cobertura por item a consolidar | [PR #68](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/68), integrado na `develop` | Consultar evidências técnicas do [PR #68](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/68) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc04). |
+| [UC05 — Monitorar limites de gastos](casos_de_uso.md#uc05-monitorar-limites-de-gastos) | [#32](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/32) | RF37, RF38 | CP3 → OE2 | Consultar issue de implementação; cobertura por item a consolidar | [PR #118](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/118), integrado na `develop` | Consultar evidências técnicas do [PR #118](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/118) | Apresentado e aprovado. Recebimento do alerta em aparelho ainda por verificar. [Evidência por caso de uso](#validacao-uc05). |
+| [UC06 — Gerenciar categorias](casos_de_uso.md#uc06-gerenciar-categorias) | [#43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43) | RF19; RF65, RF66 e RF67 (propostos) | CP2 → OE2 | Checklist da [#43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43) parcial; issue fechada; pendências de validação não equivalem a itens concluídos | [PR #58](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/58) + [PR #73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73), integrados à `develop` no merge [9e373e9](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/commit/9e373e9); Complementado pelo [PR #76](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/76), integrado em 22/11/2026; migrations 001–007, categorias/despesas, sincronização e tombstones | `mobile/tests/service/categorias.test.ts`, `tests/db/schema.test.ts`, `tests/db/migrations.test.ts`, `tests/service/sync.test.ts`, `tests/rules/firestore.rules.test.ts` — 1.153 testes/63 suítes, 90 de migrations e 57 de Rules; CI [44703149839](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/44703149839) 2/2 e pós-merge [44704829462](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/44704829462) 2/2; [PR #76](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/76): 1.242 testes em 68 suítes e 70 testes de Security Rules relatados no PR #76; smoke local em Expo Go Android, sem comprovação de autenticação e sincronização real | Apresentado e aprovado. A #43 ainda registra a situação anterior da homologação. [Evidência por caso de uso](#validacao-uc06). |
+| [UC07 — Consultar evolução mensal](casos_de_uso.md#uc07-consultar-evolucao-mensal) | [#44](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/44) | RF68 (proposto) | CP4 → OE3 | Consultar issue de implementação; cobertura por item a consolidar | [PR #122](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/122), integrado na `develop` | Consultar evidências técnicas do [PR #122](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/122) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc07). |
+| [UC08 — Gerenciar saldo inicial](casos_de_uso.md#uc08-gerenciar-saldo-inicial) | [#45](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/45) | RF35 (proposto, inclui saldo inicial e mês de referência conforme D30) | CP4 → OE3 | Consultar issue de implementação; cobertura por item a consolidar | [PR #119](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/119), integrado na `develop` | Consultar evidências técnicas do [PR #119](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/119) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc08). |
+| [UC09 — Monitorar consumo por categoria](casos_de_uso.md#uc09-monitorar-consumo-por-categoria) | [#46](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/46) | RF39 | CP3 → OE2 | Consultar issue de implementação; cobertura por item a consolidar | [PR #80](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/80), integrado na `develop` | Consultar evidências técnicas do [PR #80](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/80) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc09). |
+| [UC10 — Autenticar usuário](casos_de_uso.md#uc10-autenticar-usuario) | [#61](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/61) | RF01, RF02, RF06, RF31 | CP5 → OE1 | pendente de consolidação | [PR #81](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/81), integrado na `develop` | Consultar evidências do [PR #81](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/81) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc10). |
+| [UC11 — Gerenciar perfil](casos_de_uso.md#uc11-gerenciar-perfil) | [#62](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/62) | RF03, RF04, RF05 | CP5 → OE1 | pendente de consolidação | [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135), integrado na `develop`; [PR #137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/137), integrado no merge `14e98b7` | Consultar evidências do [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc11). |
+| [UC12 — Gerenciar metas financeiras](casos_de_uso.md#uc12-gerenciar-metas-financeiras) | [#63](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/63) | RF12, RF13, RF14, RF20, RF36 | CP3 → OE2 | pendente de consolidação | [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120), integrado na `develop` | Consultar evidências do [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc12). |
+| [UC13 — Acompanhar conquistas e pontuação](casos_de_uso.md#uc13-acompanhar-conquistas-e-pontuacao) | [#64](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/64) | RF44, RF45, RF46 | CP8 → OE4 (pendente de confirmação pela cliente) | pendente de consolidação | [PR #132](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/132), integrado na `develop` | Consultar evidências do [PR #132](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/132) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc13). |
+| [UC14 — Configurar notificações](casos_de_uso.md#uc14-configurar-notificacoes) | [#65](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/65) | RF58 | CP6 → OE1 | pendente de consolidação | [PR #127](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/127), integrado na `develop` | Consultar evidências do [PR #127](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/127) | Avaliação em aparelho e aceite das clientes pendentes. [Evidência por caso de uso](#validacao-uc14). |
+| [UC15 — Consultar tutorial inicial](casos_de_uso.md#uc15-consultar-tutorial-inicial) | [#66](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/66) | RF55 | CP6 → OE1 | pendente de consolidação | [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117), integrado na `develop` | Consultar evidências do [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc15). |
+| [UC16 — Acompanhar sincronização](casos_de_uso.md#uc16-acompanhar-sincronizacao) | [#67](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/67) | RF62, RF59 | CP6 → OE1; CP1 → OE1 | pendente de consolidação | [PR #121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121), integrado na `develop` | Consultar evidências do [PR #121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121) | Apresentado e aprovado. Sincronização real ainda por comprovar. [Evidência por caso de uso](#validacao-uc16). |
 
-**Cobertura documental dos RFs do MVP:** Os UC10 a UC16 passaram a documentar conta, perfil, metas, gamificacao, notificacoes, tutorial e sincronizacao. A cobertura deve ser conferida pelos requisitos funcionais declarados em cada caso de uso. Permanecem pendentes de conciliacao os vinculos explicitos de RF32, RF33, RF41, RF42 e RF61. A existencia de um fluxo relacionado nao comprova a cobertura integral do requisito.
+**Cobertura documental dos RFs do MVP:** Os UC10 a UC16 passaram a documentar conta, perfil, metas, gamificação, notificações, tutorial e sincronização. A cobertura deve ser conferida pelos requisitos funcionais declarados em cada caso de uso. Permanecem pendentes de conciliação os vínculos explícitos de RF32, RF33, RF41, RF42 e RF61. A existência de um fluxo relacionado não comprova a cobertura integral do requisito.
 
 **Pendências de rastreabilidade registradas:**
 
-- O RF68 foi formalizado como proposta na CP4, com origem documental no UC07, RN12 e issue #44. A implementacao possui evidencia no PR #122. A prioridade no MVP e o aceite da proposta devem ser confirmados pela equipe e pela cliente.
-- Os checklists existentes nas issues e os criterios publicados nos casos de uso podem ser reutilizados. A correspondencia individual entre item, fluxo, requisito e evidencia permanece em consolidacao.
+- O RF68 foi formalizado como proposta na CP4, com origem documental no UC07, RN12 e issue #44. A implementação possui evidência no PR #122. A prioridade no MVP e o aceite da proposta devem ser confirmados pela equipe e pela cliente.
+- Os checklists existentes nas issues e os critérios publicados nos casos de uso podem ser reutilizados. A correspondencia individual entre item, fluxo, requisito e evidência permanece em consolidação.
 - Existem evidências de testes técnicos nos PRs de implementação. A homologação e o aceite da cliente devem ser comprovados separadamente.
 
 ### Conciliação das issues de implementação
@@ -287,9 +287,9 @@ responsável, critério de conclusão e evidência.
 **Data:** 30/11/2026.
 
 A conferencia dos requisitos declarados nos UC10
-a UC16 identifica os seguintes vinculos diretos:
+a UC16 identifica os seguintes vínculos diretos:
 
-| Caso de uso | RFs principais | CP | Evidencia de incremento |
+| Caso de uso | RFs principais | CP | Evidência de incremento |
 | --- | --- | --- | --- |
 | UC10 | RF01, RF02, RF06, RF31 | CP5 | PR #81 |
 | UC11 | RF03, RF04, RF05 | CP5 | PR #135 |
@@ -299,33 +299,33 @@ a UC16 identifica os seguintes vinculos diretos:
 | UC15 | RF55 | CP6 | PR #117 |
 | UC16 | RF59, RF62 | CP1, CP6 | PR #121 |
 
-Os vinculos acima foram conferidos no catalogo
+Os vínculos acima foram conferidos no catálogo
 de casos de uso. Os incrementos e as respectivas
-evidencias estao referenciados na matriz detalhada.
+evidências estão referenciados na matriz detalhada.
 
-A existencia de um vinculo documental nao implica
-cobertura integral, aprovacao da regra ou homologacao.
+A existência de um vinculo documental não implica
+cobertura integral, aprovacao da regra ou homologação.
 
 #### Requisitos com cobertura parcial ou indireta
 
 | RF | Origem | Fluxo relacionado | Encaminhamento |
 | --- | --- | --- | --- |
-| RF32 | CP1, R03 | UC01 e UC02, recorrencia | Consolidar vinculo explicito e verificar periodicidade |
-| RF33 | CP1, R03 | UC01 e UC02, edicao de ocorrencia | Relacionar criterios e testes de escopo da alteracao |
-| RF41 | CP4, R01 e D21 | UC03, relacionado | Verificar cobertura do grafico de despesas |
+| RF32 | CP1, R03 | UC01 e UC02, recorrência | Consolidar vinculo explicito e verificar periodicidade |
+| RF33 | CP1, R03 | UC01 e UC02, edicao de ocorrencia | Relacionar critérios e testes de escopo da alteração |
+| RF41 | CP4, R01 e D21 | UC03, relacionado | Verificar cobertura do gráfico de despesas |
 | RF42 | CP4, R04 e D21 | UC03, relacionado | Verificar percentuais e estado sem despesas |
-| RF61 | CP5, D10, D12 e D20 | UC10, UC15 e UC16; funcionalidades locais | Consolidar verificacao transversal do modo sem conta |
-| RF35 | CP4, R03, D21 e D30 | UC04 e UC08 | Cobertura declarada; validar nova redacao e recalculos |
+| RF61 | CP5, D10, D12 e D20 | UC10, UC15 e UC16; funcionalidades locais | Consolidar verificação transversal do modo sem conta |
+| RF35 | CP4, R03, D21 e D30 | UC04 e UC08 | Cobertura declarada; validar nova redação e recalculos |
 | RF68 | CP4, UC07 e RN12 | UC07; relacionado ao UC03 | Formalizado como proposta; validar prioridade e aceite |
 
 RF35 contempla dois objetivos complementares:
 apresentar o saldo anterior no UC04 e permitir
-informar o saldo inicial com mes de referencia
+informar o saldo inicial com mês de referência
 no UC08.
 
 Nao se identifica necessidade de um novo codigo
-para o saldo inicial na redacao atual do RF35.
-A proposta D30 ainda requer validacao.
+para o saldo inicial na redação atual do RF35.
+A proposta D30 ainda requer validação.
 
 RF68 trata da comparacao mensal de receitas e
 despesas, diferentemente do RF41, que trata
@@ -333,71 +333,71 @@ da distribuicao das despesas por categoria.
 
 A associacao do RF68 a CP4 segue a natureza
 de consulta e resumo financeiro do UC07.
-O PR #122 constitui evidencia de construcao,
-nao evidencia de origem em uma entrevista
+O PR #122 constitui evidência de construcao,
+não evidência de origem em uma entrevista
 ou de aceite da cliente.
 
 Os RFs retirados devem permanecer identificados
 como retirados, e os requisitos fora do MVP
-nao devem ser contabilizados como lacunas
-de implementacao do MVP atual.
+não devem ser contabilizados como lacunas
+de implementação do MVP atual.
 
 #### Reutilizacao dos checklists existentes
 
-Proposta de convencao para consolidacao da
+Proposta de convencao para consolidação da
 rastreabilidade sem duplicar listas:
 
 1. Utilizar o item existente na issue de
-   implementacao como referencia verificavel.
+   implementação como referência verificavel.
 2. Registrar a issue, a secao do checklist
    e o texto do item correspondente.
 3. Relacionar o item ao fluxo principal,
-   alternativo, excecao ou regra aplicavel.
+   alternativo, exceção ou regra aplicavel.
 4. Associar os RFs, RNFs e RNs efetivamente
    verificados pelo item.
-5. Registrar o PR, a versao e a evidencia
+5. Registrar o PR, a versão e a evidência
    de teste correspondente.
-6. Manter separadamente o estado de verificacao
-   tecnica e o estado de validacao externa.
+6. Manter separadamente o estado de verificação
+   técnica e o estado de validação externa.
 
-Quando ja existir um identificador de criterio
-de aceitacao no caso de uso, reutiliza-lo.
+Quando ja existir um identificador de critério
+de aceitação no caso de uso, reutiliza-lo.
 
 Os identificadores UCxx-CKy podem ser utilizados
 como referencias auxiliares, caso a equipe
 adote essa convencao, sem exigir uma segunda
-lista de verificacao.
+lista de verificação.
 
-A marcacao de um item na issue nao substitui
-a evidencia de sua verificacao.
+A marcacao de um item na issue não substitui
+a evidência de sua verificação.
 
 #### Evidencias tecnicas e validacao externa
 
-| Evidencia | Recorte | Interpretacao |
+| Evidência | Recorte | Interpretacao |
 | --- | --- | --- |
 | PR #58 e PR #73 | UC06 e integracao com UC02 | Incremento integrado e testes do recorte correspondente |
-| PR #76 | UC06, categorias e sincronizacao | 1242 testes em 68 suites e 70 testes de Security Rules relatados |
-| Smoke do PR #76 | Expo Go Android | Evidencia local; nao comprova sincronizacao real |
+| PR #76 | UC06, categorias e sincronização | 1242 testes em 68 suites e 70 testes de Security Rules relatados |
+| Smoke do PR #76 | Expo Go Android | Evidência local; não comprova sincronização real |
 | PR #122 | UC07 | Incremento integrado; consultar testes do PR |
 | PR #119 | UC08 | Incremento integrado; validar compatibilidade com D30 |
 | [R09](atas/posts/r09.md#feedback-e-encaminhamentos) | Demonstração de 29/11/2026 | Feedback da primeira apresentação |
 | [R10](atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso) | Demonstração de 30/11/2026 | Retomada dos fluxos e discussão de regras. [Situação da validação por caso de uso](#situacao-da-validacao-por-caso-de-uso). |
 
 As contagens de testes correspondem aos
-respectivos incrementos e nao devem ser somadas
+respectivos incrementos e não devem ser somadas
 como se representassem testes independentes.
 
-A verificacao tecnica do UC06 nao elimina
-as pendencias de sincronizacao real, migracao
-nativa, integracao com UC05 e UC09 e homologacao.
+A verificação técnica do UC06 não elimina
+as pendências de sincronização real, migração
+nativa, integracao com UC05 e UC09 e homologação.
 
-A ausencia de aceite da cliente nao significa
-ausencia de testes tecnicos.
+A ausência de aceite da cliente não significa
+ausência de testes técnicos.
 
 A convencao dos checklists e a formalizacao
 do RF68 devem ser revisadas pela equipe.
 A rastreabilidade individual de todos os itens
-e a validacao externa permanecem pendentes.
+e a validação externa permanecem pendentes.
 
 ### Continuidade até a implementação e a validação
 
@@ -594,121 +594,121 @@ Em resposta a [#97](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/iss
 foram reavaliados no [cronograma](cronograma.md).
 
 O recrutamento e o diario financeiro permanecem
-sem comprovacao localizada. As entrevistas contextuais
-e a analise de tarefas dependem das evidencias anteriores.
+sem comprovação localizada. As entrevistas contextuais
+e a análise de tarefas dependem das evidências anteriores.
 
-A demonstracao de 29/11/2026, registrada na [R09](atas/posts/r09.md#feedback-e-encaminhamentos),
-constitui evidencia de interacao e coleta de feedback,
-mas nao comprova a execucao das tecnicas estruturadas
+A demonstração de 29/11/2026, registrada na [R09](atas/posts/r09.md#feedback-e-encaminhamentos),
+constitui evidência de interação e coleta de feedback,
+mas não comprova a execução das técnicas estruturadas
 nem o atendimento da amostra prevista.
 
-A reprogramacao deve respeitar as dependencias,
+A reprogramação deve respeitar as dependências,
 a capacidade da equipe e a disponibilidade dos participantes.
-Qualquer reducao da amostra ou substituicao de tecnica
-deve ser justificada e registrada como decisao,
-sem declarar validacao integral sem evidencia.
+Qualquer reducao da amostra ou substituicao de técnica
+deve ser justificada e registrada como decisão,
+sem declarar validação integral sem evidência.
 
 ### Resultados das tecnicas de ER e evolucao do MVP
 
 Levantamento documental de 30/11/2026, em resposta
 a [#85](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/85). Complementa os registros
-das issues #89, #91 e #97, sem substituir suas evidencias.
+das issues #89, #91 e #97, sem substituir suas evidências.
 
 #### Escopo validado e mudancas posteriores
 
 A [R07](atas/posts/r07.md), de 02/10/2026,
-registra a participacao de Leinad Santos Franca,
-Maria Vitoria e Alana Franca, com Natan na conducao,
+registra a participação de Leinad Santos Franca,
+Maria Vitoria e Alana Franca, com Natan na condução,
 Dante e Leonardo.
 
 As participantes concordaram com o recorte apresentado
-a partir da priorizacao da R05. Essa concordancia
-se refere ao escopo discutido naquela reuniao,
-e nao a todas as alteracoes realizadas posteriormente.
+a partir da priorização da R05. Essa concordancia
+se refere ao escopo discutido naquela reunião,
+e não a todas as alterações realizadas posteriormente.
 
-| Decisao ou mudanca | Origem | Requisitos afetados | Estado da validacao |
+| Decisao ou mudanca | Origem | Requisitos afetados | Estado da validação |
 | --- | --- | --- | --- |
-| Escopo original, sem grupos e automacao de relatorios | [R07](atas/posts/r07.md) e [D09](decisoes.md#d09) | CP7 e escopo original do MVP | Validado na R07 |
+| Escopo original, sem grupos e automacao de relatórios | [R07](atas/posts/r07.md) e [D09](decisoes.md#d09) | CP7 e escopo original do MVP | Validado na R07 |
 | Funcionamento sem internet e dados no aparelho | [R07](atas/posts/r07.md) e [D10](decisoes.md#d10) | RF59 e RNF26 | Concordancia registrada na R07 |
 | Cadastro com dados minimos | [D12](decisoes.md#d12) | RF01 e RNF32 | Entendimento registrado na R07; detalhes ainda seriam definidos |
-| Conta opcional e sincronizacao | [D20](decisoes.md#d20) | RF59, RF61, RF62 e RNF40 | Decisao posterior; aceite especifico a comprovar |
-| Retirada de importacao, comprovantes e backup por arquivo | [D23](decisoes.md#d23) | RF21, RF47, RF48, RF49, RF50, RF60, RF63 e RF64 | Mudanca posterior; comunicacao e aceite a comprovar |
-| Novos requisitos de categorias | [D16](decisoes.md#d16) e [D24](decisoes.md#d24) | RF65, RF66 e RF67 | Propostos, ainda que exista implementacao |
-| Revisao dos dados de cadastro | [D34](decisoes.md#d34) | RF01 e RNF32 | Proposta de substituicao parcial da D12; validacao pendente |
+| Conta opcional e sincronização | [D20](decisoes.md#d20) | RF59, RF61, RF62 e RNF40 | Decisao posterior; aceite especifico a comprovar |
+| Retirada de importação, comprovantes e backup por arquivo | [D23](decisoes.md#d23) | RF21, RF47, RF48, RF49, RF50, RF60, RF63 e RF64 | Mudanca posterior; comunicacao e aceite a comprovar |
+| Novos requisitos de categorias | [D16](decisoes.md#d16) e [D24](decisoes.md#d24) | RF65, RF66 e RF67 | Propostos, ainda que exista implementação |
+| Revisao dos dados de cadastro | [D34](decisoes.md#d34) | RF01 e RNF32 | Proposta de substituicao parcial da D12; validação pendente |
 
-A planilha original de priorizacao contempla RF01 a RF56.
+A planilha original de priorização contempla RF01 a RF56.
 Os requisitos acrescentados posteriormente devem ter sua
 origem, prioridade e justificativa registradas no
-[Escopo do MVP](mvp.md) e no Registro de decisoes.
+[Escopo do MVP](mvp.md) e no Registro de decisões.
 
 A preferencia pelo armazenamento local registrada na R07
-nao comprova que as participantes tenham aceitado a
+não comprova que as participantes tenham aceitado a
 impossibilidade de recuperar dados locais em caso de
 perda, roubo, dano ou desinstalacao do aplicativo.
 
 #### Resultados das tecnicas e influencia nos requisitos
 
-| Tecnica | Evidencia | Resultado documentado | Influencia nos artefatos |
+| Tecnica | Evidência | Resultado documentado | Influencia nos artefatos |
 | --- | --- | --- | --- |
 | Entrevista de diagnostico | [R01](atas/posts/r01.md) | Delimitacao do problema e publico-alvo | Cenario, objetivos e escopo |
-| Workshop e priorizacao | [R05](atas/posts/r05.md) | Avaliacao de valor e esforco | Matriz de priorizacao e MVP |
-| Avaliacao cruzada | [R06](atas/posts/r06.md) e [R08](atas/posts/r08.md) | Feedback, decisoes e justificativas | Catalogos de RFs e RNFs |
-| Validacao do escopo | [R07](atas/posts/r07.md) | Concordancia com o recorte original | D09 a D12 |
+| Workshop e priorização | [R05](atas/posts/r05.md) | Avaliação de valor e esforço | Matriz de priorização e MVP |
+| Avaliação cruzada | [R06](atas/posts/r06.md) e [R08](atas/posts/r08.md) | Feedback, decisões e justificativas | Catalogos de RFs e RNFs |
+| Validação do escopo | [R07](atas/posts/r07.md) | Concordancia com o recorte original | D09 a D12 |
 | Prototipação | [Wireframes](index.md#wireframes) | Representação das telas e fluxos | Casos de uso e interface; validação formal dos protótipos com as clientes ainda a comprovar. As demonstrações da R09 e R10 registram feedback sobre as funcionalidades apresentadas. |
 | Questionario | Secao 5.6 | Nao aplicado | Sem resultados proprios |
-| Diario financeiro | [Cronograma](cronograma.md) | Sem execucao comprovada | Sem novos requisitos atribuiveis a tecnica |
-| Entrevista contextual | [Cronograma](cronograma.md) | Reprogramacao proposta | Resultados pendentes |
-| Analise de tarefas | [Cronograma](cronograma.md) | Reprogramacao proposta | Resultados pendentes |
-| Teste de prototipo com tarefas | [Cronograma](cronograma.md) | Sem sessao estruturada comprovada | Resultados pendentes |
-| Demonstracao e coleta de feedback | [R09](atas/posts/r09.md#feedback-e-encaminhamentos) | Observacoes sobre tutorial, metas, interface e autenticacao | UC03, UC06, UC09, UC10, UC12 e UC15 |
+| Diario financeiro | [Cronograma](cronograma.md) | Sem execução comprovada | Sem novos requisitos atribuiveis a técnica |
+| Entrevista contextual | [Cronograma](cronograma.md) | Reprogramação proposta | Resultados pendentes |
+| Analise de tarefas | [Cronograma](cronograma.md) | Reprogramação proposta | Resultados pendentes |
+| Teste de prototipo com tarefas | [Cronograma](cronograma.md) | Sem sessão estruturada comprovada | Resultados pendentes |
+| Demonstração e coleta de feedback | [R09](atas/posts/r09.md#feedback-e-encaminhamentos) | Observações sobre tutorial, metas, interface e autenticação | UC03, UC06, UC09, UC10, UC12 e UC15 |
 
-A demonstracao da R09 constitui uma alternativa de
-interacao com participantes, mas nao substitui
-automaticamente as tecnicas planejadas.
+A demonstração da R09 constitui uma alternativa de
+interação com participantes, mas não substitui
+automaticamente as técnicas planejadas.
 
 #### Feedback da R09 e encaminhamentos
 
 A R09, realizada em 29/11/2026, identifica Leinad
 Santos Franca, Maria Vitoria, Natan Franca e Dante
-Fernandes Scarpati. A versao exata do aplicativo
-demonstrado nao foi identificada no registro consultado.
+Fernandes Scarpati. A versão exata do aplicativo
+demonstrado não foi identificada no registro consultado.
 
 | Feedback ou observacao | Vinculo documental | Encaminhamento |
 | --- | --- | --- |
-| Avaliacao positiva do tutorial opcional | UC15, RF55 e [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) | Preservar a possibilidade de ignorar o tutorial, avaliada positivamente |
-| Representacao das metas de investimento | UC12, RF12, RF13, RF14 e RF20; [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120) | Verificar o ajuste do fluxo de valores guardados e revalidar |
-| Diferenciacao das cores e dos icones das categorias | UC03, UC06 e UC09; RF19 e RF39 | Conferir as alteracoes visuais e registrar a versao reavaliada |
-| Falhas de cadastro e entrada | UC10, RF01 e RF02; [PR #81](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/81) | Corrigir ou confirmar a correcao e repetir os cenarios de autenticacao |
+| Avaliação positiva do tutorial opcional | UC15, RF55 e [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) | Preservar a possibilidade de ignorar o tutorial, avaliada positivamente |
+| Representação das metas de investimento | UC12, RF12, RF13, RF14 e RF20; [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120) | Verificar o ajuste do fluxo de valores guardados e revalidar |
+| Diferenciação das cores e dos ícones das categorias | UC03, UC06 e UC09; RF19 e RF39 | Conferir as alterações visuais e registrar a versão reavaliada |
+| Falhas de cadastro e entrada | UC10, RF01 e RF02; [PR #81](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/81) | Corrigir ou confirmar a correção e repetir os cenários de autenticação |
 
 Os PRs indicados identificam incrementos relacionados,
-nao necessariamente os commits que corrigiram o feedback
-posterior a demonstracao.
+não necessariamente os commits que corrigiram o feedback
+posterior a demonstração.
 
 A equipe deve vincular os ajustes resultantes aos
 respectivos requisitos, casos de uso, prototipos,
-issues, commits e evidencias de revalidacao.
+issues, commits e evidências de revalidacao.
 
 #### Contribuicoes individuais e controle das evidencias
 
-| Atividade | Participacao identificada | Evidencia |
+| Atividade | Participação identificada | Evidência |
 | --- | --- | --- |
-| Validacao do escopo original | Natan, Dante e Leonardo, com cliente e representantes | R07 |
-| Conducao prevista do consenso sobre as telas | Dante | R07; execucao ainda a comprovar |
-| Demonstracao e coleta de feedback | Natan e Dante, com cliente e representante dos estudantes | R09 |
-| Conciliacao documental dos wireframes | Evellyn Rocha | Issue #89 e historico de versoes |
-| Conciliacao dos incrementos e checklists | Evellyn Rocha | Issue #91 e historico de versoes |
-| Reprogramacao documental das tecnicas | Evellyn Rocha | Issue #97 e historico de versoes |
+| Validação do escopo original | Natan, Dante e Leonardo, com cliente e representantes | R07 |
+| Condução prevista do consenso sobre as telas | Dante | R07; execução ainda a comprovar |
+| Demonstração e coleta de feedback | Natan e Dante, com cliente e representante dos estudantes | R09 |
+| Conciliação documental dos wireframes | Evellyn Rocha | Issue #89 e histórico de versões |
+| Conciliação dos incrementos e checklists | Evellyn Rocha | Issue #91 e histórico de versões |
+| Reprogramação documental das técnicas | Evellyn Rocha | Issue #97 e histórico de versões |
 
-A participacao em uma reuniao nao comprova, por si so,
-a execucao individual de todas as tecnicas previstas.
+A participação em uma reunião não comprova, por si so,
+a execução individual de todas as técnicas previstas.
 
-Para as proximas atividades, registrar data, tecnica,
-responsavel, participantes, artefato e versao,
-resultados, requisitos afetados, alteracoes realizadas
-e evidencias de verificacao ou validacao.
+Para as próximas atividades, registrar data, técnica,
+responsável, participantes, artefato e versão,
+resultados, requisitos afetados, alterações realizadas
+e evidências de verificação ou validação.
 
-Quando uma tecnica nao for executada, registrar o motivo,
-a reprogramacao ou a alternativa proposta, sem atribuir
+Quando uma técnica não for executada, registrar o motivo,
+a reprogramação ou a alternativa proposta, sem atribuir
 resultados inexistentes a atividade.
 
 
@@ -766,11 +766,11 @@ A aprovação funcional não deve ser confundida com a execução integral de te
 | 1.11 | 14/11/2026 | Corrige a data da reunião de diagnóstico (R01, 29/08/2026), remove a referência à reunião de 01/09/2026 e retira da seção 5.6 as datas das atividades previstas, mantidas no cronograma (issue #18) | Erick Alves |
 | 1.12 | 14/11/2026 | Liga a análise de riscos à nova página de riscos do projeto nas seções 5.1 e 5.6 (issue #17) | Bruno Duarte |
 | 1.13 | 30/11/2026 | Retira a pendência de rastreabilidade do RF35 no UC08, resolvida pela nova redação do RF35 na proposta D30 (issue #103) | Dante Scarpati |
-| 1.14 | 30/11/2026 | Registra as evidencias dos wireframes e distingue a prototipacao da validacao pela cliente (issue #89) | Evellyn Rocha |
-| 1.15 | 30/11/2026 | Concilia evidencias do UC02 e UC06, checklists e feedback da R09 (issue #91) | Evellyn Rocha |
-| 1.16 | 30/11/2026 | Registra a reprogramacao das tecnicas de ER e suas dependencias (issue #97) | Evellyn Rocha |
-| 1.17 | 30/11/2026 | Concilia a validacao original do MVP, as mudancas posteriores, os resultados das tecnicas de ER, o feedback da R09 e as contribuicoes individuais (issue #85) | Evellyn Rocha |
-| 1.18 | 30/11/2026 | Concilia matriz detalhada, cobertura funcional, checklists e evidencias tecnicas (issue #86) | Evellyn Rocha |
+| 1.14 | 30/11/2026 | Registra as evidências dos wireframes e distingue a prototipação da validação pela cliente (issue #89) | Evellyn Rocha |
+| 1.15 | 30/11/2026 | Concilia evidências do UC02 e UC06, checklists e feedback da R09 (issue #91) | Evellyn Rocha |
+| 1.16 | 30/11/2026 | Registra a reprogramação das técnicas de ER e suas dependências (issue #97) | Evellyn Rocha |
+| 1.17 | 30/11/2026 | Concilia a validação original do MVP, as mudanças posteriores, os resultados das técnicas de ER, o feedback da R09 e as contribuições individuais (issue #85) | Evellyn Rocha |
+| 1.18 | 30/11/2026 | Concilia matriz detalhada, cobertura funcional, checklists e evidências técnicas (issue #86) | Evellyn Rocha |
 | 1.19 | 09/12/2026 | Concilia as representações dos requisitos, as demonstrações R09 e R10 e as adequações decorrentes das decisões D30 a D33 (issue #164) | Evellyn Rocha |
 | 1.20 | 09/12/2026 | Concilia os registros dos checklists técnicos do UC02 e UC06 e identifica evidências e pendências (issue #91) | Evellyn Rocha |
 | 1.21 | 08/12/2026 | Harmoniza os registros de validação dos protótipos e distingue a aprovação das funcionalidades demonstradas (issue #85) | Evellyn Rocha |

@@ -104,7 +104,7 @@ As marcações de tempo das demonstrações e dos feedbacks estão no [guia das 
 
 **Objetivo geral:** Manter o registro das receitas pessoais.
 
-As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
+As operações abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
 
 | Objetivo específico do ator | Fluxo | Evento de início | Condição de entrada | Resultado observável |
 |---|---|---|---|---|
@@ -115,7 +115,7 @@ As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separad
 
 **Análise da delimitação:** Registrar, consultar, editar e excluir receitas constituem objetivos independentes do usuário, vinculados respectivamente aos RF07, RF08, RF09 e RF10. O compartilhamento da entidade financeira não caracteriza, por si só, um objetivo único do ator. Cada operação deve possuir início, interação e resultado próprios.
 
-Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
+Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operações.
 
 ### Pré-condições
 
@@ -403,7 +403,7 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 
 **Objetivo geral:** Manter o registro das despesas pessoais.
 
-As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
+As operações abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
 
 | Objetivo específico do ator | Fluxo | Evento de início | Condição de entrada | Resultado observável |
 |---|---|---|---|---|
@@ -414,7 +414,7 @@ As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separad
 
 **Análise da delimitação:** Registrar, consultar, editar e excluir despesas constituem objetivos independentes do usuário, vinculados respectivamente aos RF15, RF16, RF17 e RF18. O compartilhamento da entidade despesa e de suas regras não caracteriza, por si só, um objetivo único do ator. Cada operação deve possuir início, interação e resultado próprios.
 
-Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
+Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operações.
 
 ### Pré-condições
 
@@ -688,7 +688,7 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 
 ### Efeito da exclusao de categorias nas despesas
 
-Conforme a RN13 e o UC06, a exclusao de uma categoria
+Conforme a RN13 e o UC06, a exclusão de uma categoria
 propria preserva as despesas vinculadas, inclusive
 as de meses anteriores e as previstas para meses futuros.
 
@@ -698,10 +698,10 @@ ser apresentada como "Sem categoria".
 
 As despesas continuam compondo os totais mensais e
 o saldo financeiro. Consultas historicas refletem a
-classificacao atual, e nao uma fotografia das categorias
+classificacao atual, e não uma fotografia das categorias
 existentes na data original do lancamento.
 
-Detalhamento proposto na issue #105, sujeito a validacao
+Detalhamento proposto na issue #105, sujeito a validação
 com as partes interessadas.
 
 ### Requisitos e regras associados
@@ -1146,7 +1146,7 @@ As condições abaixo representam regras de cálculo, emissão de alertas ou fun
 
 ### Alertas de categorias excluidas
 
-A exclusao de uma categoria propria remove os registros
+A exclusão de uma categoria propria remove os registros
 de alertas de limite associados a ela, inclusive os de
 periodos anteriores, conforme a RN13.
 
@@ -1154,19 +1154,19 @@ Alertas pendentes de apresentacao devem ser invalidados.
 Nenhum novo alerta pode ser emitido para a categoria
 excluida.
 
-Notificacoes ja entregues ao dispositivo nao podem ser
+Notificacoes ja entregues ao dispositivo não podem ser
 consideradas retroativamente desfeitas.
 
 Os alertas de outras categorias e os acompanhamentos
-independentes nao devem ser removidos indiscriminadamente.
+independentes não devem ser removidos indiscriminadamente.
 
-Se a exclusao afetar uma meta de gasto vinculada, o
+Se a exclusão afetar uma meta de gasto vinculada, o
 tratamento dessa dependencia deve ser definido e validado
 em conjunto com o UC12 e a D33.
 
 Falhas durante o recalculo local obrigatorio seguem
-a EX04 do UC06. Falhas posteriores de notificacao ou
-sincronizacao nao equivalem a falha da transacao local.
+a EX04 do UC06. Falhas posteriores de notificação ou
+sincronização não equivalem a falha da transacao local.
 
 Detalhamento proposto na issue #105.
 
@@ -1192,18 +1192,18 @@ Detalhamento proposto na issue #105.
 
 **Objetivo geral:** Organizar despesas por categorias.
 
-As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
+As operações abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
 
 | Objetivo especifico do ator | Fluxo | Condicao de entrada | Resultado esperado |
 |---|---|---|---|
-| Consultar categoria | A | Categoria disponivel | Categoria e lancamentos apresentados |
+| Consultar categoria | A | Categoria disponivel | Categoria e lançamentos apresentados |
 | Criar categoria | B | Nome e dados validos | Categoria propria registrada |
-| Editar categoria | C | Categoria existente e operacao permitida | Dados permitidos atualizados |
-| Excluir categoria | D | Categoria propria e confirmacao | Categoria excluida conforme as regras de integridade |
+| Editar categoria | C | Categoria existente e operação permitida | Dados permitidos atualizados |
+| Excluir categoria | D | Categoria propria e confirmação | Categoria excluida conforme as regras de integridade |
 
 **Análise da delimitação:** Consultar categorias, criar, editar e excluir categorias próprias são objetivos independentes. As restrições das categorias padrão devem ser preservadas.
 
-Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
+Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operações.
 
 ### Pré-condições
 
@@ -1465,12 +1465,12 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 A politica abaixo detalha a RN13 e o fluxo D,
 em resposta a issue #105.
 
-**Estado:** proposta documental pendente de validacao
-com a cliente e de verificacao integral no aplicativo.
+**Estado:** proposta documental pendente de validação
+com a cliente e de verificação integral no aplicativo.
 
 #### Consequencias sobre os periodos financeiros
 
-| Elemento | Consequencia da exclusao |
+| Elemento | Consequencia da exclusão |
 | --- | --- |
 | Despesas anteriores | Permanecem registradas como Sem categoria |
 | Despesas atuais e futuras | Permanecem registradas como Sem categoria |
@@ -1479,19 +1479,19 @@ com a cliente e de verificacao integral no aplicativo.
 | Saldo financeiro | Permanece inalterado |
 | Limites da categoria | Removidos |
 | Indicadores da categoria | Deixam de ser apresentados em todos os periodos |
-| Alertas associados | Registros removidos e pendencias invalidadas |
+| Alertas associados | Registros removidos e pendências invalidadas |
 | Outras categorias | Preservadas |
-| Marcador de exclusao | Preservado conforme RN07 |
+| Marcador de exclusão | Preservado conforme RN07 |
 
 A consulta de meses anteriores utiliza a classificacao
-atual dos lancamentos. Portanto, a exclusao altera
-a distribuicao historica por categoria, mas nao
+atual dos lançamentos. Portanto, a exclusão altera
+a distribuicao historica por categoria, mas não
 os valores financeiros dos periodos.
 
 #### Confirmacao antes da exclusao
 
 No passo D2, apresentar o nome da categoria e informar
-explicitamente as consequencias da operacao.
+explicitamente as consequencias da operação.
 
 Mensagem proposta:
 
@@ -1500,9 +1500,9 @@ Mensagem proposta:
 > Todas as despesas vinculadas, inclusive as de meses
 > anteriores, passarao a aparecer como Sem categoria.
 > Os valores das despesas e seu saldo serao preservados.
-> O historico de limites, indicadores e alertas desta
+> O histórico de limites, indicadores e alertas desta
 > categoria sera perdido.
-> Esta acao nao podera ser desfeita.
+> Esta acao não podera ser desfeita.
 
 Acoes: Cancelar e Excluir categoria.
 
@@ -1511,40 +1511,40 @@ conforme o FA05.
 
 #### Integridade e tratamento de falhas
 
-Os passos D4 e D5 devem constituir uma unica operacao
+Os passos D4 e D5 devem constituir uma unica operação
 logica local, com garantia de atomicidade.
 
-A operacao deve contemplar:
+A operação deve contemplar:
 
-1. Validacao da categoria, do proprietario e das dependencias.
+1. Validacao da categoria, do proprietario e das dependências.
 2. Remocao da associacao das despesas em todos os periodos.
 3. Remocao dos limites e registros de alertas afetados.
-4. Registro do marcador de exclusao e das pendencias
-   de sincronizacao elegiveis.
+4. Registro do marcador de exclusão e das pendências
+   de sincronização elegiveis.
 5. Recalculo ou invalidacao consistente dos indicadores
    dependentes.
-6. Confirmacao somente apos a conclusao local consistente.
+6. Confirmacao somente após a conclusão local consistente.
 
 As gravacoes dependentes devem integrar uma transacao
 local atomica. Os calculos obrigatorios devem ser
-validados antes da confirmacao dessa transacao.
+validados antes da confirmação dessa transacao.
 
-Se ocorrer falha antes da confirmacao local, executar
+Se ocorrer falha antes da confirmação local, executar
 rollback e preservar o estado anterior, conforme EX04.
 
-Indicadores derivados nao devem apresentar resultados
+Indicadores derivados não devem apresentar resultados
 parciais ou desatualizados como se fossem validos.
 
-Se ocorrer falha de apresentacao apos a confirmacao
+Se ocorrer falha de apresentacao após a confirmação
 local, informar a indisponibilidade e permitir atualizar
-a consulta, sem afirmar que a exclusao foi desfeita.
+a consulta, sem afirmar que a exclusão foi desfeita.
 
-O envio remoto ocorre apos a conclusao local.
-Uma falha de sincronizacao segue EX05 e UC16,
-sem desfazer a exclusao local.
+O envio remoto ocorre após a conclusão local.
+Uma falha de sincronização segue EX05 e UC16,
+sem desfazer a exclusão local.
 
-A garantia local nao implica atomicidade distribuida
-entre SQLite, Firestore e notificacoes do dispositivo.
+A garantia local não implica atomicidade distribuida
+entre SQLite, Firestore e notificações do dispositivo.
 
 #### Criterios de aceitacao da exclusao de categorias
 
@@ -1553,30 +1553,30 @@ entre SQLite, Firestore e notificacoes do dispositivo.
 | CA105-01 | Excluir categoria com despesas antigas | Despesas preservadas como Sem categoria |
 | CA105-02 | Excluir categoria com despesas atuais e futuras | Despesas preservadas em seus periodos |
 | CA105-03 | Comparar totais antes e depois | Totais e saldo permanecem iguais |
-| CA105-04 | Consultar periodo anterior | Categoria excluida nao aparece nos indicadores |
+| CA105-04 | Consultar periodo anterior | Categoria excluida não aparece nos indicadores |
 | CA105-05 | Excluir categoria com limite e alertas | Limite e registros associados removidos |
-| CA105-06 | Cancelar confirmacao | Nenhuma alteracao realizada |
+| CA105-06 | Cancelar confirmação | Nenhuma alteração realizada |
 | CA105-07 | Tentar excluir categoria padrao | Operacao rejeitada |
 | CA105-08 | Simular falha durante a atualizacao das despesas | Rollback integral das gravacoes locais |
-| CA105-09 | Simular falha no recalculo obrigatorio | Nenhuma confirmacao ou alteracao parcial |
-| CA105-10 | Excluir sem internet | Operacao local concluida; envio elegivel pendente |
+| CA105-09 | Simular falha no recalculo obrigatorio | Nenhuma confirmação ou alteração parcial |
+| CA105-10 | Excluir sem internet | Operacao local concluída; envio elegivel pendente |
 | CA105-11 | Simular falha no envio remoto | Exclusao local preservada |
 | CA105-12 | Receber edicao remota de categoria excluida | Exclusao prevalece conforme RN07 |
 
-Os criterios acima constituem especificacao para testes,
-nao resultados de testes executados.
+Os critérios acima constituem especificacao para testes,
+não resultados de testes executados.
 
 #### Validacao pendente
 
 Confirmar com as partes interessadas:
 
 - A reclassificacao retroativa das despesas.
-- A perda do historico de limites e alertas.
-- A alteracao das consultas historicas por categoria.
-- A clareza da mensagem de confirmacao.
+- A perda do histórico de limites e alertas.
+- A alteração das consultas historicas por categoria.
+- A clareza da mensagem de confirmação.
 - O tratamento de metas de gasto vinculadas.
 
-Verificar a implementacao da atomicidade local com
+Verificar a implementação da atomicidade local com
 injecao de falhas, incluindo os recalculos obrigatorios.
 
 Evidencia de acompanhamento:
@@ -1982,22 +1982,22 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 A consulta de qualquer periodo utiliza as associacoes
 atuais das despesas, conforme RN13 e UC06.
 
-A categoria excluida nao apresenta limite ou indicador
+A categoria excluida não apresenta limite ou indicador
 em meses anteriores, atuais ou futuros.
 
 As despesas reclassificadas como Sem categoria continuam
 nos totais financeiros, mas ficam fora do calculo de
 consumo dos limites por categoria.
 
-A exclusao deve invalidar os indicadores derivados
-afetados, sem alterar os valores dos lancamentos.
+A exclusão deve invalidar os indicadores derivados
+afetados, sem alterar os valores dos lançamentos.
 
-Falhas no recalculo obrigatorio durante a exclusao
+Falhas no recalculo obrigatorio durante a exclusão
 seguem a EX04 do UC06. Falhas em consultas posteriores
 seguem a EX02 deste caso de uso.
 
 Detalhamento proposto na issue #105, pendente de
-validacao e verificacao tecnica.
+validação e verificação técnica.
 
 ### Requisitos e regras associados
 
@@ -2020,19 +2020,19 @@ validacao e verificacao tecnica.
 
 **Objetivo geral:** Gerenciar o acesso a uma conta opcional.
 
-As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
+As operações abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
 
 | Objetivo especifico do ator | Fluxo | Condicao de entrada | Resultado esperado |
 |---|---|---|---|
-| Cadastrar conta | A | Dados validos e conexao | Conta criada, sujeita a confirmacao do e-mail |
-| Entrar na conta | B | Credenciais validas, e-mail confirmado e conexao | Sessao autenticada |
-| Recuperar senha | C | Conta existente e conexao | Senha redefinida apos validacao |
-| Encerrar sessao | D | Sessao ativa | Sessao encerrada e sincronizacao suspensa |
-| Confirmar e-mail | E | Conta cadastrada, ligacao valida e conexao | E-mail confirmado e continuidade conforme fluxo E |
+| Cadastrar conta | A | Dados validos e conexão | Conta criada, sujeita a confirmação do e-mail |
+| Entrar na conta | B | Credenciais validas, e-mail confirmado e conexão | Sessao autenticada |
+| Recuperar senha | C | Conta existente e conexão | Senha redefinida após validação |
+| Encerrar sessao | D | Sessao ativa | Sessao encerrada e sincronização suspensa |
+| Confirmar e-mail | E | Conta cadastrada, ligacao valida e conexão | E-mail confirmado e continuidade conforme fluxo E |
 
 **Análise da delimitação:** Cadastrar uma conta, autenticar-se, recuperar senha, encerrar sessão e confirmar e-mail são objetivos distintos, com condições de início e resultados próprios.
 
-Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
+Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operações.
 
 ### Pré-condições
 
@@ -2444,20 +2444,20 @@ As condições abaixo representam regras de disponibilidade, autenticação e fu
 
 **Objetivo geral:** Consultar e administrar os dados do perfil e da conta.
 
-As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
+As operações abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
 
 | Objetivo especifico do ator | Fluxo | Condicao de entrada | Resultado esperado |
 |---|---|---|---|
-| Consultar perfil | Principal | Dados locais disponiveis | Perfil apresentado sem alteracoes |
-| Alterar senha | A | Sessao ativa e conexao | Senha atualizada independentemente do e-mail |
-| Solicitar alteracao de e-mail | A | Sessao ativa, dados validos e conexao | Solicitacao de alteracao registrada |
-| Confirmar novo e-mail | B | Ligacao valida e conexao | Novo e-mail efetivado |
-| Excluir conta | C | Sessao ativa, conexao, confirmacao e reautenticacao | Pedido remoto registrado e limpeza conforme RN04 e D29 |
-| Limpar dados sem conta | FA08 | Modo sem conta e confirmacao | Base local sem conta limpa, preservando bases vinculadas |
+| Consultar perfil | Principal | Dados locais disponiveis | Perfil apresentado sem alterações |
+| Alterar senha | A | Sessao ativa e conexão | Senha atualizada independentemente do e-mail |
+| Solicitar alteração de e-mail | A | Sessao ativa, dados validos e conexão | Solicitacao de alteração registrada |
+| Confirmar novo e-mail | B | Ligacao valida e conexão | Novo e-mail efetivado |
+| Excluir conta | C | Sessao ativa, conexão, confirmação e reautenticacao | Pedido remoto registrado e limpeza conforme RN04 e D29 |
+| Limpar dados sem conta | FA08 | Modo sem conta e confirmação | Base local sem conta limpa, preservando bases vinculadas |
 
 **Análise da delimitação:** Consultar o perfil, alterar senha, solicitar alteração de e-mail, confirmar o novo e-mail, excluir a conta e limpar os dados locais no modo sem conta são objetivos distintos, com condições e consequências próprias.
 
-Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
+Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operações.
 
 ### Pré-condições
 
@@ -2903,18 +2903,18 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 
 **Objetivo geral:** Administrar e acompanhar metas financeiras.
 
-As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
+As operações abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
 
 | Objetivo especifico do ator | Fluxo | Condicao de entrada | Resultado esperado |
 |---|---|---|---|
 | Registrar meta | A | Dados validos | Meta registrada e progresso calculado |
 | Acompanhar progresso | B | Meta existente | Progresso apresentado sem editar a meta |
 | Editar meta | C | Meta existente e dados validos | Meta atualizada e progresso recalculado |
-| Excluir meta | D | Meta existente e confirmacao | Meta excluida conforme as regras aplicaveis |
+| Excluir meta | D | Meta existente e confirmação | Meta excluida conforme as regras aplicaveis |
 
 **Análise da delimitação:** Registrar, acompanhar, editar e excluir metas financeiras são objetivos independentes. A consulta do progresso não exige alteração da meta.
 
-Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
+Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operações.
 
 ### Pré-condições
 
@@ -3151,7 +3151,7 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 
 Conforme as propostas D28 e D33 e a RN22,
 somente metas de investimento podem contribuir
-para a pontuacao do UC13.
+para a pontuação do UC13.
 
 | Situacao | Contribuicao |
 | --- | --- |
@@ -3167,25 +3167,25 @@ centavos, sem arredondamento do percentual exibido.
 
 O prazo e independente do progresso. Uma meta
 de investimento vencida continua elegivel enquanto
-estiver no estado alcancada.
+estiver no estado alcançada.
 
 Cada ID de meta contribui uma unica vez para o total.
-Superar o alvo nao gera pontos adicionais.
+Superar o alvo não gera pontos adicionais.
 
 A edicao do valor acumulado ou do valor alvo pode
 retirar ou restabelecer a contribuicao da meta.
 
-A exclusao de uma meta retira somente os pontos
-correspondentes. O selo Primeira meta concluida
+A exclusão de uma meta retira somente os pontos
+correspondentes. O selo Primeira meta concluída
 permanece valido se existir outra meta de investimento
-alcancada.
+alcançada.
 
-A ausencia de data comprovavel nao impede a pontuacao.
+A ausencia de data comprovavel não impede a pontuação.
 
 A gravacao da meta e a atualizacao dos dados derivados
 devem respeitar as garantias de integridade da RN22.
-Uma falha de notificacao nao invalida a meta nem
-a pontuacao corretamente calculada.
+Uma falha de notificação não invalida a meta nem
+a pontuação corretamente calculada.
 
 Detalhamento da issue #107, sujeito ao aceite
 das propostas D28 e D33.
@@ -3410,70 +3410,70 @@ A proposta D28 distingue tres elementos:
 | Elemento | Natureza |
 | --- | --- |
 | Selo valido | Condicao recalculada com os dados atuais |
-| Pontuacao | Soma das contribuicoes das metas elegiveis |
+| Pontuacao | Soma das contribuições das metas elegiveis |
 | Historico de desbloqueio | Registro preservado do primeiro desbloqueio |
 
-A retirada de um selo invalido nao apaga o registro
+A retirada de um selo invalido não apaga o registro
 de que ele ja foi desbloqueado.
 
 #### Selo No verde
 
-O criterio utiliza o resultado mensal da RN15,
-e nao o saldo acumulado ou o saldo inicial.
+O critério utiliza o resultado mensal da RN15,
+e não o saldo acumulado ou o saldo inicial.
 
-O mes deve estar encerrado e apresentar receitas
+O mês deve estar encerrado e apresentar receitas
 superiores as despesas.
 
-Um mes com resultado zero ou negativo nao gera selo.
+Um mês com resultado zero ou negativo não gera selo.
 
 Alteracoes retroativas podem conceder, retirar ou
-restabelecer o selo correspondente ao mes afetado.
+restabelecer o selo correspondente ao mês afetado.
 
-A identidade do selo considera o ano e o mes,
+A identidade do selo considera o ano e o mês,
 evitando duplicidade entre avaliacoes e anos distintos.
 
 A data apresentada para esse marco corresponde ao
-ultimo dia do mes de referencia.
+ultimo dia do mês de referência.
 
 #### Selo Primeira meta concluida
 
 Existe um unico selo valido enquanto houver pelo
-menos uma meta de investimento no estado alcancada.
+menos uma meta de investimento no estado alcançada.
 
-A exclusao ou alteracao de uma meta nao retira o
-selo se outra meta continuar atendendo ao criterio.
+A exclusão ou alteração de uma meta não retira o
+selo se outra meta continuar atendendo ao critério.
 
-Quando nenhuma meta permanecer alcancada, o selo
+Quando nenhuma meta permanecer alcançada, o selo
 deixa de ser apresentado como valido.
 
-O historico de desbloqueio permanece registrado.
+O histórico de desbloqueio permanece registrado.
 Na reconquista, preservar a data conhecida mais
 antiga, quando comprovavel.
 
 #### Calculo da pontuacao
 
-A pontuacao proposta corresponde a:
+A pontuação proposta corresponde a:
 
 **Total = 100 x quantidade de IDs distintos de metas
-de investimento no estado alcancada.**
+de investimento no estado alcançada.**
 
 Exemplo: tres metas de investimento alcancadas
 correspondem a 300 pontos.
 
 Se uma delas for excluida ou deixar de estar
-alcancada, o total passa a 200 pontos.
+alcançada, o total passa a 200 pontos.
 
-Se uma meta voltar a estar alcancada, sua contribuicao
+Se uma meta voltar a estar alcançada, sua contribuicao
 volta ao total, sem acumular pontos de avaliacoes
 anteriores.
 
-Metas de gasto nao geram pontos, mesmo quando
+Metas de gasto não geram pontos, mesmo quando
 respeitam o limite durante toda a vigencia.
 
 #### Notificacoes e sincronizacao
 
 O primeiro desbloqueio de um selo pode gerar uma
-notificacao, respeitando RF46, RF58 e UC14.
+notificação, respeitando RF46, RF58 e UC14.
 
 Mensagem proposta:
 
@@ -3483,26 +3483,26 @@ Mensagem proposta:
 A mensagem deve identificar o nome do selo.
 
 A reconquista e a restauracao de um desbloqueio
-ja registrado nao geram uma nova notificacao.
+ja registrado não geram uma nova notificação.
 
-Uma falha na primeira tentativa de notificacao
+Uma falha na primeira tentativa de notificação
 pode permitir nova tentativa conforme EX02,
-desde que o selo continue valido e as preferencias
+desde que o selo continue valido e as preferências
 e permissoes permitam a emissao.
 
-O historico pertence exclusivamente ao usuario.
+O histórico pertence exclusivamente ao usuário.
 Os dispositivos recalculam selos e pontos com os
 dados locais, sem somar totais recebidos de outros
 aparelhos.
 
-O historico de desbloqueio segue as condicoes
-de sincronizacao da RN06, RN07 e UC16.
+O histórico de desbloqueio segue as condicoes
+de sincronização da RN06, RN07 e UC16.
 
 #### Criterios de aceitacao da issue #107
 
 | ID | Cenario | Resultado esperado |
 | --- | --- | --- |
-| CA107-01 | Mes encerrado com receitas maiores que despesas | Um selo No verde para o ano e mes |
+| CA107-01 | Mes encerrado com receitas maiores que despesas | Um selo No verde para o ano e mês |
 | CA107-02 | Mes encerrado com resultado zero ou negativo | Nenhum selo No verde |
 | CA107-03 | Mes corrente com resultado positivo | Nenhum selo antes do encerramento |
 | CA107-04 | Saldo inicial positivo e resultado mensal negativo | Nenhum selo No verde |
@@ -3512,23 +3512,23 @@ de sincronizacao da RN06, RN07 e UC16.
 | CA107-08 | Meta de investimento exatamente no alvo | 100 pontos e selo quando elegivel |
 | CA107-09 | Meta de investimento acima do alvo | 100 pontos sem bonus adicional |
 | CA107-10 | Meta de gasto respeita seu limite | Nenhum ponto |
-| CA107-11 | Duas metas de investimento alcancadas | 200 pontos e um selo Primeira meta concluida |
+| CA107-11 | Duas metas de investimento alcancadas | 200 pontos e um selo Primeira meta concluída |
 | CA107-12 | Excluir uma de duas metas alcancadas | 100 pontos e selo preservado |
-| CA107-13 | Ultima meta deixa de estar alcancada | Pontos e selo retirados; historico preservado |
-| CA107-14 | Meta volta a estar alcancada | Pontos e selo recuperados sem duplicidade |
-| CA107-15 | Meta vencida continua alcancada | Pontos preservados |
-| CA107-16 | Meta alcancada sem data comprovavel | Pontos concedidos; selo sem data quando indeterminavel |
+| CA107-13 | Ultima meta deixa de estar alcançada | Pontos e selo retirados; histórico preservado |
+| CA107-14 | Meta volta a estar alcançada | Pontos e selo recuperados sem duplicidade |
+| CA107-15 | Meta vencida continua alcançada | Pontos preservados |
+| CA107-16 | Meta alcançada sem data comprovavel | Pontos concedidos; selo sem data quando indeterminavel |
 | CA107-17 | Repetir avaliacao sem mudar os dados | Mesmo total e mesmos selos |
-| CA107-18 | Notificacoes desativadas ou sem permissao | Conquistas disponiveis sem notificacao |
-| CA107-19 | Receber exclusao de meta por sincronizacao | Recalculo local sem somar totais remotos |
-| CA107-20 | Restaurar historico de selo ja desbloqueado | Sem duplicidade ou novo alerta |
+| CA107-18 | Notificacoes desativadas ou sem permissao | Conquistas disponiveis sem notificação |
+| CA107-19 | Receber exclusão de meta por sincronização | Recalculo local sem somar totais remotos |
+| CA107-20 | Restaurar histórico de selo ja desbloqueado | Sem duplicidade ou novo alerta |
 | CA107-21 | Falha durante avaliacao das conquistas | Nenhum resultado parcial apresentado como valido |
-| CA107-22 | Falha na emissao de notificacao | Selos e pontos preservados |
+| CA107-22 | Falha na emissao de notificação | Selos e pontos preservados |
 
-Os criterios representam cenarios especificados
-para verificacao, nao testes executados.
+Os critérios representam cenários especificados
+para verificação, não testes executados.
 
-A proposta depende da validacao das partes
+A proposta depende da validação das partes
 interessadas, especialmente quanto aos marcos,
 aos 100 pontos por meta e a retirada de conquistas.
 
@@ -3870,7 +3870,7 @@ O tutorial permanece disponível sem conta ou conexão com a internet, conforme 
 1. O usuário solicita o encerramento do tutorial.
 2. O sistema interrompe a apresentação das etapas restantes.
 3. O sistema preserva os registros financeiros já concluídos durante as etapas, conforme as regras dos casos de uso correspondentes (UC01, UC02, UC12).
-4. O sistema fecha o tutorial e direciona o usuario ao resumo inicial.
+4. O sistema fecha o tutorial e direciona o usuário ao resumo inicial.
 5. O sistema guarda no aparelho que o tutorial já foi oferecido. Em caso de falha nessa gravação, segue a EX02.
 
 **Continuidade:** a interação com o tutorial é encerrada e o usuário pode continuar utilizando o aplicativo. Caso deseje consultar o tutorial novamente, pode acionar o fluxo B.
@@ -3882,17 +3882,17 @@ O tutorial permanece disponível sem conta ou conexão com a internet, conforme 
 **Condicao:** a etapa orienta o registro de receita, despesa ou meta.
 
 1. O sistema explica a finalidade do registro e informa se a atividade utiliza dados reais ou apenas um exemplo.
-2. Antes de abrir um formulario real, o sistema informa que o salvamento confirmado altera os dados financeiros do usuario.
-3. O usuario pode abrir o formulario correspondente ou avancar sem registrar dados.
+2. Antes de abrir um formulario real, o sistema informa que o salvamento confirmado altera os dados financeiros do usuário.
+3. O usuário pode abrir o formulario correspondente ou avancar sem registrar dados.
 4. O registro de receita segue o UC01; o registro de despesa segue o UC02; o registro de meta, quando integrado, segue o UC12.
-5. O salvamento confirmado segue as validacoes, regras de persistencia e sincronizacao do caso de uso correspondente.
-6. Ao salvar com sucesso ou voltar sem salvar, o usuario retorna a mesma etapa do tutorial.
+5. O salvamento confirmado segue as validacoes, regras de persistência e sincronização do caso de uso correspondente.
+6. Ao salvar com sucesso ou voltar sem salvar, o usuário retorna a mesma etapa do tutorial.
 7. Se ocorrer falha no registro, aplica-se a EX03.
-8. O usuario pode repetir a atividade, avancar ou encerrar o tutorial.
+8. O usuário pode repetir a atividade, avancar ou encerrar o tutorial.
 
 **Continuidade:** passo 5 do fluxo principal.
 
-**Exemplo guiado:** quando uma etapa for apenas demonstrativa, os valores apresentados nao sao gravados como lancamentos financeiros e nao alteram saldo, metas ou indicadores.
+**Exemplo guiado:** quando uma etapa for apenas demonstrativa, os valores apresentados não são gravados como lançamentos financeiros e não alteram saldo, metas ou indicadores.
 
 ### Exceções
 
@@ -3956,17 +3956,17 @@ As condições abaixo representam regras de disponibilidade, apresentação e pe
 
 ### Politica proposta para os dados do tutorial
 
-A especificacao adota uma abordagem mista, sujeita a validacao com as clientes e representantes:
+A especificacao adota uma abordagem mista, sujeita a validação com as clientes e representantes:
 
 | Etapa | Tipo de dado | Efeito esperado |
 |---|---|---|
-| Apresentacao | Informativo | Nenhuma alteracao financeira |
-| Receita | Real, mediante confirmacao | Registro e recalculo conforme UC01 |
-| Despesa | Real, mediante confirmacao | Registro e recalculo conforme UC02 |
-| Meta | Exemplo guiado ou formulario real integrado | Exemplo sem persistencia; registro real conforme UC12 |
-| Resumo | Consulta aos dados existentes | Apresentacao dos indicadores sem criar lancamentos |
+| Apresentacao | Informativo | Nenhuma alteração financeira |
+| Receita | Real, mediante confirmação | Registro e recalculo conforme UC01 |
+| Despesa | Real, mediante confirmação | Registro e recalculo conforme UC02 |
+| Meta | Exemplo guiado ou formulario real integrado | Exemplo sem persistência; registro real conforme UC12 |
+| Resumo | Consulta aos dados existentes | Apresentacao dos indicadores sem criar lançamentos |
 
-O PR #117 documenta a reutilizacao dos formularios de receita e despesa e o uso de exemplo guiado de meta enquanto o UC12 estava pendente. A integracao posterior da etapa de metas deve ser verificada antes de ser considerada concluida.
+O PR #117 documenta a reutilizacao dos formularios de receita e despesa e o uso de exemplo guiado de meta enquanto o UC12 estava pendente. A integracao posterior da etapa de metas deve ser verificada antes de ser considerada concluída.
 
 ### Textos propostos para validacao
 
@@ -4007,10 +4007,10 @@ O PR #117 documenta a reutilizacao dos formularios de receita e despesa e o uso 
 - Confirmar a politica mista de dados reais e demonstrativos com as clientes e representantes.
 - Validar os textos propostos e os termos receita, despesa, resultado do mês, saldo acumulado e meta ([D30](decisoes.md#d30)).
 - Confirmar a integracao da etapa de metas com o UC12.
-- Verificar em dispositivo real o retorno a etapa de origem apos salvar ou cancelar.
+- Verificar em dispositivo real o retorno a etapa de origem após salvar ou cancelar.
 - Confirmar a reabertura desde a primeira etapa, sem retomada automatica.
 
-Os criterios acima representam resultados esperados, nao evidencias de testes executados. A [R09](atas/posts/r09.md) registra a avaliação positiva de Maria Vitória sobre o tutorial opcional. A equipe confirmou a aprovação do UC15 pelas clientes.
+Os critérios acima representam resultados esperados, não evidências de testes executados. A [R09](atas/posts/r09.md) registra a avaliação positiva de Maria Vitória sobre o tutorial opcional. A equipe confirmou a aprovação do UC15 pelas clientes.
 
 ### Dependências planejadas (DoR)
 
@@ -4379,11 +4379,11 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.19 | 27/11/2026 | Alinha o fluxo de exclusão e os cenários do UC11 à D29 | Equipe UniCash |
 | 1.20 | 29/11/2026 | Revisa as pré e pós-condições dos UC01 a UC16, diferenciando operações, situações sem dados, resultados esperados e garantias de falha (issue #102) | Evellyn Rocha |
 | 1.21 | 29/11/2026 | Compatibiliza os fluxos principais dos UC01, UC02, UC12 e UC16 com as garantias de falha e os resultados das operações (issue #102) | Evellyn Rocha |
-| 1.22 | 29/11/2026 | Reestrutura os fluxos principais, alternativos e de excecao dos UC01 a UC16, indicando origens, condicoes, continuidades e resultados, e diferenciando regras de funcionamento de fluxos de interacao (issue #101) | Evellyn Rocha |
+| 1.22 | 29/11/2026 | Reestrutura os fluxos principais, alternativos e de exceção dos UC01 a UC16, indicando origens, condicoes, continuidades e resultados, e diferenciando regras de funcionamento de fluxos de interacao (issue #101) | Evellyn Rocha |
 | 1.23 | 29/11/2026 | Revisa o diagrama dos 16 casos de uso, delimita seu escopo, identifica a notação Mermaid e justifica os relacionamentos (issue #99) | Evellyn Rocha |
 | 1.24 | 29/11/2026 | Revisa a delimitacao e justifica o agrupamento dos UC01, UC02, UC06, UC10, UC11 e UC12 (issue #100) | Evellyn Rocha |
-| 1.25 | 29/11/2026 | Completa a especificacao do tutorial inicial e seus criterios de aceitacao (issue #115) | Evellyn Rocha |
-| 1.26 | 29/11/2026 | Uniformiza as condicoes de sincronizacao dos casos de uso e inclui criterios de aceitacao (issue #111) | Evellyn Rocha |
+| 1.25 | 29/11/2026 | Completa a especificacao do tutorial inicial e seus critérios de aceitação (issue #115) | Evellyn Rocha |
+| 1.26 | 29/11/2026 | Uniformiza as condicoes de sincronização dos casos de uso e inclui critérios de aceitação (issue #111) | Evellyn Rocha |
 | 1.27 | 30/11/2026 | Distingue resultado do mês, saldo anterior e saldo acumulado no UC03, UC04, UC08, UC13 e UC15, conforme a proposta D30 (issue #103) | Dante Scarpati |
 | 1.28 | 30/11/2026 | Define, no UC05 e no UC09, o limite percentual em mês sem receitas, a fronteira de 100%, a reemissão de alertas e os indicadores sem dependência de cores; restringe o UC09 aos limites de categoria (issue #113) | Dante Scarpati |
 | 1.29 | 30/11/2026 | Define, no UC01 e no UC02, as datas inexistentes nas recorrências e a edição de séries com ocorrências alteradas; inclui os lançamentos previstos no UC01, UC02, UC03, UC05 e UC09 (issue #104) | Dante Scarpati |
@@ -4391,10 +4391,10 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.31 | 30/11/2026 | Atualiza o UC10, e a validade das ligações no UC11, com a proposta D34 e a RN23: e-mail na conta opcional, política de senha, validade das ligações sem prazo fixo, falha parcial no cadastro e dados locais (issue #108) | Dante Scarpati |
 | 1.32 | 30/11/2026 | Inclui no UC11 os estados, as mensagens e a comunicação da exclusão de conta e a situação da implementação; inclui no UC10 a EX14, conta com exclusão em andamento (issue #109) | Dante Scarpati |
 | 1.33 | 30/11/2026 | Define no UC16 os estados e as mensagens da sincronização, a diferença entre envio concluído e sincronização completa, a correção de registros recusados, as novas tentativas e a restauração em aparelho com dados locais (issue #112) | Dante Scarpati |
-| 1.34 | 30/11/2026 | Registra as evidencias de implementacao do UC03, os incrementos posteriores e as pendencias de validacao (issue #89) | Evellyn Rocha |
-| 1.35 | 30/11/2026 | Detalha exclusao de categorias, efeitos historicos, integridade e criterios de aceitacao (issue #105) | Evellyn Rocha |
-| 1.36 | 30/11/2026 | Detalha conclusao de metas, selos, pontuacao e 22 criterios de aceitacao (issue #107) | Evellyn Rocha |
-| 1.37 | 30/11/2026 | Complementa vinculos de recorrencia e rastreabilidade (issue #116) | Evellyn Rocha |
+| 1.34 | 30/11/2026 | Registra as evidências de implementação do UC03, os incrementos posteriores e as pendências de validação (issue #89) | Evellyn Rocha |
+| 1.35 | 30/11/2026 | Detalha exclusão de categorias, efeitos historicos, integridade e critérios de aceitação (issue #105) | Evellyn Rocha |
+| 1.36 | 30/11/2026 | Detalha conclusão de metas, selos, pontuação e 22 critérios de aceitação (issue #107) | Evellyn Rocha |
+| 1.37 | 30/11/2026 | Complementa vínculos de recorrência e rastreabilidade (issue #116) | Evellyn Rocha |
 | 1.38 | 01/12/2026 | Atualiza no UC11 a situação da exclusão de conta após o PR #137 e registra o prazo de 30 dias aceito na R10 (issue #109) | Dante Scarpati |
 | 1.39 | 01/12/2026 | Registra no UC04 e no UC14 a confirmação, na R10, de que o alerta de saldo negativo fica sempre ligado (issue #103) | Dante Scarpati |
 | 1.40 | 01/12/2026 | Atualiza o FA04 do UC05 para a regra de nova travessia, conforme a R10 e a D31 (issue #113) | Dante Scarpati |
