@@ -17,6 +17,11 @@
   <p>Educação financeira começa com informação organizada.</p>
 </div>
 
+<div class="entrega-chamada" markdown="1">
+**Entrega da Unidade 4 disponível para consulta.** Versão, APK, CI, evidências, homologação e pendências estão reunidos em uma página única.
+[Consultar a entrega da Unidade 4 →](entrega_unidade4.md)
+</div>
+
 ## Nossa proposta
 
 <div class="section-intro" id="nossa-proposta">
@@ -111,9 +116,9 @@ O projeto é desenvolvido em equipe, com foco na colaboração e na construção
   </div>
 </div>
 
-## Como o projeto será desenvolvido
+## Como o projeto foi desenvolvido
 
-A evolução da solução será orientada por protótipos, validações frequentes com a cliente e feedback dos usuários. O projeto adota o **DSDM** como processo de engenharia de software e o **Kanban** como apoio à organização das atividades.
+A evolução da solução foi orientada por protótipos, validações com a cliente e feedback dos usuários. O projeto adotou o **DSDM** como processo de engenharia de software e o **Kanban** como apoio à organização das atividades.
 
 ## Apresentação da visão do produto
 
@@ -144,6 +149,9 @@ A evolução da solução será orientada por protótipos, validações frequent
 <div class="embed-container"> 
   <iframe width="560" height="315" src="https://www.youtube.com/embed/jH_jlU9Jnew?si=2LBw1JChDq7khpPp" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
+
+!!! info "Vídeo final da Unidade 4"
+    O vídeo acima foi incorporado em 01/12/2026 como registro de implementação. Não há confirmação de que seja a apresentação final da Unidade 4. O link da gravação final está aguardando disponibilização e será registrado na [página da entrega](entrega_unidade4.md#video).
 
 ## Explore a documentação
 

@@ -14,14 +14,16 @@ hide:
     <h1 class="ld-anima">Seu dinheiro organizado,<br><span class="ld-destaque">do xerox à formatura.</span></h1>
     <p class="ld-anima">O UniCash foi pensado para ajudar estudantes universitários e famílias a organizar suas finanças, acompanhar gastos e planejar metas. O uso individual funciona com armazenamento no próprio celular, sem exigir conta ou internet.</p>
     <div class="ld-acoes ld-anima">
-      <a class="ld-botao ld-botao--primario" href="inicio/">Ver a documentação do projeto <span aria-hidden="true">→</span></a>
+      <a class="ld-botao ld-botao--primario" href="entrega_unidade4/">Consultar a entrega da Unidade 4 <span aria-hidden="true">→</span></a>
+      <a class="ld-botao ld-botao--secundario" href="inicio/">Ver a documentação do projeto</a>
       <a class="ld-botao ld-botao--secundario" href="#telas">Conhecer o protótipo</a>
     </div>
-    <ul class="ld-numeros ld-anima" aria-label="O projeto em números">
-      <li><strong data-contar="66">66</strong><span>requisitos funcionais</span></li>
-      <li><strong data-contar="32">32</strong><span>RFs no nucleo do MVP (+8 condicionais)</span></li>
-      <li><strong data-contar="8">8</strong><span>reuniões registradas em ata</span></li>
+    <ul class="ld-numeros ld-anima" aria-label="Indicadores atualizados do projeto">
+      <li><strong data-contar="67">67</strong><span>requisitos funcionais catalogados<small>52 vigentes · 7 propostos · 8 retirados</small></span></li>
+      <li><strong data-contar="32">32</strong><span>RFs no núcleo do MVP<small>+ 8 condicionais</small></span></li>
+      <li><strong data-contar="10">10</strong><span>reuniões registradas em ata<small>R01 a R10</small></span></li>
     </ul>
+    <p class="ld-fonte-indicadores">Atualizado em 08/12/2026. <a href="entrega_unidade4/#indicadores">Critérios e fontes dos indicadores</a>.</p>
   </div>
 
   <div class="ld-hero-celulares" aria-hidden="true">
@@ -70,7 +72,7 @@ hide:
     <article class="ld-recurso ld-revela"><span class="ld-icone">🚦</span><h3>Limites em semáforo</h3><p>Cada categoria mostra verde, amarelo, laranja ou vermelho conforme o gasto se aproxima do limite definido.</p></article>
     <article class="ld-recurso ld-revela"><span class="ld-icone">🎯</span><h3>Metas que dá para ver</h3><p>A visão do produto inclui o acompanhamento de metas financeiras. O incremento de metas de gasto e investimento foi integrado ao desenvolvimento pelo UC12, com alertas e validações ainda pendentes.</p></article>
     <article class="ld-recurso ld-revela"><span class="ld-icone">📴</span><h3>Funciona sem internet</h3><p>Você pode usar o aplicativo sem criar conta. Seus dados ficam no aparelho. Se perder o celular, desinstalar o app ou limpar seus dados, poderá perder os registros que não foram sincronizados. A conta e a sincronização são opcionais.</p></article>
-    <article class="ld-recurso ld-revela"><span class="ld-icone">🔒</span><h3>Privacidade de verdade</h3><p>Sem venda de dados, sem pedir dados bancários e com o código aberto para qualquer pessoa conferir.</p></article>
+    <article class="ld-recurso ld-revela"><span class="ld-icone">🔒</span><h3>Controle sobre seus dados</h3><p>O núcleo financeiro foi projetado para uso sem conta; a conta e a sincronização são opcionais. A versão v1.0.0 não possui criptografia própria da base SQLite nem bloqueio de acesso no app. Desinstalação, limpeza de dados ou perda do aparelho pode causar perda dos registros não sincronizados. Consulte o <a href="requisitos_nao_funcionais/#atendimento-dos-rnfs">RNF25</a> e as <a href="entrega_unidade4/#seguranca">limitações conhecidas</a>; use dados fictícios na avaliação.</p></article>
     <article class="ld-recurso ld-revela"><span class="ld-icone">🏆</span><h3>Conquistas pelo hábito</h3><p>Selos, pontos e notificações de conquistas fazem parte do MVP. Um incremento foi integrado pelo UC13, mas os critérios completos de concessão ainda dependem de validação.</p></article>
   </div>
 </section>
@@ -79,23 +81,28 @@ hide:
   <header class="ld-cabecalho ld-revela">
     <span class="ld-rotulo">Escopo e desenvolvimento</span>
     <h2>O que está previsto e o que já foi integrado</h2>
-    <p>Atualizado em 30/11/2026. A visão do produto apresenta os objetivos da solução; o MVP define o recorte priorizado. A integração de código não significa que todas as regras foram implementadas ou aceitas pela cliente.</p>
+    <p>Atualizado em 08/12/2026. A visão do produto apresenta os objetivos da solução; o MVP define o recorte priorizado. A integração de código não significa que todas as regras foram implementadas ou aceitas pela cliente.</p>
   </header>
   <div class="ld-recursos">
     <article class="ld-recurso ld-revela">
-      <h3>Núcleo do MVP</h3>
-      <p>Receitas, despesas, categorias, resumo financeiro, saldos, limites e demais requisitos priorizados para uso individual.</p>
+      <h3>Versão disponível: v1.0.0</h3>
+      <p>Release publicada em 01/12/2026 com APK anexado. Os 16 casos de uso foram integrados à <code>main</code> pelo <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/154">PR #154</a>. O CI verde está no commit <code>396a840</code>; a associação entre APK, build do EAS e commit da tag ainda não está comprovada. <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/releases/tag/v1.0.0">Ver a release</a> · <a href="entrega_unidade4/#versao">Detalhes da versão</a>.</p>
     </article>
     <article class="ld-recurso ld-revela">
-      <h3>Metas e conquistas</h3>
-      <p>Incrementos de metas (UC12, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120">PR #120</a>) e conquistas (UC13, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/132">PR #132</a>) integrados na develop. As demonstrações e a situação do aceite estão na <a href="engenharia_de_requisitos/#situacao-da-validacao-por-caso-de-uso">matriz por caso de uso</a>. As pendências de implementação estão registradas no escopo do MVP.</p>
+      <h3>Núcleo do MVP</h3>
+      <p>32 requisitos no núcleo confirmado e 8 condicionais. Receitas, despesas, categorias, resumo, saldos, limites, metas, conquistas e tutorial compõem o recorte individual; a presença no MVP não comprova homologação. <a href="mvp/#14-limites-do-recorte">Consultar o recorte</a>.</p>
+    </article>
+    <article class="ld-recurso ld-revela">
+      <h3>Metas, conquistas e pendências</h3>
+      <p>Os incrementos de metas (UC12) e conquistas (UC13) estão integrados, mas as regras de saldo, metas de gasto, notificações e previstos ainda têm pendências. A revisão dos objetivos e fluxos está no <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/182">PR #182</a>. A situação por UC está na <a href="engenharia_de_requisitos/#situacao-da-validacao-por-caso-de-uso">matriz de ER</a>.</p>
     </article>
     <article class="ld-recurso ld-revela">
       <h3>Recuperação dos dados</h3>
-      <p>A recuperação em outro aparelho depende dos dados efetivamente sincronizados com a conta. Registros pendentes de envio podem ser perdidos. O backup por arquivo e a importação de extratos estão fora do MVP atual.</p>
+      <p>A recuperação em outro aparelho depende dos dados efetivamente sincronizados. Registros pendentes podem ser perdidos; a versão não tem criptografia própria da base local. O backup por arquivo e a importação de extratos estão fora do MVP. <a href="entrega_unidade4/#seguranca">Limitações de segurança</a>.</p>
     </article>
   </div>
-  <p class="ld-wireframes-link ld-revela"><a href="mvp/">Consultar o escopo, os incrementos e as pendências do MVP</a></p>
+  <p class="ld-wireframes-link ld-revela"><a href="entrega_unidade4/">Consultar a entrega da Unidade 4: versão, CI, evidências e pendências</a></p>
+  <p class="ld-aviso-entrega">A existência do APK e a integração dos 16 UCs não comprovam homologação integral. O feedback positivo atribuído a 15 dos 16 UCs é uma classificação da equipe, não 15 aceites formais.</p>
   <p>A compreensão dos riscos de perda de dados ainda deve ser validada com a cliente e os representantes dos segmentos atendidos.</p>
 </section>
 
@@ -187,6 +194,7 @@ hide:
     </video>
   </div>
   <p class="ld-video-mais ld-revela">Quer a apresentação completa da visão do produto? <a href="https://www.youtube.com/watch?v=3qLZkL-_ePc" target="_blank" rel="noopener">Assista no YouTube ↗</a></p>
+  <p class="ld-video-mais ld-revela">O vídeo final da Unidade 4 ainda não foi identificado. <a href="entrega_unidade4/#video">Consultar a situação da gravação final</a>.</p>
 </section>
 
 <section class="ld-final ld-revela">

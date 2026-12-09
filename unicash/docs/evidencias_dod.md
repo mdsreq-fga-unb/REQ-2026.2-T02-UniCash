@@ -17,7 +17,7 @@ Use o [APK anexado à release v1.0.0](https://github.com/mdsreq-fga-unb/REQ-2026
 1. Baixe o APK pelo link acima, abra o arquivo no aparelho e siga as instruções do Android. Se for solicitada permissão para instalar pela origem do download, revogue-a após a instalação.
 2. Abra o UniCash e escolha continuar sem conta para avaliar o núcleo local. Use dados fictícios na avaliação. Se a atualização falhar, procure a equipe antes de desinstalar ou limpar os dados.
 
-O APK não oferece criptografia própria da base local nem bloqueio de acesso no app. No modo sem conta, desinstalação, limpeza de dados ou perda do aparelho pode causar perda definitiva dos registros, pois o backup por arquivo está fora do escopo. A recuperação por conta depende de os registros terem sido sincronizados. A operação no Firebase real e a publicação das regras ainda precisam de comprovação.
+O APK não oferece criptografia própria da base local nem bloqueio de acesso no app. No modo sem conta, desinstalação, limpeza de dados ou perda do aparelho pode causar perda definitiva dos registros, pois o backup por arquivo está fora do escopo. A recuperação por conta depende de os registros terem sido sincronizados. A publicação das regras e a validação de envio, restauração e convergência no Firebase real estão registradas na [issue #142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/142), conforme relato da equipe; a fila de exclusão executou dois pedidos em 08/12/2026 ([issue #151](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/151)). Permanecem pendentes a criptografia local, o bloqueio de acesso, a política de backups, a homologação formal e o vínculo APK–EAS–commit.
 
 ### Resultado disponível
 
@@ -41,4 +41,5 @@ O APK não oferece criptografia própria da base local nem bloqueio de acesso no
 | Versão | Data | Descrição | Autor |
 | --- | --- | --- | --- |
 | 1.1 | 08/12/2026 | Registra instalação, limitações, teste e envio do APK v1.0.0. | Equipe UniCash |
+| 1.2 | 08/12/2026 | Concilia as evidências de sincronização e exclusão com as issues #142 e #151, mantendo as limitações de proteção local e homologação (issue #173). | Leonardo Ramiro Alves de Oliveira |
 
