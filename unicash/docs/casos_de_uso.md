@@ -98,7 +98,7 @@ As marcações de tempo das demonstrações e dos feedbacks estão no [guia das 
 
 - **Ator principal:** Usuário.
 - **Valor:** manter o registro fiel das entradas de dinheiro, para que totais, saldo e indicadores reflitam a realidade.
-- **Requisitos funcionais:** RF07, RF08, RF09, RF10.
+- **Requisitos funcionais:** RF07, RF08, RF09, RF10, RF32, RF33.
 
 ### Delimitação e objetivos do ator
 
@@ -395,9 +395,11 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 - **Dia inexistente no mês:** em recorrências mensais, a ocorrência cai no último dia do mês quando o dia de início não existe nele e volta ao dia original nos meses em que ele existe. Em recorrências anuais, 29 de fevereiro cai em 28 de fevereiro nos anos não bissextos (RN19). Aplica-se a A5 e C5.
 - **Edição de série com ocorrências alteradas individualmente:** a alteração de valor, título ou descrição com alcance "esta e as próximas" ou "todas" substitui esses dados nas ocorrências abrangidas, inclusive nas alteradas individualmente. A alteração da data ou da repetição refaz a série no trecho abrangido, sem preservar as alterações e exclusões individuais anteriores nesse trecho (RN19). Aplica-se a C5, após o FA08.
 
+**Rastreabilidade de RF32 e RF33:** o RF32 é atendido pelo fluxo A e pelo FA07, que configuram intervalo, unidade e término e geram as ocorrências. O RF33 é atendido pelo fluxo C e pelo FA08, que distinguem “só esta”, “esta e as próximas” e “todas”. Os testes de recorrência e de edição de série estão referenciados na [matriz de Engenharia de Requisitos](engenharia_de_requisitos.md#rastreabilidade-166). A existência do vínculo não comprova a homologação da regra.
+
 ### Requisitos e regras associados
 
-- **Funcionais:** RF07, RF08, RF09, RF10. Relacionados: RF11, RF34, RF39 (recálculo), RF59, RF62, RF32, RF33.
+- **Funcionais:** RF07, RF08, RF09, RF10, RF32, RF33. Relacionados: RF11, RF34, RF39 (recálculo), RF59, RF61, RF62.
 - **Não funcionais específicos:** RNF03, RNF04, RNF05, RNF07, RNF08, RNF14, RNF26, RNF35, RNF27, RNF33, RNF36, RNF38.
 - **Regras de negócio:** RN06, RN07, RN08, RN09, RN10, RN11, RN12, RN13, RN19, RN20.
 
@@ -407,7 +409,7 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 
 - **Ator principal:** Usuário.
 - **Valor:** registrar e classificar os gastos, base de todos os totais, limites e alertas.
-- **Requisitos funcionais:** RF15, RF16, RF17, RF18.
+- **Requisitos funcionais:** RF15, RF16, RF17, RF18, RF32, RF33.
 
 ### Delimitação e objetivos do ator
 
@@ -718,6 +720,8 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 - **Dia inexistente no mês:** em recorrências mensais, a ocorrência cai no último dia do mês quando o dia de início não existe nele e volta ao dia original nos meses em que ele existe. Em recorrências anuais, 29 de fevereiro cai em 28 de fevereiro nos anos não bissextos (RN19). Aplica-se a A5 e C3.
 - **Edição de série com ocorrências alteradas individualmente:** a alteração de valor, título ou descrição com alcance "esta e as próximas" ou "todas" substitui esses dados nas ocorrências abrangidas, inclusive nas alteradas individualmente. A alteração da data ou da repetição refaz a série no trecho abrangido, sem preservar as alterações e exclusões individuais anteriores nesse trecho (RN19). Aplica-se a C3, após o FA08.
 
+**Rastreabilidade de RF32 e RF33:** o RF32 é atendido pelo fluxo A e pelo FA07, que configuram intervalo, unidade e término e geram as ocorrências. O RF33 é atendido pelo fluxo C e pelo FA08, que distinguem “só esta”, “esta e as próximas” e “todas”. Os testes de recorrência e de edição de série estão referenciados na [matriz de Engenharia de Requisitos](engenharia_de_requisitos.md#rastreabilidade-166). A existência do vínculo não comprova a homologação da regra.
+
 ### Efeito da exclusao de categorias nas despesas
 
 Conforme a RN13 e o UC06, a exclusao de uma categoria
@@ -738,7 +742,7 @@ com as partes interessadas.
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF15, RF16, RF17, RF18. Relacionados: RF19 (UC06), RF34, RF37, RF38, RF39, RF59, RF62, RF32, RF33.
+- **Funcionais:** RF15, RF16, RF17, RF18, RF32, RF33. Relacionados: RF19 (UC06), RF34, RF37, RF38, RF39, RF59, RF61, RF62.
 - **Não funcionais específicos:** RNF03, RNF04, RNF05, RNF08, RNF14, RNF26, RNF27, RNF33, RNF35, RNF36, RNF38.
 - **Regras de negócio:** RN06, RN07, RN08, RN09, RN10, RN11, RN12, RN13, RN19, RN20.
 
@@ -838,11 +842,11 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 - **FA03 - Consulta offline (reclassificado como regra de funcionamento):** a ausência de conexão não impede a consulta do resumo financeiro. O sistema calcula os valores a partir dos lançamentos da base local (RN06). Aplica-se ao passo 3 do fluxo principal e ao passo 2 do FA06.
 - **FA04 - Mês futuro (reclassificado como regra de funcionamento):** o sistema inclui os lançamentos de data futura no mês correspondente à data registrada (RN12). Esses lançamentos são previstos até a sua data, e o resumo os identifica como "Previsto" ([D32](decisoes.md#d32)). Aplica-se ao cálculo dos valores do período selecionado.
 - **FA05 - Lançamento alterado ou excluído (reclassificado como regra de funcionamento):** após alterações ou exclusões de lançamentos, o sistema recalcula o resumo financeiro ao reabrir ou retornar à tela (UC01, UC02). Aplica-se aos cálculos realizados no fluxo principal e no FA06.
-- **Apresentação das receitas por dia:** na [R10](atas/posts/r10.md), a cliente preferiu o calendário para consultar as receitas do mês. O aplicativo ainda apresenta uma lista por dia, adotada de forma provisória ([issue #144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/144)). Aplica-se ao passo 4 do fluxo principal e ao passo 3 do FA06.
+- **Apresentação das receitas por dia:** na [R10](atas/posts/r10.md), Leinad preferiu o calendário para consultar as receitas do mês; a transcrição não registra escolha de Maria Vitória. O calendário está implementado e integrado ao resumo pelo commit `c5174ef` e pelo [PR #139](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/139), sem alternância entre lista e calendário. A validação com as duas participantes permanece pendente ([issue #144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/144)). Aplica-se ao passo 4 do fluxo principal e ao passo 3 do FA06.
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF11, RF40. Relacionados: RF07, RF12, RF15, RF34, RF41, RF42, RF55, RF68 (UC07).
+- **Funcionais:** RF11, RF40. Relacionados: RF07, RF12, RF15, RF34, RF41, RF42, RF55, RF61, RF68 (UC07).
 - **Não funcionais específicos:** RNF07, RNF08, RNF20, RNF29, RNF33, RNF34, RNF38.
 - **Regras de negócio:** RN06, RN07, RN09, RN12.
 
@@ -854,7 +858,8 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 | Tutorial no estado vazio (RF55) | [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) | Implementação posterior ao placeholder original |
 | Progresso das metas (RF40) | [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120) | Cálculo real integrado posteriormente |
 | Evolução mensal (UC07) | [PR #122](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/122) | Integrada ao resumo |
-| Lista ou calendário | PR #69 | Lista provisória; decisão da cliente sem registro localizado |
+| Calendário de receitas | commit `c5174ef`, [PR #139](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/139) | Implementado e coberto por `Resumo.test.tsx`; validação com Maria Vitória pendente |
+| RF41 e RF42 (gráfico e percentual por categoria) | `GastosPorCategoria.tsx` | Cobertura parcial; ver [rastreabilidade detalhada](engenharia_de_requisitos.md#rastreabilidade-166) |
 
 O PR #69 relatou 74 suítes e 1325 testes aprovados. Esses resultados correspondem ao incremento original, e não comprovam a validação integral da especificação atual. As atas [R09](atas/posts/r09.md) e [R10](atas/posts/r10.md) registram demonstrações e feedback do UC03. A equipe confirmou a aprovação do UC03 pelas clientes. A adequação às propostas D30 e D32 é acompanhada separadamente.
 
@@ -971,7 +976,7 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF34, RF35. Relacionados: RF07, RF15, RF11, RF17, RF18.
+- **Funcionais:** RF34, RF35. Relacionados: RF07, RF15, RF11, RF17, RF18, RF61.
 - **Não funcionais específicos:** RNF07, RNF08, RNF29, RNF38.
 - **Regras de negócio:** RN06, RN07, RN15, RN16, RN17, RN18.
 
@@ -1192,7 +1197,7 @@ Detalhamento proposto na issue #105.
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF37, RF38. Relacionados: RF39 (UC09), RF19 (UC06), RF12 e RF36 (UC12), RF15, RF58, RF34.
+- **Funcionais:** RF37, RF38. Relacionados: RF39 (UC09), RF19 (UC06), RF12 e RF36 (UC12), RF15, RF58, RF34, RF61.
 
 **Situação da implementação:** o aplicativo emite os alertas de limite para as categorias. Os alertas das metas de gasto ainda não são emitidos ([D31](decisoes.md#d31)).
 - **Não funcionais específicos:** RNF07, RNF08, RNF29, RNF38.
@@ -1602,7 +1607,7 @@ https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/105
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF19, RF65, RF66, RF67. Relacionados: RF15, RF16, RF37, RF38, RF39, RF59, RF62.
+- **Funcionais:** RF19, RF65, RF66, RF67. Relacionados: RF15, RF16, RF37, RF38, RF39, RF59, RF61, RF62.
 - **Não funcionais específicos:** RNF03, RNF04, RNF05, RNF14, RNF35, RNF36.
 - **Regras de negócio:** RN06, RN07, RN09, RN11, RN13, RN14.
 
@@ -1709,7 +1714,7 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF68. Relacionados: RF07, RF15, RF11 (UC03), RF55.
+- **Funcionais:** RF68. Relacionados: RF07, RF15, RF11 (UC03), RF55, RF61.
 - **Não funcionais específicos:** RNF07, RNF08, RNF20, RNF34, RNF38.
 - **Regras de negócio:** RN06, RN07, RN12.
 
@@ -1843,7 +1848,7 @@ As condições abaixo representam regras de validação, persistência e cálcul
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF35. Relacionados: RF34 (UC04), RF11.
+- **Funcionais:** RF35. Relacionados: RF34 (UC04), RF11, RF61.
 - **Não funcionais específicos:** RNF05, RNF14, RNF35.
 - **Regras de negócio:** RN06, RN07, RN16.
 
@@ -2001,7 +2006,7 @@ validacao e verificacao tecnica.
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF39. Relacionados: RF19 (UC06), RF12, RF15, RF34, RF37 e RF38 (UC05).
+- **Funcionais:** RF39. Relacionados: RF19 (UC06), RF12, RF15, RF34, RF37 e RF38 (UC05), RF61.
 - **Não funcionais específicos:** RNF07, RNF08, RNF29, RNF38. A exigência de não depender apenas da cor segue a mesma linha do RNF33, mesmo que a tela não conste na lista de telas principais dele.
 - **Regras de negócio:** RN02, RN06, RN07, RN13, RN14.
 
@@ -2878,7 +2883,7 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF03, RF04, RF05. Relacionados: RF01, RF02, RF06, RF31 (UC10), RF62.
+- **Funcionais:** RF03, RF04, RF05. Relacionados: RF01, RF02, RF06, RF31 (UC10), RF61, RF62.
 - **Não funcionais específicos:** RNF01, RNF02, RNF03, RNF04, RNF05, RNF14, RNF16, RNF32, RNF34, RNF38.
 - **Regras de negócio:** RN01 (administrador único), RN04, RN06, RN11.
 
@@ -3197,7 +3202,7 @@ das propostas D28 e D33.
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF12, RF13, RF14, RF20, RF36. Relacionados: RF37 e RF38 (UC05), RF40 (UC03), RF44 e RF45 (UC13), RF55, RF58, RF62.
+- **Funcionais:** RF12, RF13, RF14, RF20, RF36. Relacionados: RF37 e RF38 (UC05), RF40 (UC03), RF44 e RF45 (UC13), RF55, RF58, RF61, RF62.
 - **Não funcionais específicos:** RNF03, RNF04, RNF05, RNF07, RNF14, RNF29, RNF34, RNF35, RNF38.
 - **Regras de negócio:** RN03, RN06, RN07, RN09, RN10, RN11, RN12, RN14, RN21, RN22.
 
@@ -3535,7 +3540,7 @@ aos 100 pontos por meta e a retirada de conquistas.
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF44, RF45, RF46. Relacionados: RF12 a RF14, RF20 e RF36 (UC12), RF30 e RF57 (grupos, fora do MVP), RF58, RF62.
+- **Funcionais:** RF44, RF45, RF46. Relacionados: RF12 a RF14, RF20 e RF36 (UC12), RF30 e RF57 (grupos, fora do MVP), RF58, RF61, RF62.
 - **Não funcionais específicos:** RNF03, RNF34, RNF38. RNF22 se aplica quando houver classificação do grupo (fora do MVP).
 - **Regras de negócio:** RN06, RN07.
 
@@ -3754,7 +3759,7 @@ Os cenários abaixo representam os resultados esperados, incluindo as propostas 
 
 ### Requisitos e regras associados
 
-- **Funcionais:** RF58. Relacionados: RF37 e RF38 (UC05), RF46 (UC13), RF62.
+- **Funcionais:** RF58. Relacionados: RF37 e RF38 (UC05), RF46 (UC13), RF61, RF62.
 - **Não funcionais específicos:** RNF03, RNF14, RNF34, RNF38.
 - **Regras de negócio:** RN03, RN06, RN07, RN18.
 
@@ -4380,3 +4385,6 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.44 | 08/12/2026 | Esclarece as condições de entrada e reutilização do e-mail após o pedido de exclusão. | Equipe UniCash |
 | 1.45 | 08/12/2026 | Registra o processamento confirmado da fila de exclusão no Firebase real (#151). | Equipe UniCash |
 | 1.46 | 08/12/2026 | Distingue o comportamento da main do esperado para a tela sem sessão no UC16 (#152). | Equipe UniCash |
+| 1.48 | 08/12/2026 | Torna RF32 e RF33 requisitos principais dos UC01 e UC02, acrescenta RF61 aos vínculos transversais e atualiza o UC03 com o calendário implementado e a cobertura parcial de RF41/RF42 (issue #166) | Leonardo Ramiro Alves de Oliveira |
+
+> **Ordenação das versões:** a base usa 1.43 e 1.44 para a #151, 1.45 para o processamento da fila e 1.46 para a #152. O PR #177 usa 1.43 no texto atual e deve ser renumerado para 1.47; a #166 usa 1.48 para não criar versão duplicada. A ordem final depende da integração do PR #177.
