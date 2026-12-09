@@ -355,7 +355,7 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Data e reconquista** | Usar a data comprovada pelos dados de origem. Se ela for indeterminável, exibir o selo sem data. Preservar o histórico quando o selo for retirado. Na reconquista, usar a data mais antiga registrada e manter o alerta restrito ao primeiro desbloqueio. |
 | **Sincronização** | Cada aparelho calcula os selos válidos e a pontuação localmente. Quando habilitada, a sincronização inclui o histórico de desbloqueio, preserva a data conhecida mais antiga para cada selo e mantém o registro de que ele já foi desbloqueado, inclusive sem data. A perda de um selo ou de pontos é refletida após sincronizar a alteração de origem e recalcular. |
 | **Requisitos afetados** | RF44, RF45, RF46, RF62 e RN07. Casos de uso relacionados: UC12, UC13 e UC16. |
-| **Validação (R10)** | Na [R10](atas/posts/r10.md), as participantes preferiram recompensas simbólicas, e a representante dos estudantes sugeriu usar os pontos como progresso para níveis de bronze, prata e ouro, apresentados como estrelas, sem expectativa de troca por prêmios. A forma final de apresentar as conquistas e os critérios de cada nível ficaram para definição. |
+| **Validação (R10)** | Na [R10](atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso), realizada em 30/11/2026, as participantes preferiram recompensas simbólicas. Maria Vitória, representante dos estudantes, sugeriu utilizar os pontos como progresso para níveis de bronze, prata e ouro, representados por estrelas, sem expectativa de troca por prêmios. Evidências na gravação: 21:24–24:49 e 37:47–39:39. Permanecem pendentes a definição dos critérios de progressão, a apresentação final das conquistas e a confirmação dos dois critérios de selo e dos 100 pontos por meta de investimento alcançada. |
 
 #### Complemento da D28 - Issue #107
 
@@ -558,3 +558,4 @@ permanecem pendentes.
 | 1.21 | 01/12/2026 | Registra na D32 as confirmações da R10 sobre o último dia do mês e os lançamentos previstos (issue #104) | Dante Scarpati |
 | 1.22 | 01/12/2026 | Revisa a D33 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10, e ajusta o item 4 da D31 (issue #106) | Dante Scarpati |
 | 1.23 | 01/12/2026 | Registra na D28 a preferência por níveis de bronze, prata e ouro e na D34 a demonstração sem concordância sobre o e-mail, conforme a R10 (issues #106 e #108) | Dante Scarpati |
+| 1.24 | 08/12/2026 | Complementa a D28 com as evidências da R10 sobre recompensas simbólicas e níveis de conquistas (issue #107) | Evellyn Rocha |
