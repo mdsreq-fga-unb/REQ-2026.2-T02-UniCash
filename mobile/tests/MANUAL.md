@@ -209,9 +209,10 @@ Anote o mês e o valor usados antes da edição e após a restauração.
 ## UC09 — Consultar indicadores de consumo por categoria
 
 1. **Limite fixo e faixas.** Com limite fixo de R$ 100,00 em uma categoria sem gastos no mês, cadastre uma despesa de R$ 49,00 e edite sucessivamente para R$ 50,00, R$ 80,00, R$ 90,00, R$ 90,01 e R$ 110,00. Confira, na lista de **Categorias** e em **Consumo por categoria** no Resumo, os valores e as faixas verde, amarela, laranja, laranja, vermelha e vermelha, respectivamente. Confirme também o rótulo da faixa ao cruzar cada fronteira.
-2. **Limite percentual.** Configure outra categoria com limite de 20%. No mesmo mês, registre renda de R$ 500,00 e despesa de R$ 60,00 nessa categoria. Confira limite efetivo de R$ 100,00 e 60% de consumo. Edite a renda para R$ 1.000,00 e confira limite de R$ 200,00 e 30%. Exclua a única receita e confira a indicação de limite indisponível. Remova o limite e confira que o indicador desaparece do Resumo e que a categoria segue na lista.
+2. **Limite percentual.** Configure outra categoria com limite de 20%. No mesmo mês, registre renda de R$ 500,00 e despesa de R$ 60,00 nessa categoria. Confira limite efetivo de R$ 100,00 e 60,0% de consumo. Edite a renda para R$ 1.000,00 e confira limite de R$ 200,00 e 30,0%. Exclua a única receita e confira a indicação de limite indisponível. Remova o limite e confira que o indicador desaparece do Resumo e que a categoria segue na lista.
 3. **Período e recálculo.** Cadastre gastos diferentes em dois meses. Alterne o mês no Resumo e, separadamente, na lista de Categorias. Confira os valores de cada mês. Mova uma despesa para outra categoria ou mês, exclua a despesa e confirme a atualização dos períodos e categorias afetados. Despesas sem categoria ficam fora desses indicadores.
 4. **Offline e isolamento.** Repita uma edição com o app já carregado e em modo avião. As duas telas devem refletir os dados locais. Se houver duas contas de teste, troque de sessão e confirme que cada conta exibe apenas o consumo dos seus próprios lançamentos.
+5. **Precisão do percentual (RN21).** Com limite fixo de R$ 30,00, cadastre uma despesa de R$ 10,00. Confira **33,3%**, com uma casa decimal, nas duas telas.
 
 A [rastreabilidade de integração](RASTREABILIDADE.md#45-pendências-de-integração) aponta os testes de cálculo, troca de mês e isolamento.
 
