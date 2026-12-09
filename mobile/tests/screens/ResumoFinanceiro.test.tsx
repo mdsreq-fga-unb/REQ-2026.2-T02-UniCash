@@ -69,7 +69,9 @@ describe('Resumo financeiro', () => {
     await fireEvent.press(await screen.findByText('Informar saldo inicial'));
     await fireEvent.changeText(screen.getByLabelText('Saldo inicial do mês selecionado'), '-35,10');
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
-    expect(await screen.findByText('Saldo do mês anterior · −R$ 35,10')).toBeTruthy();
+    expect(await screen.findByText('Saldo anterior · −R$ 35,10')).toBeTruthy();
+    expect(screen.getByText('Resultado do mês')).toBeTruthy();
+    expect(screen.getByTestId('saldo-acumulado')).toHaveTextContent(/^Saldo acumulado · /);
     await fireEvent.press(screen.getByText('Alterar saldo inicial'));
     expect(screen.getByLabelText('Saldo inicial do mês selecionado').props.value).toBe('-35,10');
   });
@@ -96,7 +98,7 @@ describe('Resumo financeiro', () => {
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
     expect(await screen.findByText('Não foi possível salvar o saldo inicial. Tente novamente.')).toBeTruthy();
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar' }));
-    expect(await screen.findByText('Saldo do mês anterior · R$ 25,50')).toBeTruthy();
+    expect(await screen.findByText('Saldo anterior · R$ 25,50')).toBeTruthy();
   });
 
   it('bloqueia zero e preenche o saldo inicial gravado ao abrir a edição', async () => {

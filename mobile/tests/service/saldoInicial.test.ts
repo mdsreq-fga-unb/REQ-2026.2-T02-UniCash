@@ -1,5 +1,4 @@
 import { getDb } from '@/db/database';
-import { consultarSaldoAnterior } from '@/features/saldoInicial/referencia';
 import { lerSaldoInicial, salvarSaldoInicial } from '@/features/saldoInicial/service';
 import { enviarSaldoInicial, lerSaldoInicialRemoto, observarConexaoSaldoInicial, restaurarSaldoInicial } from '@/features/saldoInicial/sync';
 import { mesReferenciaValido, valorSaldoInicial } from '@/features/saldoInicial/validacao';
@@ -59,22 +58,6 @@ it('substitui uma única linha e preserva o último saldo quando a gravação fa
   await salvarSaldoInicial({ ...dados, valor_centavos: 0 });
   expect(await lerSaldoInicial()).toMatchObject({ ...dados, valor_centavos: 0 });
   expect(banco.sqlite.prepare('SELECT COUNT(*) AS total FROM saldo_inicial').get()).toEqual({ total: 1 });
-});
-
-it('recalcula a referência na leitura e exclui lançamentos anteriores ao corte', async () => {
-  banco.sqlite.exec(`
-    INSERT INTO receitas (id, valor_centavos, data, titulo, sync_status, criado_em, atualizado_em)
-    VALUES ('out', 500, '2026-10-15', 'Outubro', 'pendente', 'agora', 'agora'),
-           ('nov', 875, '2026-11-15', 'Novembro', 'pendente', 'agora', 'agora');
-  `);
-  expect(await consultarSaldoAnterior('2026-11')).toBe(500);
-  await salvarSaldoInicial(dados);
-  expect(await consultarSaldoAnterior('2026-10')).toBeNull();
-  expect(await consultarSaldoAnterior('2026-11')).toBe(-12550);
-  expect(await consultarSaldoAnterior('2026-12')).toBe(875);
-  await salvarSaldoInicial({ mes_referencia: '2026-12', valor_centavos: 0 });
-  expect(await consultarSaldoAnterior('2026-11')).toBeNull();
-  expect(await consultarSaldoAnterior('2026-12')).toBe(0);
 });
 
 it('mantém a pendência offline e protege uma edição feita durante o envio', async () => {

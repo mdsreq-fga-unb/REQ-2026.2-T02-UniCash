@@ -2,7 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import { useFocusEffect } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { nomeMes, NOMES_MES } from '@/features/receitas/dates';
+import { nomeMes } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import { consultarResumoMensal, type TotaisDoMes } from '@/features/saldo/service';
 import { FormularioSaldo } from '@/components/saldo/FormularioSaldo';
@@ -82,7 +82,7 @@ export function PainelSaldo({ inicio, receitas, despesas, compacto = false }: { 
       {resumo && (
         <View style={[styles.cartao, compacto && styles.cartaoCompacto]}>
           <Text style={styles.rotulo}>
-            {compacto ? `Saldo de ${NOMES_MES[Number(inicio.slice(5, 7)) - 1].toLowerCase()}` : 'Saldo do mês'}
+            Resultado do mês
           </Text>
           <Text style={[
             styles.valor,
@@ -101,9 +101,10 @@ export function PainelSaldo({ inicio, receitas, despesas, compacto = false }: { 
             </Text>
           )}
           {compacto ? <Totais receitas={receitas} despesas={despesas} /> : null}
-          <Text style={styles.rotulo}>
-            Saldo {compacto ? 'do mês anterior' : 'anterior'} {resumo.saldoAnterior === null ? '· sem dados' : `· ${formatarBRL(resumo.saldoAnterior)}`}
-          </Text>
+          <View style={styles.saldos}>
+            <LinhaSaldo rotulo="Saldo anterior" centavos={resumo.saldoAnterior} testID="saldo-anterior" />
+            <LinhaSaldo rotulo="Saldo acumulado" centavos={resumo.saldoAcumulado} testID="saldo-acumulado" />
+          </View>
         </View>
       )}
       {erro && (
@@ -131,6 +132,15 @@ export function PainelSaldo({ inicio, receitas, despesas, compacto = false }: { 
   );
 }
 
+/** RN16: saldo anterior e saldo acumulado; sem valor, informa que não há dados. */
+function LinhaSaldo({ rotulo, centavos, testID }: { rotulo: string; centavos: number | null; testID: string }) {
+  return (
+    <Text style={styles.rotulo} testID={testID}>
+      {rotulo} {centavos === null ? '· sem dados' : `· ${formatarBRL(centavos)}`}
+    </Text>
+  );
+}
+
 function Totais({ receitas, despesas }: TotaisDoMes) {
   return (
     <View style={styles.totais}>
@@ -155,6 +165,7 @@ function Totais({ receitas, despesas }: TotaisDoMes) {
 const styles = StyleSheet.create({
   acaoCompacta: { color: cores.primaria, fontSize: 13, fontWeight: '600' },
   painel: { gap: 12, marginBottom: 12 },
+  saldos: { gap: 4 },
   acao: { color: cores.primaria, fontSize: 18, fontWeight: '600' },
   cartao: { backgroundColor: cores.fundoSuave, borderColor: cores.borda, borderWidth: 1, borderRadius: raio.cartao, padding: 16, gap: 10 },
   cartaoCompacto: { backgroundColor: cores.branco, padding: 14, gap: 5 },

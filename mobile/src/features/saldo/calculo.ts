@@ -14,14 +14,30 @@ export function calcularSaldo({ receitas, despesas }: TotaisMensais) {
   return receitas - despesas;
 }
 
-export function calcularSaldoAnterior(
+export type ResultadoMensal = { mes: string; resultado: number };
+
+export type Saldos = { saldoAnterior: number | null; saldoAcumulado: number | null };
+
+/**
+ * RN16. O saldo anterior é o saldo acumulado no fim do mês anterior; o saldo
+ * acumulado soma o saldo anterior ao resultado do mês (RN15).
+ *
+ * `anteriores` traz o resultado de cada mês com lançamentos antes de `mes`.
+ * Com saldo inicial, só contam os meses a partir do mês de referência; antes
+ * dele não há saldo anterior nem acumulado. Sem saldo inicial e sem meses
+ * anteriores, não há saldo anterior e o acumulado é o próprio resultado.
+ */
+export function calcularSaldos(
   mes: string,
-  anterior: TotaisMensais | null,
+  resultadoDoMes: number,
+  anteriores: ResultadoMensal[],
   inicial: SaldoInicial | null,
-) {
-  if (inicial && mes < inicial.mes) return null;
-  if (inicial && mes === inicial.mes) return inicial.centavos;
-  return anterior ? calcularSaldo(anterior) : null;
+): Saldos {
+  if (inicial && mes < inicial.mes) return { saldoAnterior: null, saldoAcumulado: null };
+  const considerados = anteriores.filter((item) => item.mes < mes && (!inicial || item.mes >= inicial.mes));
+  if (!inicial && considerados.length === 0) return { saldoAnterior: null, saldoAcumulado: resultadoDoMes };
+  const saldoAnterior = considerados.reduce((total, item) => total + item.resultado, inicial?.centavos ?? 0);
+  return { saldoAnterior, saldoAcumulado: saldoAnterior + resultadoDoMes };
 }
 
 export function indicadorSaldo(saldo: number, receitas: number) {

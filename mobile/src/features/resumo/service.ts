@@ -60,7 +60,7 @@ export interface ResumoMensal {
   mes: number;
   totalReceitasCentavos: number;
   totalDespesasCentavos: number;
-  /** Saldo do mês = receitas − despesas (RN15). O saldo anterior (RF35) fica no UC04. */
+  /** Resultado do mês = receitas − despesas (RN15). Saldo anterior e acumulado (RN16) ficam no UC04. */
   saldoCentavos: number;
   /** Só os dias do mês que têm ao menos uma receita, em ordem crescente (RF11). */
   receitasPorDia: TotalDoDia[];
@@ -242,7 +242,7 @@ export function receitasPorDia(ano: number, mes: number) {
   return calculo((db) => receitasPorDiaNoIntervalo(db, inicio, fim));
 }
 
-/** Saldo do mês: receitas − despesas (RN15, UC04). */
+/** Resultado do mês: receitas − despesas (RN15, UC04). */
 export function saldoDoMes(ano: number, mes: number) {
   const { inicio, fim } = intervaloDoMes(ano, mes);
   return calculo(async (db) => {
