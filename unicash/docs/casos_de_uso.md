@@ -2,95 +2,77 @@
 
 ## Visão geral
 
-O diagrama representa o escopo funcional documentado do UniCash, abrangendo os 16 casos de uso especificados, incluindo funcionalidades locais e funcionalidades condicionadas ao uso de conta.
+O diagrama representa o escopo funcional documentado do UniCash, abrangendo os 16 casos de uso especificados, incluindo funcionalidades locais e funcionalidades condicionadas ao uso de conta. A representação usa notação UML convencional: o ator é um boneco, os casos de uso são elipses, a fronteira do sistema é um retângulo e as linhas contínuas são associações entre o ator e os casos de uso. Não há relações formais de «include» ou «extend» entre os UCs nesta versão.
 
-A representação utiliza uma adaptação da notação de casos de uso da UML em Mermaid. Os elementos arredondados representam casos de uso, o elemento externo representa o ator principal e o agrupamento representa a fronteira do sistema.
+<figure class="diagrama-casos-de-uso">
+  <a class="glightbox" href="../assets/diagramas/casos-de-uso.svg" data-gallery="uml" data-title="Diagrama UML de casos de uso do UniCash">
+    <img src="../assets/diagramas/casos-de-uso.svg" alt="Diagrama UML de casos de uso do UniCash: o ator Usuário está associado aos 16 casos de uso UC01 a UC16 dentro da fronteira Sistema UniCash." loading="lazy">
+  </a>
+  <figcaption>Diagrama UML dos 16 casos de uso do UniCash. Clique na imagem; na visualização, clique na figura para ampliar. Fonte: <a href="../assets/diagramas/casos-de-uso.puml">PlantUML</a> · <a href="../assets/diagramas/casos-de-uso.svg">SVG</a>.</figcaption>
+</figure>
 
-As linhas contínuas representam associações entre o ator e os casos de uso. A relação de inclusão indica comportamento obrigatório incorporado ao caso de uso de origem.
+**Fonte e reprodução.** O SVG é gerado localmente a partir do arquivo PlantUML `unicash/docs/assets/diagramas/casos-de-uso.puml`, com PlantUML 1.2026.10 e Java 21.0.13.1. A partir de `unicash/`, o comando utilizado é `java -jar plantuml.jar -tsvg -charset UTF-8 docs/assets/diagramas/casos-de-uso.puml`; em seguida, `python scripts/ajustar_rotulo_ator.py` mascara o rótulo do ator para que as associações não atravessem o texto. O site publica o SVG versionado; não há geração remota em tempo de acesso.
 
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 28}}}%%
-flowchart LR
-    U(("👤<br/>Usuário"))
-
-    subgraph UniCash["Sistema UniCash"]
-        %% As ligações invisíveis abaixo distribuem os casos em três colunas.
-            UC01([UC01<br/>Gerenciar receitas])
-            UC02([UC02<br/>Gerenciar despesas])
-            UC06([UC06<br/>Gerenciar categorias])
-            UC08([UC08<br/>Gerenciar saldo inicial])
-            UC12([UC12<br/>Gerenciar metas financeiras])
-            UC03([UC03<br/>Consultar resumo financeiro])
-            UC04([UC04<br/>Gerenciar saldo mensal])
-            UC05([UC05<br/>Monitorar limites de gastos])
-            UC07([UC07<br/>Consultar evolução mensal])
-            UC09([UC09<br/>Monitorar consumo por categoria])
-            UC13([UC13<br/>Acompanhar conquistas e pontuação])
-            UC10([UC10<br/>Autenticar usuário])
-            UC11([UC11<br/>Gerenciar perfil])
-            UC16([UC16<br/>Acompanhar sincronização])
-            UC14([UC14<br/>Configurar notificações])
-            UC15([UC15<br/>Consultar tutorial inicial])
-
-        UC01 ~~~ UC05
-        UC02 ~~~ UC09
-        UC06 ~~~ UC10
-        UC08 ~~~ UC14
-        UC12 ~~~ UC13
-        UC05 ~~~ UC11
-        UC05 ~~~ UC13
-        UC09 ~~~ UC16
-        UC10 ~~~ UC11
-        UC14 ~~~ UC16
-
-        UC03 -.->|"«include»"| UC04
-        UC15 -.->|"«extend»"| UC03
-        UC15 -.->|"«extend»"| UC07
-    end
-
-    U --- UC01
-    U --- UC02
-    U --- UC03
-    U --- UC04
-    U --- UC05
-    U --- UC06
-    U --- UC07
-    U --- UC08
-    U --- UC09
-    U --- UC10
-    U --- UC11
-    U --- UC12
-    U --- UC13
-    U --- UC14
-    U --- UC15
-    U --- UC16
-```
+**Leitura do diagrama.** As cores apenas organizam visualmente os grupos: azul para registro e organização; verde para consultas, acompanhamento e monitoramento automático; laranja para preferências e ajuda; lilás para conta e sincronização condicional. Elas não representam subsistemas, atores ou relações UML. O acesso ao tutorial por atalho, as dependências de cálculo e as condições de conta permanecem nas especificações textuais.
 
 ### Revisão dos relacionamentos
 
-Os relacionamentos foram avaliados considerando os objetivos, os fluxos e as condições de execução das especificações.
+Os relacionamentos foram reavaliados pelos objetivos, pelos fluxos, pelas pré-condições e pelos resultados observáveis. Uma transição de tela, um cálculo compartilhado ou uma dependência de dados não foram tratados como «include» ou «extend».
 
-| Casos de uso | Decisão | Justificativa |
-| --- | --- | --- |
-| UC04 e UC01 | Remover inclusão | O cálculo do saldo utiliza receitas existentes, sem exigir a execução das operações de gerenciamento de receitas. |
-| UC04 e UC02 | Remover inclusão | O cálculo do saldo utiliza despesas existentes, sem exigir a execução das operações de gerenciamento de despesas. |
-| UC03 e UC04 | Manter inclusão | A obtenção e apresentação do saldo integra o fluxo obrigatório de consulta do resumo financeiro. |
-| UC15 → UC03 | Adicionar extensão | No estado sem lançamentos, o usuário pode acionar o atalho e iniciar o tutorial. O resumo continua disponível se o usuário dispensar o tutorial. |
-| UC15 → UC07 | Adicionar extensão | No estado sem lançamentos, o usuário pode iniciar o tutorial pelo atalho ou continuar a consulta de evolução mensal. |
-| UC05 e UC09 | Remover inclusão | O cálculo de consumo é compartilhado, mas a emissão de alertas não exige a execução completa da consulta de consumo pelo usuário. |
-| UC07 e UC03 | Remover extensão | A localização da evolução mensal na tela de resumo representa organização da interface, não uma extensão obrigatoriamente caracterizada. |
-| UC08 e UC04 | Remover extensão | O saldo inicial fornece uma referência para os saldos afetados, caracterizando dependência de dados e regras de cálculo. |
-| UC05 e UC02 | Remover extensão | Alterações de despesas podem disparar a avaliação automática dos limites, sem caracterizar necessariamente uma extensão do caso de uso. |
-| UC05 e UC06 | Remover extensão | As categorias e seus limites fornecem dados para o monitoramento. |
-| UC11 e UC10 | Remover inclusão | A sessão ativa é uma condição de acesso às operações vinculadas à conta, não uma execução obrigatória do fluxo de autenticação. |
+| Casos de uso | Tipo anterior | Objetivos envolvidos | Evidência e problema | Decisão | Justificativa | Onde a dependência ou navegação permanece | Dependência da #175 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| UC03 e UC04 | «include» de UC03 para UC04 | Consultar o resumo financeiro e gerenciar o saldo mensal | O UC03 apresenta resultado, saldo anterior e saldo acumulado nos passos 3 e 4; o UC04 tem fluxo próprio de consulta do saldo, com objetivo e resultado específicos. A apresentação dos valores no resumo não executa necessariamente todo o UC04. | **Remover a inclusão.** | O UC03 reutiliza cálculos e exibe os valores de saldo, mas não executa obrigatoriamente o comportamento completo do UC04. Há sobreposição de objetivo e de apresentação que precisa ser delimitada pela #175. | Passos 3 e 4 do UC03; fluxo do UC04; D30, RF34, RF35 e RN15 a RN18. | **Sim.** Reavaliar a delimitação de UC03/UC04. |
+| UC15 e UC03 | «extend» de UC15 para UC03 | Consultar o resumo e consultar o tutorial | O FA02 do UC03 oferece um atalho para o tutorial no estado vazio. O resumo continua disponível se o usuário não abrir o tutorial. | **Remover a extensão.** | O atalho é navegação opcional para outro caso de uso; não insere comportamento condicional no objetivo da consulta do resumo. | FA02 do UC03, que mantém o atalho textual. | Não direta; a #175 pode rever o fluxo do UC03. |
+| UC15 e UC07 | «extend» de UC15 para UC07 | Consultar a evolução mensal e consultar o tutorial | O FA02 do UC07 oferece o mesmo atalho no estado vazio. A consulta da evolução não depende do tutorial para atingir seu objetivo. | **Remover a extensão.** | A abertura do tutorial é navegação opcional; não há ponto de extensão nem comportamento inserido no fluxo da evolução. | FA02 do UC07, que mantém o atalho textual. | Não direta; a #175 pode rever o fluxo do UC07. |
+| UC04 e UC01 | «include» removida anteriormente | Gerenciar saldo e gerenciar receitas | O cálculo do saldo lê receitas existentes; não exige executar o cadastro, a edição ou a exclusão de receitas. | **Manter removida.** | Dependência de dados não é inclusão UML. | Fluxo do UC04 e RN15/RN16. | Não. |
+| UC04 e UC02 | «include» removida anteriormente | Gerenciar saldo e gerenciar despesas | O cálculo do saldo lê despesas existentes; não exige executar o cadastro, a edição ou a exclusão de despesas. | **Manter removida.** | Dependência de dados não é inclusão UML. | Fluxo do UC04 e RN15/RN16. | Não. |
+| UC05 e UC09 | «include» removida anteriormente | Monitorar limites e monitorar consumo | O UC05 avalia consumo e emite alertas; o UC09 apresenta o consumo ao usuário. O cálculo é compartilhado, mas a emissão não exige a consulta completa do UC09. | **Manter removida.** | Compartilhamento de cálculo não é inclusão UML. | UC05, UC09 e RN02/RN03/RN14. | Não direta. |
+| UC07 e UC03 | «extend» removida anteriormente | Consultar evolução e consultar resumo | O mês selecionado na evolução permanece alinhado ao resumo, mas a evolução tem objetivo e fluxo próprios. | **Manter removida.** | O alinhamento de período e a localização na interface não caracterizam extensão. | Alinhamento do mês com o UC03 (FA05/FA07) e fluxo do UC07. | Não. |
+| UC08 e UC04 | «extend» removida anteriormente | Gerenciar saldo inicial e gerenciar saldo mensal | O saldo inicial fornece referência de cálculo para o saldo anterior e o acumulado. | **Manter removida.** | Dependência de dados e regra de cálculo não é extensão UML. | UC08, UC04 e RN16. | Não. |
+| UC05 e UC02 | «extend» removida anteriormente | Monitorar limites e gerenciar despesas | Alterações de despesas disparam a avaliação automática dos limites. | **Manter removida.** | Disparo automático e dependência de dados não são extensão UML. | Fluxo do UC05 e regras da RN03. | Não. |
+| UC05 e UC06 | «extend» removida anteriormente | Monitorar limites e gerenciar categorias | Categorias e limites fornecem dados para o monitoramento. | **Manter removida.** | Dependência de dados não é extensão UML. | UC06 e RN13/RN14. | Não. |
+| UC11 e UC10 | «include» removida anteriormente | Gerenciar perfil e autenticar usuário | As operações de conta exigem sessão ativa; a consulta local do perfil não. A autenticação é condição de acesso, não execução obrigatória do fluxo de perfil. | **Manter removida.** | Condição de acesso não é inclusão UML. | UC11, UC10 e RNF02. | Não. |
 
-As dependências de dados, os disparos automáticos, as condições de acesso e a navegação entre telas permanecem descritos nas especificações individuais, sem serem representados indevidamente como relações de inclusão ou extensão.
+**Decisão sobre UC03 e UC04.** A inclusão foi removida porque o UC03 não executa necessariamente todo o comportamento do UC04. A revisão publicada no PR #182 (commit `f72c659`) mantém o saldo no objetivo do UC03 e define o objetivo do UC04 como consultar o saldo mensal, tratando cálculos e alertas como comportamentos internos. A sobreposição de objetivos permanece; a inclusão não foi restaurada porque o UC03 não executa os alertas e os demais fluxos internos do UC04. A apresentação dos valores de saldo e o compartilhamento de cálculos permanecem documentados no UC03 e no UC04. A eventual redefinição dos objetivos ou a divisão dos casos de uso depende da #175; nenhum dos dois UCs foi reestruturado nesta issue.
 
-Os agrupamentos organizam o escopo por área. O uso financeiro local está disponível sem conta. O UC10 oferece acesso à conta, e as operações de conta do UC11 exigem sessão ativa. O UC16 permite consultar o estado da sincronização; o envio remoto depende das condições descritas no caso de uso.
+**Decisão sobre UC15.** As duas extensões foram removidas. O acesso ao tutorial no estado vazio do UC03 e do UC07 permanece como atalho textual no FA02. A revisão publicada no PR #182 (commit `f72c659`) descreve a abertura no primeiro acesso, no menu de ajuda e no atalho do estado vazio como formas de iniciar a consulta do tutorial, confirmando que o atalho é navegação opcional. A oferta automática do tutorial no primeiro acesso não foi convertida em relação UML.
+
+A revisão anterior (versão 1.23) mantinha a inclusão UC03 → UC04 e registrava as extensões de UC15 para UC03 e UC07. Esta revisão substitui essas decisões com base na comparação dos objetivos e dos fluxos, sem reestruturar os UCs. As dependências de dados, os disparos automáticos, as condições de acesso e a navegação entre telas permanecem descritos nas especificações individuais, sem serem representados como relações de inclusão ou extensão.
+
+### Revisão dos atores e associações
+
+O Usuário é o único ator externo representado. O Firebase, o SQLite, o relógio, o serviço de notificações e os demais componentes internos não foram representados como atores. O UC05 e o UC13 têm comportamentos automáticos, mas o Usuário permanece associado porque inicia operações, consulta resultados ou recebe os avisos. Os UCs de conta são condicionais e continuam associados ao Usuário; isso não exige autenticação para os demais UCs.
+
+| UC | Ator principal | Objetivo | Interação direta ou automática | Associação UML | Condição de conta | Conexão | Justificativa |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| UC01 | Usuário | Gerenciar receitas | Direta | Usuário — UC01 | Opcional | Offline | Registro, consulta, edição e exclusão locais. |
+| UC02 | Usuário | Gerenciar despesas | Direta | Usuário — UC02 | Opcional | Offline | Registro, consulta, edição e exclusão locais. |
+| UC03 | Usuário | Consultar resumo financeiro | Direta | Usuário — UC03 | Opcional | Offline | Consulta local do resumo e dos saldos. |
+| UC04 | Usuário | Gerenciar saldo mensal | Direta | Usuário — UC04 | Opcional | Offline | Consulta do resultado, saldo anterior e acumulado. |
+| UC05 | Usuário | Monitorar limites de gastos | Direta na origem; avaliação e alertas automáticos | Usuário — UC05 | Opcional | Offline | O usuário registra despesas/categorias e recebe os alertas; o sistema avalia o consumo. |
+| UC06 | Usuário | Gerenciar categorias | Direta | Usuário — UC06 | Opcional | Offline | Categorias e limites locais. |
+| UC07 | Usuário | Consultar evolução mensal | Direta | Usuário — UC07 | Opcional | Offline | Consulta local dos meses. |
+| UC08 | Usuário | Gerenciar saldo inicial | Direta | Usuário — UC08 | Opcional | Offline | Registro local do saldo inicial e da referência. |
+| UC09 | Usuário | Monitorar consumo por categoria | Direta | Usuário — UC09 | Opcional | Offline | Consulta dos indicadores de consumo. |
+| UC10 | Usuário | Autenticar usuário | Direta | Usuário — UC10 | Conta necessária para autenticação; opcional para o produto | Conexão para cadastro, entrada, recuperação e confirmação; encerramento offline | Cadastro, entrada, recuperação e sessão. |
+| UC11 | Usuário | Gerenciar perfil | Direta | Usuário — UC11 | Consulta local sem conta (D20); edição e exclusão com sessão | Remoto para edição e exclusão; consulta e limpeza local offline | Perfil, exclusão e limpeza da base local. |
+| UC12 | Usuário | Gerenciar metas financeiras | Direta | Usuário — UC12 | Opcional | Offline | Metas e progresso locais. |
+| UC13 | Usuário | Acompanhar conquistas e pontuação | Direta na consulta; avaliação e notificações automáticas | Usuário — UC13 | Opcional | Offline | Consulta de selos/pontos e recebimento de avisos. |
+| UC14 | Usuário | Configurar notificações | Direta | Usuário — UC14 | Opcional | Offline para a preferência local; sincronização condicional | Preferências locais e condição de permissão do aparelho. |
+| UC15 | Usuário | Consultar tutorial inicial | Direta ou oferta automática no primeiro acesso | Usuário — UC15 | Opcional | Offline | Consulta e reabertura do tutorial. |
+| UC16 | Usuário | Acompanhar sincronização | Direta | Usuário — UC16 | Estado local sem conta; envio/restauração com conta | Consulta offline; envio dependente de conexão | Estado de sincronização e ações condicionais. |
+
+O diagrama não representa o Sistema UniCash como ator. As associações indicam a participação do Usuário no objetivo de cada UC, não uma exigência de conta para todos os fluxos. As dependências de dados, os disparos automáticos e as condições de conexão permanecem nas especificações.
 
 O diagrama apresenta o escopo funcional. As demonstrações, o feedback e a situação do aceite dos 16 casos de uso estão registrados na [matriz de rastreabilidade](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso).
 
 As marcações de tempo das demonstrações e dos feedbacks estão no [guia das reuniões R09 e R10](atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso).
+
+### Compatibilidade com a revisão publicada da #175
+
+A revisão da #175 publicada no [PR #182](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/182), no commit `f72c659` (HEAD `fdcd054`), foi confrontada com o modelo em 08/12/2026. A conferência confirmou que os 16 UCs, seus identificadores e nomes foram preservados; UC03, UC04, UC05, UC07 e UC15 mantêm objetivos e fluxos compatíveis com as decisões desta issue. A revisão também explicita os comportamentos automáticos de UC05, UC13 e UC16, que permanecem internos ao sistema e não criam atores externos. O PR #182 permanece aberto e com conflitos com a base; esta é uma verificação contra uma proposta publicada, não contra uma versão definitivamente integrada. O diagrama Mermaid antigo permanece no PR #182 e não foi usado para restaurar relações.
+
+A #175 continua aberta e sem revisão integrada na base. O diagrama preserva os 16 UCs e corrige apenas a notação e as relações cuja inadequação já está demonstrada. A delimitação e a eventual reestruturação dos UCs, com atenção inicial a UC01/UC02 e à sobreposição entre UC03 e UC04, deverão ser reconferidas após a integração. Este diagrama não deve ser tratado como definitivo enquanto essa dependência permanecer.
 
 <div class="pagina-casos-de-uso" markdown="1">
 
@@ -4380,3 +4362,6 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.44 | 08/12/2026 | Esclarece as condições de entrada e reutilização do e-mail após o pedido de exclusão. | Equipe UniCash |
 | 1.45 | 08/12/2026 | Registra o processamento confirmado da fila de exclusão no Firebase real (#151). | Equipe UniCash |
 | 1.46 | 08/12/2026 | Distingue o comportamento da main do esperado para a tela sem sessão no UC16 (#152). | Equipe UniCash |
+| 1.49 | 08/12/2026 | Substitui o diagrama Mermaid por PlantUML/SVG em notação UML, remove as relações formais sem justificativa semântica e registra a revisão dos relacionamentos e das associações dos 16 UCs (issue #176) | Leonardo Ramiro Alves de Oliveira |
+
+> **Ordenação das versões:** a base usa 1.43 a 1.46 para as issues #151 e #152. O PR #177 usa 1.43 no texto atual; o PR #182 também usa 1.43 para a #175, em conflito com o #177. Os dois precisarão ser renumerados na integração. O PR #181 usa 1.48. A #176 usa 1.49 para não criar versão duplicada; nenhum dos PRs publicados usa esse número. A ordem final depende da integração dos PRs.
