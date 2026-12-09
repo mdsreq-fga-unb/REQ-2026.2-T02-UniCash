@@ -249,7 +249,7 @@ A matriz apresenta uma linha por caso de uso. Os checklists das issues de implem
 | [UC15 — Consultar tutorial inicial](casos_de_uso.md#uc15-consultar-tutorial-inicial) | [Backlog](https://github.com/orgs/mdsreq-fga-unb/projects/130) | RF55 | CP6 → OE1 | pendente de consolidacao | [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117), integrado na `develop` | Consultar evidencias do [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) | Apresentado e aprovado. [Evidência por caso de uso](#validacao-uc15). |
 | [UC16 — Acompanhar sincronização](casos_de_uso.md#uc16-acompanhar-sincronizacao) | [Backlog](https://github.com/orgs/mdsreq-fga-unb/projects/130) | RF62, RF59 | CP6 → OE1; CP1 → OE1 | pendente de consolidacao | [PR #121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121), integrado na `develop` | Consultar evidencias do [PR #121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121) | Apresentado e aprovado. Sincronização real ainda por comprovar. [Evidência por caso de uso](#validacao-uc16). |
 
-**Cobertura documental dos RFs do MVP:** Os UC10 a UC16 passaram a documentar conta, perfil, metas, gamificacao, notificacoes, tutorial e sincronizacao. A cobertura deve ser conferida pelos requisitos funcionais declarados em cada caso de uso. Permanecem pendentes de conciliacao os vinculos explicitos de RF32, RF33, RF41, RF42 e RF61. A existencia de um fluxo relacionado nao comprova a cobertura integral do requisito.
+**Cobertura documental dos RFs do MVP:** Os UC10 a UC16 passaram a documentar conta, perfil, metas, gamificacao, notificacoes, tutorial e sincronizacao. A cobertura deve ser conferida pelos requisitos funcionais declarados em cada caso de uso. Os vínculos explícitos de RF32, RF33, RF41, RF42 e RF61 foram conciliados na subseção [Rastreabilidade detalhada](#rastreabilidade-166); RF32 e RF33 passaram a principais nos UC01 e UC02, e RF41/RF42 permanecem com cobertura parcial. A existência de um fluxo relacionado não comprova a cobertura integral do requisito.
 
 **Pendências de rastreabilidade registradas:**
 
@@ -282,6 +282,113 @@ As pendências devem permanecer rastreáveis na issue
 original ou em uma issue de continuidade vinculada, com
 responsável, critério de conclusão e evidência.
 
+### Conciliação de datas, versões e estados (issue #166) { #conciliacao-166 }
+
+Esta seção confronta registros produzidos em momentos diferentes. A data da fonte não é a data do fato: uma página pode registrar corretamente o estado de 30/11/2026 e continuar desatualizada em 08/12/2026. O objetivo é identificar a situação vigente sem apagar o histórico.
+
+**Estados usados.**
+
+| Estado | O que significa | O que não significa |
+| --- | --- | --- |
+| Planejamento | A atividade, a data ou o escopo foram previstos. | Execução ou entrega. |
+| Implementação | Há código ou incremento produzido. | Integração, publicação ou aceite. |
+| Integração à `develop` | O incremento foi mesclado na branch de desenvolvimento. | Presença na `main` ou em release. |
+| Integração à `main` | O incremento está presente na branch principal por ancestralidade de commits. | Release, APK correspondente ou homologação. |
+| Teste automatizado | Há execução registrada de teste. | Teste em aparelho, UAT ou homologação. |
+| Demonstração | O fluxo foi apresentado e recebeu feedback. | Teste estruturado ou aceite formal. |
+| Publicação de release | Existe tag/release publicada. | Correspondência entre APK, build e commit. |
+| Disponibilização do APK | Existe asset de APK. | Envio, instalação, uso ou aceite. |
+| Homologação formal | Há aceite registrado dos fluxos e da versão avaliada. | Aprovação atribuída pela equipe ou feedback em demonstração. |
+
+O GitHub Pages é construído a partir da branch `docs` pelo workflow `.github/workflows/deploy-pages.yml`. O site não atualiza automaticamente o corpo de issues ou PRs; por isso, uma página pode registrar o estado vigente enquanto a issue correspondente ainda descreve o estado anterior. A data e a versão de cada fonte devem ser lidas em conjunto com esta matriz.
+
+**Matriz de informações históricas e vigentes.**
+
+| Fonte | Registro anterior | Data ou versão | Evidência posterior | Commit ou PR | Situação vigente | Pendência |
+| --- | --- | --- | --- | --- | --- | --- |
+| [MVP](mvp.md#recorte-executavel) | Integração à branch principal e entrega do APK com CI verde pendentes. | 1.27, 08/12/2026 | PR #154 integrou os 16 UCs à `main` em 30/11/2026, 22:12 BRT; release `v1.0.0` publicada em 01/12/2026, 09:43 BRT. | `33607d70`, tag `694a995`, [PR #177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177) | Integração à `main` e release existem; homologação e correspondência do APK não estão comprovadas. | Conciliar a redação com o PR #177 e o PR #180; registrar a correspondência APK–EAS–commit. |
+| [MVP](mvp.md#recorte-executavel) | Os cartões e as issues seriam fechados automaticamente pela automação do quadro. | 1.27, 08/12/2026 | O script do quadro movimenta cartões; o fechamento de issue é evento distinto e precisa ser comprovado no histórico do item. | [PR #177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177) | A automação não deve ser usada como prova de fechamento, implementação ou homologação. | Corrigir o texto do MVP; não tratar Done como conclusão. |
+| [Engenharia de Requisitos](#situacao-da-validacao-por-caso-de-uso) | 15 dos 16 UCs apresentados e aprovados. | 1.18, 30/11/2026 | R09/R10 registram feedback; a aprovação é atribuição da equipe; o UC14 segue sem aceite. | R09, R10 e [PR #177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177) | Feedback positivo e aprovação atribuída; homologação formal não comprovada. | Conciliar com o PR #177; registrar evidência de UAT e aceite. |
+| [Issue #151](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/151) | Exclusão de conta e limpeza local não implementadas na `develop`. | Corpo original, 03/12/2026 | PR #137 integrado à `develop` em 30/11/2026 e à `main` pelo PR #154; testes oficiais 8/8; execução `48196828464` removeu 2 pedidos, sem falhas. | [PR #137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/137), [PR #154](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/154), `8a26cb26` | Código local e processamento remoto comprovados para dois pedidos; D29/D35, prazos, backups e homologação pendentes. | Atualizar a issue; validar prazos e mensagens; registrar a evidência operacional. |
+| [Issue #144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/144) | Decidir entre lista e calendário; lista provisória. | Corpo original, 03/12/2026 | R10 registra preferência de Leinad pelo calendário; calendário integrado em `c5174ef`; 32 testes de resumo aprovados. | `c5174ef`, [PR #139](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/139) | Calendário implementado; Maria Vitória não se manifestou no trecho; validação com as duas participantes pendente. | Atualizar a issue; manter aberta apenas pela validação. |
+| [Issue #143](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/143) | Validar a D30 e implementar o saldo acumulado. | Corpo original, 03/12/2026 | R10 considerou claros os nomes e confirmou o alerta de saldo negativo; implementação de saldo acumulado e rótulos ainda pendente. | R10; PR #180 (matriz da #162) | D30 parcialmente confirmada; implementação anterior à decisão. | Atualizar a issue; implementar #143 e registrar os cenários de teste. |
+| [Issue #140](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/140) | Identificar lançamentos previstos; decisão pendente. | Corpo original, 03/12/2026 | D32 e R10 confirmam que o lançamento futuro entra na soma e deve ser identificado como “Previsto”; implementação ainda ausente. | R10; D32 | Regra registrada; identificação visual pendente. | Implementar #140; atualizar issue e testes. |
+| [Issues #146 e #157](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/146) | Alertas de metas e repetição por nova travessia pendentes. | Corpo original, 03/12/2026 | R10 confirmou a repetição e os alertas de metas; a implementação continua parcial. | R10; D31 | Repetição e metas confirmadas; código não implementado; mês sem receitas, 100% e textos seguem pendentes. | Implementar #146 e #157; não declarar a D31 integralmente homologada. |
+| [Issue #147](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/147) | UC05 usa configuração própria, não a preferência “limite”. | Corpo original, 03/12/2026 | A #162 confirmou o uso de `preferencias_alertas_por_tipo`; a R10 registrou ativação na primeira meta, sem detalhamento. | R10; D25/D27 | Preferência do UC14 não consumida; ativação e sincronização não implementadas. | Atualizar #147; detalhar e implementar os comportamentos pendentes. |
+| [Issue #142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/142) | Sincronização real não comprovada; Rules não publicadas. | Registro anterior a 08/12/2026 | Commit `72766a7` registra publicação das Rules, envio/restauração em seis UCs e convergência entre dois aparelhos. | `72766a7` | Sincronização real registrada conforme relato da equipe; preferências, isolamento entre contas e exclusão não estão cobertos. | Manter o alcance delimitado; não confundir com homologação. |
+| [PR #180 / issue #162](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/180) | Matriz de conciliação funcional em preparação. | 08/12/2026 | O PR #180 tem 1 commit e 3 arquivos; permanece aberto. | `10f42d6` | Conciliação documental disponível, mas não integrada à `docs`. | Integrar e conciliar com #177/#178/#179. |
+| [PR #177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177) | Processo, timeboxes e versão entregue ainda não consolidados no site. | 1.27 reservada | O PR altera 8 arquivos e adiciona `processo_e_entrega.md`; permanece aberto. | `a57c1c3` | Consolidação existe no PR, não na base. | Integrar e renumerar a versão 1.27 do MVP, que colide com a #142. |
+| Release e APK | APK disponível na release `v1.0.0`; CI verde no commit `396a840`; Mobile Release cancelada. | 01/12/2026 | O asset do APK existe; não há correspondência comprovada entre APK, build EAS e commit da tag. A `main` `8a26cb2` altera apenas workflows operacionais, não o APK publicado. | Tag `694a995`; CI `396a840`; `8a26cb2` | Disponibilização existe; correspondência e homologação não comprovadas. | Registrar vínculo APK–EAS–commit (#170). |
+| `develop` e `main` | Incrementos integrados à `develop` ao longo de novembro; 16 UCs integrados à `main`. | 30/11/2026 | `main` atual `8a26cb2`; tag `694a995`; `mobile/` permanece idêntico à tag; a `main` incorporou apenas mudanças operacionais de CI/workflow da exclusão. | PR #154, `b0c20cd`, `8a26cb2` | Integração à `main` concluída; código móvel não mudou; infraestrutura operacional evoluiu depois da release. | Homologação, correspondência do APK e validações de fluxo pendentes. |
+| GitHub Pages e GitHub | O site publica a branch `docs`; as issues permanecem em estado próprio. | Workflow `deploy-pages.yml` | O deploy roda em push para `docs`; issues não são atualizadas automaticamente pelo site. | `.github/workflows/deploy-pages.yml` | Página e issue podem divergir legitimamente por data. | Atualizar issues separadamente; indicar a data/versão nas fontes. |
+
+**Workflow de exclusão de conta em 08/12/2026 (09/12 UTC).** O workflow "Processar exclusões de conta" teve 11 execuções registradas. As execuções 1 a 7, entre 02/12 e 08/12/2026, falharam na etapa "Autenticar no Google Cloud". As execuções 8 e 9, de 08/12/2026, 21h BRT (09/12 UTC), passaram da autenticação e falharam no processamento com `Falha no processamento: 403`. A execução 10 (`48196435389`, commit `b0c20cd`) concluiu o diagnóstico sem remover contas. A execução 11 (`48196828464`, commit `8a26cb26`) processou a fila com sucesso: o job `147938707574` registrou "Pedidos encontrados: 2, removidos: 2, vencidos na execução: 0, falhas: 0". Isso comprova o processamento de dois pedidos no ambiente real; não comprova, por si só, o cumprimento integral dos prazos da RN04, a política de backups, a validação das mensagens da D35 ou a homologação pela cliente.
+
+### Rastreabilidade detalhada dos RF32, RF33, RF41, RF42 e RF61 { #rastreabilidade-166 }
+
+Os cinco RFs já aparecem no catálogo e em casos de uso, mas os vínculos explícitos estavam incompletos. A análise abaixo distingue vínculo documental, implementação, teste e cobertura integral. A matriz funcional da #162, no [PR #180](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/180), não é duplicada aqui.
+
+| RF | Vínculo principal | Fluxos e critérios | Implementação | Testes | Cobertura | Lacuna |
+| --- | --- | --- | --- | --- | --- | --- |
+| **RF32** | UC01 e UC02, fluxo A e FA07. | Registrar receita/despesa com intervalo, unidade (dias, meses ou anos) e término opcional; gerar ocorrências individuais (RN19). | `registrarReceita`/`registrarDespesa`, `criarSerie` e `gerarOcorrencias`; horizonte de 12 meses quando não há término. | `tests/service/receita/recorrencia.test.ts`, `tests/service/despesas.recorrencia.test.ts`, `tests/service/receita/serie.test.ts` e `tests/service/despesas.recorrencia-editar-excluir.test.ts`. | **Implementado e testado**; vínculo principal explícito. | Homologação da regra e validação em aparelho; o limite de 3.700 ocorrências é regra implementada, não validada pela cliente. |
+| **RF33** | UC01 e UC02, fluxo C e FA08. | Editar apenas a ocorrência selecionada; preservar as demais; oferecer “esta”, “esta e as próximas” e “todas” (RN19). | `editarReceita`/`editarDespesa` com `EscopoSerie`; testes separam ocorrência única, próximas e série inteira. | `tests/service/despesas.recorrencia-editar-excluir.test.ts`, `tests/service/receita/serie.test.ts`, `tests/service/serie.mudancaData.test.ts` e `tests/service/receita/edicaoSerie.extras.test.ts`. | **Implementado e testado**; vínculo principal explícito. | Homologação da regra e validação dos casos de série com ocorrências alteradas; D32 ainda tem pontos não discutidos. |
+| **RF41** | UC03, requisito relacionado. | Gráfico de barras com total de despesas por categoria, valores como rótulos e categorias na legenda, no período selecionado. | `GastosPorCategoria` oferece variante de relatório com barras horizontais e uma variante de pizza; o resumo usa a pizza e também o relatório. | Não há teste específico de `GastosPorCategoria`; `Resumo.test.tsx` cobre o resumo, não a forma do gráfico. | **Cobertura parcial.** Há gráfico e valores por categoria, mas o tipo e a legenda não correspondem integralmente à redação; a pizza não é gráfico de barras. | Alinhar o gráfico ao RF41 ou registrar decisão de alteração; criar teste específico. |
+| **RF42** | UC03, requisito relacionado. | Percentual de participação de cada categoria no total de despesas; não apresentar percentual sem despesas; não ajustar a soma a 100% (RN21). | `GastosPorCategoria` calcula `proporcao = gasto / totalExibido`, com uma casa decimal; inclui “Sem categoria ativa” e, na pizza, agrupa categorias próprias em “Outras”. | Não há teste específico do percentual; o teste do resumo não valida a fórmula. | **Cobertura parcial.** A fórmula existe, mas não há teste dedicado e o agrupamento “Outras” altera a apresentação por categoria. | Criar teste de fórmula, despesas sem categoria e estado sem despesas; decidir sobre “Outras”. |
+| **RF61** | Transversal: UC01 a UC09, UC12 a UC15; UC10, UC11 e UC16 condicionais. | Funcionalidades financeiras individuais sem conta, com dados locais; conta apenas para sincronização/restauração. | Base SQLite local; `firebaseConfigurado` é opcional; UC10/UC11/UC16 tratam conta, limpeza e sincronização inativa. | `tests/db/metas.proprietario-uc10.test.ts` (metas sem conta), `tests/features/sincronizacao/service.test.ts` (base local sem sessão), `tests/features/notificacoes/preferencias.test.ts` (preferência local) e testes de UCs locais. | **Cobertura transversal parcial.** A arquitetura e vários fluxos são locais; não há um teste ponta a ponta de todos os UCs sem conta. | Executar roteiro integrado sem conta e offline; verificar separação de bases e limites de sincronização. |
+
+**Vínculos do RF61 por caso de uso.**
+
+| UC | Uso sem conta | Evidência ou limite |
+| --- | --- | --- |
+| UC01 e UC02 | Sim | Serviços locais e testes de recorrência/despesas; sem teste dedicado “sem conta” para todos os fluxos. |
+| UC03 e UC04 | Sim | Cálculos locais; testes de resumo e saldo. |
+| UC05 e UC06 | Sim | Alertas e categorias locais; testes de alertas e categorias. |
+| UC07, UC08 e UC09 | Sim | Evolução, saldo inicial e consumo calculados localmente; testes correspondentes. |
+| UC12 e UC13 | Sim | Metas sem conta testadas; conquistas calculadas localmente. |
+| UC14 | Sim | Preferências locais testadas; sincronização das preferências não implementada. |
+| UC15 | Sim | Tutorial funciona offline; não foi localizado teste específico de ausência de conta. |
+| UC10 | Condicional | Conta opcional; a ausência de sessão não impede os fluxos locais. |
+| UC11 | Condicional | Limpeza local sem conta implementada e testada. |
+| UC16 | Condicional | Estado de sincronização inativa sem conta; envio dependente de conta. |
+
+**Leitura:** RF32 e RF33 passam a ser requisitos principais dos UC01 e UC02. RF41 e RF42 permanecem relacionados ao UC03, com cobertura parcial e sem teste específico. RF61 é transversal, com cobertura documental e arquitetural, mas sem um teste integrado de todos os UCs sem conta. Nenhum dos cinco deve ser declarado integralmente homologado apenas pela existência do vínculo.
+
+### Propagação das decisões (D24 a D36) { #propagacao-decisoes-166 }
+
+A matriz funcional da #162, no PR #180, registra o comportamento por RF. Esta tabela concentra a propagação entre decisão, requisito, caso de uso, checklist, teste, protótipo e implementação.
+
+| Decisão | Validação e motivo | RF, RN e RNF | UC e fluxo/critério | Checklist e teste | Protótipo | Implementação e versão | Issue/PR | Pendência |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **D24** (20/11/2026) — faixa de 1% a 100% e proteção das categorias padrão | Decisão da equipe; homologação da cliente pendente. | RF19, RF65–RF67; RN13, RN14. | UC06; limites e categorias padrão. | #71; testes de categorias e migrations. | Sem evidência de atualização do protótipo. | Implementada na `v1.0.0`/`main`. | #71 | Homologação da cliente. |
+| **D25** (26/11/2026) — preferências do RF58 | Decisão da equipe; R10 acrescentou ativação na primeira meta, sem detalhamento. | RF37, RF38, RF46, RF58; RN03. | UC05, UC13 e UC14. | #147; `preferencias.test.ts`. | Tela do Perfil; atualização para ativação na primeira meta não localizada. | Preferências implementadas; ativação e consumo pelo UC05 pendentes. | #147 | Detalhar e implementar ativação, permissão e sincronização. |
+| **D26** (27/11/2026) — edição independente de e-mail e senha | Proposta; alinhamento com UC11 pendente. | RF04; RNF14. | UC11; edição de perfil. | Issue #110; testes de conta. | Tela de perfil; sem evidência de atualização específica. | Implementação de perfil existe; independência das operações não comprovada. | #110 | Validar com a equipe e a cliente. |
+| **D27** (27/11/2026) — abrangência e sincronização das preferências | Proposta; R10 confirmou apenas o alerta de saldo sempre ligado. | RF58, RF62; RN18. | UC14 e UC16. | #147; `preferencias.test.ts`. | Tela de preferências; sem evidência de sincronização. | Preferências locais; `estado_sync` pendente sem envio/restauração. | #147 | Implementar sincronização e restauração. |
+| **D28** (30/11/2026) — selos e pontuação | Proposta; R10 preferiu níveis bronze/prata/ouro, sem critérios. | RF44–RF46; RNF22. | UC13. | #149; `Conquistas.test.tsx`, `MANUAL-UC13.md`. | Níveis simbólicos implementados; critérios não definidos. | Implementação existe na `v1.0.0`/`main`. | #149 | Validar critérios e aceite. |
+| **D29** (27/11/2026) — limpeza local e exclusão | Proposta; R10 aceitou 30 dias. | RF05; RN04, RN06; RNF17, RNF34. | UC10 e UC11. | #151; `remocao-conta.test.ts` 8/8; execução `48196828464`. | Telas de perfil/conta; mensagens implementadas. | Código local e processamento remoto de 2 pedidos comprovados; prazos da RN04, backups e homologação pendentes. | #151 | Backups, prazos e validação. |
+| **D30** (30/11/2026) — resultado, saldo anterior, acumulado e inicial | Nomes e alerta confirmados na R10; cálculo completo não homologado. | RF34, RF35; RN15–RN18. | UC03, UC04 e UC08. | #143; `saldo.test.ts`, `ResumoFinanceiro.test.tsx`. | Sem evidência de atualização do protótipo. | Comportamento anterior à D30 na `v1.0.0`/`main`; saldo acumulado ausente. | #143 | Implementar e testar os seis cenários. |
+| **D31** (30/11/2026) — limites, indicadores e alertas | Parcial; R10 confirmou repetição e alertas de metas. | RF37–RF39; RN02, RN03, RN14. | UC05, UC09 e UC12. | #146, #157, #145; `alertas-uc05.test.ts`. | Sem evidência de atualização do protótipo. | Categorias implementadas; metas, travessia e percentual com uma casa pendentes. | #146, #157, #145 | Validar mês sem receitas, 100% e textos. |
+| **D32** (30/11/2026) — datas, séries e previstos | Parcial; R10 confirmou último dia do mês e lançamentos previstos. | RF07, RF09, RF10, RF15, RF17, RF18, RF32, RF33, RF43; RN12, RN19. | UC01, UC02, UC03, UC05, UC09 e UC12. | #140; testes de recorrência e séries. | Sem evidência de atualização do protótipo. | Datas e séries implementadas; marcação “Previsto” ausente. | #140 | Implementar identificação e validar 29/02 e edição de séries. |
+| **D33** (30/11/2026) — metas financeiras | Meta ampla e duas formas de valor guardado confirmadas na R10; situações/prazo não discutidos. | RF12–RF14, RF20, RF36; RN22. | UC12. | #158; `metas.calculadoras.test.ts` e testes de metas. | Sem evidência de atualização do protótipo. | Meta ainda exige categoria; valor guardado aceita total/aporte. | #158 | Implementar meta ampla e validar situações. |
+| **D34** (30/11/2026) — e-mail, senha e ligações | Proposta; R10 demonstrou, mas não registrou concordância. | RF01, RF31; RN23; RNF32. | UC10. | Testes de conta e autenticação. | Telas de conta; sem evidência de atualização do protótipo. | Implementação conforme a proposta na `v1.0.0`/`main`. | Sem issue de código específica | Validação da cliente. |
+| **D35** (30/11/2026) — estados e mensagens da exclusão | Proposta; R10 aceitou o prazo. | RF05; RN04; RNF32. | UC10 e UC11. | #151; testes de remoção e regras; execução `48196828464`. | Mensagens implementadas; sem evidência de atualização do protótipo. | Código local e processamento remoto de 2 pedidos comprovados; estados, mensagens e homologação pendentes. | #151 | Validar mensagens, prazos e estados. |
+| **D36** (30/11/2026) — estados e mensagens da sincronização | Proposta; sem validação integral. | RF59, RF61, RF62; RN06, RN07. | UC10, UC14 e UC16. | #152; testes de sincronização. | Tela de sincronização; “inativa” pendente. | Estados implementados; sem conta ainda mostra “Pendente”. | #152 | Ajustar tela e validar mensagens. |
+
+A matriz não declara todos os artefatos conciliados. Onde não foi localizada atualização do protótipo, do checklist ou do teste, a lacuna permanece explícita.
+
+### Catálogo, grafo e páginas geradas { #catalogo-grafo-166 }
+
+O hook `hooks/rastreabilidade.py` lê a tabela de RFs, os cabeçalhos `## UCxx`, as linhas `**Requisitos funcionais:**` e `**Funcionais:**`, as seções `### RNxx` e a tabela de priorização do MVP. A partir disso, gera uma página por item em `consulta/`, os dados do catálogo, o grafo e as relações nos dois sentidos. A linha `**Funcionais:**` separa principais e relacionados pelo marcador `Relacionados:`.
+
+Com a correção documental:
+
+- RF32 e RF33 passam a ser principais nos UC01 e UC02;
+- RF41 e RF42 permanecem relacionados ao UC03, com cobertura parcial;
+- RF61 aparece como relacionado nos UCs locais e condicionais;
+- as páginas `consulta/rf/RF32`, `RF33`, `RF41`, `RF42` e `RF61` devem listar os vínculos;
+- o grafo deve refletir as mesmas relações.
+
+Não foi necessário alterar o hook: os vínculos são extraídos dos documentos de origem. Se a extração falhar, a correção deve ser feita primeiro nos documentos; uma alteração de hook exigiria teste de regressão específico.
+
 ### Conciliacao da cobertura funcional - Issue #86
 
 **Data:** 30/11/2026.
@@ -310,11 +417,11 @@ cobertura integral, aprovacao da regra ou homologacao.
 
 | RF | Origem | Fluxo relacionado | Encaminhamento |
 | --- | --- | --- | --- |
-| RF32 | CP1, R03 | UC01 e UC02, recorrencia | Consolidar vinculo explicito e verificar periodicidade |
-| RF33 | CP1, R03 | UC01 e UC02, edicao de ocorrencia | Relacionar criterios e testes de escopo da alteracao |
-| RF41 | CP4, R01 e D21 | UC03, relacionado | Verificar cobertura do grafico de despesas |
-| RF42 | CP4, R04 e D21 | UC03, relacionado | Verificar percentuais e estado sem despesas |
-| RF61 | CP5, D10, D12 e D20 | UC10, UC15 e UC16; funcionalidades locais | Consolidar verificacao transversal do modo sem conta |
+| RF32 | CP1, R03 | UC01 e UC02, principal | Vínculo consolidado; implementação e testes verificados na [rastreabilidade detalhada](#rastreabilidade-166). |
+| RF33 | CP1, R03 | UC01 e UC02, principal | Vínculo consolidado; escopos de edição e testes verificados na [rastreabilidade detalhada](#rastreabilidade-166). |
+| RF41 | CP4, R01 e D21 | UC03, relacionado | Cobertura parcial; gráfico e teste específico pendentes ([detalhe](#rastreabilidade-166)). |
+| RF42 | CP4, R04 e D21 | UC03, relacionado | Cobertura parcial; fórmula e estado sem despesas sem teste dedicado ([detalhe](#rastreabilidade-166)). |
+| RF61 | CP5, D10, D12 e D20 | UC01 a UC09, UC12 a UC15; UC10, UC11 e UC16 condicionais | Cobertura transversal parcial; roteiro integrado sem conta pendente ([detalhe](#rastreabilidade-166)). |
 | RF35 | CP4, R03, D21 e D30 | UC04 e UC08 | Cobertura declarada; validar nova redacao e recalculos |
 | RF68 | CP4, UC07 e RN12 | UC07; relacionado ao UC03 | Formalizado como proposta; validar prioridade e aceite |
 
@@ -654,3 +761,6 @@ resultados inexistentes a atividade.
 | 1.16 | 30/11/2026 | Registra a reprogramacao das tecnicas de ER e suas dependencias (issue #97) | Evellyn Rocha |
 | 1.17 | 30/11/2026 | Concilia a validacao original do MVP, as mudancas posteriores, os resultados das tecnicas de ER, o feedback da R09 e as contribuicoes individuais (issue #85) | Evellyn Rocha |
 | 1.18 | 30/11/2026 | Concilia matriz detalhada, cobertura funcional, checklists e evidencias tecnicas (issue #86) | Evellyn Rocha |
+| 1.21 | 08/12/2026 | Registra a conciliação de datas e estados, a rastreabilidade detalhada de RF32, RF33, RF41, RF42 e RF61, a propagação das decisões D24 a D36 e o funcionamento do catálogo e do grafo (issue #166) | Leonardo Ramiro Alves de Oliveira |
+
+> **Ordenação das versões:** as versões 1.19 e 1.20 estão reservadas aos PRs #177 e #178, ainda abertos. A entrada 1.21 da issue #166 foi numerada depois delas para evitar colisão; a ordem final depende da integração dos PRs.
