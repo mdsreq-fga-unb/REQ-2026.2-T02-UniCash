@@ -23,7 +23,7 @@ export const MSG = {
   mesReferencia: 'Mês de referência',
   receitas: 'Receitas',
   despesas: 'Despesas',
-  saldoMes: 'Saldo do mês',
+  saldoMes: 'Resultado do mês',
   meta: 'Meta',
   concluidaEm: 'Concluída em',
   incentivoNoVerde: (mesAno: string) =>

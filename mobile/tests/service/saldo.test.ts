@@ -15,7 +15,7 @@ describe('consulta local do resumo mensal', () => {
   let banco: ReturnType<typeof instalarBanco>;
   beforeEach(() => { banco = instalarBanco(); });
 
-  it('separa os meses na virada do ano e recalcula após exclusão', async () => {
+  it('separa os meses na virada do ano e acumula o saldo após exclusão', async () => {
     await registrarReceita(input({ data: '2026-12-31', valorCentavos: 3000 }));
     await registrarReceita(input({ data: '2027-01-01', valorCentavos: 8000 }));
     await registrarReceita(input({ data: '2027-02-01', valorCentavos: 7000 }));
@@ -24,28 +24,45 @@ describe('consulta local do resumo mensal', () => {
       receitas: 8000,
       saldo: 8000,
       saldoAnterior: 3000,
+      saldoAcumulado: 11000,
     });
+    expect(await consultarResumoMensal('2027-02-01')).toMatchObject({ saldoAnterior: 11000, saldoAcumulado: 18000 });
 
     await excluirReceita(banco.receitas().find((receita) => receita.data === '2027-01-01').id);
     expect(await consultarResumoMensal('2027-01-01')).toMatchObject({
       receitas: 0,
       saldo: 0,
       saldoAnterior: 3000,
+      saldoAcumulado: 3000,
       indicador: { texto: 'Sem receitas no mês' },
     });
+    // Janeiro ficou sem lançamentos: o saldo de dezembro segue acumulado até fevereiro.
     expect(await consultarResumoMensal('2027-02-01')).toMatchObject({
       saldo: 7000,
-      saldoAnterior: null,
+      saldoAnterior: 3000,
+      saldoAcumulado: 10000,
     });
   });
-  it('calcula com despesas e usa o saldo inicial apenas como referência', async () => {
+
+  it('sem saldo inicial nem meses anteriores, informa que não há saldo anterior', async () => {
+    await registrarDespesa(despesa('2026-11-05', 2500));
+    expect(await consultarResumoMensal('2026-11-01')).toMatchObject({
+      saldo: -2500, saldoAnterior: null, saldoAcumulado: -2500,
+    });
+  });
+
+  it('aplica o saldo inicial a partir do mês de referência (RN16)', async () => {
     await registrarReceita(input({ data: '2026-10-31', valorCentavos: 5000 }));
     await registrarReceita(input({ data: '2026-11-01', valorCentavos: 10000 }));
     await registrarDespesa(despesa('2026-11-02', 4800));
     await salvarSaldoInicial({ mes: '2026-11', centavos: -1000 });
-    expect(await consultarResumoMensal('2026-10-01')).toMatchObject({ saldo: 0, saldoAnterior: null });
+
+    // Antes da referência: o resultado do mês aparece, mas sem saldo anterior nem acumulado.
+    expect(await consultarResumoMensal('2026-10-01')).toMatchObject({
+      saldo: 5000, saldoAnterior: null, saldoAcumulado: null,
+    });
     expect(await consultarResumoMensal('2026-10-01', { receitas: 5000, despesas: 1000 }))
-      .toMatchObject({ saldo: 0, saldoAnterior: null });
+      .toMatchObject({ saldo: 4000, saldoAnterior: null, saldoAcumulado: null });
 
     expect(await consultarResumoMensal('2026-11-01')).toMatchObject({
       receitas: 10000,
@@ -53,12 +70,35 @@ describe('consulta local do resumo mensal', () => {
       saldo: 5200,
       saldoAnterior: -1000,
       indicador: { cor: '#9A3412' },
+      saldoAcumulado: 4200,
     });
-    expect(await consultarResumoMensal('2026-12-01')).toMatchObject({ saldo: 0, saldoAnterior: 5200 });
+    // O mês de outubro, anterior à referência, não entra no acumulado.
+    expect(await consultarResumoMensal('2026-12-01')).toMatchObject({
+      saldo: 0, saldoAnterior: 4200, saldoAcumulado: 4200,
+    });
 
     await salvarReferencia({ mes_referencia: '2026-12', valor_centavos: 0 });
-    expect(await consultarResumoMensal('2026-11-01')).toMatchObject({ saldo: 0, saldoAnterior: null });
-    expect(await consultarResumoMensal('2026-12-01')).toMatchObject({ saldo: 0, saldoAnterior: 0 });
+    expect(await consultarResumoMensal('2026-11-01')).toMatchObject({
+      saldo: 5200, saldoAnterior: null, saldoAcumulado: null,
+    });
+    expect(await consultarResumoMensal('2026-12-01')).toMatchObject({ saldo: 0, saldoAnterior: 0, saldoAcumulado: 0 });
+  });
+
+  it('recalcula com o novo saldo inicial sem alterar resultados nem alertas já emitidos', async () => {
+    await registrarReceita(input({ data: '2026-10-05', valorCentavos: 1000 }));
+    await registrarDespesa(despesa('2026-11-05', 3000));
+    const alertas = await consultarAlertas();
+    expect(alertas).toEqual([expect.objectContaining({ mes: '2026-11', saldo_centavos: -3000 })]);
+
+    await salvarSaldoInicial({ mes: '2026-11', centavos: 10000 });
+    expect(await consultarResumoMensal('2026-11-01')).toMatchObject({
+      saldo: -3000, saldoAnterior: 10000, saldoAcumulado: 7000,
+    });
+    await salvarSaldoInicial({ mes: '2026-10', centavos: -500 });
+    expect(await consultarResumoMensal('2026-11-01')).toMatchObject({
+      saldo: -3000, saldoAnterior: 500, saldoAcumulado: -2500,
+    });
+    expect(await consultarAlertas()).toEqual(alertas);
   });
 
   it('registra o saldo positivo anterior ao lançar a primeira despesa do mês', async () => {
