@@ -11,6 +11,17 @@ O objetivo do produto é **auxiliar estudantes universitários, famílias e dema
 - **(OE3)** Disponibilizar informações e indicadores que permitam ao usuário compreender seus hábitos financeiros e tomar decisões mais conscientes;
 - **(OE4)** Incentivar a organização financeira de estudantes universitários, famílias e demais usuários, contribuindo para a redução do endividamento e para a formação de reservas financeiras;
 
+### Alcance dos objetivos na v1.0.0 { #alcance-v100 }
+
+A [primeira versão para Android](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/releases/tag/v1.0.0) apoia a organização financeira individual no aparelho. A tabela relaciona os objetivos à versão entregue com base no [recorte do MVP](mvp.md), nas [demonstrações da #169](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/169#issuecomment-7548951931) e nos [resultados de verificação do DoD](fluxos_verificacao_dod.md).
+
+| Objetivo | Como a v1.0.0 apoia o objetivo | Limite da evidência |
+| --- | --- | --- |
+| **OE1 — Registrar e acompanhar movimentações** | O núcleo local permite registrar e consultar receitas e despesas manualmente, sem exigir conta ou internet (UC01 e UC02). A gravação em Android mostra o registro de uma receita de R$ 100,00 e a atualização do resumo. | Rapidez, facilidade de uso e continuidade do registro ainda dependem de observação com estudantes e famílias. A identificação dos lançamentos previstos está pendente ([D32](decisoes.md#d32)). |
+| **OE2 — Planejar gastos e acompanhar metas** | Categorias e limites apoiam a organização do orçamento (UC05, UC06 e UC09). A gravação em Android mostra avisos de limite de categoria. A [R10](atas/posts/r10.md) demonstrou o acompanhamento de uma meta de investimento com aporte manual (UC12). | A meta de gasto da versão entregue acompanha uma categoria. O cálculo sobre todas as despesas do mês, os alertas de metas e a reemissão a cada nova travessia permanecem pendentes ([D31](decisoes.md#d31), [D33](decisoes.md#d33)). |
+| **OE3 — Compreender a situação financeira** | O resumo, os saldos do mês, os gráficos e a evolução mensal apresentam os totais das movimentações registradas (UC03, UC04 e UC07). | O saldo acumulado definido na [D30](decisoes.md#d30) ainda não foi implementado. A compreensão dos indicadores e seu efeito sobre decisões financeiras ainda não foram avaliados diretamente. |
+| **OE4 — Incentivar a organização financeira** | Metas de investimento e conquistas simbólicas oferecem referências para acompanhar o valor guardado e o progresso (UC12 e UC13). A [R10](atas/posts/r10.md) registra a demonstração do selo da primeira meta concluída e a preferência por recompensas simbólicas. | A confirmação dos critérios de selos e pontos segue pendente ([D28](decisoes.md#d28)). A formação de reservas, a redução de dívidas e a manutenção do hábito ainda não foram medidas. Os grupos estão fora da primeira versão ([D09](decisoes.md#d09)). |
+
 ## 2.3 Características de Produto (mapeadas com os Objetivos Específicos do Produto)
 
 | **ID** | **Característica de Produto (CP)** | **Descrição resumida** | **ID** | **Valor de negócio (VN) principal** | **Contribuição principal** | **Contribuição secundária** |
@@ -19,7 +30,7 @@ O objetivo do produto é **auxiliar estudantes universitários, famílias e dema
 | CP2 | Organização e análise dos gastos | A solução deverá prover a capacidade de estruturar as finanças, agrupando os registros por categorias para facilitar a compreensão dos hábitos de consumo. | VN2 | Melhor compreensão de onde os recursos são alocados e apoio à organização do orçamento. | OE2 | OE3 |
 | CP3 | Planejamento financeiro pessoal | A solução deverá prover a capacidade de projetar o futuro financeiro, estabelecendo orçamentos e acompanhando metas voltadas à economia. | VN3 | Incentivo à formação de reservas financeiras e redução do endividamento. | OE2 | OE4 |
 | CP4 | Visualização da situação financeira | A solução deverá prover a capacidade de fornecer um panorama claro do estado atual das finanças, consolidando saldos, gráficos e resumos periódicos. | VN4 | Apoio à tomada de decisões rápidas a partir de uma compreensão visual da situação financeira. | OE3 | OE2 |
-| CP5 | Gestão da identidade do usuário | A solução deverá prover a capacidade de individualizar a experiência e manter os dados de cada utilizador separados. As funcionalidades individuais funcionam sem conta, com os dados somente no dispositivo; a conta é opcional e serve para sincronizar entre dispositivos e participar de grupos ([RF61](requisitos_funcionais.md#rf61), [D20](decisoes.md#d20)). | VN5 | Garantia de que os dados financeiros fiquem segregados e restritos ao seu respectivo titular, no dispositivo e, quando houver conta, na sincronização. | OE1 | OE4 |
+| CP5 | Gestão da identidade do usuário | A solução deverá prover a capacidade de individualizar a experiência e manter os dados de cada utilizador separados. O núcleo individual funciona sem conta, com armazenamento no aparelho. A conta é opcional para sincronização, e os grupos estão fora da v1.0.0 ([RF61](requisitos_funcionais.md#rf61), [D20](decisoes.md#d20)). | VN5 | Controle sobre a opção de usar uma conta, com isolamento de dados como objetivo de proteção. | OE1 | OE4 |
 | CP6 | Suporte ao uso e operação | A solução deverá prover a capacidade de proporcionar uma experiência de utilização acessível e compreensível, favorecendo a autonomia dos usuários na utilização do produto. | VN6 | Maior autonomia dos usuários e redução das dificuldades de utilização. | OE1 | OE3 |
 | CP7 | Colaboração em grupo de amigos ou família | A solução deverá prover a capacidade de apoiar a organização financeira compartilhada entre amigos e familiares, conciliando objetivos coletivos e necessidades individuais. | VN7 | Facilitação do planejamento financeiro conjunto, respeitando as necessidades e a privacidade dos participantes. | OE4 | OE2 |
 | CP8 | Engajamento e incentivo ao cumprimento de metas | A solução deverá prover a capacidade de estimular o envolvimento contínuo dos usuários na organização de suas finanças e na busca por seus objetivos financeiros. | VN8 | Maior continuidade no acompanhamento financeiro e incentivo à formação de hábitos de organização e economia. | OE4 | OE2 |
@@ -41,7 +52,7 @@ Para o desenvolvimento do UniCash, serão utilizadas tecnologias compatíveis co
 
 Os dados financeiros serão armazenados no próprio dispositivo, em um banco **SQLite**, que será o armazenamento principal da aplicação. De acordo com a arquitetura local-first, o cadastro, a edição, a exclusão, as consultas, os cálculos e os relatórios funcionarão localmente. O suporte offline-first garante que as funcionalidades principais não dependam de conta, internet ou Firebase para serem utilizadas.
 
-A sincronização em nuvem será opcional e utilizará o **Firebase**, plataforma gerenciada do Google, sem backend próprio a ser desenvolvido ou hospedado pela equipe. Quando o usuário optar por criar uma conta e sincronizar seus dados, o aplicativo acessará o banco **Cloud Firestore** diretamente pelo SDK JavaScript do Firebase, compatível com o Expo Go, com autenticação pelo **Firebase Authentication** e controle de acesso pelas **Firebase Security Rules**: regras no próprio serviço garantem que cada usuário leia e altere apenas os seus dados e os dados dos grupos dos quais participa. O Firestore guarda o registro das alterações de cada campo, identificadas por um relógio lógico híbrido (HLC); a combinação dessas alterações é feita no aplicativo, conforme as regras de sincronização definidas nos requisitos.
+A sincronização em nuvem será opcional e utilizará o **Firebase**, plataforma gerenciada do Google, sem backend próprio a ser desenvolvido ou hospedado pela equipe. Quando o usuário optar por criar uma conta e sincronizar seus dados, o aplicativo acessará o banco **Cloud Firestore** diretamente pelo SDK JavaScript do Firebase, compatível com o Expo Go, com autenticação pelo **Firebase Authentication** e controle de acesso pelas **Firebase Security Rules**: as regras de acesso foram definidas para separar os dados por usuário. A publicação das regras e a operação ponta a ponta no Firebase real ainda precisam ser comprovadas na versão entregue. Os grupos permanecem fora do MVP. O Firestore guarda o registro das alterações de cada campo, identificadas por um relógio lógico híbrido (HLC); a combinação dessas alterações é feita no aplicativo, conforme as regras de sincronização definidas nos requisitos.
 
 Durante o desenvolvimento, a equipe executará o aplicativo no **Expo Go**. O ambiente de desenvolvimento será padronizado com **Docker** e **Docker Compose**, que executam o servidor de desenvolvimento do Expo em contêiner e dispensam a instalação local do Node.js; os serviços do Firebase também podem ser executados localmente para testes, pelo Firebase Emulator Suite. As versões instaláveis (APK para Android e, quando houver conta Apple, IPA para iOS) serão geradas na nuvem pelo **EAS Build**, sem exigir Android Studio ou Xcode nas máquinas da equipe.
 
@@ -63,17 +74,26 @@ O Monekin é uma referência especialmente próxima do UniCash por também ser g
 
 O Parsa, por sua vez, parte de uma proposta centrada na conectividade bancária. O projeto utiliza uma arquitetura com armazenamento local e sincronização com um backend, oferecendo integração com Open Finance, categorização de transações, orçamentos e análises financeiras. Seu repositório descreve a solução como orientada à conexão bancária automática, buscando reduzir a necessidade de registrar cada movimentação manualmente. O UniCash se diferencia, no MVP, por priorizar o registro manual, sem exigir integração bancária para seu funcionamento. A arquitetura local-first também busca dar prioridade ao acesso e ao processamento dos dados no dispositivo, enquanto o Parsa adota a sincronização com sua infraestrutura remota. A integração com o Open Finance brasileiro poderá ser considerada em versões futuras, sem constituir uma dependência para a utilização inicial do produto.
 
-### Diferencial do produto e diferencial testado no MVP
+### Diferencial do produto e hipótese de valor do MVP
 
-Os grupos de amigos e família (CP7) diferenciam o **produto completo**, mas ficaram fora do MVP ([D09](decisoes.md#d09)). Por isso, a primeira versão entregue não pode ser justificada por eles. O MVP testa outra hipótese de valor, centrada no uso individual:
+Os grupos de amigos e família (CP7) diferenciam o **produto completo**, mas ficaram fora do MVP ([D09](decisoes.md#d09)). A hipótese da primeira versão está centrada no uso individual.
 
 > **Hipótese de valor do MVP (proposta da equipe, pendente de validação com a cliente):** estudantes universitários e famílias com renda limitada mantêm o registro das próprias finanças por pelo menos quatro semanas quando o registro é rápido ([RNF27](requisitos_nao_funcionais.md)), o consumo dos limites aparece em semáforo ([RF37 a RF39](requisitos_funcionais.md#rf37)), há conquistas pelo cumprimento de metas ([RF44 a RF46](requisitos_funcionais.md#rf44)) e não é preciso criar conta nem ter internet ([RF61](requisitos_funcionais.md#rf61), [D20](decisoes.md#d20)).
 
 | Elemento | Produto completo | MVP |
 |---|---|---|
 | Diferencial principal | Interação em grupos: metas coletivas, privacidade seletiva, comparação e classificação (CP7) | Registro individual sem conta e sem internet, com semáforo de limites e conquistas (CP1, CP3, CP5, CP8) |
-| Como verificar | Fora do escopo desta entrega | Teste de protótipo com tarefas ([cronograma](cronograma.md#tecnicas-de-er-previstas-no-processo)) e, após a implantação, a proporção de participantes que registram movimentações em pelo menos cinco dias por semana durante quatro semanas |
+| Como verificar | Fora do escopo desta entrega | Observação de uso por quatro semanas, conforme o protocolo proposto abaixo. |
 | Situação | Fora do MVP ([D09](decisoes.md#d09)) | Hipótese proposta; métrica e prazo a confirmar com a cliente |
+
+### Protocolo proposto para observar o uso
+
+| Campo | Definição proposta |
+| --- | --- |
+| Participantes | Estudantes universitários, com atenção a estudantes bolsistas, e pessoas que organizam o orçamento da própria família com renda limitada. O tamanho da amostra e o recrutamento aguardam confirmação com a cliente. |
+| Condições | Quatro semanas consecutivas com a mesma versão identificada do APK Android, no próprio aparelho e na rotina habitual. O núcleo pode ser observado no modo sem conta. Antes do início, os participantes recebem a orientação sobre armazenamento e risco de perda. O diário registra os dias de uso e as dificuldades relatadas, sem coletar valores ou detalhes das movimentações. |
+| Métrica | Proporção de participantes que registrarem movimentações em pelo menos cinco dias distintos em **cada uma** das quatro semanas, sobre o total de participantes que iniciarem a observação. Informar o resultado por segmento e registrar desistências e dias sem evidência em separado. |
+| Situação | Protocolo proposto. A coleta ainda não ocorreu e o patamar de sucesso aguarda confirmação. Entrevistas e testes de usabilidade ajudam a interpretar a adesão e a conferir o RNF27. |
 
 ### Base empírica da hipótese
 
@@ -85,11 +105,7 @@ Até esta versão, a equipe **não observou diretamente** estudantes universitá
 | Maria Vitória, representante dos estudantes ([R05](atas/posts/r05.md), [R07](atas/posts/r07.md)) | Como usaria as metas, importação de extrato apenas opcional, consentimento para dados pessoais e cadastro sem CPF nem e-mail | Opinião de uma representante |
 | Alana França, representante das famílias ([R07](atas/posts/r07.md)) | Preferência por um aplicativo que funcione sem internet e guarde os dados só no aparelho; foto do extrato considerada pouco útil | Opinião de uma representante |
 
-Esses registros sustentam decisões de escopo, como o uso sem conta e sem internet, mas não mostram se estudantes e famílias mantêm o hábito de registrar, quanto tempo levam em cada registro nem onde desistem. Essa observação direta virá do **diário financeiro** e da **entrevista contextual**, previstos no processo de ER, com participantes, responsáveis e períodos na seção [Técnicas de ER previstas no processo](cronograma.md#tecnicas-de-er-previstas-no-processo) do cronograma. Até que essas técnicas sejam executadas e registradas, a hipótese de valor do MVP permanece como proposta da equipe.
-
-**Pendência em aberto:** a observação direta de estudantes e famílias ainda não foi feita. Esta pendência só será encerrada quando o diário financeiro ou a entrevista contextual forem executados e o resultado for registrado nesta seção. Até lá, a hipótese de valor do MVP não tem validação com usuários.
-
-Dessa forma, a proposta do UniCash combina características já existentes individualmente no mercado, como gratuidade, código aberto e armazenamento local, com uma experiência voltada à organização financeira individual. Na primeira versão, o valor oferecido é o descrito na hipótese de valor do MVP: registro individual sem conta e sem internet, sem infraestrutura própria a instalar, com semáforo de limites e conquistas. Os grupos de amigos e família ficam para versões posteriores ao MVP e não fazem parte do valor da primeira versão; eles ainda não foram entregues nem validados com usuários.
+Esses registros sustentam decisões de escopo, como oferecer o uso sem conta e sem internet. Os testes de fluxo e as demonstrações da primeira versão registram comportamentos do aplicativo. O [retorno de Leinad após o envio do APK](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/171#issuecomment-7548556650) registra satisfação geral com a entrega. A observação direta do uso continuado, prevista a partir de técnicas como o [diário financeiro e a entrevista contextual](cronograma.md#tecnicas-de-er-previstas-no-processo), segue sem execução comprovada. A hipótese de quatro semanas permanece em aberto.
 
 ## 2.6 Viabilidade da Proposta
 
@@ -102,7 +118,17 @@ Para garantir a viabilidade técnica, o cumprimento do prazo de desenvolvimento 
 - **Sem integração bancária**: o sistema não possuirá integração via API com instituições financeiras, operadoras de cartão de crédito ou com o ecossistema de Open Finance. Uma eventual importação de arquivo de extrato, se voltar ao escopo, não é integração por API: o arquivo seria escolhido e enviado pelo próprio usuário.
 - **Dados Sensíveis**: a aplicação não solicitará e não armazenará dados bancários sensíveis (como senhas de banco, código de segurança de cartões ou números de contas reais), operando apenas com a representação virtual (ex: "Conta Corrente", "Carteira") criada pelo próprio usuário.
 
+### Proteção e recuperação dos dados na primeira versão { #protecao-e-recuperacao-v100 }
+
+No uso sem conta, as movimentações ficam no aparelho. A base local da v1.0.0 não tem criptografia própria do aplicativo (RNF25) nem bloqueio de acesso dentro do app. Quem usa apenas o armazenamento local pode perder os registros definitivamente ao perder o celular, desinstalar o aplicativo ou limpar seus dados. O backup por arquivo fica fora do MVP ([D23](decisoes.md#d23)).
+
+A conta e a sincronização são opcionais. A recuperação por conta depende de os registros terem sido enviados com sucesso. A entrega ainda carece de evidência de envio e restauração ponta a ponta no Firebase real. Consulte o [registro de verificação da v1.0.0](fluxos_verificacao_dod.md).
+
+Na [R10](atas/posts/r10.md), a ausência de criptografia local foi discutida como informação a comunicar, e Leinad concordou com o prazo de até 30 dias para remoção dos dados do servidor após a solicitação de exclusão da conta. A validação da compreensão sobre o risco de perda e a decisão das clientes sobre as limitações de proteção e recuperação seguem sem registro na homologação final. O [registro da #171](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/171#issuecomment-7548556650) documenta o envio do APK e o retorno geral sobre a entrega.
+
 ## 2.7 Benefícios Esperados
+
+Os benefícios abaixo são resultados esperados do uso. A [evidência da v1.0.0](#alcance-v100) sustenta as capacidades demonstradas, enquanto os efeitos no comportamento financeiro aguardam avaliação.
 
 - **Para o cliente:** disponibilizar uma solução de gestão financeira que atenda às necessidades identificadas durante o levantamento de requisitos, oferecendo uma ferramenta acessível para auxiliar estudantes universitários, famílias e demais usuários no controle de suas finanças. A solução também permitirá a evolução contínua do produto a partir do feedback dos usuários e da validação de novas funcionalidades ao longo do desenvolvimento.
 
@@ -130,3 +156,4 @@ Para garantir a viabilidade técnica, o cumprimento do prazo de desenvolvimento 
 | 1.15 | 14/11/2026 | Separa o escopo atual do catálogo completo na seção 2.6, alinha a CP5 ao uso sem conta e registra a hipótese de valor do MVP (issue #16) | Bruno Duarte |
 | 1.16 | 15/11/2026 | Retira os grupos do diferencial da primeira versão nos comparativos com Securo e Monekin e na conclusão da seção 2.5 e registra a base empírica da hipótese de valor do MVP (issue #16) | Bruno Duarte |
 | 1.17 | 17/11/2026 | Registra na seção 2.5 a observação direta de estudantes e famílias como pendência em aberto e remove da conclusão a menção aos grupos como diferencial (issue #16) | Bruno Duarte |
+| 1.18 | 09/12/2026 | Relaciona OE1 a OE4 à entrega da v1.0.0 e registra hipótese, protocolo e limites de privacidade e recuperação (issue #159). | Equipe UniCash |
