@@ -508,6 +508,86 @@ Levantamento realizado em 30/11/2026 (issue #89).
 Para concluir o registro, a equipe deve identificar a versão examinada, a data, os participantes, as tarefas avaliadas, o feedback recebido, as alterações resultantes e o aceite, quando disponíveis.
 
 
+
+### Conciliação das representações dos requisitos — Issue #164
+
+**Data:** 09/12/2026.
+
+**Responsável pela revisão documental:** Evellyn Rocha.
+
+**Referências:** [Issue #164](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/164), [Casos de Uso](casos_de_uso.md), [Decisões](decisoes.md), [MVP](mvp.md), [R09](atas/posts/r09.md) e [R10](atas/posts/r10.md).
+
+#### Identificação das representações
+
+| Artefato | Identificação | Situação |
+| --- | --- | --- |
+| Wireframes de baixa fidelidade | Sete imagens publicadas na página inicial; registros históricos nos commits 39add12 e 965a8ad | Representações históricas, sem validação comprovada |
+| Protótipo navegável | Figma vinculado na página inicial | Versão vigente no Figma pendente de identificação e conferência visual |
+| Telas ilustrativas | Página inicial, versão documental consultada no commit abd83be | Proposta visual; não constitui evidência de implementação |
+| Casos de uso | Versão 1.43, commit f72c659 | Referência documental da revisão |
+| Aplicativo demonstrado | R09 e R10, realizadas em 29/11 e 30/11/2026 | Demonstrações registradas; identificação exata do build pendente |
+
+#### Evidências das demonstrações
+
+Na R09 e na R10 participaram a cliente Leinad Santos França, a representante dos estudantes Maria Vitória e integrantes da equipe, conforme as respectivas atas.
+
+| Tela ou funcionalidade | Caso de uso | Evidência | Resultado |
+| --- | --- | --- | --- |
+| Registro de receitas | UC01 | R09, 11:09–13:22; R10, 36:37–37:26 | Feedback sobre recorrência, calendário e facilidade de uso |
+| Registro de despesas | UC02 | R09, 14:19–15:58 | Demonstração de despesa recorrente e classificações |
+| Resumo financeiro | UC03 | R09, 32:43–35:01; R10, 11:22–12:27 e 26:13–27:32 | Sugestões de cores e ícones; preferência de Leinad pelo calendário |
+| Saldo mensal | UC04 | R09, 24:37–27:05; anotações da R10 | Demonstração de saldo negativo e esclarecimento dos conceitos de saldo |
+| Alertas de limite | UC05 | R10, 01:59–05:51 | Concordância sobre alertas das metas e repetição de avisos |
+| Categorias | UC06 | R10, 26:13–27:32 | Demonstração dos ícones e do atalho para categorias |
+| Evolução mensal e consumo | UC07 e UC09 | R09, 13:34–14:19 e 30:23–31:48 | Demonstração dos totais, gráficos e percentuais |
+| Saldo inicial | UC08 | R10, 34:50–35:18 | Demonstração do cadastro e reflexo no saldo anterior |
+| Autenticação | UC10 | R09, 35:24–37:36; R10, 29:50–34:36 | Falhas na primeira reunião e nova demonstração na segunda |
+| Perfil | UC11 | R10, 30:23–30:32, 32:29–32:42 e 41:13–41:55 | Saída da conta demonstrada; caminho para troca de senha indicado; discussão da exclusão |
+| Metas financeiras | UC12 | R09, 23:24–23:36; R10, 19:33–21:21 e 28:16–30:24 | Feedback sobre investimento, aporte manual e progresso |
+| Conquistas | UC13 | R10, 21:24–24:49 e 37:47–39:39 | Preferência por recompensas simbólicas |
+| Notificações | UC14 | R10, 39:42–41:11 | Discussão sobre ativação e desativação; verificação no aparelho pendente |
+| Tutorial | UC15 | R09, 03:34–04:22; R10, 32:02–32:29 | Feedback positivo sobre a possibilidade de pular o tutorial |
+| Sincronização | UC16 | R09, 17:48–21:42 | Lista de pendências apresentada; sincronização real não comprovada por esse trecho |
+
+As marcações de tempo remetem às gravações vinculadas nas atas. Os registros representam demonstrações, feedback e concordâncias específicas, e não homologação integral dos casos de uso ou validação estruturada do protótipo.
+
+#### Adequações das representações após a R10
+
+| Decisão | Casos de uso | Representação esperada | Divergência ou pendência |
+| --- | --- | --- | --- |
+| D30 | UC03, UC04, UC08, UC13 e UC15 | Distinguir resultado do mês, saldo anterior e saldo acumulado; identificar o mês de referência do saldo inicial | Adequação do aplicativo acompanhada pela issue #143 |
+| D31 | UC05, UC09 e UC12 | Distinguir consumo por categoria e meta de gasto; representar os estados de limite e os alertas por nova travessia | Repetição de alertas e alertas de metas pendentes nas issues #157 e #146 |
+| D32 | UC01, UC02, UC03, UC05, UC09 e UC12 | Identificar lançamentos futuros como previstos e representar sua inclusão nos totais do mês | Identificação visual pendente na issue #140 |
+| D33 | UC03, UC05, UC12 e UC13 | Representar a meta de gasto sobre o total das despesas e as duas formas de registrar valores guardados na meta de investimento | Adequação da meta de gasto acompanhada pela issue #158 |
+| Calendário no resumo | UC03 | Consultar receitas do mês por calendário | Preferência registrada na R10; implementação acompanhada pela issue #144 |
+| Preferências de notificações | UC05 e UC14 | Distinguir os alertas configuráveis do alerta de saldo negativo, que permanece ativo | Integração acompanhada pela issue #147 |
+| Sincronização pendente | UC16 | Distinguir registros locais pendentes de envio dos registros sincronizados | Conferência visual do protótipo e verificação da sincronização real pendentes |
+
+As adequações acima descrevem a representação esperada conforme os requisitos e decisões documentados. Não constituem confirmação de que as telas do Figma ou do aplicativo já foram atualizadas.
+
+#### Critérios para conferência das telas
+
+- [ ] Resultado do mês, saldo anterior e saldo acumulado apresentados com nomes e significados distintos.
+- [ ] Mês de referência do saldo inicial identificado.
+- [ ] Lançamentos futuros identificados como previstos.
+- [ ] Metas de gasto representadas sobre o total das despesas.
+- [ ] Alertas e preferências representados conforme as regras vigentes.
+- [ ] Registros pendentes de sincronização diferenciados dos sincronizados.
+- [ ] Calendário do resumo representado conforme a preferência registrada na R10.
+- [ ] Correspondência entre a versão identificada do protótipo, os casos de uso e o build candidato do aplicativo.
+
+#### Delimitação do MVP e da validação
+
+O wireframe de importação de extratos permanece como registro histórico da evolução do produto. A importação de extratos e o backup por arquivo estão fora do MVP atual, conforme a página inicial e o escopo documentado.
+
+Não foi localizada ata que comprove a validação histórica dos wireframes, com identificação da versão, participantes, tarefas, feedback e alterações resultantes.
+
+O teste estruturado de protótipo com estudantes e representantes de famílias externos permanece sem execução comprovada. As demonstrações R09 e R10 não substituem essa atividade.
+
+Uma avaliação complementar, caso realizada, deverá registrar a versão do protótipo, a data, os participantes, as tarefas avaliadas, os resultados e as alterações decorrentes.
+
+**Resultado da revisão:** conciliação documental parcial realizada. Permanecem pendentes a identificação da versão vigente do Figma, a conferência visual das telas, a atualização efetiva das representações e a avaliação complementar com usuários.
+
 ### Atualizacao das atividades de ER em 30/11/2026
 
 Em resposta a [#97](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/97), os periodos previstos
@@ -654,3 +734,4 @@ resultados inexistentes a atividade.
 | 1.16 | 30/11/2026 | Registra a reprogramacao das tecnicas de ER e suas dependencias (issue #97) | Evellyn Rocha |
 | 1.17 | 30/11/2026 | Concilia a validacao original do MVP, as mudancas posteriores, os resultados das tecnicas de ER, o feedback da R09 e as contribuicoes individuais (issue #85) | Evellyn Rocha |
 | 1.18 | 30/11/2026 | Concilia matriz detalhada, cobertura funcional, checklists e evidencias tecnicas (issue #86) | Evellyn Rocha |
+| 1.19 | 09/12/2026 | Concilia as representações dos requisitos, as demonstrações R09 e R10 e as adequações decorrentes das decisões D30 a D33 (issue #164) | Evellyn Rocha |
