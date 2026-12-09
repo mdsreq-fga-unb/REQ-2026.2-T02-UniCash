@@ -139,6 +139,7 @@ markdown_extensions:
 nav:
   - Início:
       - Produto: index.md
+  - Entrega da Unidade 4: entrega_unidade4.md
 
   - Projeto:
       - Documentação: inicio.md
@@ -180,6 +181,7 @@ extra_css:
   - stylesheets/consulta.css
   - stylesheets/interface.css
   - stylesheets/landing.css
+  - stylesheets/entrega.css
 
 extra_javascript:
   - https://unpkg.com/mathjax@3.2.2/es5/tex-mml-chtml.js
