@@ -409,6 +409,7 @@ permanecem pendentes.
 | **Data** | 27/11/2026 |
 | **Origem** | Ajustes do fluxo C e do FA01 em resposta à revisão da implementação do UC11. |
 | **Decisão** | Sem conta, a pessoa pode apagar a base local depois de confirmar, inclusive offline. Com conta, a solicitação exige conexão e senha atual. O app limpa a base da conta após o recebimento do pedido no servidor. A remoção remota é processada diariamente pelo GitHub Actions, no plano Spark. O prazo máximo no Firestore é de 30 dias após a confirmação, e os dados devem sair dos backups em até 60 dias. |
+| **Comportamento na implementação** | Após o recebimento do pedido, o app bloqueia a entrada conforme a [D35](#d35). Enquanto o cadastro anterior existir no Firebase Authentication, tentar cadastrar o mesmo e-mail retorna «e-mail já em uso». A reutilização depende da remoção desse cadastro pela fila. |
 | **Motivo** | Permitir a limpeza dos dados locais sem exigir conta e garantir que o pedido remoto seja recebido antes do encerramento da sessão. |
 | **Alternativas descartadas** | Enfileirar no aparelho, para envio posterior, um pedido de exclusão de conta feito offline. |
 | **Requisitos afetados** | UC11, RF05, RN04, RN06 e RNF34. Relacionado ao RNF17. |
@@ -558,3 +559,4 @@ permanecem pendentes.
 | 1.21 | 01/12/2026 | Registra na D32 as confirmações da R10 sobre o último dia do mês e os lançamentos previstos (issue #104) | Dante Scarpati |
 | 1.22 | 01/12/2026 | Revisa a D33 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10, e ajusta o item 4 da D31 (issue #106) | Dante Scarpati |
 | 1.23 | 01/12/2026 | Registra na D28 a preferência por níveis de bronze, prata e ouro e na D34 a demonstração sem concordância sobre o e-mail, conforme a R10 (issues #106 e #108) | Dante Scarpati |
+| 1.24 | 08/12/2026 | Esclarece quando o e-mail pode ser reutilizado após a solicitação de exclusão. | Equipe UniCash |
