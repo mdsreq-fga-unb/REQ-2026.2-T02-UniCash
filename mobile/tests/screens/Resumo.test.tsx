@@ -419,13 +419,13 @@ it('mostra o consumo do mesmo mês do Resumo e atualiza após mudar o período',
     VALUES ('d-resumo', 8000, ?, 'Mercado', 'consumo-resumo', 'variavel', 0, 't', 't')`).run(dia);
   calcular.mockResolvedValue(resumo());
   await render(<ResumoFinanceiro />);
-  expect(await screen.findByText('80% · Próximo do limite')).toBeTruthy();
+  expect(await screen.findByText('80,0% · Próximo do limite')).toBeTruthy();
   await fireEvent.press(screen.getByRole('button', { name: 'Mês anterior' }));
-  expect(await screen.findByText('0% · Consumo baixo')).toBeTruthy();
-  expect(screen.queryByText('80% · Próximo do limite')).toBeNull();
+  expect(await screen.findByText('0,0% · Consumo baixo')).toBeTruthy();
+  expect(screen.queryByText('80,0% · Próximo do limite')).toBeNull();
 
   await act(async () => { avisarBaseAtualizada(); avisarBaseAtualizada(); });
-  expect(await screen.findByText('0% · Consumo baixo')).toBeTruthy();
+  expect(await screen.findByText('0,0% · Consumo baixo')).toBeTruthy();
 });
 
 describe('Resumo aberto pela etapa do tutorial (UC15)', () => {

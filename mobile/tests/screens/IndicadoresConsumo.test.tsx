@@ -18,12 +18,26 @@ describe('Indicadores do UC09', () => {
     expect(ler).toHaveBeenCalledWith('2026-12-01', '2027-01-01');
     const estado = { tipo: 'pronto' as const, itens };
     const tela = await render(<IndicadoresConsumo estado={estado} aoTentarNovamente={jest.fn()} />);
-    expect(screen.getByText('80% · Próximo do limite')).toBeTruthy();
+    expect(screen.getByText('80,0% · Próximo do limite')).toBeTruthy();
     expect(screen.getByText('R$ 80,00 de R$ 100,00')).toBeTruthy();
     expect(screen.getByText('Limite indisponível')).toBeTruthy();
     expect(screen.queryByText('Lazer')).toBeNull();
     await tela.rerender(<IndicadoresConsumo estado={estado} aoTentarNovamente={jest.fn()} exibirSemLimite />);
     expect(screen.getByText('Sem limite')).toBeTruthy();
+  });
+
+  it('apresenta o percentual com uma casa decimal (RN21)', async () => {
+    const ler = jest.fn(async () => ({
+      rendaCentavos: 0,
+      categorias: [
+        { categoriaId: 'a', nome: 'Mercado', gastoCentavos: 1000, limite: { tipo: 'reais' as const, centavos: 3000 } },
+        { categoriaId: 'b', nome: 'Farmácia', gastoCentavos: 2, limite: { tipo: 'reais' as const, centavos: 300 } },
+      ],
+    }));
+    const itens = await consultarConsumoMensal('2026-12', ler);
+    await render(<IndicadoresConsumo estado={{ tipo: 'pronto', itens }} aoTentarNovamente={jest.fn()} />);
+    expect(screen.getByText(/^33,3% · /)).toBeTruthy();
+    expect(screen.getByText(/^0,7% · /)).toBeTruthy();
   });
 
   it('informa a falha e oferece nova tentativa', async () => {

@@ -10,7 +10,8 @@ const apresentacao = {
   vermelha: { cor: '#B91C1C', texto: 'Acima de 90% do limite' },
 };
 
-const percentual = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+/** RN21: percentuais derivados aparecem com exatamente uma casa decimal. */
+const percentual = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 export type EstadoConsumo = { tipo: 'carregando' } | { tipo: 'erro' } | { tipo: 'pronto'; itens: ConsumoMensal };
 
