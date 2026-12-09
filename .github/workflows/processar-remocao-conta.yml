@@ -62,6 +62,9 @@ jobs:
           workload_identity_provider: ${{ env.FIREBASE_WIF_PROVIDER }}
           service_account: ${{ env.FIREBASE_REMOVAL_SERVICE_ACCOUNT }}
           create_credentials_file: true
+          # Solicita o token nesta etapa para separar falhas de IAM das consultas ao Firestore.
+          token_format: access_token
 
-      - name: Processar pedidos pendentes
-        run: node processar.mjs --projeto "$FIREBASE_PROJECT_ID" --fila --executar
+      # Diagnóstico temporário. Restaure --executar quando a consulta estiver validada.
+      - name: Consultar pedidos pendentes (diagnóstico)
+        run: node processar.mjs --projeto "$FIREBASE_PROJECT_ID" --fila
