@@ -4,6 +4,9 @@ import { formatarBR } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import type { Receita } from '@/features/receitas/types';
 
+import { ChipPrevisto } from '@/components/ui/ChipPrevisto';
+import { ehPrevisto } from '@/features/lancamentos/previsto';
+
 export function ReceitaItem({ receita, onPress, compacto = false }: {
   receita: Receita;
   onPress: () => void;
@@ -22,11 +25,16 @@ export function ReceitaItem({ receita, onPress, compacto = false }: {
           Receita · {formatarBR(receita.data)}
           {receita.recorrencia_id ? ' · Recorrente' : ''}
         </Text>
-        {(!compacto || receita.sync_status === 'pendente') && (
-          <View style={estilos.chip}>
-            <Text style={estilos.chipTexto}>
-              {receita.sync_status === 'pendente' ? 'Sincronização pendente' : 'Sincronizado'}
-            </Text>
+        {(ehPrevisto(receita.data) || !compacto || receita.sync_status === 'pendente') && (
+          <View style={estilos.chips}>
+            {ehPrevisto(receita.data) && <ChipPrevisto />}
+            {(!compacto || receita.sync_status === 'pendente') && (
+              <View style={estilos.chip}>
+                <Text style={estilos.chipTexto}>
+                  {receita.sync_status === 'pendente' ? 'Sincronização pendente' : 'Sincronizado'}
+                </Text>
+              </View>
+            )}
           </View>
         )}
       </View>
@@ -58,6 +66,7 @@ const estilos = StyleSheet.create({
   },
   avatarTexto: { color: cores.marinho, fontWeight: '700', fontSize: 13 },
   meio: { flex: 1 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 6 },
   titulo: { fontSize: 14, fontWeight: '600', color: cores.marinho },
   sub: { fontSize: 12, color: cores.textoSuave, marginTop: 2 },
   chip: {

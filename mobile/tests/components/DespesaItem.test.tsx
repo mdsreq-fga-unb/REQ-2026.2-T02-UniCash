@@ -5,6 +5,7 @@ import type { Despesa } from '@/features/despesas/types';
 
 jest.mock('@/features/receitas/dates', () => ({
   formatarBR: jest.fn(() => '18/11/2026'),
+  hojeISO: jest.fn(() => '2026-11-18'),
 }));
 
 jest.mock('@/features/receitas/money', () => ({
@@ -28,6 +29,19 @@ const despesaBase: Despesa = {
 };
 
 describe('DespesaItem', () => {
+  it('despesa com data futura mostra "Previsto" (D32), inclusive na versão compacta', async () => {
+    const tela = await render(<DespesaItem despesa={{ ...despesaBase, data: '2026-11-19' }} categoriaNome="Casa" onPress={jest.fn()} />);
+    expect(screen.getByText('Previsto')).toBeTruthy();
+    await tela.rerender(<DespesaItem despesa={{ ...despesaBase, data: '2026-11-19' }} categoriaNome="Casa" onPress={jest.fn()} compacto />);
+    expect(screen.getByText('Previsto')).toBeTruthy();
+    expect(screen.queryByText('Sincronizado')).toBeNull();
+  });
+
+  it('despesa de hoje não é prevista', async () => {
+    await render(<DespesaItem despesa={despesaBase} categoriaNome="Casa" onPress={jest.fn()} />);
+    expect(screen.queryByText('Previsto')).toBeNull();
+  });
+
   it('exibe os dados principais da despesa', async () => {
     await render(
       <DespesaItem despesa={despesaBase} categoriaNome="Sem categoria" onPress={jest.fn()} />,

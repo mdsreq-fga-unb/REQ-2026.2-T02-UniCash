@@ -110,12 +110,14 @@ describe('Resumo financeiro (UC03)', () => {
     });
 
     it('calcularResumo reúne os mesmos valores das funções isoladas', async () => {
-      const r = await calcularResumo(2026, 10);
+      const r = await calcularResumo(2026, 10, '2026-10-31');
       expect(r).toEqual({
         ano: 2026,
         mes: 10,
         totalReceitasCentavos: await totalReceitasDoMes(2026, 10),
         totalDespesasCentavos: await totalDespesasDoMes(2026, 10),
+        receitasPrevistasCentavos: 0,
+        despesasPrevistasCentavos: 0,
         saldoCentavos: await saldoDoMes(2026, 10),
         receitasPorDia: await receitasPorDia(2026, 10),
         metas: await progressoMetasDoMes(2026, 10),
@@ -305,6 +307,23 @@ describe('Resumo financeiro (UC03)', () => {
   });
 
   describe('fluxos alternativos', () => {
+    it('D32: separa a parte prevista (data posterior a hoje) sem tirá-la dos totais', async () => {
+      await registrarReceita(input({ data: '2026-10-10', valorCentavos: 5000 }));
+      await registrarReceita(input({ data: '2026-10-20', valorCentavos: 2000 }));
+      await registrarDespesa(despesa({ data: '2026-10-15', valorCentavos: 1000 }));
+      await registrarDespesa(despesa({ data: '2026-10-16', valorCentavos: 700 }));
+      const r = await calcularResumo(2026, 10, '2026-10-15');
+      expect(r).toMatchObject({
+        totalReceitasCentavos: 7000,
+        totalDespesasCentavos: 1700,
+        receitasPrevistasCentavos: 2000,
+        despesasPrevistasCentavos: 700,
+      });
+      expect(await calcularResumo(2026, 10, '2026-10-31')).toMatchObject({
+        receitasPrevistasCentavos: 0, despesasPrevistasCentavos: 0,
+      });
+    });
+
     it('FA01: mês sem receitas tem total zero, e a lista por dia vem vazia', async () => {
       await registrarDespesa(despesa({ data: '2026-10-10', valorCentavos: 3000 }));
       const r = await calcularResumo(2026, 10);

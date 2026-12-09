@@ -4,6 +4,9 @@ import { formatarBR } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import type { Despesa } from '@/features/despesas/types';
 
+import { ChipPrevisto } from '@/components/ui/ChipPrevisto';
+import { ehPrevisto } from '@/features/lancamentos/previsto';
+
 export function DespesaItem({
   despesa,
   categoriaNome,
@@ -46,11 +49,16 @@ export function DespesaItem({
           </>
         )}
 
-        {(!compacto || despesa.sync_status === 'pendente') && (
-          <View style={estilos.chip}>
-            <Text style={estilos.chipTexto}>
-              {despesa.sync_status === 'pendente' ? 'Sincronização pendente' : 'Sincronizado'}
-            </Text>
+        {(ehPrevisto(despesa.data) || !compacto || despesa.sync_status === 'pendente') && (
+          <View style={estilos.chips}>
+            {ehPrevisto(despesa.data) && <ChipPrevisto />}
+            {(!compacto || despesa.sync_status === 'pendente') && (
+              <View style={estilos.chip}>
+                <Text style={estilos.chipTexto}>
+                  {despesa.sync_status === 'pendente' ? 'Sincronização pendente' : 'Sincronizado'}
+                </Text>
+              </View>
+            )}
           </View>
         )}
       </View>
@@ -87,6 +95,7 @@ const estilos = StyleSheet.create({
     fontSize: 13,
   },
   meio: { flex: 1 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 6 },
   titulo: { fontSize: 14, fontWeight: '600', color: cores.marinho },
   sub: { fontSize: 12, color: cores.textoSuave, marginTop: 2 },
   classificacao: { fontSize: 11, color: cores.textoSuave, marginTop: 3 },

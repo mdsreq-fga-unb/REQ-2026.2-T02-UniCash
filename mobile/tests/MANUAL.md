@@ -59,6 +59,9 @@ No Início, abra **Receitas**, cadastre uma receita avulsa de R$ 100,10 e abra o
 Contagem (sem recorrência), a partir da lista: **(1)** tocar em "+"; **(2)** preencher título, valor e data (o botão "Hoje" ajuda); **(3)** tocar em "Salvar receita". Cronometre 5 pessoas e confirme que ninguém precisa de um passo extra.
 **Com recorrência:** a contagem ainda está pendente de definição (abrir "Repetição", escolher "Repete", ajustar e "Concluir" somam etapas); anote o resultado para decidir o limite.
 
+### 5. Lançamento previsto (D32)
+Cadastre uma receita com data de amanhã. **Esperado:** o item aparece com o chip **Previsto** na lista e em Movimentações, e o Resumo do mês mostra "Inclui + R$ … em receitas com data futura". No dia seguinte (ou alterando a data do aparelho), o chip some e o aviso deixa de incluir o valor. A receita continua somada no total do mês o tempo todo.
+
 ## UC02 — Gerenciar despesas
 
 Rodar no Expo Go ou no APK. Registre prints ou um vídeo curto de cada roteiro.
@@ -100,6 +103,9 @@ Use conta de teste confirmada com envio habilitado no [UC10](#uc10--autenticar-u
 2. Na lista, acione "Nova despesa".
 3. Preencha título, valor e data e acione "Salvar despesa".
    **Esperado:** a lista volta com a despesa registrada no mês correspondente e a confirmação de sucesso.
+
+### 7. Lançamento previsto (D32)
+Repita o passo 5 do UC01 com uma despesa de data futura. **Esperado:** chip **Previsto** na lista e aviso "Inclui − R$ … em despesas com data futura" no Resumo.
 
 ## UC03 — Consultar resumo financeiro
 
