@@ -66,20 +66,20 @@ hide:
     <p>As necessidades vieram de conversas com a cliente e com representantes de estudantes e famílias.</p>
   </header>
   <div class="ld-recursos">
-    <article class="ld-recurso ld-revela"><span class="ld-icone">⚡</span><h3>Registro em poucos toques</h3><p>Lance uma despesa de xerox ou um lanche na cantina em segundos, com categoria e data já sugeridas.</p></article>
+    <article class="ld-recurso ld-revela"><span class="ld-icone">⚡</span><h3>Registro de receitas e despesas</h3><p>Registre receitas e despesas no celular e acompanhe os lançamentos por categoria.</p></article>
     <article class="ld-recurso ld-revela"><span class="ld-icone">🚦</span><h3>Limites em semáforo</h3><p>Cada categoria mostra verde, amarelo, laranja ou vermelho conforme o gasto se aproxima do limite definido.</p></article>
-    <article class="ld-recurso ld-revela"><span class="ld-icone">🎯</span><h3>Metas que dá para ver</h3><p>A visão do produto inclui o acompanhamento de metas financeiras. O incremento de metas de gasto e investimento foi integrado ao desenvolvimento pelo UC12, com alertas e validações ainda pendentes.</p></article>
-    <article class="ld-recurso ld-revela"><span class="ld-icone">📴</span><h3>Funciona sem internet</h3><p>Você pode usar o aplicativo sem criar conta. Seus dados ficam no aparelho. Se perder o celular, desinstalar o app ou limpar seus dados, poderá perder os registros que não foram sincronizados. A conta e a sincronização são opcionais.</p></article>
-    <article class="ld-recurso ld-revela"><span class="ld-icone">🔒</span><h3>Privacidade de verdade</h3><p>Sem venda de dados, sem pedir dados bancários e com o código aberto para qualquer pessoa conferir.</p></article>
-    <article class="ld-recurso ld-revela"><span class="ld-icone">🏆</span><h3>Conquistas pelo hábito</h3><p>Selos, pontos e notificações de conquistas fazem parte do MVP. Um incremento foi integrado pelo UC13, mas os critérios completos de concessão ainda dependem de validação.</p></article>
+    <article class="ld-recurso ld-revela"><span class="ld-icone">🎯</span><h3>Metas que dá para ver</h3><p>Acompanhe metas de investimento e metas de gasto por categoria. O alerta de meta e o cálculo sobre todas as despesas do mês seguem pendentes.</p></article>
+    <article class="ld-recurso ld-revela"><span class="ld-icone">📴</span><h3>Funciona sem internet</h3><p>Registre e consulte suas movimentações no próprio celular, sem precisar de conta ou internet.</p></article>
+    <article class="ld-recurso ld-revela"><span class="ld-icone">🔒</span><h3>Proteção dos dados</h3><p>A v1.0.0 guarda os registros financeiros no aparelho sem criptografia própria da base local. O app não pede credenciais bancárias.</p></article>
+    <article class="ld-recurso ld-revela"><span class="ld-icone">🏆</span><h3>Selos e pontuação</h3><p>Selos, pontos e notificações de conquistas fazem parte do MVP. Um incremento foi integrado pelo UC13, mas os critérios completos de concessão ainda dependem de validação.</p></article>
   </div>
 </section>
 
 <section class="ld-secao" id="situacao-produto">
   <header class="ld-cabecalho ld-revela">
     <span class="ld-rotulo">Escopo e desenvolvimento</span>
-    <h2>O que está previsto e o que já foi integrado</h2>
-    <p>Atualizado em 30/11/2026. A visão do produto apresenta os objetivos da solução; o MVP define o recorte priorizado. A integração de código não significa que todas as regras foram implementadas ou aceitas pela cliente.</p>
+    <h2>O que a primeira versão oferece</h2>
+    <p>A <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/releases/tag/v1.0.0">v1.0.0 para Android</a> foi entregue em dezembro de 2026. A <a href="solucao/#alcance-v100">Visão do Produto</a> relaciona os objetivos do UniCash ao que foi demonstrado e às limitações da entrega.</p>
   </header>
   <div class="ld-recursos">
     <article class="ld-recurso ld-revela">
@@ -88,11 +88,11 @@ hide:
     </article>
     <article class="ld-recurso ld-revela">
       <h3>Metas e conquistas</h3>
-      <p>Incrementos de metas (UC12, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120">PR #120</a>) e conquistas (UC13, <a href="https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/132">PR #132</a>) integrados na develop. As demonstrações e a situação do aceite estão na <a href="engenharia_de_requisitos/#situacao-da-validacao-por-caso-de-uso">matriz por caso de uso</a>. As pendências de implementação estão registradas no escopo do MVP.</p>
+      <p>O acompanhamento de metas e as conquistas simbólicas foram demonstrados. O efeito sobre os hábitos financeiros ainda não foi medido. Consulte as <a href="fluxos_verificacao_dod/">evidências da versão</a>.</p>
     </article>
     <article class="ld-recurso ld-revela">
       <h3>Recuperação dos dados</h3>
-      <p>A recuperação em outro aparelho depende dos dados efetivamente sincronizados com a conta. Registros pendentes de envio podem ser perdidos. O backup por arquivo e a importação de extratos estão fora do MVP atual.</p>
+      <p>Os registros que estiverem só no celular podem ser perdidos de vez se você perder o aparelho, desinstalar o app ou limpar seus dados. A conta é opcional. A recuperação depende de os registros terem sido enviados, e a restauração em outro aparelho ainda está sem comprovação. A versão não oferece backup por arquivo.</p>
     </article>
   </div>
   <p class="ld-wireframes-link ld-revela"><a href="mvp/">Consultar o escopo, os incrementos e as pendências do MVP</a></p>

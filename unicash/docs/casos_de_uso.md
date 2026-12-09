@@ -2858,9 +2858,12 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 - **Dados do perfil:** com o cadastro por e-mail e senha (UC10), o perfil exibe e permite editar o e-mail e a senha. Outros dados, como nome de exibição, não estão definidos; confirmar se o perfil terá algum.
 - **Edição exige conexão (RF04):** o RN06 e o RNF34 não listam o RF04 entre as funcionalidades que exigem conexão, mas trocar e-mail ou senha depende do serviço de autenticação. O catálogo precisa ser ajustado.
 - **Validade da ligação (RF04, RN23):** a ligação de confirmação do novo e-mail segue a mesma regra das ligações do UC10: prazo definido pelo serviço de autenticação, sem prazo fixo no aplicativo ([D34](decisoes.md#d34)).
-- **Operação da fila (RN04):** validar a primeira execução do workflow na branch padrão com a identidade do ambiente-alvo. A política e a evidência de expiração dos backups ainda precisam ser verificadas.
+- **Operação da fila (RN04):** em 08/12/2026, a execução na `main` processou os 2 pedidos encontrados no Firebase real, com 0 falhas e 0 pedidos vencidos na execução. A política e a expiração dos backups ainda precisam ser verificadas. [Log da execução](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/48196828464)
 - **Estados e mensagens da exclusão ([D35](decisoes.md#d35)):** validar os textos das mensagens e a ausência de aviso individual da conclusão.
-- **Situação da implementação:** a edição do perfil foi integrada pelo [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135), e a exclusão de conta, a limpeza local do modo sem conta e o bloqueio da entrada durante a exclusão (EX14 do UC10), pelo [PR #137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/137), em 30/11/2026. A publicação das regras no Firebase e a primeira execução da fila de remoção ainda não foram registradas.
+- **Situação da implementação:** após a edição do perfil no PR #135, o PR #137 integrou à `develop` a solicitação de exclusão de conta, a fila de remoção, a limpeza local do modo sem conta e o bloqueio da entrada durante a exclusão (EX14 do UC10). O commit `14e98b7` está na história da `main`. [PR #135](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/135) · [PR #137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/137)
+- **Evidências automatizadas:** [solicitação de remoção](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/main/mobile/tests/service/conta/remocao-conta.test.ts), [bloqueio de sessão na EX14](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/main/mobile/tests/service/conta/auth-conta.test.ts) e [mensagem na tela de entrada](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/main/mobile/tests/screens/EntrarConta.test.tsx).
+- **Login e novo cadastro:** após o recebimento do pedido, o app bloqueia a entrada na conta (EX14 do UC10). O cadastro com o mesmo e-mail retorna «e-mail já em uso» enquanto o cadastro anterior existir no Firebase Authentication. Após a remoção desse cadastro pela fila, o e-mail pode ser usado novamente. [D29](decisoes.md#d29) · [D35](decisoes.md#d35)
+- **Validação e operação:** na R10, Leinad concordou com o prazo de até 30 dias para a remoção dos dados do servidor. A equipe apresentou as condições de conexão e confirmação por senha. A validação das condições restantes da D29 e dos estados e mensagens da D35 segue pendente. [R10](atas/posts/r10.md#perfil-uc11) · [Issue #151](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/151)
 - **Prazo de remoção ([R10](atas/posts/r10.md)):** a cliente Leinad concordou com o prazo de até 30 dias para a remoção dos dados do servidor depois da solicitação.
 - **Administrador único (RN04):** só se aplica quando os grupos forem implementados (D09).
 - **Independência das operações de edição (issue #110):** a revisão propõe separar a alteração de e-mail da alteração de senha, evitando inconsistências em caso de falhas parciais. A solução deve ser alinhada com a equipe responsável pela implementação do UC11. Os cenários de teste documentados representam resultados esperados e ainda precisam ser verificados na implementação.
@@ -3931,32 +3934,29 @@ As condições abaixo representam regras de disponibilidade, apresentação e pe
 - **Preservação dos registros financeiros:** o tutorial em si não altera dados financeiros. Os registros realizados durante as etapas seguem as validações, regras e garantias dos casos de uso correspondentes (UC01, UC02, UC12). O encerramento do tutorial não desfaz registros anteriormente concluídos. Aplica-se aos FA02, FA04 e à EX03.
 - **Linguagem simples:** o tutorial explica os termos financeiros e os limites das funcionalidades do aplicativo em linguagem simples, conforme o RF55. Aplica-se aos passos 3 e 4 do fluxo principal.
 
-### Politica proposta para os dados do tutorial
+### Política de dados do tutorial
 
-A especificacao adota uma abordagem mista, sujeita a validacao com as clientes e representantes:
+A abordagem mista do [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) usa formulários reais nas etapas de receita e despesa e um exemplo na etapa de meta. A aceitação dessa abordagem com as clientes e representantes é acompanhada na [issue #150](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/150).
 
-| Etapa | Tipo de dado | Efeito esperado |
+| Etapa | Tipo de dado | Efeito |
 |---|---|---|
-| Apresentacao | Informativo | Nenhuma alteracao financeira |
-| Receita | Real, mediante confirmacao | Registro e recalculo conforme UC01 |
-| Despesa | Real, mediante confirmacao | Registro e recalculo conforme UC02 |
-| Meta | Exemplo guiado ou formulario real integrado | Exemplo sem persistencia; registro real conforme UC12 |
-| Resumo | Consulta aos dados existentes | Apresentacao dos indicadores sem criar lancamentos |
+| Apresentação | Orientação de uso | Explica que o app funciona sem conta e que perder o aparelho, desinstalar o app ou limpar seus dados pode causar a perda dos registros sem sincronização. |
+| Receita e despesa | Formulários reais (UC01 e UC02) | Salvar confirma o lançamento e atualiza os dados financeiros. É possível avançar no tutorial sem preencher os formulários. |
+| Meta | Exemplo fictício, somente para consulta | O atalho abre um exemplo sem gravação. O cadastro real de metas está na área **Metas**, pelo UC12. |
+| Resumo | Consulta aos registros salvos | Apresenta os totais do mês selecionado. Em mês sem lançamentos, os valores do painel mensal são zero. |
 
-O PR #117 documenta a reutilizacao dos formularios de receita e despesa e o uso de exemplo guiado de meta enquanto o UC12 estava pendente. A integracao posterior da etapa de metas deve ser verificada antes de ser considerada concluida.
+### Textos revistos para validação
 
-### Textos propostos para validacao
+A revisão da #150 explicita o efeito de cada ação antes da abertura da tela de destino. Na etapa do resumo a linguagem acompanha o resultado do mês exibido pelo app. O saldo acumulado da [D30](decisoes.md#d30) permanece como evolução pendente.
 
-| Contexto | Texto apresentado |
+| Contexto | Trecho revisto |
 |---|---|
-| Receita | Receita e o dinheiro que voce recebe. Se salvar, o valor sera registrado nas suas financas. |
-| Despesa | Despesa e o dinheiro que voce gasta. Se salvar, o valor sera registrado nas suas financas. |
-| Meta real | Uma meta ajuda a acompanhar um objetivo financeiro. Se salvar, ela sera criada no aplicativo. |
-| Meta demonstrativa | Este e apenas um exemplo. Nenhuma meta sera criada. |
-| Resultado do mês | O resultado do mês mostra a diferença entre o que você recebeu e o que gastou no mês. |
-| Saldo acumulado | O saldo acumulado mostra quanto dinheiro sobrou somando os meses, a partir do saldo inicial, quando informado. |
-| Avancar | Voce pode continuar sem registrar nenhum valor. |
-| Encerrar | Os registros que voce ja salvou serao mantidos. |
+| Apresentação | Você pode usar o app sem conta ou internet. Os dados ficam no celular. Sem sincronizar, você pode perder os registros se perder o celular, desinstalar o app ou limpar seus dados. |
+| Receita | Ao salvar, a receita será registrada nas suas finanças. Você pode avançar sem salvar. |
+| Despesa | Ao salvar, a despesa será registrada nas suas finanças. Você pode avançar sem salvar. |
+| Meta | Aqui você pode consultar um exemplo fictício. Para criar sua própria meta, abra a área Metas. |
+| Tela do exemplo | Estes valores são fictícios e servem apenas para consulta. |
+| Resumo | O resumo usa seus lançamentos já salvos para mostrar quanto entrou, quanto saiu e o saldo do mês selecionado. |
 
 ### Criterios de aceitacao
 
@@ -3979,15 +3979,11 @@ O PR #117 documenta a reutilizacao dos formularios de receita e despesa e o uso 
 | UC15-CA15 | Falha ao guardar a oferta | Aplicativo permanece utilizavel conforme EX02 |
 | UC15-CA16 | Abrir formulario real | Informa previamente o efeito financeiro do salvamento |
 
-### Pontos para validacao
+### Evidências e situação da validação
 
-- Confirmar a politica mista de dados reais e demonstrativos com as clientes e representantes.
-- Validar os textos propostos e os termos receita, despesa, resultado do mês, saldo acumulado e meta ([D30](decisoes.md#d30)).
-- Confirmar a integracao da etapa de metas com o UC12.
-- Verificar em dispositivo real o retorno a etapa de origem apos salvar ou cancelar.
-- Confirmar a reabertura desde a primeira etapa, sem retomada automatica.
-
-Os criterios acima representam resultados esperados, nao evidencias de testes executados. A [R09](atas/posts/r09.md) registra a avaliação positiva de Maria Vitória sobre o tutorial opcional. A equipe confirmou a aprovação do UC15 pelas clientes.
+- **Preferência e demonstração.** Na [R09](atas/posts/r09.md), Maria Vitória avaliou positivamente a opção de pular o tutorial. A [R10](atas/posts/r10.md) registra a demonstração dessa opção. Na [gravação em Android de 09/12](fluxos_verificacao_dod.md#gravacao-em-android-de-09122026), a oferta inicial também aparece.
+- **Verificação automatizada da revisão.** Os testes de tela exercitam a oferta, a navegação, a conclusão e os avisos de dados reais antes dos formulários. Também verificam a tela de exemplo da meta e seu retorno ao tutorial. As suítes dos formulários e do resumo complementam a verificação de salvamento, cancelamento, falhas e leitura de dados.
+- **Homologação pendente.** O aceite dos textos revistos e da política mista continua sem evidência. A revisão precisa ser conferida em aparelho, incluindo a compreensão do efeito de salvar uma movimentação, do caráter fictício do exemplo e da possibilidade de perda dos dados exclusivamente locais.
 
 ### Dependências planejadas (DoR)
 
@@ -4286,7 +4282,7 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 
 | Situação | Estado ou indicação apresentada | Mensagem |
 | --- | --- | --- |
-| Sem conta ou sem sessão | "Sincronização inativa" | "A sincronização está inativa. Seus dados estão só neste aparelho." |
+| Sem conta ou sem sessão | "Sincronização inativa", sem o estado "Pendente" | "A sincronização está inativa. Seus dados estão só neste aparelho." |
 | Sessão expirada | "Pendente" | "Sua sessão expirou. Entre novamente para sincronizar." (EX02) |
 | Envio em andamento | "Sincronizando…" | Indicador de progresso; "Sincronizar agora" desativado (FA06). |
 | Sem conexão | "Sem conexão" | Mensagem da EX01. |
@@ -4294,6 +4290,8 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | Falha no envio ou interrupção | "Erro de sincronização" | Mensagens da EX03 ou da EX05, com a ação "Tentar de novo". |
 | Registro recusado pelo servidor | "Erro de sincronização" | Mensagem da EX04, junto ao registro. |
 | Nenhuma pendência nem erro, após sincronização completa | "Sincronizado" | Data e hora da última sincronização completa; a lista informa "Nenhuma alteração pendente." |
+
+**Situação da #152:** na `main`, a tela dedicada renderiza o estado retornado pela consulta local e, sem sessão, acrescenta a mensagem de sincronização inativa. Quando a consulta retorna `pendente`, ambos aparecem. O teste sem sessão cobre as ações de entrar, criar conta e repetir a leitura local. Falta verificar que a indicação «Sincronização inativa» aparece e que «Pendente» fica ausente nesse cenário. [Tela do UC16](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8a26cb26b5a2132dac3b9dd529a5d6e0cfc1a8c5/mobile/src/app/sincronizacao.tsx) · [Teste da tela](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8a26cb26b5a2132dac3b9dd529a5d6e0cfc1a8c5/mobile/tests/screens/sincronizacao/Sincronizacao.test.tsx)
 
 - **Registro recusado:** o usuário pode solicitar uma nova tentativa (FA08) ou corrigir o registro pela tela do próprio registro, o que gera uma nova alteração pendente. O descarte da alteração local não é oferecido, para não haver perda de dados ([D36](decisoes.md#d36)). Aplica-se à EX04 e ao FA08.
 - **Novas tentativas automáticas:** o envio é tentado novamente ao entrar na conta, ao voltar o aplicativo para o primeiro plano, ao restabelecer a conexão e, depois de uma falha, a cada 30 segundos enquanto o aplicativo estiver aberto, sem duplicar registros já aceitos (RNF26, RNF36, [D36](decisoes.md#d36)). Aplica-se ao fluxo C e às EX03 e EX05.
@@ -4373,4 +4371,9 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.40 | 01/12/2026 | Atualiza o FA04 do UC05 para a regra de nova travessia, conforme a R10 e a D31 (issue #113) | Dante Scarpati |
 | 1.41 | 01/12/2026 | Atualiza o UC12 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10 (issue #106) | Dante Scarpati |
 | 1.42 | 01/12/2026 | Registra no UC03 a preferência pelo calendário manifestada na R10 | Dante Scarpati |
-| 1.43 | 08/12/2026 | Liga a visão geral à consolidação de processo, versão entregue e estados de homologação (issue #160) | Leonardo Ramiro Alves de Oliveira |
+| 1.43 | 08/12/2026 | Detalha no UC11 as evidências e pendências da exclusão de conta (#151). | Equipe UniCash |
+| 1.44 | 08/12/2026 | Esclarece as condições de entrada e reutilização do e-mail após o pedido de exclusão. | Equipe UniCash |
+| 1.45 | 08/12/2026 | Registra o processamento confirmado da fila de exclusão no Firebase real (#151). | Equipe UniCash |
+| 1.46 | 08/12/2026 | Distingue o comportamento da main do esperado para a tela sem sessão no UC16 (#152). | Equipe UniCash |
+| 1.47 | 09/12/2026 | Registra os textos revistos do UC15, a política mista de dados e o alcance da verificação (#150). | Equipe UniCash |
+| 1.48 | 08/12/2026 | Liga a visão geral à consolidação de processo, versão entregue e estados de homologação (issue #160) | Leonardo Ramiro Alves de Oliveira |
