@@ -386,7 +386,7 @@ A [R09](atas/posts/r09.md) registra a demonstração do aplicativo em 29/11/2026
 
 **Verificação atualizada em 09/12/2026 (API do GitHub):**
 
-- [#48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48), [#57](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/57), [#121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121) e [#154](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/154): nenhuma revisão formal registrada.
+- [#48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48), [#57](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/57), [#73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73), [#117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117), [#121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121), [#126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/126), [#136](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/136), [#139](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/139), [#153](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/153) e [#154](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/154): nenhuma revisão formal registrada.
 - [#118](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/118): alterações solicitadas por Erick em 25/11/2026; nenhuma aprovação posterior registrada.
 - [#120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120): alterações solicitadas por Natan em 26/11/2026, em duas rodadas; nenhuma aprovação posterior registrada.
 - [#177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177): o retorno do monitor é um comentário de revisão; não há revisão formal registrada na consulta.
@@ -431,4 +431,4 @@ A ausência de revisão formal registrada não prova que não tenha havido revis
 | 1.17 | 30/11/2026 | Distingue registros historicos do Kanban, atualiza evidencias de construcao e registra a R09 (issue #91) | Evellyn Rocha |
 | 1.18 | 30/11/2026 | Atualiza incrementos, dependencias, capacidade do Timebox 5 e previsoes de ER (issue #97) | Evellyn Rocha |
 | 1.19 | 08/12/2026 | Registra o fechamento retrospectivo do Timebox 5 e a versao v1.0.0, distinguindo integracao, publicacao e homologacao (issue #160) | Leonardo Ramiro Alves de Oliveira |
-| 1.20 | 09/12/2026 | Atualiza as evidências de entrega e a verificação de revisão dos PRs, registra a orientação de revisão antes do merge e complementa a #84 sem encerrá-la (issues #84 e #160) | Leonardo Ramiro Alves de Oliveira |
+| 1.20 | 09/12/2026 | Atualiza as evidências de entrega e a verificação de revisão dos PRs, incluindo o levantamento complementar de PRs sem revisão formal (#73, #117, #126, #136, #139 e #153), registra a orientação de revisão antes do merge e complementa a #84 sem encerrá-la (issues #84 e #160) | Leonardo Ramiro Alves de Oliveira |
