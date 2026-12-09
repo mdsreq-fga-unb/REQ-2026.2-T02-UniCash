@@ -248,15 +248,6 @@ function Conteudo() {
   const linhas = agruparPorDia(movimentos.filter((m) => !ocultos.has(chaveDe(m))));
   const nomeCategoriaAtiva = categorias.find((item) => item.id === categoriaAtiva)?.nome;
 
-  function novaDespesa() {
-    router.push({ pathname: '/despesas/nova', params: { origem: 'movimentacoes' } });
-  }
-
-  function novoLancamento() {
-    if (tipo === 'receita') router.push({ pathname: '/receitas/nova', params: { origem: 'movimentacoes' } });
-    else novaDespesa();
-  }
-
   return (
     <SafeAreaView edges={['top']} style={estilos.tela}>
       <View style={estilos.cabecalho}>
@@ -377,17 +368,13 @@ function Conteudo() {
               <IconePrototipo nome="buscaVazia" tamanho={24} />
             </View>
             <Text style={estilos.vazioTitulo}>Nenhum lançamento encontrado</Text>
-            <Text style={estilos.vazioTexto}>Ajuste os filtros ou registre um novo lançamento.</Text>
+            <Text style={estilos.vazioTexto}>Ajuste os filtros ou toque em Lançar para registrar um novo lançamento.</Text>
             <Pressable accessibilityRole="button" style={estilos.limpar} onPress={() => {
               setFiltro(filtroInicial(ano, mes));
               setCategoria(null);
               setTipo('todas');
               setBusca('');
             }}><Text style={estilos.link}>Limpar filtros</Text></Pressable>
-            <Pressable accessibilityRole="button" onPress={novoLancamento} style={estilos.registrar}>
-              <IconePrototipo nome="mais" tamanho={18} style={estilos.iconeBranco} />
-              <Text style={estilos.registrarTexto}>{tipo === 'receita' ? 'Registrar receita' : 'Registrar despesa'}</Text>
-            </Pressable>
           </View>
         )}
       />
@@ -504,14 +491,12 @@ const estilos = StyleSheet.create({
   vazioTitulo: { color: cores.textoPrincipal, fontSize: 17, fontWeight: '600', textAlign: 'center' },
   vazioTexto: { color: cores.textoSecundario, fontSize: 14, textAlign: 'center' },
   limpar: { ...botao.medidas, alignSelf: 'stretch', marginHorizontal: 24, borderColor: cores.bordaControle },
-  registrar: { ...botao.medidas, flexDirection: 'row', gap: 8, alignSelf: 'stretch', marginHorizontal: 24, backgroundColor: cores.primaria },
-  registrarTexto: { ...botao.texto, color: cores.textoInverso },
   vazio: { alignItems: 'center', gap: 16, paddingVertical: 24 },
   adicionar: {
     position: 'absolute', right: 16, bottom: 16, height: 56, paddingHorizontal: 20, gap: 8, flexDirection: 'row',
-    backgroundColor: cores.primaria, borderRadius: raio.pilula, alignItems: 'center', justifyContent: 'center',
-    shadowColor: cores.primaria, shadowOpacity: 0.3, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6,
+    backgroundColor: cores.secundaria, borderRadius: raio.pilula, alignItems: 'center', justifyContent: 'center',
+    borderWidth: 2, borderColor: cores.textoInverso,
+    shadowColor: cores.secundaria, shadowOpacity: 0.35, shadowRadius: 12, shadowOffset: { width: 0, height: 6 }, elevation: 6,
   },
-  adicionarTexto: { color: cores.textoInverso, fontSize: 15, fontWeight: '600' },
-  iconeBranco: { tintColor: cores.textoInverso },
+  adicionarTexto: { color: cores.textoInverso, fontSize: 16, fontWeight: '700' },
 });
