@@ -129,7 +129,7 @@ O agrupamento acima e uma sintese de escopo, nao altera a situacao dos requisito
 
 ### 1.5 Recorte executável e dependências entre casos de uso { #recorte-executavel }
 
-A ordem de execução segue as dependências de dados entre os casos de uso: a base local de lançamentos e de categorias é pré-requisito dos cálculos; o resumo e os saldos usam os lançamentos; o consumo e os alertas usam as categorias com limite; as metas usam as categorias e alimentam as conquistas; as notificações dependem das preferências; e a conta e a sincronização são condicionais ([D20](decisoes.md#d20)). A tabela registra a fatia de cada caso de uso já integrada na `develop` em 30/11/2026 e as pendências do comportamento completo. Integração não equivale a conclusão: as issues dos casos de uso foram fechadas pela automação do quadro ao integrar o PR, e a [matriz de validação](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso) registra o resultado por caso de uso. A integração à branch principal e a entrega do APK com CI verde seguem pendentes no [DoD](dor_dod.md).
+A ordem de execução segue as dependências de dados entre os casos de uso: a base local de lançamentos e de categorias é pré-requisito dos cálculos; o resumo e os saldos usam os lançamentos; o consumo e os alertas usam as categorias com limite; as metas usam as categorias e alimentam as conquistas; as notificações dependem das preferências; e a conta e a sincronização são condicionais ([D20](decisoes.md#d20)). A tabela registra a fatia de cada caso de uso já integrada na `develop` em 30/11/2026 e as pendências do comportamento completo. Integração não equivale a conclusão: o script do quadro movimenta os cartões das issues citadas no PR; ele não fecha as issues, e o fechamento é um evento distinto que precisa ser comprovado no histórico do item. A [matriz de validação](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso) registra o resultado por caso de uso. Em 30/11/2026, a integração à branch principal e a entrega do APK com CI verde ainda estavam pendentes no [DoD](dor_dod.md). O PR #154, mesclado em 30/11/2026, 22:12 BRT, integrou os 16 UCs à `main`; a release `v1.0.0` foi publicada em 01/12/2026, 09:43 BRT, e disponibilizou um APK; a tag aponta para o commit de 01/12/2026, 09:30 BRT; a data de criação ou publicação da tag não está comprovada. A correspondência entre APK, build EAS e commit e a homologação formal não estão comprovadas. Ver [Processo, timeboxes e versão entregue](processo_e_entrega.md).
 
 | Ordem | Caso de uso | Depende de | Fatia integrada | Pendências do comportamento completo | Acompanhamento |
 | --- | --- | --- | --- | --- | --- |
@@ -220,11 +220,16 @@ A mensagem e a compreensão desse risco devem ser avaliadas com a cliente. Não 
 | --- | --- |
 | Escopo assumido | Recorte definido nas seções 1.3 e 1.4. |
 | Implementação | Incrementos identificados pelos PRs e datas das seções 1.5 e 1.6. |
-| Verificação | Testes relatados nos PRs e checklist do UC01, com ressalvas. |
+| Verificação | Testes relatados nos PRs, CI e checklist do UC01, com ressalvas. |
 | Demonstração | [R09 — Feedback e encaminhamentos](atas/posts/r09.md#feedback-e-encaminhamentos) e [R10 — Guia da gravação](atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso) registram as datas, as participantes e os recortes apresentados. As versões demonstradas seguem sem identificação. |
-| Aceite | 15 casos de uso apresentados e aprovados. Somente o UC14 (notificações) segue pendente de avaliação com as clientes. [Situação por caso de uso](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso). |
+| Integração e publicação | PR #154 integrou os 16 UCs à `main` em 30/11/2026, 22:12 BRT. A release `v1.0.0` foi publicada em 01/12/2026, 09:43 BRT, com um asset de APK; a tag aponta para o commit de 01/12/2026, 09:30 BRT; a data de criação ou publicação da tag não está comprovada. O CI verde (`46641043476`) foi executado no commit `396a840`, não no commit exato da tag; o Mobile Release foi cancelado. Ver [Processo, timeboxes e versão entregue](processo_e_entrega.md). |
+| Feedback e aprovação atribuída | As R09/R10 registram feedback positivo sobre 15 dos 16 UCs; a equipe atribuiu aprovação a esses 15. O UC14 segue sem avaliação em aparelho e sem aceite formal. A atribuição é uma leitura da equipe sobre as demonstrações. [Situação por caso de uso](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso). |
+| Homologação formal e aceite da versão final | Não há registro de homologação formal dos fluxos completos, de aceite da versão final por commit ou APK, ou de cumprimento comprovado dos níveis 2 e 3 do DoD. |
+| Correspondência do APK | O asset do APK existe na release. O link do EAS no `README` não foi confirmado em 08/12/2026, e a correspondência entre APK, build e commit não está comprovada. |
 
 As pendências técnicas permanecem vinculadas ao backlog da seção 1.5. O encerramento da avaliação depende da identificação das evidências de demonstração e aceite, sem exigir a implementação integral do MVP na Unidade 3.
+
+**Encerramento administrativo:** o fechamento de uma issue — evento distinto da movimentação do cartão —, o estado **Done** no GitHub Projects e a presença de um PR na `main` são eventos administrativos ou de integração. Eles não substituem os critérios dos níveis 1, 2 e 3 da [Definition of Done](dor_dod.md).
 
 ---
 
@@ -345,3 +350,4 @@ Cada linha contém somente os RNFs que citam aquele RF na coluna **Aplica-se a**
 | 1.28 | 08/12/2026 | Atualiza a situação na tabela de dependências da exclusão de conta (#151). | Equipe UniCash |
 | 1.29 | 08/12/2026 | Atualiza a situação do processamento da fila de exclusão no ambiente real. | Equipe UniCash |
 | 1.30 | 08/12/2026 | Especifica os ajustes pendentes na tela e no teste do UC16 (#152). | Equipe UniCash |
+| 1.31 | 08/12/2026 | Reconcilia a situação da entrega com a integração do PR #154, a tag v1.0.0 e o APK, distinguindo publicação, homologação e correspondência do build (issue #160) | Leonardo Ramiro Alves de Oliveira |

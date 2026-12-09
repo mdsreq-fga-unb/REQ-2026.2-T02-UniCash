@@ -8,6 +8,8 @@ A representação utiliza uma adaptação da notação de casos de uso da UML em
 
 As linhas contínuas representam associações entre o ator e os casos de uso. A relação de inclusão indica comportamento obrigatório incorporado ao caso de uso de origem.
 
+A situação consolidada de integração à `main`, publicação em tag/release, disponibilização do APK e homologação de cada caso de uso está em [Processo, timeboxes e versão entregue](processo_e_entrega.md). Os quadros de status gerados a partir do GitHub mostram integração técnica e não substituem os níveis da [Definition of Done](dor_dod.md).
+
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 28}}}%%
 flowchart LR
@@ -4374,3 +4376,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.45 | 08/12/2026 | Registra o processamento confirmado da fila de exclusão no Firebase real (#151). | Equipe UniCash |
 | 1.46 | 08/12/2026 | Distingue o comportamento da main do esperado para a tela sem sessão no UC16 (#152). | Equipe UniCash |
 | 1.47 | 09/12/2026 | Registra os textos revistos do UC15, a política mista de dados e o alcance da verificação (#150). | Equipe UniCash |
+| 1.48 | 08/12/2026 | Liga a visão geral à consolidação de processo, versão entregue e estados de homologação (issue #160) | Leonardo Ramiro Alves de Oliveira |
