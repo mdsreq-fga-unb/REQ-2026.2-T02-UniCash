@@ -1,0 +1,50 @@
+# UC07 · passos 2 a 6 e FA05: com lançamentos em 7 meses, o gráfico mostra só os 6 da janela
+# (mês atual e 5 anteriores), com o mês atual destacado. Tocar na barra de outro mês muda o
+# seletor e o resumo para esse mês. RNF20: as 6 colunas cabem na largura da tela (rodar também
+# em 360 dp, ver rodar-ci.sh).
+appId: br.unb.unicash
+name: "UC07 02 - Gráfico e toque na barra"
+tags: [uc07]
+env:
+  DEEP_LINK: "unicash://"
+  TELA: "padrao"
+---
+- runFlow: ../subflows/abrir-app-limpo.yaml
+- runScript: ../subflows/datas-uc07.js
+- runFlow: { file: ../subflows/nova-receita.yaml, env: { TITULO: "Bolsa M0", VALOR: "1000,00", DATA: "${output.dataM0}" } }
+- runFlow: { file: ../subflows/nova-receita.yaml, env: { TITULO: "Bolsa M1", VALOR: "900,00", DATA: "${output.dataM1}" } }
+- runFlow: { file: ../subflows/nova-receita.yaml, env: { TITULO: "Bolsa M2", VALOR: "800,00", DATA: "${output.dataM2}" } }
+- runFlow: { file: ../subflows/nova-receita.yaml, env: { TITULO: "Bolsa M3", VALOR: "700,00", DATA: "${output.dataM3}" } }
+- runFlow: { file: ../subflows/nova-receita.yaml, env: { TITULO: "Bolsa M4", VALOR: "600,00", DATA: "${output.dataM4}" } }
+- runFlow: { file: ../subflows/nova-receita.yaml, env: { TITULO: "Bolsa M5", VALOR: "500,00", DATA: "${output.dataM5}" } }
+- runFlow: { file: ../subflows/nova-receita.yaml, env: { TITULO: "Bolsa M6", VALOR: "400,00", DATA: "${output.dataM6}" } }
+- runFlow: { file: ../subflows/nova-despesa.yaml, env: { TITULO: "Aluguel M0", VALOR: "450,00", DATA: "${output.dataM0}" } }
+- runFlow: { file: ../subflows/nova-despesa.yaml, env: { TITULO: "Aluguel M2", VALOR: "450,00", DATA: "${output.dataM2}" } }
+- openLink: ${DEEP_LINK}
+- scrollUntilVisible:
+    element:
+      id: "evolucao-detalhe"
+    direction: DOWN
+    timeout: 20000
+# Janela de 6 meses: o mês atual e o 5º anterior aparecem; o 6º anterior fica de fora (FA05).
+- assertVisible:
+    id: ${output.barraM0}
+- assertVisible:
+    id: ${output.barraM5}
+- assertNotVisible:
+    id: ${output.barraM6}
+- assertVisible: "Receitas R\\$.1\\.000,00 · Despesas R\\$.450,00"
+- takeScreenshot: artefatos/uc07/${TELA}-02-grafico-seis-meses
+# Passos 5 e 6: tocar na barra de dois meses atrás leva o seletor e o detalhe para esse mês.
+- tapOn:
+    id: ${output.barraM2}
+- assertVisible: "Receitas R\\$.800,00 · Despesas R\\$.450,00"
+- scrollUntilVisible:
+    element:
+      id: "mes-selecionado"
+    direction: UP
+    timeout: 20000
+- assertVisible:
+    id: "mes-selecionado"
+    text: ${output.nomeM2}
+- takeScreenshot: artefatos/uc07/${TELA}-03-mes-tocado

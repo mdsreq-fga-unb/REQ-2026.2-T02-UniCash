@@ -223,6 +223,7 @@ export function DespesaForm({
           compacto
           rotulo={v.recorrente ? "Data inicial" : "Data"}
           value={v.data}
+          testID="campo-data"
           onChangeText={(texto) => set('data', texto)}
           erro={erros.data}
           abaixo={v.recorrente ? (

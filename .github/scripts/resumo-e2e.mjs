@@ -1,5 +1,6 @@
 // Monta o resumo do E2E (Maestro) em markdown: resultado de cada fluxo, galeria de prints e vídeo.
-// Uso: node .github/scripts/resumo-e2e.mjs <relatorio.xml> <url-base-das-evidencias|""> <prints...> -- <saida.md>
+// Uso: node .github/scripts/resumo-e2e.mjs <relatorio.xml[,relatorio-360dp.xml]> <url-base-das-evidencias|""> <prints...> -- <saida.md>
+// Vários relatórios vão separados por vírgula; os casos de relatorio-<tela>.xml ganham "(<tela>)" no nome.
 // Os prints são caminhos relativos à pasta publicada na branch de evidências.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
@@ -10,10 +11,12 @@ const saida = args[fim + 1];
 const execucao = process.env.URL_EXECUCAO ?? '';
 
 const casos = [];
-if (existsSync(relatorio)) {
-  const xml = readFileSync(relatorio, 'utf8');
+for (const arquivo of relatorio.split(',')) {
+  if (!existsSync(arquivo)) continue;
+  const tela = /relatorio-([^/]+)\.xml$/.exec(arquivo)?.[1];
+  const xml = readFileSync(arquivo, 'utf8');
   for (const m of xml.matchAll(/<testcase\b([^>]*?)(\/>|>([\s\S]*?)<\/testcase>)/g)) {
-    const nome = /name="([^"]*)"/.exec(m[1])?.[1] ?? '(sem nome)';
+    const nome = (/name="([^"]*)"/.exec(m[1])?.[1] ?? '(sem nome)') + (tela ? ` (${tela})` : '');
     const tempo = Number(/time="([^"]*)"/.exec(m[1])?.[1] ?? 0);
     const falha = /<(?:failure|error)\b([^>]*)/.exec(m[3] ?? '');
     const mensagem = falha ? (/message="([^"]*)"/.exec(falha[1])?.[1] || 'falhou') : null;
@@ -56,7 +59,7 @@ if (urlBase) {
   if (video) linhas.push(`🎬 [Vídeo do fluxo](${urlBase}/${video})`, '');
 }
 
-if (!video) linhas.push('⚠️ O vídeo do fluxo (`uc13.mp4`) não foi gerado nesta execução.', '');
+if (!video) linhas.push('⚠️ O vídeo dos fluxos (`e2e.mp4`) não foi gerado nesta execução.', '');
 
 if (execucao) linhas.push(`Execução e artefato \`e2e-uc13\` (relatório JUnit e saída do Maestro): ${execucao}`, '');
 writeFileSync(saida, linhas.join('\n'));

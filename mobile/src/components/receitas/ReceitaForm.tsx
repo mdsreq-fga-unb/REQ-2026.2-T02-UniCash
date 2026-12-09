@@ -122,6 +122,7 @@ export function ReceitaForm({
           compacto
           rotulo="Data"
           value={v.data}
+          testID="campo-data"
           onChangeText={(t) => set('data', t)}
           erro={erros.data}
           abaixo={

@@ -1,6 +1,7 @@
 # Configuração do Maestro para o UniCash (issue #133).
-# Rodar a partir de mobile/:  maestro test .maestro/uc13
+# Rodar a partir de mobile/:  maestro test .maestro  (ou um UC: maestro test .maestro/uc07)
 flows:
   - "uc13/*"
+  - "uc07/*"
 executionOrder:
   continueOnFailure: false
