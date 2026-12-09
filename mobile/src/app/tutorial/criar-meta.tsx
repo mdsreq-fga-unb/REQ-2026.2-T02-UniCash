@@ -5,8 +5,8 @@ import { AcaoTutorial, estilos, TelaTutorial } from '@/components/tutorial/Inter
 export default function ExemploMeta() {
   return (
     <TelaTutorial>
-      <Text accessibilityRole="header" style={estilos.titulo}>Nova meta</Text>
-      <Text style={estilos.texto}>Veja um exemplo dos dados que você pode usar para criar uma meta.</Text>
+      <Text accessibilityRole="header" style={estilos.titulo}>Exemplo de meta</Text>
+      <Text style={estilos.texto}>Estes valores são fictícios e servem apenas para consulta.</Text>
       <View style={estilos.cartao}>
         <Text style={estilos.termo}>Nome da meta</Text>
         <Text style={estilos.texto}>Notebook novo</Text>

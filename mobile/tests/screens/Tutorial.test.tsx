@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import Tutorial from '@/app/tutorial';
+import ExemploMeta from '@/app/tutorial/criar-meta';
 import Ajuda from '@/app/ajuda';
 import { Text } from 'react-native';
 import { BancoPronto } from '@/db/Preparacao';
@@ -43,6 +44,7 @@ it('percorre todas as etapas e conclui sem gravar até o final', async () => {
   await render(<Tutorial />);
   await tocar('Iniciar tutorial');
   expect(screen.getByText(etapas[0].titulo)).toBeTruthy();
+  expect(screen.getByText(/Sem sincronizar, você pode perder os registros/)).toBeTruthy();
 
   for (const etapa of etapas.slice(1)) {
     await tocar('Avançar');
@@ -118,17 +120,29 @@ it('não repete a oferta automática quando a preferência já existe', async ()
 it('abre cada tela de destino e preserva a etapa para continuar quando voltar', async () => {
   (useLocalSearchParams as jest.Mock).mockReturnValue({});
   await render(<Tutorial />);
-  for (const [acao, rota] of [
-    ['Registrar receita', destinos['registrar-receita']],
-    ['Registrar despesa', destinos['registrar-despesa']],
-    ['Ver exemplo de meta', '/tutorial/criar-meta'],
-    ['Ver meu resumo', '/tutorial/resumo'],
+  for (const [acao, rota, orientacao] of [
+    ['Registrar receita', destinos['registrar-receita'], /Ao salvar, a receita será registrada nas suas finanças/],
+    ['Registrar despesa', destinos['registrar-despesa'], /Ao salvar, a despesa será registrada nas suas finanças/],
+    ['Ver exemplo de meta', '/tutorial/criar-meta', /Você pode consultar um exemplo fictício/i],
+    ['Ver meu resumo', '/tutorial/resumo', /O resumo usa seus lançamentos já salvos/],
   ] as const) {
     await tocar('Avançar');
+    expect(screen.getByText(orientacao)).toBeTruthy();
     await tocar(acao);
     expect(router.push).toHaveBeenLastCalledWith(rota);
     expect(screen.getByRole('button', { name: acao })).toBeTruthy();
   }
+});
+
+it('apresenta o exemplo de meta como somente leitura e oferece retorno ao tutorial', async () => {
+  await render(<ExemploMeta />);
+
+  expect(screen.getByRole('header', { name: 'Exemplo de meta' })).toBeTruthy();
+  expect(screen.getByText(/valores são fictícios/)).toBeTruthy();
+  expect(screen.getAllByRole('button')).toHaveLength(1);
+
+  await tocar('Voltar ao tutorial');
+  expect(router.dismissTo).toHaveBeenCalledWith('/tutorial');
 });
 
 function Oferta() {
