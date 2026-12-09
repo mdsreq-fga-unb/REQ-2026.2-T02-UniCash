@@ -319,6 +319,7 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Alternativas descartadas** | Seguir o protótipo integralmente, o que revogaria os percentuais da RN03, removeria o controle do RF46 e exigiria novos requisitos; manter tela própria com três tipos, contrariando o protótipo. |
 | **Requisitos afetados** | RF37, RF38, RF46, RF58; RN03 (sem alteração de conteúdo); UC05, UC13 e UC14. |
 | **Comunicação** | Registrada na documentação pela equipe. Pendente de validação com a cliente. |
+| **Validação (R10)** | A decisão original permanece registrada: os dois tipos começam desativados, e a permissão do aparelho é solicitada na primeira vez que o usuário liga um tipo. Na [R10](atas/posts/r10.md), Maria Vitória propôs ativar os avisos ao criar a primeira meta, com opção de desativação, e Leinad concordou. A ata registra a concordância conceitual, mas não define quais tipos seriam ativados, o comportamento quando o usuário já tiver desativado notificações, a relação com a permissão do sistema operacional, a persistência da escolha nem a sincronização das preferências. A implementação não foi localizada na versão analisada; a revisão permanece pendente de detalhamento e de declaração normativa. |
 
 ### D26 — Independência das operações de edição de e-mail e senha { #d26 }
 
@@ -342,7 +343,7 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Alternativas consideradas** | Manter as preferências exclusivamente no aparelho; permitir a desativação do alerta de saldo negativo; utilizar avisos internos também para os tipos limite e conquistas. |
 | **Requisitos afetados** | RF37, RF38, RF46, RF58, RF62; RN18; UC04, UC05, UC13, UC14 e UC16. |
 | **Comunicação** | Proposta registrada na documentação. Pendente de alinhamento com a equipe responsável pelos casos de uso afetados e de validação com a cliente. |
-| **Validação (R10)** | Na [R10](atas/posts/r10.md), as participantes confirmaram que o alerta de saldo negativo fica sempre ligado, sem opção de desativação. Os demais pontos desta proposta continuam pendentes. |
+| **Validação (R10)** | Na [R10](atas/posts/r10.md), as participantes confirmaram que o alerta de saldo negativo fica sempre ligado, sem opção de desativação. A mesma reunião registrou a proposta de ativar avisos na criação da primeira meta (D25), sem definir a relação com o estado inicial desativado, a permissão do aparelho, a persistência ou a sincronização. Os demais pontos desta proposta continuam pendentes. |
 
 ### D28 — Selos e pontuação do UC13 { #d28 }
 
@@ -493,7 +494,7 @@ permanecem pendentes.
 | **Motivo** | O UC11 já definia o registro do pedido com conexão e a limpeza local após o recebimento, mas não diferenciava os estados da exclusão, não definia as mensagens de cada estado nem a forma de o usuário saber da conclusão ou da falha. |
 | **Alternativas descartadas** | Avisar a conclusão por e-mail, que exigiria um serviço de envio fora do plano gratuito do Firebase; permitir a entrada na conta durante o processamento, o que deixaria o usuário usar uma conta cujas gravações estão bloqueadas; apresentar a exclusão como concluída no recebimento do pedido. |
 | **Requisitos afetados** | RF05, RN04, RNF32; UC10 e UC11. |
-| **Situação da implementação** | A exclusão de conta, a limpeza local do modo sem conta e o bloqueio da entrada durante a exclusão foram implementados no [PR #137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/137), integrado à branch de desenvolvimento em 30/11/2026, com as mensagens desta proposta. A publicação das regras no Firebase e a primeira execução da fila de remoção ainda não foram registradas. |
+| **Situação da implementação** | A exclusão de conta, a limpeza local do modo sem conta e o bloqueio da entrada durante a exclusão foram implementados no [PR #137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/137), integrado à branch de desenvolvimento em 30/11/2026 e à `main` pelo PR #154, com as mensagens desta proposta. O código está presente na tag `v1.0.0` e na `main`. A [#142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/142) registra, conforme relato da equipe, a publicação das Security Rules e a validação da sincronização real nos UC01, UC02, UC06, UC08, UC12 e UC16; esse alcance não inclui a fila de exclusão. As sete execuções agendadas do workflow "Processar exclusões de conta", entre 02/12 e 08/12/2026, falharam na etapa "Autenticar no Google Cloud"; a execução mais recente registra `invalid_target`. Não há execução bem-sucedida que comprove a remoção remota. |
 | **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes, inclusive dos textos das mensagens e da ausência de aviso individual da conclusão. |
 | **Validação (R10)** | Na [R10](atas/posts/r10.md), a cliente Leinad concordou com o prazo de até 30 dias para a remoção dos dados do servidor depois da solicitação. Os estados, as mensagens e a ausência de aviso individual da conclusão não foram tratados e continuam pendentes. |
 
@@ -510,6 +511,26 @@ permanecem pendentes.
 | **Situação da implementação** | O aplicativo já aplica os estados, a regra da última sincronização, as mensagens, a ação "Tentar de novo" e as novas tentativas automáticas. Sem conta, apresenta o estado "Pendente" junto com a mensagem de sincronização inativa; a proposta é apresentar apenas a indicação "Sincronização inativa". |
 | **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes, inclusive dos textos das mensagens. |
 
+## Conciliação com a implementação do MVP (issue #162) { #conciliacao-mvp-162 }
+
+A conciliação usa a tag `v1.0.0` (`694a995f617743070934523aef69ca61cea1db82`) e a `main` (`ea651c658495ae9b84f6af53fd7f3d1486f66b91`). O diretório `mobile/` é idêntico nas duas versões. A matriz funcional completa está em [Requisitos funcionais](requisitos_funcionais.md#conciliacao-mvp-162).
+
+| Decisão | Situação na versão analisada | Evidência ou pendência |
+| --- | --- | --- |
+| [D25](#d25) e [D27](#d27) | Implementadas parcialmente. As preferências começam desativadas e as conquistas respeitam a escolha; o UC05 usa configuração própria. A revisão da R10 sobre ativar avisos na primeira meta não foi detalhada nem localizada no código. A sincronização e a restauração das preferências não estão comprovadas. | `notificacoes/preferencias.ts`, `notificacoes/padroes.ts`, `conquistas/emissao.ts` e `alertas/service.ts`; [#147](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/147). |
+| [D28](#d28) | Implementada como protótipo: selos, 100 pontos e níveis simbólicos. Os critérios dos níveis e o aceite das clientes continuam pendentes. | `conquistas/avaliacao.ts`, `conquistas/emissao.ts` e `components/conquistas/CartaoPontos.tsx`; [#149](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/149). |
+| [D29](#d29) e [D35](#d35) | Implementadas no código local e nos testes. A #142 relata a publicação das Rules e a sincronização real, mas não cobre a fila de exclusão; a remoção remota não foi comprovada. O workflow falhou em todas as execuções registradas. | `conta/remocao.ts`, `firestore.rules`, `scripts/remocao-conta/processar.mjs` e workflow; [#142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/142) e [#151](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/151). |
+| [D30](#d30) | Não implementada integralmente. O produto exibe resultado e saldo anterior, mas não o saldo acumulado, e usa o rótulo "Saldo do mês". | `saldo/calculo.ts`, `saldo/service.ts` e `components/saldo/PainelSaldo.tsx`; [#143](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/143). |
+| [D31](#d31) | Implementada parcialmente. Categorias seguem 80% e 100%; metas de gasto não geram alertas; a repetição por nova travessia não existe; o percentual do indicador usa até duas casas. A R10 confirmou a repetição e as metas, mas não homologou integralmente o restante. | `alertas/service.ts`, `alertas/notificacoes.ts` e `components/consumo/IndicadoresConsumo.tsx`; [#146](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/146), [#157](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/157) e [#145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/145). |
+| [D32](#d32) | Implementada parcialmente. Datas e edição de séries seguem a proposta; os lançamentos futuros entram nos totais, mas não são identificados como "Previsto". | `resumo/service.ts` e telas de lançamentos; [#140](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/140). |
+| [D33](#d33) | Implementada com divergência. A meta de gasto exige categoria e soma apenas as despesas dela; a meta ampla confirmada na R10 não foi implementada. O valor guardado aceita total ou aporte. | `metas/calculadoras.ts`, `metas/validation.ts` e `metas/service.ts`; [#158](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/158). |
+| [D34](#d34) | Implementada conforme a proposta, sem aceite formal registrado. A R10 demonstrou o fluxo, mas não registrou concordância sobre exigir e-mail. | `conta/auth.firebase.ts` e `conta/validation.ts`; validação pendente. |
+| [D36](#d36) | Implementada parcialmente. Os estados e as mensagens existem; sem conta, a tela ainda apresenta "Pendente" junto com "Sincronização inativa". | `sincronizacao/service.ts`; [#152](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/152). |
+
+A [#142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/142) registra a publicação das Security Rules e a validação do envio, da restauração e da convergência entre dois aparelhos nos UC01, UC02, UC06, UC08, UC12 e UC16. O registro não abrange a sincronização das preferências de notificação, o isolamento entre contas, a solicitação de exclusão nem o processamento remoto da exclusão. A publicação das regras e os testes de sincronização não substituem a execução bem-sucedida do workflow de exclusão.
+
+A preferência pelo calendário no UC03 foi manifestada por Leinad na R10; a transcrição não registra escolha de Maria Vitória. O calendário está implementado em `components/resumo/CalendarioReceitas.tsx`, mas a validação com as duas participantes permanece incompleta ([#144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/144)). A D30 trata de saldos e não deve ser usada como origem dessa preferência.
+
 ## Pendências do registro
 
 - **D36:** validar com a cliente e as representantes os estados, a regra da última sincronização e as mensagens; deixar de apresentar o estado "Pendente" quando não houver conta ou sessão.
@@ -520,7 +541,7 @@ permanecem pendentes.
 - **D31:** validar com a cliente e as representantes o tratamento do mês sem receitas, a fronteira de 100%, a regra de travessia e os textos das faixas; implementar a repetição a cada nova travessia ([issue #157](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/157)) e os alertas de limite das metas de gasto.
 - **D30:** adequar o aplicativo e os testes do UC04 e do UC08 ao saldo acumulado e aos novos nomes ([issue #143](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/143)).
 
-- **D29:** validar a exigência de conexão para excluir uma conta, confirmar a execução da fila no ambiente-alvo e registrar a política e a evidência de expiração dos backups.
+- **D29:** validar a exigência de conexão para excluir uma conta, confirmar a execução da fila no ambiente-alvo e registrar a política e a evidência de expiração dos backups. A publicação das regras foi registrada na #142; a fila de exclusão continua sem execução bem-sucedida.
 
 - **D28:** definir a forma de apresentar as conquistas com os níveis de bronze, prata e ouro sugeridos na R10 e os critérios de cada nível; confirmar com as clientes os dois critérios de selo e os 100 pontos por meta de investimento alcançada. Vincular a evidência de aceite antes de encerrar a pendência do DoR do UC13.
 
@@ -558,3 +579,4 @@ permanecem pendentes.
 | 1.21 | 01/12/2026 | Registra na D32 as confirmações da R10 sobre o último dia do mês e os lançamentos previstos (issue #104) | Dante Scarpati |
 | 1.22 | 01/12/2026 | Revisa a D33 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10, e ajusta o item 4 da D31 (issue #106) | Dante Scarpati |
 | 1.23 | 01/12/2026 | Registra na D28 a preferência por níveis de bronze, prata e ouro e na D34 a demonstração sem concordância sobre o e-mail, conforme a R10 (issues #106 e #108) | Dante Scarpati |
+| 1.24 | 08/12/2026 | Registra a ativação de notificações na primeira meta na D25, atualiza a situação da D35 com as execuções do workflow e inclui a conciliação das decisões D25 a D36 com a tag v1.0.0 e a main (issue #162) | Leonardo Ramiro Alves de Oliveira |
