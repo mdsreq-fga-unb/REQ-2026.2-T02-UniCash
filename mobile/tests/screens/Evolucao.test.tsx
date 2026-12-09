@@ -46,6 +46,8 @@ function resumo(ano: number, mes: number, extra: Partial<ResumoMensal> = {}): Re
     mes,
     totalReceitasCentavos: 0,
     totalDespesasCentavos: 0,
+    receitasPrevistasCentavos: 0,
+    despesasPrevistasCentavos: 0,
     saldoCentavos: 0,
     receitasPorDia: [],
     metas: [],

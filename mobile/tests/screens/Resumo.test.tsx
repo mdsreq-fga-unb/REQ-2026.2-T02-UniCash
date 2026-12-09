@@ -62,6 +62,8 @@ function resumo(extra: Partial<ResumoMensal> = {}): ResumoMensal {
     mes: atual.mes,
     totalReceitasCentavos: 150000,
     totalDespesasCentavos: 57435,
+    receitasPrevistasCentavos: 0,
+    despesasPrevistasCentavos: 0,
     saldoCentavos: 92565,
     receitasPorDia: [
       { data: receitaDia5, totalCentavos: 100000 },
@@ -104,6 +106,12 @@ describe('Tela de resumo financeiro (UC03)', () => {
 
     await fireEvent.press(screen.getByTestId(`dia-${adicionarDias(inicioDoMesAtual, 9)}`));
     expect(screen.getByText('Nenhuma receita neste dia.')).toBeTruthy();
+  });
+
+  it('D32: informa a parte prevista dos totais do mês', async () => {
+    calcular.mockResolvedValue(resumo({ receitasPrevistasCentavos: 50000, despesasPrevistasCentavos: 0 }));
+    await render(<ResumoFinanceiro />);
+    expect(await screen.findByTestId('aviso-previstos')).toHaveTextContent(/Inclui \+ R\$ 500,00 em receitas com data futura\./);
   });
 
   it('saldo negativo aparece com sinal de menos', async () => {

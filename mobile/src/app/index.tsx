@@ -28,6 +28,7 @@ import { PainelSaldo } from '@/components/saldo/PainelSaldo';
 import { useSessao } from '@/features/conta/sessao';
 import { continuarSemContaNestaSessao } from '@/features/conta/onboarding';
 import { consultarNomeDoPerfil } from '@/features/conta/perfil';
+import { ChipPrevisto } from '@/components/ui/ChipPrevisto';
 
 function mesCorrente() {
   const n = new Date();
@@ -59,6 +60,7 @@ export default function Home() {
     contaAtiva={sessao.status === 'ativa'}
     nome={nome?.trim().split(/\s+/)[0]} />;
 }
+
 
 export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false }: {
   noTutorial?: boolean;
@@ -181,6 +183,7 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
             compacto={!noTutorial}
           />
         )}
+        {resumoDoPeriodo && !falhou ? <AvisoPrevistos resumo={resumoDoPeriodo} /> : null}
 
         {falhou ? (
           <View style={estilos.vazio}>
@@ -235,6 +238,21 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
         )}
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+/** D32: quanto dos totais do mês ainda é previsto (data posterior a hoje). */
+function AvisoPrevistos({ resumo }: { resumo: ResumoMensal }) {
+  const partes = [
+    resumo.receitasPrevistasCentavos > 0 ? `+ ${formatarBRL(resumo.receitasPrevistasCentavos)} em receitas` : null,
+    resumo.despesasPrevistasCentavos > 0 ? `− ${formatarBRL(resumo.despesasPrevistasCentavos)} em despesas` : null,
+  ].filter(Boolean);
+  if (!partes.length) return null;
+  return (
+    <View style={estilos.previstos} testID="aviso-previstos">
+      <ChipPrevisto />
+      <Text style={estilos.previstosTexto}>Inclui {partes.join(' e ')} com data futura.</Text>
+    </View>
   );
 }
 
@@ -419,6 +437,8 @@ function EstadoVazio() {
  * Verificação manual: tests/MANUAL.md, roteiro do UC03.
  */
 const estilos = StyleSheet.create({
+  previstos: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12, flexWrap: 'wrap' },
+  previstosTexto: { flexShrink: 1, fontSize: 12, color: cores.textoSuave },
   tela: { flex: 1, backgroundColor: cores.fundo },
   conteudo: { paddingHorizontal: 16, paddingTop: 4, paddingBottom: 40 },
   cabecalho: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },

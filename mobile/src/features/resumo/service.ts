@@ -60,6 +60,9 @@ export interface ResumoMensal {
   mes: number;
   totalReceitasCentavos: number;
   totalDespesasCentavos: number;
+  /** Parte dos totais com data posterior a hoje: lançamentos previstos (D32). */
+  receitasPrevistasCentavos: number;
+  despesasPrevistasCentavos: number;
   /** Saldo do mês = receitas − despesas (RN15). O saldo anterior (RF35) fica no UC04. */
   saldoCentavos: number;
   /** Só os dias do mês que têm ao menos uma receita, em ordem crescente (RF11). */
@@ -266,25 +269,29 @@ export function progressoMetasDoMes(ano: number, mes: number) {
  * sincronização gravarem ao mesmo tempo, o total do mês não diverge da soma por dia. E, por ser só
  * leitura, não bloqueia essas gravações (no modo WAL, leitores e escritores não se esperam).
  */
-export function calcularResumo(ano: number, mes: number): Promise<ResumoMensal> {
+export function calcularResumo(ano: number, mes: number, hoje: string = hojeISO()): Promise<ResumoMensal> {
   const { inicio, fim } = intervaloDoMes(ano, mes);
   const filtro = 'excluido_em IS NULL AND data >= ? AND data < ?';
   return calculo(async (db) => {
     const r = await db.getFirstAsync<{
       receitas: number;
       despesas: number;
+      receitas_previstas: number;
+      despesas_previstas: number;
       por_dia: string;
       existe: number;
     }>(
       `SELECT
          (SELECT COALESCE(SUM(valor_centavos), 0) FROM receitas WHERE ${filtro}) AS receitas,
          (SELECT COALESCE(SUM(valor_centavos), 0) FROM despesas WHERE ${filtro}) AS despesas,
+         (SELECT COALESCE(SUM(valor_centavos), 0) FROM receitas WHERE ${filtro} AND data > ?) AS receitas_previstas,
+         (SELECT COALESCE(SUM(valor_centavos), 0) FROM despesas WHERE ${filtro} AND data > ?) AS despesas_previstas,
          (SELECT json_group_array(json_object('data', data, 'total', total))
             FROM (SELECT data, SUM(valor_centavos) AS total FROM receitas
                   WHERE ${filtro} GROUP BY data)) AS por_dia,
          (EXISTS (SELECT 1 FROM receitas WHERE excluido_em IS NULL)
           OR EXISTS (SELECT 1 FROM despesas WHERE excluido_em IS NULL)) AS existe`,
-      [inicio, fim, inicio, fim, inicio, fim],
+      [inicio, fim, inicio, fim, inicio, fim, hoje, inicio, fim, hoje, inicio, fim],
     );
     if (!r) throw new Error('consulta do resumo sem resultado');
 
@@ -298,6 +305,8 @@ export function calcularResumo(ano: number, mes: number): Promise<ResumoMensal> 
       mes,
       totalReceitasCentavos: r.receitas,
       totalDespesasCentavos: r.despesas,
+      receitasPrevistasCentavos: r.receitas_previstas,
+      despesasPrevistasCentavos: r.despesas_previstas,
       saldoCentavos: r.receitas - r.despesas,
       receitasPorDia,
       metas,

@@ -15,6 +15,8 @@ function resumo(ano: number, mes: number): ResumoMensal {
     mes,
     totalReceitasCentavos: 0,
     totalDespesasCentavos: 0,
+    receitasPrevistasCentavos: 0,
+    despesasPrevistasCentavos: 0,
     saldoCentavos: 0,
     receitasPorDia: [],
     metas: [],

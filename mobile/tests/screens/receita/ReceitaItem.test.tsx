@@ -1,8 +1,20 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { ReceitaItem } from '@/components/receitas/ReceitaItem';
 import { receitaLinha } from '../../helpers/dados';
+import { fixarHoje, restaurarTempo } from '../../helpers/tempo';
 
 describe('Item da lista de receitas', () => {
+  afterEach(restaurarTempo);
+
+  it('receita com data posterior a hoje mostra "Previsto" (D32)', async () => {
+    fixarHoje('2026-10-15');
+    const tela = await render(<ReceitaItem receita={receitaLinha()} onPress={jest.fn()} />);
+    expect(screen.getByText('Previsto')).toBeTruthy();
+    expect(screen.getByLabelText('Previsto: ainda não realizado')).toBeTruthy();
+    fixarHoje('2026-10-16');
+    await tela.rerender(<ReceitaItem receita={receitaLinha({ titulo: 'Outra' })} onPress={jest.fn()} />);
+    expect(screen.queryByText('Previsto')).toBeNull();
+  });
   it('receita única não mostra "Recorrente"', async () => {
     await render(<ReceitaItem receita={receitaLinha()} onPress={jest.fn()} />);
     expect(screen.getByText(/Receita · 16\/10\/2026/)).toBeTruthy();

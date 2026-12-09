@@ -47,6 +47,8 @@ it('RNF27: com o resumo carregado, o atalho de despesas continua disponível', a
     mes: hoje.getMonth() + 1,
     totalReceitasCentavos: 0,
     totalDespesasCentavos: 0,
+    receitasPrevistasCentavos: 0,
+    despesasPrevistasCentavos: 0,
     saldoCentavos: 0,
     receitasPorDia: [],
     metas: [],
