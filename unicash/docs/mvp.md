@@ -221,10 +221,16 @@ A mensagem e a compreensão desse risco devem ser avaliadas com a cliente. Não 
 | Escopo assumido | Recorte definido nas seções 1.3 e 1.4. |
 | Implementação | Incrementos identificados pelos PRs e datas das seções 1.5 e 1.6. |
 | Verificação | Testes relatados nos PRs e checklist do UC01, com ressalvas. |
-| Demonstração | [R09 — Feedback e encaminhamentos](atas/posts/r09.md#feedback-e-encaminhamentos) e [R10 — Guia da gravação](atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso) registram as datas, as participantes e os recortes apresentados. As versões demonstradas seguem sem identificação. |
-| Aceite | 15 casos de uso apresentados e aprovados. Somente o UC14 (notificações) segue pendente de avaliação com as clientes. [Situação por caso de uso](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso). |
+| Demonstração R09 | Realizada em 29/11/2026, com a cliente Leinad Santos França e a representante dos estudantes Maria Vitória. Foram apresentados fluxos do aplicativo, com feedback sobre recorrência, resumo financeiro, categorias, metas, tutorial e sincronização. Cadastro e entrada apresentaram falhas. [Evidências da R09](atas/posts/r09.md#feedback-e-encaminhamentos). |
+| Demonstração R10 | Realizada em 30/11/2026, em continuidade à R09. Foram apresentados ajustes visuais, autenticação, saldo inicial, metas e conquistas, além da discussão das regras financeiras e preferências de notificações. [Evidências da R10](atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso). |
+| Versão demonstrada | A identificação exata dos builds apresentados na R09 e na R10 permanece pendente. |
+| Aceite | As demonstrações registram feedback e concordâncias específicas. A situação individual dos casos de uso está documentada na [Engenharia de Requisitos](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso). A homologação integral do MVP não está comprovada por essas demonstrações. |
 
-As pendências técnicas permanecem vinculadas ao backlog da seção 1.5. O encerramento da avaliação depende da identificação das evidências de demonstração e aceite, sem exigir a implementação integral do MVP na Unidade 3.
+As demonstrações da R09 e da R10 ocorreram posteriormente à entrega da Unidade 3 e não devem ser utilizadas como evidência retroativa de funcionalidades disponíveis naquela entrega.
+
+As decisões e os ajustes posteriores permanecem vinculados ao backlog da seção 1.5. A avaliação das notificações no aparelho, a identificação das versões demonstradas e a confirmação das pendências de aceite devem permanecer registradas até que existam evidências suficientes.
+
+A avaliação da Unidade 3 não exige a implementação integral do MVP, mas a identificação da parcela assumida, implementada, verificada, demonstrada e aceita naquele momento.
 
 ---
 
@@ -341,3 +347,4 @@ Cada linha contém somente os RNFs que citam aquele RF na coluna **Aplica-se a**
 | 1.24 | 01/12/2026 | Inclui na seção 1.5 a repetição dos alertas a cada nova travessia (issue #113) | Dante Scarpati |
 | 1.25 | 01/12/2026 | Inclui na seção 1.5 a meta de gasto sobre o total de despesas (issue #106) | Dante Scarpati |
 | 1.26 | 01/12/2026 | Atualiza a pendência do UC03 na seção 1.5 para o calendário preferido na R10 | Dante Scarpati |
+| 1.27 | 09/12/2026 | Atualiza a seção 1.6.5 com as evidências das demonstrações R09 e R10, distinguindo demonstração, feedback e aceite integral (issue #95) | Evellyn Rocha |
