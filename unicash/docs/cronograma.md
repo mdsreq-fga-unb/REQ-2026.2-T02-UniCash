@@ -341,7 +341,7 @@ A [seção 4.1](estrategia.md#41-estrategia-priorizada) compromete a equipe com 
 | --- | --- | --- |
 | Testes automatizados | O UC01 foi integrado com testes de unidade, serviço, telas e regras do Firestore, configurados com Jest em `mobile/` ([PR #48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48)) | **Parcial:** há testes do UC01. Faltam os testes das regras de saldo, orçamento e metas, que dependem do UC04, UC05 e UC08 (Timebox 5) |
 | Integração contínua | O workflow `mobile-ci.yml` executa lint, verificação de tipos e `expo-doctor` a cada pull request ([PR #33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33)). O [PR #50](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/50), mesclado na `develop` em 14/11/2026, inclui os testes e as Security Rules no pipeline | **Parcial:** o pipeline da `develop` já executa os testes e as Security Rules, mas o PR #50 foi mesclado com a verificação de lint, tipos, testes e build falhando; só a verificação das Security Rules passou |
-| Entrega contínua | O EAS Build gera o APK a cada versão publicada ([PR #33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33)) | Configurada; ainda sem versão publicada do aplicativo |
+| Entrega contínua | O EAS Build gera o APK a cada versão publicada ([PR #33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33)) | **Histórico (17/11/2026):** configurada; ainda sem versão publicada. **Evolução:** a [release v1.0.0](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/releases/tag/v1.0.0) foi publicada em 01/12/2026, 09:43 BRT, com APK anexado; a tag `694a995f617743070934523aef69ca61cea1db82` aponta para o commit de 01/12/2026, 09:30 BRT. O [Mobile CI 46641043476](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/46641043476) passou 2/2 no commit `396a840`, não no commit exato da tag. O [Mobile Release 46646829792](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/46646829792) foi cancelado e não publicou o APK. A associação APK–EAS–commit ainda não está comprovada. |
 | Revisão por pull request | Os PRs [#33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33), [#34](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/34) e [#35](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/35) tiveram revisão registrada. Os PRs [#47](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/47) e [#48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48), do aplicativo, e os PRs de documentação de 31/10 a 03/11 foram integrados sem revisão | **Não cumprida de forma consistente:** falta exigir revisão aprovada e CI verde na proteção das branches `develop` e `main` |
 
 ### Evolução das evidências de construção
@@ -365,6 +365,11 @@ A [R09](atas/posts/r09.md) comprova a demonstração
 e a coleta de feedback em 29/11/2026, mas não
 o aceite integral do incremento.
 
+Em 01/12/2026, a [release v1.0.0](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/releases/tag/v1.0.0)
+foi publicada com um APK anexado. O [Mobile CI 46641043476](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/46641043476)
+passou no commit `396a840`, anterior à tag; o [Mobile Release 46646829792](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/46646829792)
+foi cancelado. O CI verde e o APK disponível não comprovam, isoladamente, a correspondência entre APK, build EAS e commit.
+
 ### Escopo efetivamente integrado e aceite
 
 O [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69), integrado em 24/11/2026, implementou o resumo financeiro, os totais, o seletor mensal e a lista por dia. Naquela versão, metas e tutorial eram placeholders e a escolha entre lista e calendário aguardava a cliente. O PR relata 74 suítes e 1325 testes aprovados.
@@ -373,11 +378,34 @@ A [R09](atas/posts/r09.md) registra a demonstração do aplicativo em 29/11/2026
 
 ### Evidências de revisão em 29/11/2026
 
+**Levantamento histórico de 29/11/2026:**
+
 - PRs com aprovação registrada: #50, #55, #58, #68, #69, #76, #119 e #132.
 - PRs sem revisão formal registrada: #48, #57 e #121.
 - PRs com alterações solicitadas e sem aprovação registrada: #118 e #120.
 
-A integração não comprova sucesso do CI nem aceite da cliente.
+**Verificação atualizada em 09/12/2026 (API do GitHub):**
+
+- [#48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48), [#57](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/57), [#121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121) e [#154](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/154): nenhuma revisão formal registrada.
+- [#118](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/118): alterações solicitadas por Erick em 25/11/2026; nenhuma aprovação posterior registrada.
+- [#120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120): alterações solicitadas por Natan em 26/11/2026, em duas rodadas; nenhuma aprovação posterior registrada.
+- [#177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177): o retorno do monitor é um comentário de revisão; não há revisão formal registrada na consulta.
+
+**Como ler os estados:**
+
+| Estado | Significado |
+| --- | --- |
+| Comentário informal | Observação no PR sem revisão formal submetida; não equivale a aprovação. |
+| Revisão registrada | Revisão submetida no GitHub, com estado próprio. |
+| Aprovação | Revisão com estado `APPROVED`; não substitui o aceite da cliente. |
+| Alterações solicitadas | Revisão com estado `CHANGES_REQUESTED`; não é aprovação. |
+| CI aprovado | Verificação automatizada concluída com sucesso; não substitui revisão humana. |
+| Merge | Integração do código ou da documentação; não comprova revisão nem homologação. |
+| Aceite da cliente | Registro de validação da cliente; distinto de revisão, CI e merge. |
+
+A ausência de revisão formal registrada não prova que não tenha havido revisão informal. A integração também não comprova sucesso do CI nem aceite da cliente.
+
+**Orientação atual do monitor ([#84](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/84)):** cada PR deverá ser revisado por outro integrante antes do merge; os PRs deverão entrar um por vez; a branch seguinte deverá ser atualizada após cada integração; os conflitos e testes deverão ser verificados novamente. Para esta rodada, o monitor sugeriu integrar o [#182](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/182) antes do [#177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177); a sugestão não foi executada nesta preparação. Não há evidência de proteção obrigatória de branches configurada, e nenhuma configuração administrativa foi alterada. A [#84](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/84) permanece aberta e tem outros encaminhamentos; este registro é complementar e não a declara integralmente resolvida.
 
 ## Histórico de versões
 
@@ -403,3 +431,4 @@ A integração não comprova sucesso do CI nem aceite da cliente.
 | 1.17 | 30/11/2026 | Distingue registros historicos do Kanban, atualiza evidencias de construcao e registra a R09 (issue #91) | Evellyn Rocha |
 | 1.18 | 30/11/2026 | Atualiza incrementos, dependencias, capacidade do Timebox 5 e previsoes de ER (issue #97) | Evellyn Rocha |
 | 1.19 | 08/12/2026 | Registra o fechamento retrospectivo do Timebox 5 e a versao v1.0.0, distinguindo integracao, publicacao e homologacao (issue #160) | Leonardo Ramiro Alves de Oliveira |
+| 1.20 | 09/12/2026 | Atualiza as evidências de entrega e a verificação de revisão dos PRs, registra a orientação de revisão antes do merge e complementa a #84 sem encerrá-la (issues #84 e #160) | Leonardo Ramiro Alves de Oliveira |
