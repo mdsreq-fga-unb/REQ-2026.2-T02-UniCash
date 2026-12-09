@@ -28,6 +28,14 @@ Arquivo de referência da equipe: `Screenrecorder-2026-12-09-08-14-25-497.mp4` (
 | 02:05–02:24 | UC01, UC03, UC04 | O resumo parte de R$ 0,00. A equipe registra uma receita de **R$ 100,00** e o resumo passa a mostrar R$ 100,00 de receitas e saldo. |
 | 02:26–03:00 | UC01, UC07, UC10, UC16 | Após fechar e reabrir o app e entrar novamente, o resumo e a evolução mensal voltam a mostrar a receita de R$ 100,00. A origem dos dados e a restauração em outra instalação com base vazia precisam de teste dedicado. |
 
+### UC03 — Calendário em Android { #uc03-calendario-em-android }
+
+Em **02:59–03:00** da gravação de 09/12/2026, o resumo exibe a seção **Receitas por dia** de dezembro de 2026. O dia **9** está marcado após o registro da receita de **R$ 100,00**. A captura registra a grade e o marcador. A seleção e o total diário foram conferidos no [teste de tela do resumo](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/694a995f617743070934523aef69ca61cea1db82/mobile/tests/screens/Resumo.test.tsx).
+
+![Resumo do UniCash em dezembro de 2026, com a grade Receitas por dia e o dia 9 marcado](images/evidencias/dod/uc03-calendario-receitas.jpg)
+
+*Quadro extraído da gravação de 09/12/2026, em 03:00.*
+
 ## Matriz por caso de uso
 
 **Nível 1:** a coluna técnica indica a evidência disponível e a verificação pendente. **Nível 2:** o teste de aceitação em aparelho com as clientes está pendente de evidência para os UCs da tabela. **Nível 3:** os PRs na tabela são referências de integração. Para cada UC, registre a aprovação técnica e vincule o CI e a execução EAS da build entregue.
@@ -36,7 +44,7 @@ Arquivo de referência da equipe: `Screenrecorder-2026-12-09-08-14-25-497.mp4` (
 | --- | --- | --- | --- |
 | UC01 — Gerenciar receitas | RF07–RF10 | [#48][pr48], [#57][pr57] | Checklist histórico e cadastro de R$ 100,00 no vídeo. Conferir exceções, recorrência, previstos e persistência forçada na build identificada. |
 | UC02 — Gerenciar despesas | RF15–RF18 | [#55][pr55], [#73][pr73] | Há checklist e matriz próprios no repositório. Registrar criação, edição, exclusão, classificação e efeito no resumo em aparelho. |
-| UC03 — Consultar resumo financeiro | RF11, RF40 | [#69][pr69] | Totais e gráficos visíveis no vídeo. Conferir filtros e identificação de previstos. |
+| UC03 — Consultar resumo financeiro | RF11, RF40 | [#69][pr69], [PR #139](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/139) | Totais, gráficos e [calendário](#uc03-calendario-em-android) visíveis no vídeo. O teste de tela cobre a seleção e o total diário. A identificação de previstos e o aceite do calendário seguem acompanhados. |
 | UC04 — Gerenciar saldo mensal | RF34, RF35 | [#68][pr68] | Saldo de um mês exibido no vídeo. A adequação dos saldos à [D30](decisoes.md#d30) está pendente. |
 | UC05 — Monitorar limites de gastos | RF37, RF38 | [#118][pr118] | Avisos visíveis no Android. Conferir limiares, reemissão e integração com UC12 e UC14. |
 | UC06 — Gerenciar categorias | RF19, RF65–RF67 | [#73][pr73], [#76][pr76] | Há resultados de testes locais na matriz técnica. Conferir efeitos de edição e exclusão sobre indicadores, alertas e vínculos na versão candidata. |

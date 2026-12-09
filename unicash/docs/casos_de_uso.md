@@ -784,7 +784,7 @@ A prova manual de persistência local, precisão e encerramento forçado segue p
 1. O usuário abre o aplicativo ou acessa o resumo financeiro.
 2. O sistema assume o mês corrente como período padrão (RN12).
 3. O sistema calcula, a partir dos lançamentos da base local, o total de receitas por dia e do mês (RF11); o resultado do mês, o saldo anterior e o saldo acumulado (UC04), o total de despesas e o progresso das metas do período (RF40). Na ausência de receitas, aplica a regra de funcionamento FA01. Na ausência de conexão, aplica a regra de funcionamento FA03. Em caso de falha na leitura ou no cálculo, segue a EX01.
-4. O sistema apresenta o resultado do mês, o saldo anterior e o saldo acumulado, quando disponíveis (UC04), o total de receitas, o total de despesas e o progresso das metas do período selecionado (RF40) e o total de receitas de cada dia que tem lançamento (RF11). Caso não existam lançamentos no período, segue o FA02.
+4. O sistema apresenta o resultado do mês, o saldo anterior e o saldo acumulado, quando disponíveis (UC04), o total de receitas, o total de despesas e o progresso das metas do período selecionado (RF40) e o calendário **Receitas por dia** do mês selecionado (RF11). O calendário destaca os dias com receitas e exibe o total do dia quando a pessoa o seleciona. Caso não existam lançamentos no período, segue o FA02.
 5. O usuário consulta as informações apresentadas, concluindo o objetivo do caso de uso. Caso deseje consultar outro mês, segue o FA06.
 
 ### Fluxos alternativos
@@ -809,7 +809,7 @@ A prova manual de persistência local, precisão e encerramento forçado segue p
 
 1. O usuário seleciona outro mês pelo seletor.
 2. O sistema recalcula os valores a partir dos dados locais do mês escolhido, aplicando as regras de funcionamento FA01, FA03 e FA04, quando pertinentes. Em caso de falha na leitura ou no cálculo, segue a EX01.
-3. O sistema apresenta o resultado do mês, o saldo anterior e o saldo acumulado, quando disponíveis, os totais de receitas e despesas, as receitas por dia e o progresso das metas do mês selecionado. Caso não existam lançamentos, segue o FA02.
+3. O sistema apresenta o resultado do mês, o saldo anterior e o saldo acumulado, quando disponíveis, os totais de receitas e despesas, o calendário de receitas por dia e o progresso das metas do mês selecionado. Caso não existam lançamentos, segue o FA02.
 4. O usuário consulta as informações apresentadas.
 
 **Continuidade:** a consulta é concluída quando o usuário obtém as informações do período desejado. Caso selecione outro mês, o FA06 é executado novamente.
@@ -838,7 +838,7 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 - **FA03 - Consulta offline (reclassificado como regra de funcionamento):** a ausência de conexão não impede a consulta do resumo financeiro. O sistema calcula os valores a partir dos lançamentos da base local (RN06). Aplica-se ao passo 3 do fluxo principal e ao passo 2 do FA06.
 - **FA04 - Mês futuro (reclassificado como regra de funcionamento):** o sistema inclui os lançamentos de data futura no mês correspondente à data registrada (RN12). Esses lançamentos são previstos até a sua data, e o resumo os identifica como "Previsto" ([D32](decisoes.md#d32)). Aplica-se ao cálculo dos valores do período selecionado.
 - **FA05 - Lançamento alterado ou excluído (reclassificado como regra de funcionamento):** após alterações ou exclusões de lançamentos, o sistema recalcula o resumo financeiro ao reabrir ou retornar à tela (UC01, UC02). Aplica-se aos cálculos realizados no fluxo principal e no FA06.
-- **Apresentação das receitas por dia:** na [R10](atas/posts/r10.md), a cliente preferiu o calendário para consultar as receitas do mês. O aplicativo ainda apresenta uma lista por dia, adotada de forma provisória ([issue #144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/144)). Aplica-se ao passo 4 do fluxo principal e ao passo 3 do FA06.
+- **Apresentação das receitas por dia:** na [R10](atas/posts/r10.md), Leinad preferiu o calendário para consultar as receitas do mês. A v1.0.0 usa o calendário como apresentação padrão. Ao tocar em uma data, o resumo exibe a soma das receitas daquele dia ou informa que a data está sem receitas. A posição de Maria Vitória e o aceite das duas participantes na versão instalada permanecem sem registro na [#144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/144). Aplica-se ao passo 4 do fluxo principal e ao passo 3 do FA06.
 
 ### Requisitos e regras associados
 
@@ -854,9 +854,9 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 | Tutorial no estado vazio (RF55) | [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) | Implementação posterior ao placeholder original |
 | Progresso das metas (RF40) | [PR #120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120) | Cálculo real integrado posteriormente |
 | Evolução mensal (UC07) | [PR #122](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/122) | Integrada ao resumo |
-| Lista ou calendário | PR #69 | Lista provisória; decisão da cliente sem registro localizado |
+| Calendário mensal de receitas | [`c5174ef`](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/commit/c5174ef), [PR #139](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/139), [teste de tela do resumo](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/694a995f617743070934523aef69ca61cea1db82/mobile/tests/screens/Resumo.test.tsx) e [captura da gravação em Android](fluxos_verificacao_dod.md#uc03-calendario-em-android) | Implementado na v1.0.0. O teste cobre seleção de datas com e sem receitas e o total diário. O aceite específico do calendário segue sem registro. |
 
-O PR #69 relatou 74 suítes e 1325 testes aprovados. Esses resultados correspondem ao incremento original, e não comprovam a validação integral da especificação atual. As atas [R09](atas/posts/r09.md) e [R10](atas/posts/r10.md) registram demonstrações e feedback do UC03. A equipe confirmou a aprovação do UC03 pelas clientes. A adequação às propostas D30 e D32 é acompanhada separadamente.
+O PR #69 relatou 74 suítes e 1325 testes aprovados. Esses resultados correspondem ao incremento original, e não comprovam a validação integral da especificação atual. As atas [R09](atas/posts/r09.md) e [R10](atas/posts/r10.md) registram demonstrações e feedback do UC03. A equipe registrou aprovação geral das demonstrações do UC03. O aceite específico do calendário segue acompanhado na issue #144. A adequação às propostas D30 e D32 é acompanhada separadamente.
 
 ---
 
@@ -4374,3 +4374,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.45 | 08/12/2026 | Registra o processamento confirmado da fila de exclusão no Firebase real (#151). | Equipe UniCash |
 | 1.46 | 08/12/2026 | Distingue o comportamento da main do esperado para a tela sem sessão no UC16 (#152). | Equipe UniCash |
 | 1.47 | 09/12/2026 | Registra os textos revistos do UC15, a política mista de dados e o alcance da verificação (#150). | Equipe UniCash |
+| 1.48 | 09/12/2026 | Registra a implementação e a evidência do calendário de receitas do UC03 na v1.0.0 (#144). | Equipe UniCash |
