@@ -4287,7 +4287,7 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 
 | Situação | Estado ou indicação apresentada | Mensagem |
 | --- | --- | --- |
-| Sem conta ou sem sessão | "Sincronização inativa" | "A sincronização está inativa. Seus dados estão só neste aparelho." |
+| Sem conta ou sem sessão | "Sincronização inativa", sem o estado "Pendente" | "A sincronização está inativa. Seus dados estão só neste aparelho." |
 | Sessão expirada | "Pendente" | "Sua sessão expirou. Entre novamente para sincronizar." (EX02) |
 | Envio em andamento | "Sincronizando…" | Indicador de progresso; "Sincronizar agora" desativado (FA06). |
 | Sem conexão | "Sem conexão" | Mensagem da EX01. |
@@ -4295,6 +4295,8 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | Falha no envio ou interrupção | "Erro de sincronização" | Mensagens da EX03 ou da EX05, com a ação "Tentar de novo". |
 | Registro recusado pelo servidor | "Erro de sincronização" | Mensagem da EX04, junto ao registro. |
 | Nenhuma pendência nem erro, após sincronização completa | "Sincronizado" | Data e hora da última sincronização completa; a lista informa "Nenhuma alteração pendente." |
+
+**Situação da #152:** na `main`, a tela dedicada renderiza o estado retornado pela consulta local e, sem sessão, acrescenta a mensagem de sincronização inativa. Quando a consulta retorna `pendente`, ambos aparecem. O teste sem sessão cobre as ações de entrar, criar conta e repetir a leitura local. Falta verificar que a indicação «Sincronização inativa» aparece e que «Pendente» fica ausente nesse cenário. [Tela do UC16](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8a26cb26b5a2132dac3b9dd529a5d6e0cfc1a8c5/mobile/src/app/sincronizacao.tsx) · [Teste da tela](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/8a26cb26b5a2132dac3b9dd529a5d6e0cfc1a8c5/mobile/tests/screens/sincronizacao/Sincronizacao.test.tsx)
 
 - **Registro recusado:** o usuário pode solicitar uma nova tentativa (FA08) ou corrigir o registro pela tela do próprio registro, o que gera uma nova alteração pendente. O descarte da alteração local não é oferecido, para não haver perda de dados ([D36](decisoes.md#d36)). Aplica-se à EX04 e ao FA08.
 - **Novas tentativas automáticas:** o envio é tentado novamente ao entrar na conta, ao voltar o aplicativo para o primeiro plano, ao restabelecer a conexão e, depois de uma falha, a cada 30 segundos enquanto o aplicativo estiver aberto, sem duplicar registros já aceitos (RNF26, RNF36, [D36](decisoes.md#d36)). Aplica-se ao fluxo C e às EX03 e EX05.
@@ -4377,3 +4379,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.43 | 08/12/2026 | Detalha no UC11 as evidências e pendências da exclusão de conta (#151). | Equipe UniCash |
 | 1.44 | 08/12/2026 | Esclarece as condições de entrada e reutilização do e-mail após o pedido de exclusão. | Equipe UniCash |
 | 1.45 | 08/12/2026 | Registra o processamento confirmado da fila de exclusão no Firebase real (#151). | Equipe UniCash |
+| 1.46 | 08/12/2026 | Distingue o comportamento da main do esperado para a tela sem sessão no UC16 (#152). | Equipe UniCash |
