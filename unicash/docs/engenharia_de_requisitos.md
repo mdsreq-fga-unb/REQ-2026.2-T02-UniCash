@@ -405,7 +405,7 @@ Os casos de uso UC01 a UC16 já existem e a matriz detalhada foi iniciada por ca
 
 ### Situação da validação por caso de uso
 
-A equipe confirmou a aprovação de 15 dos 16 casos de uso com base nos feedbacks positivos de Leinad Santos França e Maria Vitória durante as demonstrações registradas nas atas [R09](atas/posts/r09.md#feedback-e-encaminhamentos) (29/11/2026) e [R10](atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso) (30/11/2026). A tabela abaixo reúne os trechos localizados nas atas e a confirmação da equipe por caso de uso.
+A equipe confirmou a aprovação de 15 dos 16 casos de uso com base nos feedbacks positivos de Leinad Santos França e Maria Vitória durante as demonstrações registradas nas atas [R09](atas/posts/r09.md#feedback-e-encaminhamentos) (29/11/2026) e [R10](atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso) (30/11/2026). A tabela abaixo reúne os trechos localizados nas atas e a confirmação da equipe por caso de uso. Essa aprovação refere-se às funcionalidades demonstradas e não comprova a validação formal dos protótipos do Figma com as clientes, cuja evidência permanece pendente.
 
 Todos os 16 casos de uso estão integrados à branch `main`, incluindo o UC14 (Configurar notificações), cujo teste de aceitação pelas clientes (UAT) em aparelho ficou pendente. A coluna de commits identifica os incrementos no repositório. As atas não identificam a versão ou o commit exibido em cada sessão. O recrutamento de estudantes e representantes de famílias para o teste estruturado não ocorreu.
 
@@ -654,7 +654,7 @@ perda, roubo, dano ou desinstalacao do aplicativo.
 | Workshop e priorizacao | [R05](atas/posts/r05.md) | Avaliacao de valor e esforco | Matriz de priorizacao e MVP |
 | Avaliacao cruzada | [R06](atas/posts/r06.md) e [R08](atas/posts/r08.md) | Feedback, decisoes e justificativas | Catalogos de RFs e RNFs |
 | Validacao do escopo | [R07](atas/posts/r07.md) | Concordancia com o recorte original | D09 a D12 |
-| Prototipacao | [Wireframes](index.md#wireframes) | Representacao das telas e fluxos | Casos de uso e interface; validacao a comprovar |
+| Prototipação | [Wireframes](index.md#wireframes) | Representação das telas e fluxos | Casos de uso e interface; validação formal dos protótipos com as clientes ainda a comprovar. As demonstrações da R09 e R10 registram feedback sobre as funcionalidades apresentadas. |
 | Questionario | Secao 5.6 | Nao aplicado | Sem resultados proprios |
 | Diario financeiro | [Cronograma](cronograma.md) | Sem execucao comprovada | Sem novos requisitos atribuiveis a tecnica |
 | Entrevista contextual | [Cronograma](cronograma.md) | Reprogramacao proposta | Resultados pendentes |
@@ -773,3 +773,4 @@ A aprovação funcional não deve ser confundida com a execução integral de te
 | 1.18 | 30/11/2026 | Concilia matriz detalhada, cobertura funcional, checklists e evidencias tecnicas (issue #86) | Evellyn Rocha |
 | 1.19 | 09/12/2026 | Concilia as representações dos requisitos, as demonstrações R09 e R10 e as adequações decorrentes das decisões D30 a D33 (issue #164) | Evellyn Rocha |
 | 1.20 | 09/12/2026 | Concilia os registros dos checklists técnicos do UC02 e UC06 e identifica evidências e pendências (issue #91) | Evellyn Rocha |
+| 1.21 | 08/12/2026 | Harmoniza os registros de validação dos protótipos e distingue a aprovação das funcionalidades demonstradas (issue #85) | Evellyn Rocha |
