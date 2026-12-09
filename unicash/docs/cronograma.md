@@ -71,7 +71,7 @@ A coluna **Evidências registradas** cita apenas o que pode ser conferido: atas,
 | 20/10/2026 a 29/10/2026 | 21/10/2026 a 29/10/2026 | Timebox 3 | Concluída com pendências | Issues de correção da Unidade 2 ([#16](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/16) a [#27](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/27)) abertas em 21/10/2026; ajustes do DoR e do DoD em 23/10/2026; RN09 a RN20 em 26/10/2026 e 27/10/2026; RF65 a RF67 ([D16](decisoes.md#d16)); [UC01 a UC05](casos_de_uso.md) em 27/10/2026 e suas issues ([#28](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/28) a [#32](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/32)) em 28/10/2026; ajuste de requisitos ([#13](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/13), concluída em 28/10/2026); paleta ([D17](decisoes.md#d17)); stack ([D18](decisoes.md#d18)) em 29/10/2026. | O timebox foi usado em ER e decisões de arquitetura: incremento funcional, testes, demonstração e feedback previstos sem registro; ata de revisão do timebox. |
 | 30/10/2026 a 12/11/2026 | 30/10/2026 a 12/11/2026 | Timebox 4 | Concluída com pendências | Firebase ([D19](decisoes.md#d19)); ambiente Expo Go e EAS com CI e CD ([#33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/33)), atualização da stack ([#34](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/34)), arquivos de comunidade ([#35](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/35)) e configuração do GitHub Project ([#36](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/36)), concluídas em 31/10/2026; detalhamento dos UC01 a UC03 em 31/10/2026 e 01/11/2026; [checklists de DoR](evidencias_dor.md); Registro de decisões em 03/11/2026; repaginação do site ([#12](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/12), concluída em 04/11/2026); matriz de rastreabilidade em 04/11/2026; UC06 a UC09 e suas issues ([#43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43) a [#46](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/46)) em 04/11/2026; [D20](decisoes.md#d20) em 05/11/2026; revisão dos RNFs ([D21](decisoes.md#d21), [#21](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/21)). | UC01 ([#28](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/28)) concluído em 16/11/2026 e UC02 ([#29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29)) integrado posteriormente em 19/11/2026 pelo PR #55, ambos no marco Timebox 4; checklist estruturado dos casos de uso; comunicação das [D18](decisoes.md#d18) a [D21](decisoes.md#d21) à cliente; inclusão no catálogo do RF68, citado no UC07; issues da Unidade 2 ainda abertas. |
 | 13/11/2026 a 19/11/2026 | Sem registro localizado | Revisão e validação | Prazo encerrado; execucao a comprovar | Sem ata especifica de revisao localizada. | Revisão do incremento do Timebox 4; estimativa de esforço dos RF59, RF61 e RF62, sem valor no campo Estimate do Kanban (os RF63 e RF64 foram retirados pela [D23](decisoes.md#d23)); repriorização MoSCoW do escopo dos Timeboxes 5 e 6. |
-| 24/11/2026 a 03/12/2026 | 24/11/2026 em diante | Timebox 5 | Em andamento | Incrementos integrados na develop, conforme a tabela de escopo por timebox. | Demonstração registrada na [R09](atas/posts/r09.md), em 29/11/2026; [demonstrações, feedback e situação do aceite por caso de uso](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso); encerramento do timebox a comprovar. |
+| 24/11/2026 a 03/12/2026 | 24/11/2026 a 03/12/2026 (fechamento retrospectivo em 08/12/2026) | Timebox 5 | Concluída com pendências | Incrementos integrados na `develop`; demonstrações na [R09](atas/posts/r09.md) e na [R10](atas/posts/r10.md); integração à `main` pelo PR #154 em 30/11/2026, 22:12 BRT; release `v1.0.0` publicada em 01/12/2026, 09:43 BRT, com APK; tag apontando para o commit de 01/12/2026, 09:30 BRT; CI `46641043476` no commit `396a840`. Detalhes em [Processo, timeboxes e versão entregue](processo_e_entrega.md). | Ata contemporânea de planejamento/revisão; homologação formal; UC14; alertas em aparelho; sincronização real e Rules publicadas; migração nativa; correspondência APK–EAS–commit; itens #140 a #152, #157 e #158. |
 | 04/12/2026 a 10/12/2026 | Não iniciada | Implantação (Timebox 6) | Prevista, condicionada aos criterios de entrada | Não se aplica. | Confirmar estabilidade, testes e riscos antes da implantacao. |
 | 11/12/2026 a 17/12/2026 | Não iniciada | Pós-projeto | Prevista | Não se aplica. | Não se aplica. |
 
@@ -87,10 +87,13 @@ Os Timeboxes 1 a 3 não tiveram reunião de planejamento nem de revisão registr
 | Timebox 2 (25/09 a 08/10) | Priorizar os requisitos e validar o MVP com a cliente | Erick, Natan e Caio; priorização sem responsável | MVP priorizado e validado; grupos e automação de relatórios saem do MVP ([D09](decisoes.md#d09)) e o funcionamento sem internet entra ([D10](decisoes.md#d10)) | Wireframes sem ata de validação e checklist estruturado: passaram ao Timebox 3 e seguem sem registro. Ata de revisão: não feita |
 | Timebox 3 (21/10 a 29/10) | Corrigir a Unidade 2 e detalhar o MVP em casos de uso | Natan, Evellyn e Dante (casos de uso); Erick (requisitos); correções conforme a [participação registrada](#participacao-registrada-dos-integrantes) | UC01 a UC05 escritos; arquitetura definida como aplicativo móvel com base local ([D18](decisoes.md#d18)) | Issues da Unidade 2, incremento de software, testes e demonstração: passaram ao Timebox 4. Ata de revisão: não feita |
 | Timebox 4 (30/10 a 12/11) | Base local, uso sem conta e cadastro de receitas e despesas (CP1, CP5) | Bruno (ambiente), Natan (UC01) e Evellyn (UC02) | UC01 implementado com testes e integrado à `develop`; arquitetura local-first com conta opcional ([D20](decisoes.md#d20)) e retirada da importação, dos comprovantes e do backup por arquivo ([D23](decisoes.md#d23)) | UC02 [#29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29): integrado posteriormente pelos PRs #55 e #73. Demonstração do UC01 à cliente e ata de revisão: pendentes, a fazer na Revisão e validação (13/11 a 19/11) |
+| Timebox 5 (24/11 a 03/12) | Implementar e estabilizar o núcleo financeiro, os indicadores, as metas, as notificações e o tutorial; preparar a implantação (CP2, CP3, CP4, CP6 e CP8) | Dante (UC03), Leonardo (UC06); demais frentes conforme autoria dos PRs registrada em [Processo, timeboxes e versão entregue](processo_e_entrega.md) | 16 UCs integrados à `develop`; integração à `main` pelo PR #154 em 30/11/2026, 22:12 BRT; demonstrações R09/R10; release `v1.0.0` publicada em 01/12/2026, 09:43 BRT, com APK; CI verde no commit `396a840` | Homologação formal, UC14, alertas em aparelho, sincronização real, publicação das Rules, migração nativa e correspondência APK–EAS–commit. O fechamento é retrospectivo e está detalhado em [Processo, timeboxes e versão entregue](processo_e_entrega.md). |
 
 As evidências de cada timebox (atas, issues, decisões e pull requests) estão na [tabela de situação](#situacao-das-etapas) acima e não são repetidas aqui.
 
-A partir do Timebox 5, a abertura e o fechamento passam a ser registrados no momento em que ocorrem, numa ata de planejamento e numa ata de revisão, seguindo os três registros descritos em [Cadência adotada](#cadencia-adotada).
+O fechamento do Timebox 5 é retrospectivo e está detalhado em [Processo, timeboxes e versão entregue](processo_e_entrega.md). Não foi localizada uma ata contemporânea de planejamento ou de revisão desse timebox.
+
+A partir do Timebox 6, a abertura e o fechamento devem ser registrados no momento em que ocorrem, numa ata de planejamento e numa ata de revisão, seguindo os três registros descritos em [Cadência adotada](#cadencia-adotada).
 
 ## Escopo por timebox
 
@@ -181,6 +184,8 @@ Antes da implantacao prevista para 04/12/2026:
 - Verificar integridade dos dados e isolamento entre contas.
 - Registrar as limitacoes e os resultados da validacao.
 - Confirmar o recorte de entrega com a cliente.
+
+A situação verificada de cada critério, com evidência e pendência, está consolidada em [Processo, timeboxes e versão entregue](processo_e_entrega.md).
 
 Caso algum criterio bloqueador nao seja atendido,
 reavaliar a implantacao com a equipe e a cliente.
@@ -342,7 +347,7 @@ A [seção 4.1](estrategia.md#41-estrategia-priorizada) compromete a equipe com 
 | --- | --- | --- |
 | Testes automatizados | O UC01 foi integrado com testes de unidade, serviço, telas e regras do Firestore, configurados com Jest em `mobile/` ([PR #48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48)) | **Parcial:** há testes do UC01. Faltam os testes das regras de saldo, orçamento e metas, que dependem do UC04, UC05 e UC08 (Timebox 5) |
 | Integração contínua | O workflow `mobile-ci.yml` executa lint, verificação de tipos e `expo-doctor` a cada pull request ([PR #33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33)). O [PR #50](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/50), mesclado na `develop` em 14/11/2026, inclui os testes e as Security Rules no pipeline | **Parcial:** o pipeline da `develop` já executa os testes e as Security Rules, mas o PR #50 foi mesclado com a verificação de lint, tipos, testes e build falhando; só a verificação das Security Rules passou |
-| Entrega contínua | O EAS Build gera o APK a cada versão publicada ([PR #33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33)) | Configurada; ainda sem versão publicada do aplicativo |
+| Entrega contínua | O EAS Build gera o APK a cada versão publicada ([PR #33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33)) | **Histórico (17/11/2026):** configurada; ainda sem versão publicada. **Evolução:** a [release v1.0.0](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/releases/tag/v1.0.0) foi publicada em 01/12/2026, 09:43 BRT, com APK anexado; a tag `694a995f617743070934523aef69ca61cea1db82` aponta para o commit de 01/12/2026, 09:30 BRT. O [Mobile CI 46641043476](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/46641043476) passou 2/2 no commit `396a840`, não no commit exato da tag. O [Mobile Release 46646829792](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/46646829792) foi cancelado e não publicou o APK. A associação APK–EAS–commit ainda não está comprovada. |
 | Revisão por pull request | Os PRs [#33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33), [#34](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/34) e [#35](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/35) tiveram revisão registrada. Os PRs [#47](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/47) e [#48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48), do aplicativo, e os PRs de documentação de 31/10 a 03/11 foram integrados sem revisão | **Não cumprida de forma consistente:** falta exigir revisão aprovada e CI verde na proteção das branches `develop` e `main` |
 
 ### Evolução das evidências de construção
@@ -366,6 +371,11 @@ A [R09](atas/posts/r09.md) comprova a demonstração
 e a coleta de feedback em 29/11/2026, mas não
 o aceite integral do incremento.
 
+Em 01/12/2026, a [release v1.0.0](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/releases/tag/v1.0.0)
+foi publicada com um APK anexado. O [Mobile CI 46641043476](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/46641043476)
+passou no commit `396a840`, anterior à tag; o [Mobile Release 46646829792](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/46646829792)
+foi cancelado. O CI verde e o APK disponível não comprovam, isoladamente, a correspondência entre APK, build EAS e commit.
+
 ### Escopo efetivamente integrado e aceite
 
 O [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69), integrado em 24/11/2026, implementou o resumo financeiro, os totais, o seletor mensal e a lista por dia. Naquela versão, metas e tutorial eram placeholders e a escolha entre lista e calendário aguardava a cliente. O PR relata 74 suítes e 1325 testes aprovados.
@@ -374,11 +384,34 @@ A [R09](atas/posts/r09.md) registra a demonstração do aplicativo em 29/11/2026
 
 ### Evidências de revisão em 29/11/2026
 
+**Levantamento histórico de 29/11/2026:**
+
 - PRs com aprovação registrada: #50, #55, #58, #68, #69, #76, #119 e #132.
 - PRs sem revisão formal registrada: #48, #57 e #121.
 - PRs com alterações solicitadas e sem aprovação registrada: #118 e #120.
 
-A integração não comprova sucesso do CI nem aceite da cliente.
+**Verificação atualizada em 09/12/2026 (API do GitHub):**
+
+- [#48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48), [#57](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/57), [#73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73), [#117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117), [#121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121), [#126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/126), [#136](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/136), [#139](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/139), [#153](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/153) e [#154](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/154): nenhuma revisão formal registrada.
+- [#118](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/118): alterações solicitadas por Erick em 25/11/2026; nenhuma aprovação posterior registrada.
+- [#120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120): alterações solicitadas por Natan em 26/11/2026, em duas rodadas; nenhuma aprovação posterior registrada.
+- [#177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177): o retorno do monitor é um comentário de revisão; não há revisão formal registrada na consulta.
+
+**Como ler os estados:**
+
+| Estado | Significado |
+| --- | --- |
+| Comentário informal | Observação no PR sem revisão formal submetida; não equivale a aprovação. |
+| Revisão registrada | Revisão submetida no GitHub, com estado próprio. |
+| Aprovação | Revisão com estado `APPROVED`; não substitui o aceite da cliente. |
+| Alterações solicitadas | Revisão com estado `CHANGES_REQUESTED`; não é aprovação. |
+| CI aprovado | Verificação automatizada concluída com sucesso; não substitui revisão humana. |
+| Merge | Integração do código ou da documentação; não comprova revisão nem homologação. |
+| Aceite da cliente | Registro de validação da cliente; distinto de revisão, CI e merge. |
+
+A ausência de revisão formal registrada não prova que não tenha havido revisão informal. A integração também não comprova sucesso do CI nem aceite da cliente.
+
+**Orientação atual do monitor ([#84](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/84)):** cada PR deverá ser revisado por outro integrante antes do merge; os PRs deverão entrar um por vez; a branch seguinte deverá ser atualizada após cada integração; os conflitos e testes deverão ser verificados novamente. Para esta rodada, o monitor sugeriu integrar o [#182](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/182) antes do [#177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177); a sugestão não foi executada nesta preparação. Não há evidência de proteção obrigatória de branches configurada, e nenhuma configuração administrativa foi alterada. A [#84](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/84) permanece aberta e tem outros encaminhamentos; este registro é complementar e não a declara integralmente resolvida.
 
 ## Histórico de versões
 
@@ -403,6 +436,6 @@ A integração não comprova sucesso do CI nem aceite da cliente.
 | 1.16 | 29/11/2026 | Atualiza cronograma e evidencias de revisao (#84) | Evellyn Rocha |
 | 1.17 | 30/11/2026 | Distingue registros historicos do Kanban, atualiza evidencias de construcao e registra a R09 (issue #91) | Evellyn Rocha |
 | 1.18 | 30/11/2026 | Atualiza incrementos, dependencias, capacidade do Timebox 5 e previsoes de ER (issue #97) | Evellyn Rocha |
-| 1.20 | 08/12/2026 | Registra a síntese das técnicas de ER, a divergência de responsável pelo teste de protótipo e a aprovação da proposta de avaliação pós-disponibilização pela cliente, conforme informação de Leonardo (issue #161) | Leonardo Ramiro Alves de Oliveira |
-
-> **Ordenação das versões:** a versão 1.19 deste documento corresponde ao PR #177, ainda aberto. A entrada 1.20 da issue #161 foi numerada depois dela para evitar colisão; a ordem final depende da integração do PR #177.
+| 1.19 | 08/12/2026 | Registra o fechamento retrospectivo do Timebox 5 e a versao v1.0.0, distinguindo integracao, publicacao e homologacao (issue #160) | Leonardo Ramiro Alves de Oliveira |
+| 1.20 | 09/12/2026 | Atualiza as evidências de entrega e a verificação de revisão dos PRs, incluindo o levantamento complementar de PRs sem revisão formal (#73, #117, #126, #136, #139 e #153), registra a orientação de revisão antes do merge e complementa a #84 sem encerrá-la (issues #84 e #160) | Leonardo Ramiro Alves de Oliveira |
+| 1.21 | 08/12/2026 | Registra a síntese das técnicas de ER, a divergência de responsável pelo teste de protótipo, a aprovação da proposta de avaliação pós-disponibilização pela cliente e a conciliação de evidências posteriores (issue #161) | Leonardo Ramiro Alves de Oliveira |

@@ -24,6 +24,8 @@ Para caber na realidade da equipe, o processo foi calibrado da seguinte forma:
 8. **Elementos reduzidos:** As estruturas de governança e patrocínio e o detalhamento do estudo de viabilidade são ajustados ao porte acadêmico, à disponibilidade da equipe e à ausência de orçamento financeiro dedicado. Essa adaptação reduz o volume de cerimônias e documentos, preservando as responsabilidades pelas decisões, pela qualidade e pela proteção dos dados. O tratamento de informações pessoais e financeiras exige considerar as obrigações aplicáveis de proteção de dados, ainda que o produto não execute transações financeiras. A comunicação diária ocorre por sincronização assíncrona escrita, complementada por uma reunião semanal de alinhamento, dada a incompatibilidade de horários.
 9. **Análise de riscos:** A lista de riscos prevista para a Viabilidade foi registrada em 14/11/2026, em [Riscos do projeto](riscos.md).
 
+A execução da entrega final está consolidada em [Processo, timeboxes e versão entregue](processo_e_entrega.md): o PR #154 integrou os 16 casos de uso à `main` em 30/11/2026, 22:12 BRT; a release `v1.0.0` foi publicada em 01/12/2026, 09:43 BRT, e a tag aponta para o commit de 01/12/2026, 09:30 BRT; a data de criação ou publicação da tag não está comprovada; um APK foi disponibilizado. A existência da tag ou do APK não substitui a homologação prevista nos níveis 2 e 3 do [DoD](dor_dod.md), nem comprova a correspondência entre o APK, o build EAS e o commit.
+
 ---
 
 ## 4.2 Quadro Comparativo
@@ -91,3 +93,4 @@ A equipe deve registrar a versão avaliada, a data, os participantes, as dúvida
 | 1.11 | 20/11/2026 | Reduz o item 9 da seção 4.1 ao link para a lista de riscos, sem repetir o conteúdo de Riscos do projeto (issue #17) | Bruno Duarte |
 | 1.12 | 29/11/2026 | Distingue integracao tecnica e homologacao (#84) | Evellyn Rocha |
 | 1.13 | 30/11/2026 | Distingue os papeis da idealizadora e dos representantes e explicita a validacao dos riscos do uso local (issue #83) | Evellyn Rocha |
+| 1.14 | 08/12/2026 | Registra a entrega v1.0.0 e distingue publicação técnica de homologação (issue #160) | Leonardo Ramiro Alves de Oliveira |
