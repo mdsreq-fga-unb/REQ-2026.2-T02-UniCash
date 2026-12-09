@@ -14,19 +14,28 @@ A [issue #168](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/1
 
 ## Gravação em Android de 09/12/2026
 
-Arquivo de referência da equipe: `Screenrecorder-2026-12-09-08-14-25-497.mp4` (3 min 02 s). Os tempos são aproximados. O modelo do aparelho, a versão do Android e a identificação da build durante a execução seguem a confirmar. Para anexar uma cópia pública, oculte os dados de login, a mensagem de verificação e as notificações pessoais visíveis na gravação.
+| Dados da execução | Registro |
+| --- | --- |
+| Data | 09/12/2026 |
+| Aparelho | Samsung Galaxy A56 |
+| Sistema | Android 16 |
+| Versão do APK | UniCash v1.0.0. O vínculo com a execução EAS que gerou o APK segue pendente. |
 
-| Trecho | Caso de uso | Resultado observado |
-| --- | --- | --- |
-| 00:00–00:05 | UC03, UC04, UC07 | O resumo exibe receitas, despesas, saldo mensal, gráfico de evolução e distribuição por categoria. |
-| 00:11–00:14 | UC14, UC16 | O perfil mostra os interruptores de notificações e o estado de sincronização inativa enquanto o app está em uso sem conta. |
-| 00:30–00:43 | UC10 | A tentativa de login com credenciais incorretas recebe uma mensagem de erro. |
-| 00:45–01:24 | UC10 | Cadastro, solicitação de confirmação por e-mail, confirmação no navegador e retorno ao app. |
-| 01:08–01:10 | UC05 | A central de notificações do Android mostra avisos de limite ultrapassado para categorias. O lançamento que disparou cada aviso e o efeito dos interruptores requerem verificação separada. |
-| 01:23–01:28 | UC15 | O app oferece o tutorial. A gravação segue para o resumo sem percorrer as etapas. |
-| 01:35–01:38 | UC11, UC16 | O perfil da conta mostra a sincronização pendente, sem sincronização anterior indicada nessa tela. |
-| 02:05–02:24 | UC01, UC03, UC04 | O resumo parte de R$ 0,00. A equipe registra uma receita de **R$ 100,00** e o resumo passa a mostrar R$ 100,00 de receitas e saldo. |
-| 02:26–03:00 | UC01, UC07, UC10, UC16 | Após fechar e reabrir o app e entrar novamente, o resumo e a evolução mensal voltam a mostrar a receita de R$ 100,00. A origem dos dados e a restauração em outra instalação com base vazia precisam de teste dedicado. |
+O arquivo de referência da equipe é `Screenrecorder-2026-12-09-08-14-25-497.mp4` (3 min 02 s). Os tempos são aproximados. Para anexar uma cópia pública, oculte os dados de login, a mensagem de verificação e as notificações pessoais visíveis na gravação.
+
+| Trecho | Caso de uso | Ação registrada | Resultado observado |
+| --- | --- | --- | --- |
+| 00:00–00:05 | UC03, UC04, UC07 | Consulta ao resumo já aberto. | O resumo exibe receitas, despesas, saldo mensal, gráfico de evolução e distribuição por categoria. |
+| 00:11–00:14 | UC14, UC16 | Consulta à tela de perfil no modo sem conta. | O perfil mostra os interruptores de notificações e o estado de sincronização inativa. Alterar os interruptores e conferir seu efeito segue pendente. |
+| 00:30–00:43 | UC10 | Envio do formulário de login com credenciais incorretas. | O app exibe uma mensagem de erro. |
+| 00:45–01:24 | UC10 | Envio do cadastro, solicitação de confirmação por e-mail e abertura do link de confirmação no navegador. | A confirmação ocorre no navegador e a equipe retorna ao app. |
+| 01:08–01:10 | UC05 | Consulta à central de notificações do Android. | A central mostra avisos de limite ultrapassado para categorias. Identificar o lançamento que disparou cada aviso e conferir o efeito dos interruptores seguem pendentes. |
+| 01:23–01:28 | UC15 | Avanço da oferta do tutorial para o resumo. | O app exibe o resumo. Percorrer as etapas do tutorial segue pendente. |
+| 01:35–01:38 | UC11, UC16 | Consulta à tela de perfil após entrar na conta. | O perfil mostra a sincronização pendente, sem sincronização anterior indicada nessa tela. |
+| 02:05–02:24 | UC01, UC03, UC04 | Cadastro de uma receita de **R$ 100,00** e consulta ao resumo. | O resumo passa de R$ 0,00 para R$ 100,00 em receitas e saldo. |
+| 02:26–03:00 | UC01, UC07, UC10, UC16 | Fechamento e reabertura do app, novo login e consulta ao resumo e à evolução mensal. | O resumo e a evolução mensal voltam a mostrar a receita de R$ 100,00. Verificar a origem dos dados e a restauração em outra instalação com base vazia segue pendente. |
+
+O registro descreve as ações identificadas por trecho. Os rótulos exatos dos controles tocados seguem sem confirmação. Os testes em aparelho de UC02, UC06, UC08, UC09, UC12 e UC13 seguem pendentes de registro nesta execução. A matriz abaixo detalha as verificações pendentes para cada UC.
 
 ## Matriz por caso de uso
 
