@@ -711,6 +711,43 @@ Quando uma tecnica nao for executada, registrar o motivo,
 a reprogramacao ou a alternativa proposta, sem atribuir
 resultados inexistentes a atividade.
 
+
+### Conciliação dos checklists técnicos — Issue #91
+
+Revisão documental realizada em 09/12/2026 por Evellyn Rocha.
+
+#### UC02 — Gerenciar despesas
+
+A [issue #29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29) está fechada, embora o checklist técnico de sua descrição permaneça desmarcado.
+
+| Item | Situação documentada |
+| --- | --- |
+| Implementação | PR #55, complementado pela integração do PR #73 |
+| Testes automatizados | 574 testes aprovados, conforme comentário referente ao commit 7ac15918 |
+| Qualidade técnica | Lint e typecheck aprovados |
+| Security Rules | 51 testes aprovados no emulador, conforme registro anterior do PR #55 |
+| Validação funcional | Demonstração na R09 e aprovação confirmada pela equipe |
+| UAT estruturado | Registro de execução do roteiro pendente |
+| Sincronização real | Comprovação em aparelho autenticado pendente de evidência específica |
+| Checklist técnico | Conciliação individual dos itens pendente de confirmação pelos responsáveis técnicos |
+
+Os responsáveis registrados na issue #29 são Evellyn Rocha e Erick Alves. O fechamento da issue não substitui a comprovação individual dos itens do checklist.
+
+#### UC06 — Gerenciar categorias
+
+A [issue #43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43) encontra-se fechada e sua descrição atual registra a decisão de encerramento, a aprovação funcional confirmada pela equipe e os acompanhamentos técnicos.
+
+| Acompanhamento | Referência |
+| --- | --- |
+| Recálculo de indicadores e alertas | [#155](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/155) |
+| Security Rules e sincronização real | [#142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/142) |
+| Atualização de banco antigo | [#156](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/156) |
+| Decisão sobre faixa percentual | [#71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71) |
+
+O responsável registrado na issue #43 é Leonardo Ramiro. Os acompanhamentos estão marcados na descrição atual da issue, devendo suas evidências específicas ser consultadas nos respectivos registros.
+
+A aprovação funcional não deve ser confundida com a execução integral de testes de aceitação ou com a comprovação de todas as dependências técnicas.
+
 ## Histórico de versões
 
 | Versão | Data | Descrição | Autor |
@@ -735,3 +772,4 @@ resultados inexistentes a atividade.
 | 1.17 | 30/11/2026 | Concilia a validacao original do MVP, as mudancas posteriores, os resultados das tecnicas de ER, o feedback da R09 e as contribuicoes individuais (issue #85) | Evellyn Rocha |
 | 1.18 | 30/11/2026 | Concilia matriz detalhada, cobertura funcional, checklists e evidencias tecnicas (issue #86) | Evellyn Rocha |
 | 1.19 | 09/12/2026 | Concilia as representações dos requisitos, as demonstrações R09 e R10 e as adequações decorrentes das decisões D30 a D33 (issue #164) | Evellyn Rocha |
+| 1.20 | 09/12/2026 | Concilia os registros dos checklists técnicos do UC02 e UC06 e identifica evidências e pendências (issue #91) | Evellyn Rocha |
