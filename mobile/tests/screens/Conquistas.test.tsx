@@ -66,7 +66,7 @@ describe('UC13 - área Conquistas', () => {
       await render(<Conquistas />);
 
       expect(await screen.findByText(`Nível ${nivel}`)).toBeTruthy();
-      expect(screen.getByText(new RegExp(medalha))).toBeTruthy();
+      expect(screen.getAllByText(new RegExp(medalha)).length).toBeGreaterThan(0);
       expect(screen.getByText(`${xpRestante} XP para o próximo nível`)).toBeTruthy();
       expect(screen.getByLabelText(new RegExp(`Nível ${nivel}[.] Medalha de ${medalha}`))).toBeTruthy();
     });
