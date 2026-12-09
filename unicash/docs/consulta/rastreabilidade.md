@@ -89,7 +89,7 @@ o catalogo de requisitos nao funcionais.
 | #107 | UC12 e UC13 | Metas, conquistas, pontuacao e recalculos |
 | #110 | UC11 e D26 | Independencia das operacoes de perfil |
 | #111 | UC16, RF59, RF62 e RN06 | Sincronizacao, conta e dados locais |
-| #114 | UC12 e D27 | Recuperacao e consistencia das metas |
+| [#114](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/114) | UC14, D27, RF58 e RN18 | Estado inicial e abrangência das notificações, preferências do aplicativo, permissões do aparelho, alerta de saldo negativo e tratamento das preferências na sincronização e restauração. |
 | #115 | UC15 e RF55 | Tutorial opcional e tratamento dos dados |
 | #86 | RF35, RF68 e matriz de ER | Conciliacao da cobertura funcional |
 | #175 | UC01 a UC16, RNFs e rastreabilidade | Revisão da delimitação dos objetivos, organização dos fluxos, referências às regras e análise de consistência documental |
@@ -124,10 +124,10 @@ dos objetivos e criterios afetados. Nao substitui
 as historias existentes no backlog nem comprova
 sua atualizacao no GitHub Project.
 
-### Plano de verificacao dos fluxos revisados
+### Plano de testes de regressão dos fluxos revisados
 
-Os cenarios abaixo devem orientar a regressao.
-Nao representam testes executados nesta revisao.
+**Status: planejado, sem execução comprovada nesta revisão.**
+Os cenários abaixo constituem um plano de testes para verificação futura dos fluxos principais, alternativos e de exceção. Não representam resultados de testes executados, aprovação dos cenários ou evidência de homologação.
 
 | UC | Fluxo principal | Alternativo | Excecao |
 | --- | --- | --- | --- |
