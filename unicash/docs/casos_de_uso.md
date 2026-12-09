@@ -106,14 +106,14 @@ As marcações de tempo das demonstrações e dos feedbacks estão no [guia das 
 
 As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
 
-| Objetivo especifico do ator | Fluxo | Condicao de entrada | Resultado esperado |
-|---|---|---|---|
-| Registrar receita | A | Dados validos | Receita registrada e valores recalculados |
-| Consultar receitas | B | Base local disponivel | Receitas apresentadas sem alterar dados |
-| Editar receita | C | Receita existente do usuario | Receita atualizada e valores recalculados |
-| Excluir receita | D | Receita existente e confirmacao | Receita excluida e valores recalculados |
+| Objetivo específico do ator | Fluxo | Evento de início | Condição de entrada | Resultado observável |
+|---|---|---|---|---|
+| Registrar receita | A | Usuário solicita um novo registro | Dados válidos para concluir o registro | Receita registrada e valores recalculados |
+| Consultar receitas | B | Usuário solicita a consulta dos registros | Base local disponível | Receitas apresentadas sem alterar dados |
+| Editar receita | C | Usuário solicita a edição | Receita existente do usuário | Receita atualizada e valores recalculados |
+| Excluir receita | D | Usuário solicita a exclusão | Receita existente e confirmação para concluir a exclusão | Receita excluida e valores recalculados |
 
-**Justificativa do agrupamento:** As operacoes compartilham a mesma entidade financeira e suas regras de integridade.
+**Análise da delimitação:** Registrar, consultar, editar e excluir receitas constituem objetivos independentes do usuário, vinculados respectivamente aos RF07, RF08, RF09 e RF10. O compartilhamento da entidade financeira não caracteriza, por si só, um objetivo único do ator. Cada operação deve possuir início, interação e resultado próprios.
 
 Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
 
@@ -141,19 +141,21 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 - **Falha na validação, persistência local ou recálculo:** nenhuma alteração parcial permanece nos registros ou saldos afetados (EX01, EX03, RN11, RNF05).
 - **Falha na sincronização:** a operação concluída localmente é preservada e o registro permanece pendente de sincronização (EX04).
 
-### Fluxo principal
+### Fluxos principais por objetivo do ator
+
+**Contexto comum de acesso:**
 
 1. O usuário acessa a área de receitas.
 2. O sistema lista as receitas do mês corrente, da data mais recente para a mais antiga (RN12), mostrando data completa (dia, mês e ano), título e valor. Se não houver registros, segue o FA04. Em caso de falha na leitura, segue a EX08.
-3. O usuário pode concluir a consulta da lista ou escolher uma operação: **registrar** (A), **filtrar ou detalhar** (B), **editar** (C) ou **excluir** (D).
-4. Caso o usuário escolha uma operação, o sistema inicia o fluxo correspondente.
+**Início da execução:** cada operação abaixo é iniciada de acordo com o objetivo específico do usuário.
+**Encerramento:** cada operação possui resultado próprio, sem exigir a execução dos demais fluxos.
 
 #### A - Registrar receita (RF07)
 
 1. O usuário aciona "Nova receita".
 2. O sistema apresenta o formulário com valor, data, título, descrição (opcional) e a opção de recorrência (RN19).
-3. O usuário preenche os campos. Caso selecione a opção de recorrência, segue o FA07. Após concluir o preenchimento, solicita o registro.
-4. O sistema valida no aparelho, antes da gravação na base local: data, título e valor são obrigatórios (RN08); o valor respeita a RN09; título e descrição respeitam a RN10. Se houver recorrência, o intervalo deve ser maior que zero e a data de término, quando informada, deve ser igual ou posterior à data de início (RN19). Caso existam dados inválidos, segue a EX01.
+3. O usuário preenche os campos obrigatórios e os opcionais desejados. Caso selecione a opção de recorrência, o sistema apresenta os campos de intervalo, unidade de periodicidade (dias, meses ou anos) e data de término opcional, conforme a RN19. Se tiver selecionado a recorrência, o usuário informa seus dados. Após concluir o preenchimento, solicita o registro.
+4. O sistema valida no aparelho, antes da gravação na base local: data, título e valor são obrigatórios (RN08); o valor deve ser positivo, com até duas casas decimais e limitado a R$ 999.999.999,99 (RN09); o título deve conter de 1 a 80 caracteres após remover espaços das extremidades, e a descrição é opcional, com até 255 caracteres (RN10). Se houver recorrência, o intervalo deve ser maior que zero e a data de término, quando informada, deve ser igual ou posterior à data de início (RN19). Caso existam dados inválidos, segue a EX01.
 5. O sistema persiste a receita na base local. Se houver recorrência, as ocorrências são geradas conforme a periodicidade e cada uma é registrada individualmente (RN19, regras de funcionamento da recorrência). Em caso de falha na gravação, segue a EX03.
 6. Na mesma operação, o sistema recalcula totais, saldo e indicadores afetados, considerando o mês correspondente à data da receita, inclusive quando futura (RN12). O registro só é confirmado após a conclusão bem-sucedida da gravação e do recálculo (RNF35). Em caso de falha, segue a EX03.
 7. O sistema encaminha a receita para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX04. Os conflitos são tratados conforme a regra de funcionamento EX05 e o UC16.
@@ -170,7 +172,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 1. O usuário seleciona a receita e aciona "Editar". Se a receita estiver indisponível, segue a EX06. Se pertencer a outro usuário, segue a EX07.
 2. O sistema apresenta o formulário preenchido com os dados atuais. Em caso de falha na leitura, segue a EX08.
 3. O usuário altera um ou mais campos, qualquer um deles (RN20), inclusive a recorrência, e solicita o salvamento. Se a receita pertence a uma série recorrente, segue o FA08 para definir o alcance da alteração. Caso desista da edição, segue o FA05.
-4. O sistema valida os dados (RN08, RN09, RN10) e, se houver recorrência, o intervalo e a data de término (RN19). Em caso de dados inválidos, segue a EX01.
+4. O sistema valida o preenchimento obrigatório de data, título e valor (RN08), o valor positivo com até duas casas decimais e limitado a R$ 999.999.999,99 (RN09), o título de 1 a 80 caracteres após remover espaços das extremidades e a descrição opcional de até 255 caracteres (RN10). Se houver recorrência, valida o intervalo maior que zero e a data de término igual ou posterior à data de início, quando informada (RN19). Em caso de dados inválidos, segue a EX01.
 5. O sistema persiste a alteração localmente e recalcula, na mesma operação, todos os totais, saldos e indicadores afetados, inclusive os meses de origem e de destino quando a data muda de mês (RN07, RN12). Em caso de falha na gravação ou no recálculo, segue a EX03.
 6. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX04. Os conflitos são tratados conforme a regra de funcionamento EX05 e o UC16.
 7. O sistema confirma a edição local e atualiza a lista de receitas. A operação é concluída.
@@ -192,7 +194,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Condição:** a operação local foi concluída, existem registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não há conexão disponível.
 
-1. O sistema preserva a operação realizada na base local (RN06).
+1. O sistema preserva a operação realizada na base local, permitindo o uso financeiro sem conexão e mantendo os registros elegíveis pendentes de sincronização (RN06).
 2. O sistema mantém a alteração pendente de sincronização conforme as condições do UC16 (RF62).
 3. O usuário continua utilizando o aplicativo sem depender da conexão.
 
@@ -212,7 +214,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 #### FA04 - Nenhum registro
 
-**Origem:** passo 2 do fluxo principal, B2 ou FA03.
+**Origem:** passo 2 do contexto comum de acesso, B2 ou FA03.
 
 **Condição:** não existem receitas no período apresentado.
 
@@ -220,7 +222,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 2. O sistema sugere alterar o filtro.
 3. O usuário pode informar outro período, escolher outra operação ou encerrar a consulta.
 
-**Continuidade:** B1, caso deseje alterar o filtro, ou passo 3 do fluxo principal, caso deseje escolher outra operação. Se não desejar realizar outra ação, a consulta é concluída.
+**Continuidade:** retorna a B1 se o usuário desejar alterar o filtro. Caso contrário, a consulta é encerrada sem alteração dos dados financeiros. Outra operação pode ser iniciada separadamente.
 
 #### FA05 - Cancelamento
 
@@ -233,19 +235,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 3. O sistema preserva os registros, totais, saldos e indicadores existentes.
 4. O sistema apresenta novamente a lista de receitas.
 
-**Continuidade:** passo 3 do fluxo principal. A operação cancelada é encerrada sem alteração dos dados financeiros.
-
-#### FA07 - Configuração de receita recorrente
-
-**Origem:** A3.
-
-**Condição:** o usuário seleciona a opção de recorrência durante o preenchimento do formulário.
-
-1. O sistema apresenta os campos para informar o intervalo, a unidade de periodicidade (dias, meses ou anos) e, opcionalmente, a data de término (RN19).
-2. O usuário informa o intervalo, seleciona a unidade e, se desejar, informa a data de término.
-3. O sistema incorpora os dados da recorrência ao formulário da receita.
-
-**Continuidade:** A3, para concluir o preenchimento e solicitar o registro, sem repetir a configuração já realizada. Os dados são validados em A4 e as ocorrências são geradas em A5.
+**Continuidade:** a operação cancelada é encerrada sem alteração dos dados financeiros. Outra operação pode ser iniciada separadamente.
 
 #### FA08 - Edição ou exclusão de receita recorrente
 
@@ -321,7 +311,7 @@ Cada exceção indica a condição de acionamento, o ponto de origem, o tratamen
 
 **Resultado:** os registros, totais e saldos anteriores são preservados.
 
-**Continuidade:** A3 ou C3, com os dados digitados preservados. No fluxo D, retorna ao passo 2 do fluxo principal.
+**Continuidade:** A3 ou C3, com os dados digitados preservados. No fluxo D, retorna ao passo 2 do contexto comum de acesso.
 
 #### EX04 - Falha na sincronização
 
@@ -350,7 +340,7 @@ Cada exceção indica a condição de acionamento, o ponto de origem, o tratamen
 
 **Resultado:** a operação solicitada não é realizada.
 
-**Continuidade:** passo 2 do fluxo principal.
+**Continuidade:** passo 2 do contexto comum de acesso.
 
 #### EX07 - Acesso a receita de outro usuário
 
@@ -364,11 +354,11 @@ Cada exceção indica a condição de acionamento, o ponto de origem, o tratamen
 
 **Resultado:** nenhum dado da receita é disponibilizado ou alterado pela operação solicitada.
 
-**Continuidade:** passo 2 do fluxo principal.
+**Continuidade:** passo 2 do contexto comum de acesso.
 
 #### EX08 - Falha na leitura local
 
-**Origem:** passo 2 do fluxo principal, B2, B3 ou C2.
+**Origem:** passo 2 do contexto comum de acesso, B2, B3 ou C2.
 
 **Condição:** ocorre uma falha durante a leitura dos registros na base local.
 
@@ -378,7 +368,7 @@ Cada exceção indica a condição de acionamento, o ponto de origem, o tratamen
 
 **Resultado:** a leitura não é concluída, sem alteração dos dados financeiros existentes.
 
-**Continuidade:** passo 1 do fluxo principal, caso o usuário solicite uma nova tentativa. Caso contrário, a operação de leitura permanece interrompida.
+**Continuidade:** passo 1 do contexto comum de acesso, caso o usuário solicite uma nova tentativa. Caso contrário, a operação de leitura permanece interrompida.
 
 ### Regras de funcionamento aplicáveis aos fluxos
 
@@ -415,14 +405,14 @@ As condições abaixo representam regras de funcionamento do sistema, e não seq
 
 As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separadamente, respeitando suas pre-condicoes.
 
-| Objetivo especifico do ator | Fluxo | Condicao de entrada | Resultado esperado |
-|---|---|---|---|
-| Registrar despesa | A | Dados validos | Despesa registrada e indicadores recalculados |
-| Consultar despesas | B | Base local disponivel | Despesas apresentadas sem alterar dados |
-| Editar despesa | C | Despesa existente do usuario | Despesa atualizada e indicadores recalculados |
-| Excluir despesa | D | Despesa existente e confirmacao | Despesa excluida e indicadores recalculados |
+| Objetivo específico do ator | Fluxo | Evento de início | Condição de entrada | Resultado observável |
+|---|---|---|---|---|
+| Registrar despesa | A | Usuário solicita um novo registro | Dados válidos para concluir o registro | Despesa registrada e indicadores recalculados |
+| Consultar despesas | B | Usuário solicita a consulta dos registros | Base local disponível | Despesas apresentadas sem alterar dados |
+| Editar despesa | C | Usuário solicita a edição | Despesa existente do usuário | Despesa atualizada e indicadores recalculados |
+| Excluir despesa | D | Usuário solicita a exclusão | Despesa existente e confirmação para concluir a exclusão | Despesa excluida e indicadores recalculados |
 
-**Justificativa do agrupamento:** As operacoes compartilham a entidade despesa, suas categorias e regras de integridade.
+**Análise da delimitação:** Registrar, consultar, editar e excluir despesas constituem objetivos independentes do usuário, vinculados respectivamente aos RF15, RF16, RF17 e RF18. O compartilhamento da entidade despesa e de suas regras não caracteriza, por si só, um objetivo único do ator. Cada operação deve possuir início, interação e resultado próprios.
 
 Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
 
@@ -433,7 +423,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 #### Condições específicas por operação
 
-- **Registrar (A):** não exige a existência de despesas anteriores. A associação a uma categoria é opcional (FA01, RN13).
+- **Registrar (A):** não exige a existência de despesas anteriores. A associação a uma categoria é opcional (RN13).
 - **Filtrar (B):** pode ser realizado mesmo quando não existem despesas registradas ou resultados para os filtros selecionados (FA04).
 - **Detalhar (B), editar (C) ou excluir (D):** exige a seleção de uma despesa existente e pertencente ao usuário.
 
@@ -450,19 +440,21 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 - **Falha na validação, persistência local ou recálculo:** nenhuma alteração parcial permanece nas despesas, saldos, indicadores ou alertas afetados (EX01, EX02, RN11, RNF05).
 - **Falha na sincronização:** a operação concluída localmente é preservada e o registro permanece pendente de sincronização (EX03).
 
-### Fluxo principal
+### Fluxos principais por objetivo do ator
+
+**Contexto comum de acesso:**
 
 1. O usuário acessa a área de despesas.
 2. O sistema lista as despesas do mês corrente, da mais recente para a mais antiga (RN12), em tabela com data, título, valor e categoria. Se não houver registros, segue o FA04. Em caso de falha na leitura, segue a EX09.
-3. O usuário pode concluir a consulta da lista ou escolher uma operação: **registrar** (A), **filtrar ou detalhar** (B), **editar** (C) ou **excluir** (D).
-4. Caso o usuário escolha uma operação, o sistema inicia o fluxo correspondente.
+**Início da execução:** cada operação abaixo é iniciada de acordo com o objetivo específico do usuário.
+**Encerramento:** cada operação possui resultado próprio, sem exigir a execução dos demais fluxos.
 
 #### A - Registrar despesa (RF15)
 
 1. O usuário aciona "Nova despesa".
 2. O sistema apresenta o formulário com valor, data, título, descrição (opcional), categoria (opcional), classificações opcionais (fixa ou variável, essencial ou não essencial, RN13) e a opção de recorrência (RN19).
-3. O usuário preenche os campos. Caso não selecione uma categoria, segue o FA01. Caso selecione a opção de recorrência, segue o FA07. Após concluir o preenchimento, solicita o registro.
-4. O sistema valida no aparelho, antes da gravação na base local, os dados conforme a RN08, a RN09 e a RN10. Se houver recorrência, valida o intervalo, que deve ser maior que zero, e a data de término, quando informada, que deve ser igual ou posterior à data de início (RN19). Em caso de dados inválidos, segue a EX01.
+3. O usuário preenche os campos obrigatórios e os opcionais desejados. A categoria é opcional; caso não seja selecionada, a despesa será registrada como "Sem categoria" (RN13). Caso selecione a opção de recorrência, o sistema apresenta os campos de intervalo, unidade de periodicidade (dias, meses ou anos) e data de término opcional (RN19), que o usuário preenche quando seleciona a recorrência. Após concluir o preenchimento, solicita o registro.
+4. O sistema valida no aparelho, antes da gravação na base local, o preenchimento obrigatório de data, título e valor (RN08), o valor positivo com até duas casas decimais e limitado a R$ 999.999.999,99 (RN09), o título de 1 a 80 caracteres após remover espaços das extremidades e a descrição opcional de até 255 caracteres (RN10). Se houver recorrência, valida o intervalo, que deve ser maior que zero, e a data de término, quando informada, que deve ser igual ou posterior à data de início (RN19). Em caso de dados inválidos, segue a EX01.
 5. O sistema persiste a despesa localmente. Se houver recorrência, as ocorrências são geradas conforme a periodicidade e cada uma é registrada individualmente (RN19, regras de funcionamento da recorrência). Em caso de falha na gravação, segue a EX02.
 6. Na mesma operação, o sistema recalcula totais, saldo, indicadores de limite e alertas afetados (UC04, UC05 e UC09), considerando o mês correspondente à data da despesa, inclusive quando futura (RN12). O registro só é confirmado após a conclusão bem-sucedida da gravação e do recálculo (RNF35). Em caso de falha, segue a EX02.
 7. O sistema encaminha a despesa para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA02. Em caso de falha na sincronização, segue a EX03. Conflitos e categorias excluídas são tratados conforme a RN07, a RN13 e o UC16, observando as regras de funcionamento EX04 e EX08.
@@ -477,9 +469,9 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 #### C - Editar despesa (RF17)
 
 1. O usuário seleciona a despesa e aciona "Editar". Se a despesa estiver indisponível, segue a EX05. Se pertencer a outro usuário, segue a EX06.
-2. O sistema apresenta o formulário preenchido com os dados atuais. Em caso de falha na leitura, segue a EX09. O usuário altera os campos desejados, podendo alterar qualquer um deles (RN20), e solicita o salvamento. Caso deixe a despesa sem categoria, segue o FA01. Se a despesa pertence a uma série recorrente, segue o FA08 para definir o alcance da alteração. Caso desista da edição, segue o FA05.
-3. O sistema valida os dados no cliente (RN08, RN09, RN10, RNF04) e, se houver recorrência, o intervalo e a data de término (RN19). Em caso de dados inválidos, segue a EX01. O sistema persiste a alteração localmente e recalcula, na mesma operação, saldo, totais, limites e alertas dos meses e categorias de origem e destino (RN07, RN12). Em caso de falha na gravação ou no recálculo, segue a EX02.
-4. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62), com validação nas Security Rules (RNF04). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA02. Em caso de falha na sincronização, segue a EX03. Conflitos e categorias excluídas são tratados conforme a RN07, a RN13 e o UC16, observando as regras de funcionamento EX04 e EX08. O sistema confirma a edição local e atualiza a lista. A operação é concluída.
+2. O sistema apresenta o formulário preenchido com os dados atuais. Em caso de falha na leitura, segue a EX09. O usuário altera os campos desejados, podendo alterar qualquer um deles (RN20), e solicita o salvamento. Caso deixe a despesa sem categoria, ela será apresentada como "Sem categoria" e não será contabilizada nos limites por categoria (RN13). Se a despesa pertence a uma série recorrente, segue o FA08 para definir o alcance da alteração. Caso desista da edição, segue o FA05.
+3. O sistema valida os dados no cliente antes da gravação (RNF04): data, título e valor obrigatórios (RN08), valor positivo com até duas casas decimais e limitado a R$ 999.999.999,99 (RN09), título de 1 a 80 caracteres após remover espaços das extremidades e descrição opcional de até 255 caracteres (RN10). Se houver recorrência, valida o intervalo maior que zero e a data de término igual ou posterior à data de início, quando informada (RN19). Em caso de dados inválidos, segue a EX01. O sistema persiste a alteração localmente e recalcula, na mesma operação, saldo, totais, limites e alertas dos meses e categorias de origem e destino (RN07, RN12). Em caso de falha na gravação ou no recálculo, segue a EX02.
+4. O sistema encaminha a alteração para sincronização conforme as condições do UC16 (RN06, RF62), com nova validação dos dados no servidor pelas Firebase Security Rules antes de aceitar a gravação remota (RNF04). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA02. Em caso de falha na sincronização, segue a EX03. Conflitos e categorias excluídas são tratados conforme a RN07, a RN13 e o UC16, observando as regras de funcionamento EX04 e EX08. O sistema confirma a edição local e atualiza a lista. A operação é concluída.
 
 #### D - Excluir despesa (RF18)
 
@@ -490,25 +482,13 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 ### Fluxos alternativos
 
-#### FA01 - Registro ou edição sem categoria
-
-**Origem:** A3 ou C2.
-
-**Condição:** o usuário opta por não associar a despesa a uma categoria.
-
-1. O usuário deixa o campo de categoria sem preenchimento ou remove a associação existente durante a edição.
-2. O sistema permite a continuidade da operação sem exigir a seleção de uma categoria (RN13).
-3. O sistema mantém a despesa sem categoria no formulário. A classificação como "Sem categoria" será aplicada após a validação e a gravação, conforme a RN13.
-
-**Continuidade:** A3 ou C2, para concluir o preenchimento e solicitar o salvamento, sem repetir a escolha já realizada. A gravação ocorre em A5 ou C3.
-
 #### FA02 - Operação offline
 
 **Origem:** A7, C4 ou D4.
 
 **Condição:** a operação local foi concluída, existem registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não há conexão disponível.
 
-1. O sistema preserva a operação realizada na base local (RN06).
+1. O sistema preserva a operação realizada na base local, permitindo o uso financeiro sem conexão e mantendo os registros elegíveis pendentes de sincronização (RN06).
 2. O sistema mantém a alteração pendente de sincronização conforme as condições do UC16 (RF62).
 3. O usuário continua utilizando o aplicativo sem depender da conexão.
 
@@ -516,7 +496,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 #### FA04 - Consulta sem resultados
 
-**Origem:** passo 2 do fluxo principal, B2 ou FA09.
+**Origem:** passo 2 do contexto comum de acesso, B2 ou FA09.
 
 **Condição:** não existem despesas no período apresentado ou correspondentes aos filtros selecionados.
 
@@ -524,7 +504,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 2. O sistema sugere alterar os filtros.
 3. O usuário pode modificar os filtros, escolher outra operação ou encerrar a consulta.
 
-**Continuidade:** B1, caso deseje alterar os filtros, ou passo 3 do fluxo principal, caso deseje escolher outra operação. Caso contrário, a consulta é concluída sem alteração dos dados financeiros.
+**Continuidade:** retorna a B1 se o usuário desejar alterar os filtros. Caso contrário, a consulta é encerrada sem alteração dos dados financeiros. Outra operação pode ser iniciada separadamente.
 
 #### FA05 - Cancelamento
 
@@ -537,19 +517,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 3. O sistema preserva as despesas, saldos, totais, indicadores e alertas existentes.
 4. O sistema apresenta novamente a lista de despesas.
 
-**Continuidade:** passo 3 do fluxo principal. A operação cancelada é encerrada sem alteração dos dados financeiros.
-
-#### FA07 - Configuração de despesa recorrente
-
-**Origem:** A3.
-
-**Condição:** o usuário seleciona a opção de recorrência durante o preenchimento do formulário.
-
-1. O sistema apresenta os campos para informar o intervalo, a unidade de periodicidade (dias, meses ou anos) e, opcionalmente, a data de término (RN19).
-2. O usuário informa o intervalo, seleciona a unidade e, se desejar, informa a data de término.
-3. O sistema incorpora os dados da recorrência ao formulário da despesa.
-
-**Continuidade:** A3, para concluir o preenchimento e solicitar o registro, sem repetir a configuração já realizada. Os dados são validados em A4 e as ocorrências são geradas em A5.
+**Continuidade:** a operação cancelada é encerrada sem alteração dos dados financeiros. Outra operação pode ser iniciada separadamente.
 
 #### FA08 - Edição ou exclusão de despesa recorrente
 
@@ -626,7 +594,7 @@ Cada exceção indica a condição de acionamento, o ponto de origem, o tratamen
 
 **Resultado:** os registros e valores anteriores são preservados.
 
-**Continuidade:** A3 ou C2, com os dados digitados preservados. No fluxo D, retorna ao passo 2 do fluxo principal.
+**Continuidade:** A3 ou C2, com os dados digitados preservados. No fluxo D, retorna ao passo 2 do contexto comum de acesso.
 
 #### EX03 - Falha na sincronização
 
@@ -655,7 +623,7 @@ Cada exceção indica a condição de acionamento, o ponto de origem, o tratamen
 
 **Resultado:** a operação solicitada não é realizada.
 
-**Continuidade:** passo 2 do fluxo principal.
+**Continuidade:** passo 2 do contexto comum de acesso.
 
 #### EX06 - Acesso a dados de outro usuário
 
@@ -669,7 +637,7 @@ Cada exceção indica a condição de acionamento, o ponto de origem, o tratamen
 
 **Resultado:** nenhum dado da despesa é disponibilizado ou alterado pela operação solicitada.
 
-**Continuidade:** passo 2 do fluxo principal.
+**Continuidade:** passo 2 do contexto comum de acesso.
 
 #### EX07 - Período inválido
 
@@ -687,7 +655,7 @@ Cada exceção indica a condição de acionamento, o ponto de origem, o tratamen
 
 #### EX09 - Falha na leitura local
 
-**Origem:** passo 2 do fluxo principal, B2, B3 ou C2.
+**Origem:** passo 2 do contexto comum de acesso, B2, B3 ou C2.
 
 **Condição:** ocorre uma falha durante a leitura dos registros na base local.
 
@@ -697,7 +665,7 @@ Cada exceção indica a condição de acionamento, o ponto de origem, o tratamen
 
 **Resultado:** a leitura não é concluída, sem alteração dos dados financeiros existentes.
 
-**Continuidade:** passo 1 do fluxo principal, caso o usuário solicite uma nova tentativa. Caso contrário, a operação de leitura permanece interrompida.
+**Continuidade:** passo 1 do contexto comum de acesso, caso o usuário solicite uma nova tentativa. Caso contrário, a operação de leitura permanece interrompida.
 
 ### Regras de funcionamento aplicáveis aos fluxos
 
@@ -779,6 +747,10 @@ A prova manual de persistência local, precisão e encerramento forçado segue p
 - **Recálculo:** o resumo é atualizado ao reabrir ou retornar à tela após alterações nos lançamentos (FA05).
 - **Falha na leitura ou no cálculo:** o sistema informa a falha e oferece nova tentativa, sem alterar os dados financeiros (EX01).
 
+### Delimitação e objetivos do ator
+
+**Objetivo do ator:** Consultar o resumo financeiro do período selecionado, visualizando as informações consolidadas de receitas, despesas e saldo. A execução é concluída quando o resumo é apresentado.
+
 ### Fluxo principal
 
 1. O usuário abre o aplicativo ou acessa o resumo financeiro.
@@ -828,7 +800,7 @@ A prova manual de persistência local, precisão e encerramento forçado segue p
 
 **Resultado:** a consulta não é concluída e os dados financeiros existentes permanecem inalterados.
 
-**Continuidade:** caso o usuário solicite uma nova tentativa, retorna ao passo 2 do fluxo principal ou ao passo 2 do FA06, conforme a origem da falha. Caso contrário, a consulta permanece interrompida.
+**Continuidade:** caso o usuário solicite uma nova tentativa, retorna ao passo 3 do fluxo principal ou ao passo 2 do FA06, conforme a origem da falha. Caso contrário, a consulta permanece interrompida.
 
 ### Regras de funcionamento aplicáveis aos fluxos
 
@@ -883,6 +855,10 @@ O PR #69 relatou 74 suítes e 1325 testes aprovados. Esses resultados correspond
 - **Alerta de saldo negativo:** quando o resultado do mês atende às condições da RN18, o sistema apresenta o alerta dentro do aplicativo.
 - **Falha no cálculo:** o sistema informa que não foi possível calcular o saldo (EX01).
 - **Falha na emissão do alerta:** os lançamentos e o saldo não são corrompidos (EX03).
+
+### Delimitação e objetivos do ator
+
+**Objetivo do ator:** Consultar o saldo mensal. O cálculo do saldo e a emissão de alertas são comportamentos do sistema, e não objetivos independentes do usuário.
 
 ### Fluxo principal
 
@@ -1034,6 +1010,10 @@ Os dois vídeos foram gravados no iPhone com Expo Go e estão registrados no [co
 - **Falha no cálculo:** o alerta não é avaliado (EX02).
 - **Falha na emissão:** a emissão não é registrada, permitindo nova tentativa, sem corromper lançamentos ou saldo (EX03).
 
+### Delimitação e objetivos do ator
+
+**Objetivo atendido:** Informar o usuário sobre a aproximação ou ultrapassagem dos limites financeiros. O monitoramento é acionado automaticamente pelas alterações que afetam os limites, conforme as regras existentes.
+
 ### Fluxo principal
 
 1. O usuário registra, edita ou exclui uma despesa ou uma categoria (UC02, UC06), altera um limite ou muda a renda do mês. Quando houver edição ou exclusão de categoria, aplica-se a regra de funcionamento FA09.
@@ -1081,7 +1061,7 @@ Os dois vídeos foram gravados no iPhone com Expo Go e estão registrados no [co
 
 **Origem:** passo 4 do fluxo principal.
 
-**Condição:** o consumo não atende aos critérios de emissão de um novo alerta ou o alerta correspondente já foi emitido no período (RN03, FA04).
+**Condição:** o consumo não atende aos critérios de emissão de um novo alerta, incluindo as condições de novo cruzamento do limite previstas na RN03 e no FA04.
 
 1. O sistema verifica as condições de emissão e o histórico de alertas do período.
 2. O sistema identifica que não há um novo alerta a emitir.
@@ -1221,7 +1201,7 @@ As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separad
 | Editar categoria | C | Categoria existente e operacao permitida | Dados permitidos atualizados |
 | Excluir categoria | D | Categoria propria e confirmacao | Categoria excluida conforme as regras de integridade |
 
-**Justificativa do agrupamento:** O agrupamento representa o ciclo de vida das categorias, preservando as restricoes das categorias padrao.
+**Análise da delimitação:** Consultar categorias, criar, editar e excluir categorias próprias são objetivos independentes. As restrições das categorias padrão devem ser preservadas.
 
 Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
 
@@ -1250,12 +1230,14 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 - **Falha na validação, gravação local ou recálculo:** nenhuma alteração parcial permanece na categoria, nas despesas, nos indicadores ou nos alertas afetados (EX01, EX03, EX04, EX07).
 - **Falha na sincronização:** a operação concluída localmente é preservada e o registro permanece pendente de sincronização (EX05).
 
-### Fluxo principal
+### Fluxos principais por objetivo do ator
+
+**Contexto comum de acesso:**
 
 1. O usuário acessa a lista de categorias.
 2. O sistema exibe as categorias padrão e próprias, identificando as padrão, mostrando o limite de gasto de cada uma, quando definido, e a quantidade de lançamentos vinculados (RF65). Em caso de falha na leitura, segue a EX10.
-3. O usuário pode concluir a consulta da lista ou escolher uma operação: **abrir uma categoria** (A), **criar** (B), **editar** (C) ou **excluir uma categoria própria** (D).
-4. Caso o usuário escolha uma operação, o sistema inicia o fluxo correspondente.
+3. O usuário consulta as categorias apresentadas, concluindo a consulta da lista sem alterar os dados (RF65).
+4. As operações descritas a seguir são iniciadas separadamente, conforme o objetivo do usuário.
 
 #### A - Abrir categoria (RF65)
 
@@ -1266,7 +1248,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 #### B - Criar categoria própria (RF19)
 
 1. O usuário aciona "Nova categoria" e informa o nome e, opcionalmente, um limite de gasto (valor em R$ ou percentual da renda mensal, RN14).
-2. O sistema valida o nome (único por usuário, sem diferenciar maiúsculas e minúsculas, com 1 a 30 caracteres, RN13) e, se informado, o limite: em R$, conforme a RN09; em percentual, de 1% a 100%, com até duas casas decimais (RN14). Caso o nome seja duplicado, segue a EX01; caso o nome seja inválido, segue a EX07; caso o limite seja inválido, segue a EX03. Após a validação, o sistema persiste a categoria na base local e confirma a criação. Em caso de falha na gravação, segue a EX04.
+2. O sistema valida o nome (único por usuário, sem diferenciar maiúsculas e minúsculas, com 1 a 30 caracteres, RN13) e, se informado, o limite: em R$, valor positivo com até duas casas decimais e limitado a R$ 999.999.999,99 (RN09); em percentual, de 1% a 100%, com até duas casas decimais (RN14). Caso o nome seja duplicado, segue a EX01; caso o nome seja inválido, segue a EX07; caso o limite seja inválido, segue a EX03. Após a validação, o sistema persiste a categoria na base local e confirma a criação. Em caso de falha na gravação, segue a EX04.
 3. O sistema encaminha a categoria para sincronização conforme as condições do UC16 (RN06, RF62). Caso existam registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não haja conexão, segue o FA01. Em caso de falha na sincronização, segue a EX05. Os conflitos são tratados conforme a regra de funcionamento EX08 e o UC16.
 4. O sistema atualiza a lista de categorias, apresentando a nova categoria. A operação de criação é concluída.
 
@@ -1295,7 +1277,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Condição:** a operação local foi concluída, existem registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não há conexão disponível.
 
-1. O sistema preserva a operação realizada na base local (RN06).
+1. O sistema preserva a operação realizada na base local, permitindo o uso financeiro sem conexão e mantendo os registros elegíveis pendentes de sincronização (RN06).
 2. O sistema mantém a alteração pendente de sincronização conforme as condições do UC16 (RF62).
 3. O usuário continua utilizando o aplicativo sem depender da conexão.
 
@@ -1311,7 +1293,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 2. O sistema exibe a consulta filtrada com a mensagem "Nenhum registro".
 3. O usuário consulta o estado apresentado.
 
-**Continuidade:** a consulta é concluída sem alteração dos dados financeiros. O usuário pode retornar à lista de categorias e escolher outra operação no passo 3 do fluxo principal.
+**Continuidade:** a consulta é concluída sem alteração dos dados financeiros. O usuário pode retornar à lista de categorias e iniciar outra operação de forma independente.
 
 #### FA05 - Cancelamento de edição ou exclusão de categoria
 
@@ -1324,7 +1306,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 3. O sistema preserva a categoria, as despesas vinculadas, os limites, os indicadores e os alertas existentes.
 4. O sistema apresenta novamente a lista de categorias.
 
-**Continuidade:** passo 3 do fluxo principal. A operação cancelada é encerrada sem alteração dos dados.
+**Continuidade:** a operação cancelada é encerrada sem alteração dos dados. Outra operação pode ser iniciada separadamente.
 
 ### Exceções
 
@@ -1354,7 +1336,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** a categoria padrão permanece inalterada pela operação rejeitada. Seu limite pode ser definido, alterado ou removido conforme a RN13 e a RN14.
 
-**Continuidade:** passo 2 do fluxo principal.
+**Continuidade:** passo 2 do contexto comum de acesso.
 
 #### EX03 - Limite inválido
 
@@ -1389,7 +1371,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** os dados anteriores à operação são preservados.
 
-**Continuidade:** B1 ou C1, com os dados do formulário preservados. No fluxo D, retorna ao passo 2 do fluxo principal.
+**Continuidade:** B1 ou C1, com os dados do formulário preservados. No fluxo D, retorna ao passo 2 do contexto comum de acesso.
 
 #### EX05 - Falha na sincronização
 
@@ -1418,7 +1400,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** a operação solicitada não é realizada.
 
-**Continuidade:** passo 2 do fluxo principal.
+**Continuidade:** passo 2 do contexto comum de acesso.
 
 #### EX07 - Nome de categoria inválido
 
@@ -1451,11 +1433,11 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** nenhum dado de outro usuário é disponibilizado ou alterado pela operação solicitada.
 
-**Continuidade:** passo 2 do fluxo principal.
+**Continuidade:** passo 2 do contexto comum de acesso.
 
 #### EX10 - Falha na leitura local
 
-**Origem:** passo 2 do fluxo principal.
+**Origem:** passo 2 do contexto comum de acesso.
 
 **Condição:** ocorre uma falha durante a leitura das categorias na base local.
 
@@ -1465,7 +1447,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** a consulta não é concluída, sem alteração dos dados existentes.
 
-**Continuidade:** passo 1 do fluxo principal, caso o usuário solicite uma nova tentativa. Caso contrário, a consulta permanece interrompida.
+**Continuidade:** passo 1 do contexto comum de acesso, caso o usuário solicite uma nova tentativa. Caso contrário, a consulta permanece interrompida.
 
 ### Regras de funcionamento aplicáveis aos fluxos
 
@@ -1632,6 +1614,10 @@ https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/105
 - **Recálculo:** o gráfico é atualizado ao reabrir ou retornar à tela após alterações nos lançamentos (FA06).
 - **Falha na leitura ou no cálculo:** o sistema informa a falha e oferece nova tentativa, sem alterar os dados financeiros (EX01).
 
+### Delimitação e objetivos do ator
+
+**Análise da delimitação:** Consultar a evolução financeira mensal. O objetivo é atingido quando o sistema apresenta os dados do período correspondente.
+
 ### Fluxo principal
 
 1. O usuário acessa a evolução mensal, na tela do resumo financeiro (UC03).
@@ -1694,7 +1680,7 @@ https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/105
 
 **Resultado:** a consulta não é concluída e os dados financeiros existentes permanecem inalterados.
 
-**Continuidade:** caso o usuário solicite uma nova tentativa, retorna ao passo 2 do fluxo principal ou ao passo 3 do FA07, conforme a origem da falha. Caso contrário, a consulta permanece interrompida.
+**Continuidade:** caso o usuário solicite uma nova tentativa, retorna ao passo 3 do fluxo principal ou ao passo 3 do FA07, conforme a origem da falha. Caso contrário, a consulta permanece interrompida.
 
 ### Regras de funcionamento aplicáveis aos fluxos
 
@@ -1748,11 +1734,21 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 - **Falha na validação:** o valor ou o mês de referência é rejeitado, e o motivo é informado ao usuário (EX01).
 - **Falha na gravação ou no recálculo:** a operação não é confirmada e nenhum saldo permanece parcialmente atualizado (EX02, RNF05).
 
-### Fluxo principal
+### Delimitação e objetivos do ator
+
+**Análise da delimitação:** Consultar ou definir o saldo inicial. A consulta não modifica dados; o registro ou a alteração modifica o saldo inicial e produz o recálculo previsto nas regras existentes.
+
+### Fluxos principais por objetivo do ator
+
+#### Consulta do saldo inicial
 
 1. O usuário acessa "Saldo inicial".
 2. O sistema apresenta o saldo inicial atual e o mês de referência, quando houver registro anterior. Caso não exista saldo inicial registrado, segue o FA04.
-3. O usuário pode concluir a consulta sem alterar os dados ou escolher registrar ou alterar o saldo inicial. Caso exista um registro anterior e o usuário deseje alterá-lo, segue o FA02.
+3. O usuário consulta o saldo inicial e o mês de referência, quando existentes. A consulta é concluída sem alteração dos dados financeiros.
+
+#### Registro ou alteração do saldo inicial
+
+**Evento de início:** o usuário solicita o registro ou a alteração do saldo inicial na área de configurações financeiras. Caso exista um registro anterior e o usuário deseje alterá-lo, segue o FA02.
 4. O usuário informa o valor e o mês de referência. O valor pode ser negativo, conforme a regra de funcionamento FA01 (RN16).
 5. O sistema valida o valor e o mês de referência (RN16). Caso algum dado seja inválido, segue a EX01.
 6. O sistema persiste o saldo inicial localmente e recalcula, na mesma operação, os saldos afetados conforme a RN16. Em caso de falha na gravação ou no recálculo, segue a EX02.
@@ -1764,7 +1760,7 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 
 #### FA02 - Alteração do saldo inicial
 
-**Origem:** passo 3 do fluxo principal.
+**Origem:** evento de início do fluxo de registro ou alteração do saldo inicial.
 
 **Condição:** existe um saldo inicial previamente registrado e o usuário deseja alterá-lo.
 
@@ -1773,11 +1769,11 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 3. O usuário informa o novo valor, o novo mês de referência ou ambos.
 4. O sistema encaminha os dados informados para validação.
 
-**Continuidade:** passo 5 do fluxo principal. Após a validação, o registro anterior é substituído no passo 6 e os saldos afetados são recalculados conforme a RN16. Caso a validação ou a gravação falhe, aplicam-se as EX01 ou EX02, respectivamente.
+**Continuidade:** passo 5 do fluxo de registro ou alteração. Após a validação, o registro anterior é substituído no passo 6 e os saldos afetados são recalculados conforme a RN16. Caso a validação ou a gravação falhe, aplicam-se as EX01 ou EX02, respectivamente.
 
 #### FA03 - Operação offline
 
-**Origem:** passo 8 do fluxo principal.
+**Origem:** passo 8 do fluxo de registro ou alteração.
 
 **Condição:** o registro ou a alteração foi concluído localmente, existem registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não há conexão disponível.
 
@@ -1785,11 +1781,11 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 2. O sistema mantém o registro pendente de sincronização, conforme as condições do UC16 (RF62).
 3. O usuário continua utilizando o saldo inicial registrado localmente, sem depender da conexão.
 
-**Continuidade:** passo 9 do fluxo principal. O envio posterior segue as condições do UC16.
+**Continuidade:** passo 9 do fluxo de registro ou alteração. O envio posterior segue as condições do UC16.
 
 #### FA04 - Ausência de saldo inicial
 
-**Origem:** passo 2 do fluxo principal.
+**Origem:** passo 2 do fluxo de consulta.
 
 **Condição:** não existe saldo inicial previamente registrado.
 
@@ -1797,13 +1793,13 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 2. O sistema disponibiliza a opção de informar o valor e o mês de referência.
 3. O usuário pode concluir a consulta sem registrar um saldo inicial ou escolher realizar o registro.
 
-**Continuidade:** caso o usuário escolha registrar o saldo inicial, retorna ao passo 4 do fluxo principal. Caso contrário, a consulta é concluída sem alteração dos dados financeiros.
+**Continuidade:** caso o usuário escolha registrar o saldo inicial, encerra a consulta e inicia a operação de registro no passo 4. Caso contrário, a consulta é concluída sem alteração dos dados financeiros.
 
 ### Exceções
 
 #### EX01 - Valor ou mês de referência inválido
 
-**Origem:** passo 5 do fluxo principal, inclusive quando acionado pelo FA02.
+**Origem:** passo 5 do fluxo de registro ou alteração, inclusive quando acionado pelo FA02.
 
 **Condição:** o valor ou o mês de referência informado não atende às condições da RN16.
 
@@ -1814,11 +1810,11 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 
 **Resultado:** nenhum saldo inicial é criado ou alterado pela operação rejeitada. Os saldos anteriormente calculados permanecem inalterados.
 
-**Continuidade:** passo 4 do fluxo principal, para correção e nova validação dos dados.
+**Continuidade:** passo 4 do fluxo de registro ou alteração, para correção e nova validação dos dados.
 
 #### EX02 - Falha ao salvar o saldo inicial
 
-**Origem:** passo 6 do fluxo principal.
+**Origem:** passo 6 do fluxo de registro ou alteração.
 
 **Condição:** ocorre uma falha durante a gravação do saldo inicial ou o recálculo dos saldos afetados.
 
@@ -1829,15 +1825,15 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 
 **Resultado:** os dados anteriores à operação são preservados e nenhum saldo permanece parcialmente atualizado.
 
-**Continuidade:** passo 4 do fluxo principal, caso o usuário deseje realizar uma nova tentativa. Caso contrário, a operação é encerrada sem confirmação.
+**Continuidade:** passo 4 do fluxo de registro ou alteração, caso o usuário deseje realizar uma nova tentativa. Caso contrário, a operação é encerrada sem confirmação.
 
 ### Regras de funcionamento aplicáveis aos fluxos
 
 As condições abaixo representam regras de validação, persistência e cálculo, e não sequências alternativas de interação.
 
-- **FA01 - Saldo inicial negativo (reclassificado como regra de funcionamento):** o sistema aceita valores negativos para o saldo inicial, conforme a RN16. Um valor negativo, por si só, não caracteriza erro de validação. Aplica-se aos passos 4 e 5 do fluxo principal e à alteração prevista no FA02.
-- **Substituição do registro anterior:** quando o usuário altera o saldo inicial, o registro anterior é substituído, e o saldo anterior e o saldo acumulado são recalculados a partir do mais antigo entre o mês de referência anterior e o novo, conforme a RN16. Aplica-se ao FA02 e ao passo 6 do fluxo principal.
-- **Efeito restrito aos saldos:** o saldo inicial não altera o resultado de nenhum mês, o indicador da RN17 nem os alertas da RN18 ([D30](decisoes.md#d30)). Aplica-se ao passo 6 do fluxo principal e ao FA02.
+- **FA01 - Saldo inicial negativo (reclassificado como regra de funcionamento):** o sistema aceita valores negativos para o saldo inicial, conforme a RN16. Um valor negativo, por si só, não caracteriza erro de validação. Aplica-se aos passos 4 e 5 do fluxo de registro ou alteração e à alteração prevista no FA02.
+- **Substituição do registro anterior:** quando o usuário altera o saldo inicial, o registro anterior é substituído, e o saldo anterior e o saldo acumulado são recalculados a partir do mais antigo entre o mês de referência anterior e o novo, conforme a RN16. Aplica-se ao FA02 e ao passo 6 do fluxo de registro ou alteração.
+- **Efeito restrito aos saldos:** o saldo inicial não altera o resultado de nenhum mês, o indicador da RN17 nem os alertas da RN18 ([D30](decisoes.md#d30)). Aplica-se ao passo 6 do fluxo de registro ou alteração e ao FA02.
 - **Integridade da operação:** a gravação do saldo inicial e os recálculos aplicáveis devem ser concluídos sem alterações parciais. A confirmação ocorre somente após a conclusão bem-sucedida da operação local (RNF05, EX02).
 - **Sincronização:** o registro local segue as condições de sincronização do UC16, sem impedir a utilização do saldo inicial quando não houver conexão (RN06, RN07, FA03).
 
@@ -1879,6 +1875,10 @@ As condições abaixo representam regras de validação, persistência e cálcul
 - **Alteração do período:** os indicadores apresentados correspondem ao período selecionado pelo usuário (FA09).
 - **Limite efetivo igual a zero:** o consumo não é calculado, e o indicador informa "Limite indisponível" (EX01).
 - **Falha no cálculo:** o sistema informa que o indicador não pôde ser atualizado (EX02).
+
+### Delimitação e objetivos do ator
+
+**Análise da delimitação:** Consultar os indicadores de consumo por categoria. O cálculo dos indicadores é uma responsabilidade do sistema.
 
 ### Fluxo principal
 
@@ -2030,7 +2030,7 @@ As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separad
 | Encerrar sessao | D | Sessao ativa | Sessao encerrada e sincronizacao suspensa |
 | Confirmar e-mail | E | Conta cadastrada, ligacao valida e conexao | E-mail confirmado e continuidade conforme fluxo E |
 
-**Justificativa do agrupamento:** As operacoes possuem objetivos independentes e poderiam ser especificadas como casos de uso separados. O agrupamento foi mantido por representar o ciclo de acesso a conta opcional, com entradas, condicoes e resultados distintos. O cadastro nao equivale a autenticacao concluida, e recuperar senha nao exige sessao ativa.
+**Análise da delimitação:** Cadastrar uma conta, autenticar-se, recuperar senha, encerrar sessão e confirmar e-mail são objetivos distintos, com condições de início e resultados próprios.
 
 Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
 
@@ -2061,12 +2061,14 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 - **Falha na sincronização inicial:** a conta e a sessão válidas são preservadas, e os registros não enviados permanecem pendentes (EX08).
 - **Falha no encerramento da sessão:** a sessão permanece ativa e o sistema informa a falha (EX09).
 
-### Fluxo principal
+### Fluxos principais por objetivo do ator
+
+**Contexto comum de acesso:**
 
 1. O usuário acessa a área "Conta".
 2. O sistema identifica o estado da sessão e apresenta as opções disponíveis: sem sessão, **criar conta** (A), **entrar** (B) e **recuperar senha** (C); com sessão, **encerrar sessão** (D), conforme a regra de funcionamento FA06.
-3. O usuário escolhe uma das operações disponíveis ou encerra a interação sem realizar alterações.
-4. Caso escolha uma operação, o sistema inicia o fluxo correspondente. A confirmação de e-mail (E) é acionada após o cadastro ou quando o usuário tenta entrar em uma conta cujo e-mail ainda não foi confirmado (EX11).
+3. O usuário inicia a operação correspondente ao seu objetivo ou encerra a interação sem realizar alterações.
+4. A confirmação de e-mail (E) pode ser iniciada após o cadastro ou quando o usuário tenta entrar em uma conta cujo e-mail ainda não foi confirmado (EX11).
 
 #### A - Cadastrar usuário (RF01)
 
@@ -2164,7 +2166,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 3. O sistema preserva os dados existentes, sem criar uma conta, iniciar uma nova sessão ou alterar a senha em decorrência da operação cancelada.
 4. O sistema retorna à área "Conta".
 
-**Continuidade:** passo 2 do fluxo principal. A operação cancelada é encerrada.
+**Continuidade:** a operação cancelada é encerrada. O usuário pode retornar à área Conta e iniciar outra operação.
 
 #### FA07 - Reenvio da confirmação
 
@@ -2229,7 +2231,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** a etapa que depende da conexão não é concluída. As etapas anteriormente concluídas não são desfeitas pela ausência de conexão.
 
-**Continuidade:** passo 2 do fluxo principal, permitindo nova tentativa quando houver conexão.
+**Continuidade:** passo 2 do contexto comum de acesso, permitindo nova tentativa quando houver conexão.
 
 #### EX04 - Credenciais rejeitadas
 
@@ -2258,7 +2260,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** nenhuma nova sessão é iniciada.
 
-**Continuidade:** passo 2 do fluxo principal.
+**Continuidade:** passo 2 do contexto comum de acesso.
 
 #### EX06 - Ligação temporária inválida
 
@@ -2356,7 +2358,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 1. O sistema identifica os campos não preenchidos.
 2. O sistema interrompe a tentativa antes do envio das credenciais.
-3. O sistema informa o motivo da rejeição conforme o RNF04 e o RNF14.
+3. O sistema informa o motivo da rejeição dos dados pela validação (RNF04), apresentando uma mensagem que permita identificar a causa da falha (RNF14).
 
 **Resultado:** nenhuma nova sessão é iniciada.
 
@@ -2394,7 +2396,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 As condições abaixo representam regras de disponibilidade, autenticação e funcionamento do sistema, e não sequências alternativas de interação.
 
 - **FA04 - Operação sem conexão (reclassificado como regra de funcionamento):** encerrar a sessão não exige conexão com a internet (RNF34). Os dados locais permanecem disponíveis (RN06). Aplica-se ao fluxo D e ao FA03.
-- **FA06 - Conta já com sessão ativa (reclassificado como regra de funcionamento):** quando existe uma sessão ativa, as opções A, B e C não são oferecidas; apenas D. Aplica-se ao passo 2 do fluxo principal.
+- **FA06 - Conta já com sessão ativa (reclassificado como regra de funcionamento):** quando existe uma sessão ativa, as opções A, B e C não são oferecidas; apenas D. Aplica-se ao passo 2 do contexto comum de acesso.
 - **Política de senha:** a senha deve ter no mínimo 8 caracteres, com letra maiúscula, letra minúscula e ao menos um caractere especial, entendido como qualquer caractere que não seja letra nem número (RN23). Aplica-se aos passos A4 e C4.
 - **Confirmação de e-mail:** a sessão somente pode ser iniciada após a confirmação do e-mail. Aplica-se aos passos A6, B3 e E3.
 - **Validade das ligações temporárias:** as ligações de confirmação e de redefinição de senha têm prazo de validade definido pelo serviço de autenticação, e a de redefinição só pode ser usada uma vez. O aplicativo não informa uma duração (RN23, [D34](decisoes.md#d34)). Aplica-se aos passos A6, C2 e C3 e à EX06.
@@ -2453,7 +2455,7 @@ As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separad
 | Excluir conta | C | Sessao ativa, conexao, confirmacao e reautenticacao | Pedido remoto registrado e limpeza conforme RN04 e D29 |
 | Limpar dados sem conta | FA08 | Modo sem conta e confirmacao | Base local sem conta limpa, preservando bases vinculadas |
 
-**Justificativa do agrupamento:** As operacoes poderiam ser separadas, especialmente a exclusao de conta, por seus efeitos irreversiveis. O agrupamento foi mantido como organizacao documental da area Perfil e Conta. A edicao de senha, a alteracao de e-mail, a exclusao remota e a limpeza local nao constituem uma unica transacao.
+**Análise da delimitação:** Consultar o perfil, alterar senha, solicitar alteração de e-mail, confirmar o novo e-mail, excluir a conta e limpar os dados locais no modo sem conta são objetivos distintos, com condições e consequências próprias.
 
 Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
 
@@ -2490,14 +2492,23 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 - **Cancelamento:** nenhuma alteração correspondente à operação cancelada antes de sua efetivação é realizada. Alterações concluídas anteriormente em operações independentes são preservadas (FA03).
 - **Nenhuma alteração solicitada:** quando o dado informado é igual ao dado cadastrado, o sistema mantém os dados existentes (FA02).
 
-### Fluxo principal
+### Fluxos principais por objetivo do ator
+
+**Contexto comum de acesso:**
 
 1. O usuário acessa a área "Perfil".
 2. O sistema identifica o estado da conta e da sessão. Quando houver sessão ativa, exibe os dados do próprio perfil (RF03), aplicando a regra de funcionamento FA07 caso não haja conexão. Caso o usuário esteja no modo sem conta ou acesse a área Conta sem sessão ativa, segue o FA05. Em caso de acesso a dados de outro usuário, segue a EX09. Em caso de falha na leitura local, segue a EX10.
-3. O usuário consulta os dados apresentados e pode concluir a interação sem alterações ou escolher uma operação: **editar** (A) ou **excluir a conta** (C), conforme as condições aplicáveis. A confirmação do novo e-mail (B) segue a solicitação de alteração de e-mail.
-4. Caso o usuário escolha uma operação, o sistema inicia o fluxo correspondente.
+3. O usuário consulta os dados apresentados, concluindo a consulta do perfil sem alterações (RF03). A edição, a confirmação do novo e-mail e a exclusão da conta possuem objetivos e resultados próprios.
+4. As operações descritas a seguir são iniciadas separadamente, conforme o objetivo do usuário.
 
-#### A - Editar perfil (RF04)
+#### A - Alterar senha ou solicitar alteração de e-mail (RF04)
+
+**Objetivos independentes do ator:**
+
+- **Alterar senha:** atualizar a senha da conta, com confirmação da alteração.
+- **Solicitar alteração de e-mail:** receber a ligação de confirmação no novo endereço, mantendo o e-mail atual válido até a confirmação.
+
+Cada execução atende somente a um desses objetivos, sem exigir a realização da outra operação.
 
 1. O usuário aciona "Editar perfil". Caso seja identificado acesso a perfil de outro usuário, segue a EX09.
 2. O sistema apresenta duas operações independentes: "Alterar e-mail" e "Alterar senha", conforme a proposta D26.
@@ -2515,7 +2526,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 6. O sistema apresenta a mensagem correspondente ao resultado:
    - Alteração de senha: "Senha alterada com sucesso."
    - Solicitação de alteração de e-mail: "Confirmação enviada ao novo e-mail. Seu e-mail atual permanece válido até a confirmação."
-7. O sistema retorna à tela de perfil, permitindo que o usuário realize outra operação de forma independente. A operação selecionada é concluída. Quando houver solicitação de alteração de e-mail, a confirmação prossegue conforme o fluxo B.
+7. O sistema retorna à tela de perfil e encerra a operação selecionada. A alteração de senha é concluída com a confirmação da atualização. A solicitação de alteração de e-mail é concluída com o envio da ligação de confirmação; a efetivação do novo endereço ocorre separadamente no fluxo B.
 
 #### B - Confirmar novo e-mail (RF04)
 
@@ -2560,7 +2571,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 2. O sistema não realiza alterações na conta.
 3. O sistema retorna à tela de perfil.
 
-**Continuidade:** passo 3 do fluxo principal. O usuário pode concluir a consulta ou escolher outra operação.
+**Continuidade:** a operação é encerrada sem alteração dos dados do perfil. Outra operação pode ser iniciada separadamente.
 
 #### FA03 - Cancelamento
 
@@ -2578,7 +2589,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 #### FA05 - Área Conta sem sessão ativa
 
-**Origem:** passo 2 do fluxo principal.
+**Origem:** passo 2 do contexto comum de acesso.
 
 **Condição:** o usuário está sem sessão ativa.
 
@@ -2676,7 +2687,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** a operação que não chegou a ser executada não altera os dados da conta. Quando o resultado for desconhecido, são aplicadas as garantias da EX02.
 
-**Continuidade:** passo 2 do fluxo principal, permitindo nova tentativa quando houver conexão. Quando aplicável, segue a continuidade da EX02.
+**Continuidade:** passo 2 do contexto comum de acesso, permitindo nova tentativa quando houver conexão. Quando aplicável, segue a continuidade da EX02.
 
 #### EX04 - Ligação de confirmação inválida
 
@@ -2690,7 +2701,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** a ligação inválida não permite concluir a alteração do e-mail.
 
-**Continuidade:** passo 2 do fluxo principal, com a opção de reenviar a confirmação pelo FA06.
+**Continuidade:** passo 2 do contexto comum de acesso, com a opção de reenviar a confirmação pelo FA06.
 
 #### EX05 - Novo e-mail ainda não confirmado
 
@@ -2718,7 +2729,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** a exclusão não é solicitada enquanto a condição impeditiva permanecer.
 
-**Continuidade:** passo 2 do fluxo principal.
+**Continuidade:** passo 2 do contexto comum de acesso.
 
 **Aplicabilidade:** somente quando houver grupos, que estão fora do MVP (D09).
 
@@ -2755,7 +2766,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 #### EX09 - Acesso a perfil de outro usuário
 
-**Origem:** passo 2 do fluxo principal, A1 ou C1.
+**Origem:** passo 2 do contexto comum de acesso, A1 ou C1.
 
 **Condição:** é identificado acesso a dados de perfil que não pertencem ao usuário.
 
@@ -2765,11 +2776,11 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** nenhum dado de outro usuário é disponibilizado ou alterado.
 
-**Continuidade:** passo 2 do fluxo principal.
+**Continuidade:** passo 2 do contexto comum de acesso.
 
 #### EX10 - Falha na leitura local
 
-**Origem:** passo 2 do fluxo principal.
+**Origem:** passo 2 do contexto comum de acesso.
 
 **Condição:** ocorre uma falha durante a leitura dos dados locais do perfil.
 
@@ -2779,7 +2790,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** a consulta não é concluída, sem alteração dos dados existentes.
 
-**Continuidade:** passo 1 do fluxo principal, caso o usuário solicite nova tentativa. Caso contrário, a consulta permanece interrompida.
+**Continuidade:** passo 1 do contexto comum de acesso, caso o usuário solicite nova tentativa. Caso contrário, a consulta permanece interrompida.
 
 #### EX11 - Senha atual incorreta
 
@@ -2801,7 +2812,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 As condições abaixo representam regras de funcionamento do sistema, e não sequências alternativas de interação. Os identificadores originais são preservados para manter a rastreabilidade.
 
 - **FA04 - Troca de e-mail pendente (reclassificado como regra de funcionamento):** até o novo e-mail ser confirmado, a entrada e a recuperação de senha (UC10) continuam usando o e-mail atual. A pendência de confirmação não impede uma operação independente de alteração de senha, desde que as condições de autenticação sejam atendidas. Aplica-se aos passos A5, A6 e B3, ao FA06 e à EX05.
-- **FA07 - Visualização sem conexão (reclassificado como regra de funcionamento):** quando não houver conexão, o sistema exibe os dados do perfil guardados no aparelho, respeitando as condições de acesso aos dados da conta (RNF34). Aplica-se ao passo 2 do fluxo principal.
+- **FA07 - Visualização sem conexão (reclassificado como regra de funcionamento):** quando não houver conexão, o sistema exibe os dados do perfil guardados no aparelho, respeitando as condições de acesso aos dados da conta (RNF34). Aplica-se ao passo 2 do contexto comum de acesso.
 - **Independência das operações de edição (proposta D26):** a alteração de e-mail e a alteração de senha são operações independentes. A falha ou o cancelamento de uma operação não reverte alterações concluídas anteriormente em outra operação. Aplica-se ao fluxo A, ao FA03 e às EX01, EX02 e EX03.
 - **Separação das bases locais (proposta D29):** a limpeza no modo sem conta afeta apenas a base desse modo. A limpeza após o recebimento de uma solicitação de exclusão de conta afeta apenas a base local da conta correspondente. Aplica-se a C5, ao FA08 e à EX07.
 - **Solicitação de exclusão de conta (proposta D29):** o registro do pedido depende de conexão, confirmação explícita e reautenticação com a senha atual. Após o recebimento, novas gravações do UID são bloqueadas, inclusive de outros aparelhos. Aplica-se aos passos C3 e C4, ao FA01 e às EX08 e EX11.
@@ -2877,7 +2888,7 @@ Os cenários abaixo especificam os resultados esperados para o RF04.
 
 - **Funcionais:** RF03, RF04, RF05. Relacionados: RF01, RF02, RF06, RF31 (UC10), RF62.
 - **Não funcionais específicos:** RNF01, RNF02, RNF03, RNF04, RNF05, RNF14, RNF16, RNF32, RNF34, RNF38.
-- **Regras de negócio:** RN01 (administrador único), RN04, RN06, RN11.
+- **Regras de negócio:** RN01 (administrador único), RN04, RN06, RN11, RN23.
 
 
 
@@ -2901,7 +2912,7 @@ As operacoes abaixo possuem objetivos especificos e podem ser escolhidas separad
 | Editar meta | C | Meta existente e dados validos | Meta atualizada e progresso recalculado |
 | Excluir meta | D | Meta existente e confirmacao | Meta excluida conforme as regras aplicaveis |
 
-**Justificativa do agrupamento:** O agrupamento representa o ciclo de vida da mesma meta financeira, distinguindo consulta de alteracao dos dados.
+**Análise da delimitação:** Registrar, acompanhar, editar e excluir metas financeiras são objetivos independentes. A consulta do progresso não exige alteração da meta.
 
 Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que permanecem como especificacao detalhada das operacoes.
 
@@ -2931,12 +2942,14 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 - **Falha na validação, gravação local ou recálculo:** nenhuma alteração parcial permanece na meta, nos indicadores ou nos alertas afetados (EX01, EX02).
 - **Falha na sincronização:** a operação concluída localmente é preservada e o registro permanece pendente de sincronização (EX03).
 
-### Fluxo principal
+### Fluxos principais por objetivo do ator
+
+**Contexto comum de acesso:**
 
 1. O usuário acessa a área de metas.
 2. O sistema lista as metas com objetivo, tipo, valor alvo, prazo, valor realizado e situação atual (RF20). Caso não existam metas registradas, segue o FA02. Em caso de falha na leitura local ou no cálculo do progresso, segue a EX07.
-3. O usuário pode concluir a consulta da lista sem realizar alterações ou escolher uma operação: **registrar** (A), **acompanhar o progresso** (B), **editar** (C) ou **excluir** (D).
-4. Caso o usuário escolha uma operação, o sistema inicia o fluxo correspondente.
+3. O usuário consulta as metas apresentadas, concluindo a consulta da lista sem alterar os dados (RF20).
+4. As operações descritas a seguir são iniciadas separadamente, conforme o objetivo do usuário.
 
 #### A - Registrar meta (RF12)
 
@@ -2982,7 +2995,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Condição:** a operação local foi concluída, existem registros elegíveis, e-mail confirmado e sessão válida e envio automático habilitado, mas não há conexão disponível.
 
-1. O sistema preserva a operação realizada na base local (RN06).
+1. O sistema preserva a operação realizada na base local, permitindo o uso financeiro sem conexão e mantendo os registros elegíveis pendentes de sincronização (RN06).
 2. O sistema mantém a alteração pendente de sincronização conforme as condições do UC16 (RF62).
 3. O usuário continua utilizando o aplicativo sem depender da conexão.
 
@@ -2990,7 +3003,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 #### FA02 - Nenhuma meta
 
-**Origem:** passo 2 do fluxo principal.
+**Origem:** passo 2 do contexto comum de acesso.
 
 **Condição:** não existem metas registradas na base local.
 
@@ -3012,7 +3025,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 4. O sistema preserva as alterações concluídas anteriormente em operações independentes.
 5. O sistema apresenta novamente a lista de metas.
 
-**Continuidade:** passo 3 do fluxo principal. A operação cancelada é encerrada sem alteração dos dados.
+**Continuidade:** a operação cancelada é encerrada sem alteração dos dados. Outra operação pode ser iniciada separadamente.
 
 ### Exceções
 
@@ -3059,7 +3072,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** os dados anteriores à operação são preservados.
 
-**Continuidade:** A3 ou C3, com os dados digitados preservados. No fluxo D, retorna ao passo 2 do fluxo principal.
+**Continuidade:** A3 ou C3, com os dados digitados preservados. No fluxo D, retorna ao passo 2 do contexto comum de acesso.
 
 #### EX03 - Falha na sincronização
 
@@ -3088,7 +3101,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** a operação solicitada não é realizada.
 
-**Continuidade:** passo 2 do fluxo principal.
+**Continuidade:** passo 2 do contexto comum de acesso.
 
 #### EX06 - Acesso a meta de outro usuário
 
@@ -3102,11 +3115,11 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** nenhum dado de outro usuário é disponibilizado ou alterado.
 
-**Continuidade:** passo 2 do fluxo principal.
+**Continuidade:** passo 2 do contexto comum de acesso.
 
 #### EX07 - Falha na leitura local ou no cálculo do progresso
 
-**Origem:** passo 2 do fluxo principal, B2 ou C2.
+**Origem:** passo 2 do contexto comum de acesso, B2 ou C2.
 
 **Condição:** ocorre uma falha durante a leitura das metas ou o cálculo do progresso apresentado na consulta.
 
@@ -3116,7 +3129,7 @@ Esta delimitacao complementa os fluxos e as pre e pos-condicoes existentes, que 
 
 **Resultado:** a consulta ou o carregamento do formulário não é concluído, sem alteração dos dados existentes.
 
-**Continuidade:** passo 1 do fluxo principal, caso o usuário solicite nova tentativa. Caso contrário, a operação permanece interrompida.
+**Continuidade:** caso o usuário solicite nova tentativa, retorna ao passo 1 do contexto comum de acesso, a B2 ou a C2, conforme a origem da falha. Caso contrário, a operação permanece interrompida.
 
 ### Regras de funcionamento aplicáveis aos fluxos
 
@@ -3129,7 +3142,7 @@ As condições abaixo representam regras de cálculo, apresentação ou funciona
 - **FA06 - Valor realizado igual ou acima do valor alvo (reclassificado como regra de funcionamento):** quando o valor realizado alcança ou supera o valor alvo, o valor restante apresentado é zero, e o percentual pode passar de 100%. A meta de investimento fica "Alcançada"; a meta de gasto fica com "Limite atingido" ou "Limite ultrapassado" no mês (RN22). Aplica-se ao passo B2.
 - **FA07 - Lançamento alterado ou excluído (reclassificado como regra de funcionamento):** após alterações ou exclusões de despesas, o valor realizado, o progresso e a situação das metas de gasto afetadas são recalculados (UC02). As metas de investimento não dependem dos lançamentos (RN22). As regras de cálculo são as mesmas utilizadas nos fluxos de registro, edição e acompanhamento.
 - **FA08 - Prazo já vencido ou sem lançamentos (reclassificado como regra de funcionamento):** o sistema apresenta o progresso com os valores existentes, sem bloquear a operação pela ausência de lançamentos ou pela existência de prazo vencido. A situação do prazo passa a "Prazo vencido" no dia seguinte ao prazo, independentemente da situação do progresso. A meta de gasto vencida fica encerrada e mantém os meses da vigência consultáveis (RN22). Aplica-se ao passo B2.
-- **Dados insuficientes para o cálculo:** a meta de investimento sem valor acumulado informado apresenta "Progresso indisponível", em vez de um valor zero (RN22). Aplica-se ao passo 2 do fluxo principal e ao passo B2.
+- **Dados insuficientes para o cálculo:** a meta de investimento sem valor acumulado informado apresenta "Progresso indisponível", em vez de um valor zero (RN22). Aplica-se ao passo 2 do contexto comum de acesso e ao passo B2.
 - **Alteração de valor alvo, prazo ou valor acumulado:** a alteração recalcula progresso, situação, alertas de limite da meta de gasto e pontuação da meta de investimento na mesma operação (RN22). Aplica-se ao passo C5.
 - **Integridade da operação:** a gravação ou exclusão da meta e os recálculos aplicáveis são realizados na mesma operação, sem permitir alterações parciais em caso de falha (RN11, RNF05, EX02).
 - **Efeito na pontuação (D28, UC13):** apenas metas de investimento no estado `alcancada` contribuem para o total de pontos. A exclusão da meta ou a perda desse estado retira os pontos correspondentes no recálculo. A regra permanece vinculada à validação da D28.
@@ -3244,6 +3257,10 @@ das propostas D28 e D33.
 - **Falha na consulta:** o sistema informa que não foi possível carregar as conquistas e oferece nova tentativa (EX03).
 - **Falha na sincronização do histórico:** o histórico permanece pendente para nova tentativa, sem impedir o cálculo local dos selos e pontos (EX05).
 
+### Delimitação e objetivos do ator
+
+**Análise da delimitação:** Consultar conquistas e pontuação é o objetivo do usuário. A concessão de selos e pontos é um comportamento automático do sistema.
+
 ### Fluxo principal
 
 1. O usuário acessa a área "Conquistas".
@@ -3253,7 +3270,7 @@ das propostas D28 e D33.
 
 A avaliação e a concessão de selos e pontos (A) são realizadas automaticamente quando o usuário registra, edita ou exclui um lançamento ou uma meta (UC01, UC02, UC12), muda o mês ou quando são recebidas alterações pela sincronização (UC16). A consulta das conquistas não exige que o usuário realize previamente uma dessas operações.
 
-#### A - Conceder selos e pontos (RF44, RF45, RF46)
+#### A - Comportamento automático do sistema: conceder selos e pontos (RF44, RF45, RF46)
 
 1. O sistema avalia os marcos financeiros definidos, a partir dos lançamentos e das metas da base local (RF44). Calcula os selos válidos e registra o primeiro desbloqueio de cada selo no histórico, mesmo se a data for indeterminável. Usa a data comprovada pelos dados de origem quando disponível e preserva a data mais antiga na reconquista (RF44). Aplica as regras de funcionamento FA02, FA05, FA07 e FA08, quando pertinentes. Em caso de falha na avaliação ou no registro, segue a EX01.
 2. O sistema recalcula o total com uma contribuição por ID de meta de investimento no estado `alcancada` do UC12. A disponibilidade da data independe da concessão de pontos (RF45). Aplica as regras de funcionamento FA03 e FA08. Em caso de falha no cálculo ou no registro, segue a EX01.
@@ -3261,7 +3278,7 @@ A avaliação e a concessão de selos e pontos (A) são realizadas automaticamen
 4. O sistema preserva o histórico de desbloqueio na base local e realiza sua sincronização conforme as condições do UC16 (RN06, RN07, RF62). Aplica as regras de funcionamento FA06 e FA07. Em caso de falha no envio do histórico, segue a EX05.
 5. O sistema disponibiliza os selos válidos e o total de pontos atualizados para consulta. A avaliação é concluída sem exigir uma ação adicional do usuário.
 
-#### B - Consultar conquistas e pontuação (RF44, RF45)
+#### B - Fluxo principal do ator: consultar conquistas e pontuação (RF44, RF45)
 
 1. O usuário acessa a área "Conquistas". Caso seja identificado acesso a dados de outro usuário, segue a EX04.
 2. O sistema exibe o total de pontos (RF45) e os selos válidos com o marco atingido. Exibe a data quando determinável e apresenta o selo sem data nos demais casos, conforme o protótipo (RF44). Caso não existam selos nem pontos, segue o FA01. Em caso de falha na leitura local, segue a EX03.
@@ -3309,7 +3326,7 @@ A avaliação e a concessão de selos e pontos (A) são realizadas automaticamen
 
 **Resultado:** a avaliação não é concluída, sem comprometer os lançamentos, as metas ou o saldo do usuário.
 
-**Continuidade:** A1, na próxima avaliação automática acionada por uma das operações previstas no fluxo principal.
+**Continuidade:** A1, na próxima avaliação automática acionada pelos eventos descritos no comportamento automático do sistema.
 
 #### EX02 - Falha ao emitir a notificação
 
@@ -3575,6 +3592,10 @@ aos 100 pontos por meta e a retirada de conquistas.
 - **Falha na leitura:** o sistema informa a falha e oferece nova tentativa (EX02).
 - **Falha na sincronização:** a preferência local é preservada e o registro permanece pendente ou com erro de sincronização (EX03).
 
+### Delimitação e objetivos do ator
+
+**Análise da delimitação:** Consultar e configurar as preferências de notificações disponíveis, respeitando as regras de negócio vigentes.
+
 ### Fluxo principal
 
 1. O usuário localiza a seção "Notificações" na tela de Perfil.
@@ -3786,9 +3807,13 @@ Os cenários abaixo representam os resultados esperados, incluindo as propostas 
 - **Falha ao registrar que o tutorial foi oferecido:** o uso do aplicativo não é interrompido e o tutorial pode ser oferecido novamente no próximo acesso (EX02).
 - **Falha no registro financeiro de uma etapa:** nenhuma alteração parcial da operação permanece, e o usuário pode tentar novamente ou avançar para a próxima etapa (EX03).
 
+### Delimitação e objetivos do ator
+
+**Análise da delimitação:** Consultar o tutorial para conhecer as funcionalidades do aplicativo. A abertura no primeiro acesso e a reabertura pelo menu de ajuda ou pelo atalho do estado vazio do resumo são formas de iniciar a consulta.
+
 ### Fluxo principal
 
-1. O usuário abre o aplicativo pela primeira vez ou solicita a abertura do tutorial pelo menu de ajuda ou pelo atalho do estado vazio do resumo. No primeiro acesso, segue o fluxo A. Na reabertura, segue o fluxo B.
+1. O usuário solicita a consulta do tutorial, aceitando a oferta apresentada no primeiro acesso ou acionando o tutorial pelo menu de ajuda ou pelo atalho do estado vazio do resumo. As condições de abertura são descritas nos blocos A e B.
 2. O sistema apresenta o tutorial interativo e o usuário inicia a consulta. Em caso de falha na abertura, segue a EX01.
 3. O sistema informa o que o aplicativo faz e o que não faz: organiza e apresenta as informações financeiras, sem aumentar a renda nem garantir a redução de dívidas (RF55).
 4. O sistema guia o usuário, etapa por etapa, por:
@@ -3805,7 +3830,7 @@ Os cenários abaixo representam os resultados esperados, incluindo as propostas 
 
 O tutorial permanece disponível sem conta ou conexão com a internet, conforme a regra de funcionamento FA03.
 
-#### A - Abertura no primeiro acesso
+#### A - Condição de início: primeiro acesso
 
 1. O sistema detecta que é o primeiro acesso e oferece o tutorial antes do resumo inicial.
 2. O usuário escolhe iniciar o tutorial ou pular. Caso escolha pular, segue o FA01.
@@ -3813,7 +3838,7 @@ O tutorial permanece disponível sem conta ou conexão com a internet, conforme 
 
 **Continuidade:** passo 2 do fluxo principal, caso o usuário escolha iniciar o tutorial.
 
-#### B - Reabertura pelo menu de ajuda
+#### B - Condição de início: reabertura do tutorial
 
 1. O usuário aciona "Tutorial" no menu de ajuda, ou o atalho exibido no estado vazio do resumo (UC03, FA02).
 2. O sistema identifica a solicitação de reabertura e disponibiliza o tutorial desde a primeira etapa.
@@ -4059,12 +4084,16 @@ Os criterios acima representam resultados esperados, nao evidencias de testes ex
 - **Saída da área de sincronização:** o envio já iniciado continua em segundo plano (FA07).
 - **Restauração:** os dados da conta são recuperados conforme as regras aplicáveis, incluindo a proposta de restauração das preferências de notificações, sem restaurar as permissões do sistema operacional (FA04, D27).
 
+### Delimitação e objetivos do ator
+
+**Análise da delimitação:** Consultar alterações pendentes e solicitar sincronização manual são objetivos distintos. O envio automático é um comportamento do sistema condicionado às regras de sincronização.
+
 ### Fluxo principal
 
 1. O usuário acessa a área "Sincronização".
 2. O sistema exibe o estado atual (sincronizado, pendente, sem conexão ou erro) ou a indicação "Sincronizando…", a data e a hora da última sincronização completa e o número de alterações pendentes (RF62), conforme a regra de funcionamento "Estados e mensagens". Aplica as regras de funcionamento FA01, FA02 e FA06, quando pertinentes. Caso não exista conta ou sessão ativa, segue o FA03. Em caso de falha na leitura local, segue a EX07.
-3. O usuário consulta as informações apresentadas e pode concluir a interação sem realizar alterações ou escolher uma das operações disponíveis: **sincronizar agora** (A) ou **ver as alterações pendentes** (B).
-4. Caso o usuário escolha uma operação, o sistema inicia o fluxo correspondente, respeitando as condições de sincronização.
+3. O usuário consulta o estado da sincronização, a última sincronização completa e o número de alterações pendentes. A consulta é concluída sem alteração dos dados financeiros.
+As operações de sincronização manual e consulta detalhada de pendências possuem objetivos próprios e podem ser iniciadas separadamente.
 
 O envio automático quando as condições da RN06 forem atendidas (C) não depende de uma ação do usuário nem da abertura da área "Sincronização".
 
@@ -4086,7 +4115,7 @@ Durante o envio, caso o usuário saia da área "Sincronização", segue o FA07.
 2. O sistema lista as alterações ainda não aceitas pelo servidor, com o tipo de registro (lançamento, categoria, meta e outros), a operação (criação, edição ou exclusão) e o estado de envio de cada uma (RF59). Caso não existam alterações pendentes nem registros com erro, aplica a regra de funcionamento FA02. Em caso de falha na leitura local, segue a EX07. Caso seja identificado acesso a dados de outro usuário, segue a EX08.
 3. O usuário consulta a lista de alterações pendentes. Caso deseje consultar o motivo de um erro ou realizar uma nova tentativa de envio, segue o FA08. Caso contrário, a consulta é concluída sem alteração dos dados financeiros.
 
-#### C - Enviar automaticamente quando as condições forem atendidas (RF59, RF62)
+#### C - Comportamento automático do sistema: enviar registros quando as condições forem atendidas (RF59, RF62)
 
 1. O sistema identifica que existem registros pendentes guardados no aparelho, pertencentes ao UID autorizado, decorrentes de operações locais ainda não confirmadas pelo servidor, conforme a RN06.
 2. Quando as condições de envio automático da RN06 forem restabelecidas, o sistema verifica as condições necessárias para o envio, incluindo a existência de sessão válida. Caso as condições não sejam atendidas, aplica as regras de funcionamento FA01 e FA03 ou o tratamento da EX02, conforme a situação. Quando as condições forem atendidas, o sistema envia os registros pendentes ao Cloud Firestore, sem perda nem duplicidade (RNF26, RNF36). Em caso de falha no envio, segue a EX03. Caso um registro seja recusado pelo servidor, segue a EX04. Caso o envio seja interrompido, segue a EX05. Caso seja identificado acesso a dados de outro usuário, segue a EX08.
@@ -4371,3 +4400,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.40 | 01/12/2026 | Atualiza o FA04 do UC05 para a regra de nova travessia, conforme a R10 e a D31 (issue #113) | Dante Scarpati |
 | 1.41 | 01/12/2026 | Atualiza o UC12 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10 (issue #106) | Dante Scarpati |
 | 1.42 | 01/12/2026 | Registra no UC03 a preferência pelo calendário manifestada na R10 | Dante Scarpati |
+| 1.43 | 08/12/2026 | Revisa a delimitação dos objetivos dos 16 casos de uso, reorganiza fluxos, explicita regras de negócio e atualiza a rastreabilidade, registrando pendências de validação (issue #175) | Evellyn Rocha |

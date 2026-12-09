@@ -63,7 +63,7 @@ requisitos integralmente atendidos pelo UC.
 | UC08 | RF35 | RF34, RF11 | RNF05, RNF14, RNF35 | RN06, RN07, RN16 |
 | UC09 | RF39 | RF19, RF12, RF15, RF34, RF37, RF38 | RNF07, RNF08, RNF29, RNF38, RNF33 | RN02, RN06, RN07, RN13, RN14 |
 | UC10 | RF01, RF02, RF06, RF31 | RF03, RF04, RF05, RF59, RF61, RF62 | RNF01, RNF02, RNF04, RNF14, RNF19, RNF26, RNF30, RNF32, RNF33, RNF34, RNF36, RNF38, RNF40 | RN06, RN23 |
-| UC11 | RF03, RF04, RF05 | RF01, RF02, RF06, RF31, RF62 | RNF01, RNF02, RNF03, RNF04, RNF05, RNF14, RNF16, RNF32, RNF34, RNF38 | RN01, RN04, RN06, RN11 |
+| UC11 | RF03, RF04, RF05 | RF01, RF02, RF06, RF31, RF62 | RNF01, RNF02, RNF03, RNF04, RNF05, RNF14, RNF16, RNF32, RNF34, RNF38 | RN01, RN04, RN06, RN11, RN23 |
 | UC12 | RF12, RF13, RF14, RF20, RF36 | RF37, RF38, RF40, RF44, RF45, RF55, RF58, RF62 | RNF03, RNF04, RNF05, RNF07, RNF14, RNF29, RNF34, RNF35, RNF38 | RN03, RN06, RN07, RN09, RN10, RN11, RN12, RN14, RN21, RN22 |
 | UC13 | RF44, RF45, RF46 | RF12, RF13, RF14, RF20, RF36, RF30, RF57, RF58, RF62 | RNF03, RNF34, RNF38, RNF22 | RN06, RN07 |
 | UC14 | RF58 | RF37, RF38, RF46, RF62 | RNF03, RNF14, RNF34, RNF38 | RN03, RN06, RN07, RN18 |
@@ -92,6 +92,7 @@ o catalogo de requisitos nao funcionais.
 | #114 | UC12 e D27 | Recuperacao e consistencia das metas |
 | #115 | UC15 e RF55 | Tutorial opcional e tratamento dos dados |
 | #86 | RF35, RF68 e matriz de ER | Conciliacao da cobertura funcional |
+| #175 | UC01 a UC16, RNFs e rastreabilidade | Revisão da delimitação dos objetivos, organização dos fluxos, referências às regras e análise de consistência documental |
 
 ### Historias de usuario e criterios de aceitacao
 
@@ -108,15 +109,15 @@ as operacoes descritas nos casos de uso.
 | UC05 | Monitorar limites | Percentual, alerta e categoria excluida |
 | UC06 | Gerenciar categorias | CA105-01 a CA105-12 |
 | UC07 | Consultar evolucao | Seis meses, valores zerados e funcionamento local |
-| UC08 | Informar saldo inicial | Valor negativo, mes de referencia e recalculo |
+| UC08 | Consultar, registrar ou alterar saldo inicial | Consulta sem alteração, valor negativo, mês de referência e recálculo |
 | UC09 | Monitorar consumo | Categoria atual e consistencia dos totais |
 | UC10 | Acessar conta opcional | Confirmacao de e-mail e falhas de autenticacao |
 | UC11 | Gerenciar perfil | Operacoes independentes e exclusao de conta |
 | UC12 | Gerenciar metas | Progresso, prazo e regras de investimento |
-| UC13 | Acompanhar conquistas | CA107-01 a CA107-22 |
+| UC13 | Consultar conquistas e pontuação | CA107-01 a CA107-22; concessão e recálculo automáticos |
 | UC14 | Configurar notificacoes | Preferencias, permissoes e persistencia |
 | UC15 | Consultar tutorial | Pular, retomar e distinguir dados demonstrativos |
-| UC16 | Acompanhar sincronizacao | Pendencias, falhas, restauracao e isolamento |
+| UC16 | Consultar estado e pendências ou solicitar sincronização | Envio manual e automático, falhas, restauração e isolamento |
 
 Esta tabela constitui uma revisao documental
 dos objetivos e criterios afetados. Nao substitui
@@ -130,19 +131,19 @@ Nao representam testes executados nesta revisao.
 
 | UC | Fluxo principal | Alternativo | Excecao |
 | --- | --- | --- | --- |
-| UC01 | Salvar receita | Recorrencia | Valor invalido |
-| UC02 | Salvar despesa | Editar ocorrencia | Falha ao persistir |
+| UC01 | Registrar, consultar, editar e excluir receita | Operação offline | Valor inválido |
+| UC02 | Registrar, consultar, editar e excluir despesa | Operação offline | Falha ao persistir |
 | UC03 | Consultar resumo | Mes sem dados | Falha de consulta |
 | UC04 | Calcular saldo | Ausencia de lancamentos | Falha de calculo |
 | UC05 | Monitorar limite | Categoria sem consumo | Falha de persistencia |
 | UC06 | Gerenciar categoria | Exclusao confirmada | Rollback local |
 | UC07 | Consultar grafico | Mes sem lancamentos | Falha de consulta |
-| UC08 | Salvar saldo inicial | Valor negativo | Entrada invalida |
+| UC08 | Consultar e registrar saldo inicial | Alteração de saldo inicial existente | Entrada inválida |
 | UC09 | Consultar consumo | Categoria sem gastos | Falha de consulta |
 | UC10 | Autenticar | Modo sem conta | Credenciais invalidas |
 | UC11 | Alterar perfil | Cancelar operacao | Falha de reautenticacao |
 | UC12 | Gerenciar meta | Meta de gasto | Falha ao salvar |
-| UC13 | Consultar conquistas | Recalculo retroativo | Falha de notificacao |
+| UC13 | Consultar conquistas e pontuação | Consultar detalhes de um selo | Falha na leitura local |
 | UC14 | Alterar preferencias | Permissao negada | Falha ao persistir |
 | UC15 | Concluir tutorial | Pular tutorial | Falha durante etapa |
 | UC16 | Sincronizar | Operacao offline | Falha parcial |
@@ -207,3 +208,26 @@ de teste, e a aprovacao tecnica nao comprova
 o aceite da cliente.
 
 A [matriz detalhada por caso de uso](../engenharia_de_requisitos.md#matriz-detalhada-por-caso-de-uso) vincula cada caso à sua [evidência de validação](../engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso). Os trechos das demonstrações estão na [R09](../atas/posts/r09.md#feedback-e-encaminhamentos) e na [R10](../atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso).
+
+
+## Revisão dos casos de uso — Issue #175
+
+**Data:** 08/12/2026.
+
+**Responsável:** Evellyn Rocha.
+
+A revisão contempla a análise dos objetivos dos 16 casos de uso, a reorganização documental dos fluxos, a explicitação de regras de negócio e a atualização da rastreabilidade.
+
+### Impactos no MVP e na implementação
+
+- Foram preservados os identificadores UC01 a UC16.
+- Não houve alteração no código da aplicação.
+- Não houve alteração na priorização do MVP.
+- A eventual divisão formal dos casos de uso deverá considerar os impactos no backlog, nos protótipos, no diagrama e nos testes existentes.
+
+### Verificação e pendências
+
+- A comparação das regras de negócio declaradas com a matriz apresentou correspondência nos 16 casos de uso.
+- Os cenários de regressão permanecem planejados, sem evidência de execução nesta revisão.
+- A conferência integral dos RFs, RNFs e critérios de aceitação permanece pendente.
+- A separação formal dos objetivos independentes deverá ser submetida à validação.
