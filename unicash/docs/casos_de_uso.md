@@ -3932,32 +3932,29 @@ As condições abaixo representam regras de disponibilidade, apresentação e pe
 - **Preservação dos registros financeiros:** o tutorial em si não altera dados financeiros. Os registros realizados durante as etapas seguem as validações, regras e garantias dos casos de uso correspondentes (UC01, UC02, UC12). O encerramento do tutorial não desfaz registros anteriormente concluídos. Aplica-se aos FA02, FA04 e à EX03.
 - **Linguagem simples:** o tutorial explica os termos financeiros e os limites das funcionalidades do aplicativo em linguagem simples, conforme o RF55. Aplica-se aos passos 3 e 4 do fluxo principal.
 
-### Politica proposta para os dados do tutorial
+### Política de dados do tutorial
 
-A especificacao adota uma abordagem mista, sujeita a validacao com as clientes e representantes:
+A abordagem mista do [PR #117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117) usa formulários reais nas etapas de receita e despesa e um exemplo na etapa de meta. A aceitação dessa abordagem com as clientes e representantes é acompanhada na [issue #150](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/150).
 
-| Etapa | Tipo de dado | Efeito esperado |
+| Etapa | Tipo de dado | Efeito |
 |---|---|---|
-| Apresentacao | Informativo | Nenhuma alteracao financeira |
-| Receita | Real, mediante confirmacao | Registro e recalculo conforme UC01 |
-| Despesa | Real, mediante confirmacao | Registro e recalculo conforme UC02 |
-| Meta | Exemplo guiado ou formulario real integrado | Exemplo sem persistencia; registro real conforme UC12 |
-| Resumo | Consulta aos dados existentes | Apresentacao dos indicadores sem criar lancamentos |
+| Apresentação | Orientação de uso | Explica que o app funciona sem conta e que perder o aparelho, desinstalar o app ou limpar seus dados pode causar a perda dos registros sem sincronização. |
+| Receita e despesa | Formulários reais (UC01 e UC02) | Salvar confirma o lançamento e atualiza os dados financeiros. É possível avançar no tutorial sem preencher os formulários. |
+| Meta | Exemplo fictício, somente para consulta | O atalho abre um exemplo sem gravação. O cadastro real de metas está na área **Metas**, pelo UC12. |
+| Resumo | Consulta aos registros salvos | Apresenta os totais do mês selecionado. Em mês sem lançamentos, os valores do painel mensal são zero. |
 
-O PR #117 documenta a reutilizacao dos formularios de receita e despesa e o uso de exemplo guiado de meta enquanto o UC12 estava pendente. A integracao posterior da etapa de metas deve ser verificada antes de ser considerada concluida.
+### Textos revistos para validação
 
-### Textos propostos para validacao
+A revisão da #150 explicita o efeito de cada ação antes da abertura da tela de destino. Na etapa do resumo a linguagem acompanha o resultado do mês exibido pelo app. O saldo acumulado da [D30](decisoes.md#d30) permanece como evolução pendente.
 
-| Contexto | Texto apresentado |
+| Contexto | Trecho revisto |
 |---|---|
-| Receita | Receita e o dinheiro que voce recebe. Se salvar, o valor sera registrado nas suas financas. |
-| Despesa | Despesa e o dinheiro que voce gasta. Se salvar, o valor sera registrado nas suas financas. |
-| Meta real | Uma meta ajuda a acompanhar um objetivo financeiro. Se salvar, ela sera criada no aplicativo. |
-| Meta demonstrativa | Este e apenas um exemplo. Nenhuma meta sera criada. |
-| Resultado do mês | O resultado do mês mostra a diferença entre o que você recebeu e o que gastou no mês. |
-| Saldo acumulado | O saldo acumulado mostra quanto dinheiro sobrou somando os meses, a partir do saldo inicial, quando informado. |
-| Avancar | Voce pode continuar sem registrar nenhum valor. |
-| Encerrar | Os registros que voce ja salvou serao mantidos. |
+| Apresentação | Você pode usar o app sem conta ou internet. Os dados ficam no celular. Sem sincronizar, você pode perder os registros se perder o celular, desinstalar o app ou limpar seus dados. |
+| Receita | Ao salvar, a receita será registrada nas suas finanças. Você pode avançar sem salvar. |
+| Despesa | Ao salvar, a despesa será registrada nas suas finanças. Você pode avançar sem salvar. |
+| Meta | Aqui você pode consultar um exemplo fictício. Para criar sua própria meta, abra a área Metas. |
+| Tela do exemplo | Estes valores são fictícios e servem apenas para consulta. |
+| Resumo | O resumo usa seus lançamentos já salvos para mostrar quanto entrou, quanto saiu e o saldo do mês selecionado. |
 
 ### Criterios de aceitacao
 
@@ -3980,15 +3977,11 @@ O PR #117 documenta a reutilizacao dos formularios de receita e despesa e o uso 
 | UC15-CA15 | Falha ao guardar a oferta | Aplicativo permanece utilizavel conforme EX02 |
 | UC15-CA16 | Abrir formulario real | Informa previamente o efeito financeiro do salvamento |
 
-### Pontos para validacao
+### Evidências e situação da validação
 
-- Confirmar a politica mista de dados reais e demonstrativos com as clientes e representantes.
-- Validar os textos propostos e os termos receita, despesa, resultado do mês, saldo acumulado e meta ([D30](decisoes.md#d30)).
-- Confirmar a integracao da etapa de metas com o UC12.
-- Verificar em dispositivo real o retorno a etapa de origem apos salvar ou cancelar.
-- Confirmar a reabertura desde a primeira etapa, sem retomada automatica.
-
-Os criterios acima representam resultados esperados, nao evidencias de testes executados. A [R09](atas/posts/r09.md) registra a avaliação positiva de Maria Vitória sobre o tutorial opcional. A equipe confirmou a aprovação do UC15 pelas clientes.
+- **Preferência e demonstração.** Na [R09](atas/posts/r09.md), Maria Vitória avaliou positivamente a opção de pular o tutorial. A [R10](atas/posts/r10.md) registra a demonstração dessa opção. Na [gravação em Android de 09/12](fluxos_verificacao_dod.md#gravacao-em-android-de-09122026), a oferta inicial também aparece.
+- **Verificação automatizada da revisão.** Os testes de tela exercitam a oferta, a navegação, a conclusão e os avisos de dados reais antes dos formulários. Também verificam a tela de exemplo da meta e seu retorno ao tutorial. As suítes dos formulários e do resumo complementam a verificação de salvamento, cancelamento, falhas e leitura de dados.
+- **Homologação pendente.** O aceite dos textos revistos e da política mista continua sem evidência. A revisão precisa ser conferida em aparelho, incluindo a compreensão do efeito de salvar uma movimentação, do caráter fictício do exemplo e da possibilidade de perda dos dados exclusivamente locais.
 
 ### Dependências planejadas (DoR)
 
@@ -4380,3 +4373,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.44 | 08/12/2026 | Esclarece as condições de entrada e reutilização do e-mail após o pedido de exclusão. | Equipe UniCash |
 | 1.45 | 08/12/2026 | Registra o processamento confirmado da fila de exclusão no Firebase real (#151). | Equipe UniCash |
 | 1.46 | 08/12/2026 | Distingue o comportamento da main do esperado para a tela sem sessão no UC16 (#152). | Equipe UniCash |
+| 1.47 | 09/12/2026 | Registra os textos revistos do UC15, a política mista de dados e o alcance da verificação (#150). | Equipe UniCash |
