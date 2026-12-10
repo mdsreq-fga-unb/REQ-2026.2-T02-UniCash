@@ -158,6 +158,7 @@ nav:
           - Requisitos Não Funcionais: requisitos_nao_funcionais.md
       - Escopo do MVP: mvp.md
       - Casos de uso: casos_de_uso.md
+      - Proposta de melhorias de usabilidade: proposta_usabilidade.md
       - Cronograma e entregas: cronograma.md
       - Processo, timeboxes e versão entregue: processo_e_entrega.md
       - Riscos do projeto: riscos.md
