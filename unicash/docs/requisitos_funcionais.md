@@ -315,7 +315,7 @@ Consultar o UC06 e os criterios CA105-01 a CA105-12.
 ### RN14: Limite por categoria e renda
 
 - **Limite opcional:** definido por categoria, inclusive nas categorias padrão, em valor monetário (R$) ou percentual da renda mensal.
-- **Percentual:** de 1% a 100%, com até duas casas decimais. A faixa foi definida pela equipe na [D24](decisoes.md#d24), e a homologação da cliente está pendente ([issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71)).
+- **Percentual:** de 1% a 100%, com até duas casas decimais. A faixa foi definida pela equipe na [D24](decisoes.md#d24), sem homologação da cliente ([issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71), encerrada).
 - **Renda mensal:** soma das receitas com data no mês consultado.
 - **Consumo:** corresponde às despesas da categoria no mês divididas pelo limite efetivo.
 - **Categorias sem limite:** não geram alertas nem indicadores de consumo.
@@ -440,7 +440,7 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 
 - RF57, incluído na revisão da avaliação cruzada para mitigar riscos ([D07](decisoes.md#d07)), ainda sem confirmação da cliente;
 - RF65, RF66 e RF67, requisitos latentes de categoria identificados pela equipe na escrita dos casos de uso ([D16](decisoes.md#d16));
-- Faixa percentual de 1% a 100% da RN14 e normalização dos limites antigos fora dela ([D24](decisoes.md#d24), [issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71));
+- Faixa percentual de 1% a 100% da RN14 e normalização dos limites antigos fora dela ([D24](decisoes.md#d24), [issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71), encerrada sem homologação);
 - Limite percentual em mês sem receitas, fronteira de 100%, regra de travessia dos alertas e textos das faixas do indicador ([D31](decisoes.md#d31));
 - Regras de datas das recorrências, edição de séries com ocorrências alteradas e identificação dos lançamentos previstos ([D32](decisoes.md#d32));
 - E-mail e senha no cadastro da conta opcional (RF01), que substituem parcialmente a [D12](decisoes.md#d12), com a política de senha, a confirmação do e-mail e a validade das ligações da RN23 ([D34](decisoes.md#d34));
@@ -498,3 +498,4 @@ Os seguintes pontos ainda precisam ser confirmados com a cliente:
 | 1.40 | 01/12/2026 | Revisa a frequência dos alertas da RN03 para nova travessia, conforme a R10 e a D31 (issue #113) | Dante Scarpati |
 | 1.41 | 01/12/2026 | Registra na RN12 e na RN19 as confirmações da R10 sobre lançamentos previstos e recorrências mensais (issue #104) | Dante Scarpati |
 | 1.42 | 01/12/2026 | Revisa a RN22 e a RN14 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10 (issue #106) | Dante Scarpati |
+| 1.43 | 10/12/2026 | Registra na RN14 que a faixa percentual ficou sem homologação da cliente (issue #71) | Dante Scarpati |

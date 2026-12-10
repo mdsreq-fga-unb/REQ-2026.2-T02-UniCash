@@ -3220,7 +3220,7 @@ das propostas D28 e D33.
 
 #### Condições específicas por operação
 
-- **Avaliar conquistas e pontuação (A):** os critérios de concessão estão definidos na configuração do sistema, conforme a proposta D28 apresentada abaixo, pendente de validação pelas clientes.
+- **Avaliar conquistas e pontuação (A):** os critérios de concessão estão definidos na configuração do sistema, conforme a proposta D28 apresentada abaixo, sem aceite registrado das clientes.
 - **Conceder selos (A):** os dados locais atendem aos critérios do marco financeiro correspondente.
 - **Conceder pontos (A):** existe pelo menos uma meta de investimento no estado `alcancada`, conforme o UC12 e a proposta D28.
 - **Consultar conquistas (B):** não exige a existência de selos ou pontos registrados.
@@ -3387,7 +3387,7 @@ As condições abaixo representam regras de concessão, cálculo, notificação,
 - **FA07 - Sincronização ou restauração de dados (reclassificado como regra de funcionamento):** o sistema combina o histórico da mesma conta, preservando a data conhecida mais antiga por selo, e recalcula os selos e os pontos com os lançamentos e as metas recebidos. Uma restauração parcial não altera o histórico de desbloqueio nos outros aparelhos (RN07). Aplica-se aos passos A1, A2 e A4, em conjunto com o UC16.
 - **FA08 - Lançamento ou meta alterado ou excluído depois da conquista (reclassificado como regra de funcionamento):** se o critério deixar de ser atendido, o sistema retira o selo ou os pontos correspondentes e preserva o histórico. Os demais aparelhos refletem a perda quando recebem a alteração de origem e recalculam. Se o selo for reconquistado, volta com a data mais antiga registrada e sem novo alerta. Aplica-se aos passos A1, A2 e A3.
 - **FA09 - Permissão de notificações do aparelho negada (reclassificado como regra de funcionamento):** mesmo com o tipo "conquistas" ativado, o sistema não emite notificações pelo sistema operacional quando a permissão estiver negada. Os selos e pontos continuam sendo registrados e disponibilizados para consulta. A notificação não é registrada como emitida (UC14). Aplica-se ao passo A3.
-- **Critérios de concessão (proposta D28):** os selos e os pontos são calculados conforme a tabela de marcos e pontuação deste caso de uso, cuja validação pelas clientes permanece pendente. Aplica-se aos passos A1 e A2.
+- **Critérios de concessão (proposta D28):** os selos e os pontos são calculados conforme a tabela de marcos e pontuação deste caso de uso, sem aceite registrado das clientes. Aplica-se aos passos A1 e A2.
 - **Data da conquista:** a ausência de uma data comprovável não impede a concessão do selo ou dos pontos quando os critérios correspondentes forem atendidos. A data é apresentada somente quando determinável. Aplica-se aos passos A1, A2 e B2.
 - **Independência das notificações:** a concessão e a consulta de selos e pontos não dependem da ativação das notificações nem da permissão do aparelho (RF46, RF58, UC14).
 
@@ -3516,13 +3516,13 @@ de sincronizacao da RN06, RN07 e UC16.
 Os criterios representam cenarios especificados
 para verificacao, nao testes executados.
 
-A proposta depende da validacao das partes
+A proposta não tem aceite registrado das partes
 interessadas, especialmente quanto aos marcos,
-aos 100 pontos por meta e a retirada de conquistas.
+aos 100 pontos por meta e à retirada de conquistas.
 
 ### Pontos para validação
 
-- **Marcos e pontuação (RF44, RF45):** confirmar com as clientes os critérios dos selos “No verde em \<mês>” e “Primeira meta concluída” e os 100 pontos por meta de investimento alcançada. Vincular à D28 a evidência de aceite na R07 ou em registro complementar.
+- **Marcos e pontuação (RF44, RF45):** os critérios dos selos “No verde em \<mês>” e “Primeira meta concluída” e os 100 pontos por meta de investimento alcançada seguem a D28, como decisão da equipe sem aceite registrado das clientes ([issue #149](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/149), encerrada).
 - **Meta concluída (RF45):** usar o estado `alcancada` das metas de investimento do UC12. A data de conclusão é necessária apenas para exibir a data do selo quando puder ser comprovada.
 - **Notificação de conquista (RF46):** o RF58 prevê o tipo de alerta "conquistas", mas não define o texto da mensagem.
 - **Classificação do grupo (RF30, RNF22):** a pontuação alimenta a classificação do grupo, que está fora do MVP (D09).
@@ -4377,3 +4377,4 @@ As condições abaixo representam regras de disponibilidade, apresentação, int
 | 1.46 | 08/12/2026 | Distingue o comportamento da main do esperado para a tela sem sessão no UC16 (#152). | Equipe UniCash |
 | 1.47 | 09/12/2026 | Registra os textos revistos do UC15, a política mista de dados e o alcance da verificação (#150). | Equipe UniCash |
 | 1.48 | 08/12/2026 | Liga a visão geral à consolidação de processo, versão entregue e estados de homologação (issue #160) | Leonardo Ramiro Alves de Oliveira |
+| 1.49 | 10/12/2026 | Registra no UC13 que a D28 ficou sem aceite das clientes (issue #149) | Dante Scarpati |

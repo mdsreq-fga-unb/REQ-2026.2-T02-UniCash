@@ -31,7 +31,7 @@ Esta página reúne as decisões que mudaram o escopo, os requisitos, o processo
 | [D21](#d21) | 07/11/2026 | Ajuste dos RNFs ao modelo local-first | [Issue #21](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/21) | Proposta |
 | <span id="d22"></span>[D22](#d22) | 10/11/2026 | Validado com a cliente das regras de limites, retenção, uso offline e gamificação | Documento validado com Leinad e Maria | Vigente, com RF57 pendente |
 | <span id="d23"></span>[D23](#d23) | 10/11/2026 | Retirada dos fluxos de importação, extração de comprovantes, anexos e backup por arquivo do escopo atual | Atualização do catálogo de requisitos pela equipe | Vigente |
-| [D24](#d24) | 20/11/2026 | Faixa percentual de 1% a 100% e proteção das categorias padrão | Issues #71 e #72 | Proposta: aplicada na implementação, com homologação da cliente pendente na [issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71) |
+| [D24](#d24) | 20/11/2026 | Faixa percentual de 1% a 100% e proteção das categorias padrão | Issues #71 e #72 | Proposta: aplicada na implementação, encerrada sem homologação da cliente ([issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71)) |
 | [D25](#d25) | 26/11/2026 | Preferências de notificação alinhadas ao protótipo do Perfil | Decisão da equipe | Proposta |
 | [D26](#d26) | 27/11/2026 | Independência das operações de edição de e-mail e senha | [Issue #110](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/110) | Proposta |
 | [D27](#d27) | 27/11/2026 | Abrangência e sincronização das preferências de notificações | [Issue #114](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/114) | Proposta |
@@ -306,7 +306,7 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 | **Motivo** | Remover a contradição entre RF66 e RN13 e substituir a faixa percentual provisória de 0,01%–100% pela faixa definitiva definida nas issues. |
 | **Alternativas descartadas** | Manter a faixa provisória e permitir edição do nome de categorias padrão; ambas foram rejeitadas pelas decisões #71 e #72. |
 | **Requisitos afetados** | RF66, RF67, RN13, RN14 |
-| **Comunicação** | Decisões registradas nas issues #71 e #72. Não há novo registro de comunicação ou validação da cliente nesta etapa. |
+| **Comunicação** | Decisões registradas nas issues #71 e #72. Não há registro de homologação da cliente. Em 10/12/2026, a [issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71) foi encerrada sem nova rodada de validação, e a faixa permanece como decisão da equipe. |
 
 ### D25 — Preferências de notificação alinhadas ao protótipo do Perfil { #d25 }
 
@@ -348,7 +348,7 @@ A situação **Proposta** indica uma decisão da equipe que ainda depende de con
 
 | Campo | Registro |
 | --- | --- |
-| **Status** | Proposta da equipe. O aceite das clientes sobre os dois critérios de selo e os 100 pontos por meta está pendente de confirmação na R07 ou em registro complementar. |
+| **Status** | Proposta da equipe. Não há registro de aceite das clientes sobre os dois critérios de selo, os 100 pontos por meta e a retirada de selos e pontos. Em 10/12/2026, a [issue #149](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/149) foi encerrada sem nova rodada de validação, e as regras permanecem como decisão da equipe. |
 | **Selo “No verde em \<mês>”** | Conceder um selo por mês encerrado em que as receitas superem as despesas, usando os mesmos totais do Resumo. Saldo zero fica fora do critério. A data da conquista é o último dia do mês. |
 | **Selo “Primeira meta concluída”** | Conceder um único selo enquanto houver pelo menos uma meta de investimento no estado `alcancada` no UC12. Retirar o selo quando nenhuma meta continuar alcançada. |
 | **Pontuação** | Conceder 100 pontos por ID de meta de investimento no estado `alcancada`, mesmo que a data da conclusão seja indeterminável. Metas de gasto ficam fora da pontuação. Retirar os pontos correspondentes se a meta for excluída ou perder esse estado. |
@@ -467,8 +467,8 @@ permanecem pendentes.
 | **Alternativas descartadas** | Meta de gasto vinculada a exatamente uma categoria, regra da proposta inicial revista depois de as participantes preferirem uma meta ampla na R10; meta de gasto sobre várias categorias escolhidas; meta de investimento calculada pelas despesas da categoria "Reserva financeira", que misturaria o valor guardado com o valor gasto; ratear o valor alvo nos meses parciais; permitir a alteração do tipo, que mudaria o significado do valor realizado e da pontuação; atribuir conclusão à meta de gasto, cujo valor é um limite que pode ser respeitado ou ultrapassado a cada mês. |
 | **Requisitos afetados** | RF12, RF13, RF14, RF20, RF36, RF37, RF38, RF44 e RF45; RN03, RN14 e RN22; UC03, UC05, UC12 e UC13. |
 | **Situação da implementação** | O aplicativo aplica a RN22 com a regra da proposta inicial: a meta de gasto exige uma categoria e soma só as despesas dela ([issue #158](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/158)). O registro do valor guardado já aceita as duas formas, pelo [PR #138](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/138). Os alertas de limite das metas de gasto ainda não são emitidos ([D31](#d31)). |
-| **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes. |
-| **Validação (R10)** | Na [R10](atas/posts/r10.md), a cliente Leinad preferiu uma meta de gasto ampla, e as participantes confirmaram que ela vale para o total de despesas do mês, o que levou à revisão da regra. As duas formas de registrar o valor guardado nas metas de investimento também foram confirmadas. As situações do progresso e do prazo e a ausência de conclusão nas metas de gasto não foram tratadas. |
+| **Comunicação** | Proposta registrada na documentação. Validada em parte na R10, conforme o campo seguinte. |
+| **Validação (R10)** | Na [R10](atas/posts/r10.md), a cliente Leinad preferiu uma meta de gasto ampla, e as participantes confirmaram que ela vale para o total de despesas do mês, o que levou à revisão da regra. As duas formas de registrar o valor guardado nas metas de investimento também foram confirmadas. As situações do progresso e do prazo e a ausência de conclusão nas metas de gasto não foram tratadas e permanecem como decisão da equipe, sem nova rodada de validação ([issue #149](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/149)). |
 
 ### D34 — E-mail na conta opcional, política de senha e validade das ligações { #d34 }
 
@@ -516,14 +516,14 @@ permanecem pendentes.
 - **D36:** validar com a cliente e as representantes os estados, a regra da última sincronização e as mensagens; deixar de apresentar o estado "Pendente" quando não houver conta ou sessão.
 - **D35:** o prazo de 30 dias foi aceito na R10; validar os estados, as mensagens e a ausência de aviso individual da conclusão.
 - **D34:** validar com a cliente e as representantes a exigência de e-mail na conta opcional, que substitui parcialmente a D12; confirmar a política de senha e a validade das ligações sem prazo fixo.
-- **D33:** validar as situações do progresso e do prazo e a ausência de conclusão nas metas de gasto; implementar a meta de gasto sobre o total de despesas ([issue #158](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/158)).
+- **D33:** as situações do progresso e do prazo e a ausência de conclusão nas metas de gasto ficam sem aceite das clientes ([issue #149](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/149)); implementar a meta de gasto sobre o total de despesas ([issue #158](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/158)).
 - **D32:** validar a recorrência anual em 29 de fevereiro e a edição de séries com ocorrências alteradas; implementar a identificação "Previsto" nas listas e no resumo (issue #140).
 - **D31:** validar com a cliente e as representantes o tratamento do mês sem receitas, a fronteira de 100%, a regra de travessia e os textos das faixas; implementar a repetição a cada nova travessia ([issue #157](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/157)) e os alertas de limite das metas de gasto.
 - **D30:** adequar o aplicativo e os testes do UC04 e do UC08 ao saldo acumulado e aos novos nomes ([issue #143](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/143)).
 
 - **D29:** validar a exigência de conexão para excluir uma conta e registrar a política e a evidência de expiração dos backups.
 
-- **D28:** definir a forma de apresentar as conquistas com os níveis de bronze, prata e ouro sugeridos na R10 e os critérios de cada nível; confirmar com as clientes os dois critérios de selo e os 100 pontos por meta de investimento alcançada. Vincular a evidência de aceite antes de encerrar a pendência do DoR do UC13.
+- **D28:** definir a forma de apresentar as conquistas com os níveis de bronze, prata e ouro sugeridos na R10 e os critérios de cada nível; os dois critérios de selo e os 100 pontos por meta de investimento alcançada ficam sem aceite das clientes ([issue #149](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/149)).
 
 - Registrar o motivo da escolha da paleta na [D17](#d17);
 - Comunicar à cliente as decisões de arquitetura [D18](#d18) e [D19](#d19) e registrar a comunicação em ata;
@@ -561,3 +561,4 @@ permanecem pendentes.
 | 1.23 | 01/12/2026 | Registra na D28 a preferência por níveis de bronze, prata e ouro e na D34 a demonstração sem concordância sobre o e-mail, conforme a R10 (issues #106 e #108) | Dante Scarpati |
 | 1.24 | 08/12/2026 | Esclarece quando o e-mail pode ser reutilizado após a solicitação de exclusão. | Equipe UniCash |
 | 1.25 | 08/12/2026 | Registra o processamento confirmado da fila de exclusão no Firebase real. | Equipe UniCash |
+| 1.26 | 10/12/2026 | Registra na D24, na D28 e na D33 o encerramento sem nova validação das clientes (issues #71 e #149) | Dante Scarpati |

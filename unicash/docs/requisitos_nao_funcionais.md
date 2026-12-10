@@ -100,7 +100,7 @@ Esta seção registra o que foi verificado para os RNFs mínimos do núcleo loca
 | **RNF04** (validação de campos) | Validação no aparelho e nas Security Rules, testada no Emulator Suite pelos casos de uso que gravam registros. | Sem verificação específica registrada. | Publicação das regras no Firebase real confirmada pela equipe. | Verificar a recusa de campos inválidos no serviço real. |
 | **RNF25** (proteção dos dados armazenados) | Não há teste. | A base local SQLite não usa criptografia: o `expo-sqlite` está configurado sem SQLCipher. | A criptografia em repouso do Cloud Firestore não foi verificada pela equipe. | O RNF25 não está atendido na base local. É preciso decidir entre implementar a criptografia da base local, com as chaves separadas dos dados, ou revisar o requisito com a cliente. |
 
-A normalização dos limites percentuais antigos para a faixa de 1% a 100% está implementada e testada no [PR #76](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/76), mas é uma decisão da equipe com homologação da cliente pendente ([D24](decisoes.md#d24), [issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71)).
+A normalização dos limites percentuais antigos para a faixa de 1% a 100% está implementada e testada no [PR #76](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/76), mas é uma decisão da equipe sem homologação da cliente ([D24](decisoes.md#d24), [issue #71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71), encerrada).
 
 ## Premissas de carga (RNF08, RNF09 e RNF31)
 
@@ -152,3 +152,4 @@ Conforme relato da equipe, as Security Rules foram publicadas no projeto Firebas
 | 1.15 | 27/11/2026 | Especifica no RNF34 a exigência de conexão para solicitar a exclusão de uma conta (D29) | Equipe UniCash |
 | 1.16 | 30/11/2026 | Inclui o atendimento dos RNFs do núcleo local e da sincronização, separado por ambiente simulado, aparelho e serviço real (issue #88) | Dante Scarpati |
 | 1.17 | 08/12/2026 | Registra a publicação das regras e a validação da sincronização no Firebase real (#142). | Equipe UniCash |
+| 1.18 | 10/12/2026 | Registra que a faixa percentual dos limites ficou sem homologação da cliente (issue #71) | Dante Scarpati |
