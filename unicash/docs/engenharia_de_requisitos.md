@@ -81,7 +81,7 @@ Objetivo: refinar, validar e entregar os requisitos de cada timebox. As técnica
 | Representação | Prototipação evolutiva (média fidelidade) | Bruno; consenso das telas com a cliente e as representantes conduzido por Dante | Casos de uso, checklist estruturado e resultados dos testes de protótipo | Bruno e Dante | Protótipos versionados no Figma |
 | Verificação e Validação | Inspeção dos requisitos com checklist da Definition of Ready (DoR) | Toda a equipe técnica | Casos de uso e checklist estruturado | Evellyn | Checklist preenchido; caso de uso marcado como pronto |
 | Verificação e Validação | Avaliação cruzada dos requisitos por outra equipe da disciplina | Equipe revisora externa; revisores internos Caio, Dante, Evellyn e Erick | Páginas de requisitos | Revisores internos | Tabela com cada feedback, decisão de aceite e justificativa ([R06](atas/posts/r06.md), [R08](atas/posts/r08.md)) |
-| Verificação e Validação | Teste de protótipo com tarefas específicas | Cinco estudantes e três representantes de famílias | Roteiro de tarefas, como "registre uma despesa de xerox", "descubra quanto sobrou no mês" e "crie uma meta de reserva" | Bruno (condução) e Leonardo (observação) | Taxa de conclusão, erros e comentários por tarefa; ajustes nos requisitos |
+| Verificação e Validação | Teste de protótipo com tarefas específicas | Cinco estudantes e três representantes de famílias | Roteiro de tarefas, como "registre uma despesa de xerox", "descubra quanto sobrou no mês" e "crie uma meta de reserva" | Bruno (condução; ver divergência na [seção 5.6](#tecnicas-nao-executadas-er)) e Leonardo (observação) | Taxa de conclusão, erros e comentários por tarefa; ajustes nos requisitos |
 | Verificação e Validação | Revisão do incremento (*Timebox Review/Demo*) | Cliente e usuários representativos | Incremento entregue e checklist estruturado | Equipe | Registro do resultado de cada item do checklist. Demonstrações com as clientes na [R09](atas/posts/r09.md#feedback-e-encaminhamentos) e na [R10](atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso), com [evidências por caso de uso](#situacao-da-validacao-por-caso-de-uso). |
 | Organização e Atualização | Atualização do backlog e da matriz de rastreabilidade | Leonardo | Atas, resultados de validação e mudanças aprovadas | Leonardo; divulgação por Dante | Backlog e matriz atualizados, com histórico das mudanças |
 
@@ -261,15 +261,17 @@ A matriz apresenta uma linha por caso de uso. Os checklists das issues de implem
 
 ### Conciliação das issues de implementação
 
-Consulta realizada em 30/11/2026 (issue #91).
+Consulta realizada em 30/11/2026 (issue #91), com evidências posteriores incorporadas em 09/12/2026.
 
 | Caso de uso | Evidência | Encaminhamento |
 | --- | --- | --- |
 | UC02 | [#29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29) fechada; PRs #55 e #73 integrados | Consolidar o checklist com as evidências de cada item, sem presumir aceite |
-| UC06 | [#43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43) fechada; PRs #58 e #76 integrados | Comprovar o recálculo de indicadores e alertas (UC05/UC09), o login para sincronização (UC10), a publicação das Rules e a sincronização no Firestore real, a migração nativa com inspeção de `user_version` e atualizar o registro de aprovação na #43, detalhando a faixa percentual da #71 se aplicável |
+| UC06 | [#43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43) fechada; PRs #58 e #76 integrados; [#142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/142) registra a publicação das Rules e a sincronização real | Consolidar o recálculo de indicadores e alertas (UC05/UC09), a migração nativa com inspeção de `user_version` e o registro de aprovação na #43, detalhando a faixa percentual da #71 se aplicável. O alcance da #142 não cobre a fila de exclusão nem as preferências de notificação. |
 | UC05 e UC09 | PRs #118 e #80 integrados | Verificar os cenários de integração com UC02 e UC06 |
-| UC10 e UC16 | PRs #81 e #121 integrados | Comprovar autenticação e sincronização real; considerar as falhas da R09 |
-| UC12 e UC15 | [R09](atas/posts/r09.md) | Registrar feedback, ajustes e resultados da revalidação |
+| UC10 e UC16 | PRs #81 e #121 integrados; [#142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/142) registra envio, restauração e convergência em seis UCs | A autenticação foi corrigida na R10; restam preferências de notificação, isolamento entre contas e validação em aparelho. A #142 não cobre a fila de exclusão nem a homologação. |
+| UC12 e UC15 | [R09](atas/posts/r09.md); UC15 com textos revisados e evidências registradas | Registrar feedback, ajustes e resultados da revalidação; o aceite dos textos do UC15 permanece pendente |
+
+A [#151](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/151) registra a execução bem-sucedida da fila de exclusão do UC11, com dois pedidos removidos e zero falhas na execução. Isso não altera a validação do UC10/UC16 nem comprova prazos, backups ou homologação.
 
 O fechamento administrativo de uma issue, a integração
 de um PR, os testes automatizados e a homologação
@@ -511,6 +513,18 @@ Levantamento realizado em 30/11/2026 (issue #89).
 
 Para concluir o registro, a equipe deve identificar a versão examinada, a data, os participantes, as tarefas avaliadas, o feedback recebido, as alterações resultantes e o aceite, quando disponíveis.
 
+### Validação dos protótipos: o que as fontes permitem afirmar { #validacao-prototipos }
+
+Há uma divergência entre o [cronograma](cronograma.md#tecnicas-de-er-previstas-no-processo), que afirma que os protótipos foram validados somente com as clientes, e esta seção, que registra não haver ata de validação localizada. As duas afirmações podem ser compatíveis, mas não têm o mesmo alcance:
+
+| Dimensão | Evidência disponível | Limite |
+| --- | --- | --- |
+| Existência do protótipo | Wireframes e protótipo navegável no Figma, publicados na página inicial; R07 registra que Dante conduziria o consenso sobre as telas | A existência não comprova que uma sessão de validação ocorreu. |
+| Eventual apresentação | R07 registra o planejamento do consenso; R09 e R10 demonstram o aplicativo, não necessariamente o protótipo | Não há registro de data, participantes, versão do protótipo, tarefas e feedback. |
+| Validação atribuída pela equipe | O cronograma afirma que os protótipos foram validados somente com as clientes | É uma afirmação da equipe, sem ata ou registro que a detalhe. |
+| Validação formal | Nenhum registro localizado com versão examinada, participantes, tarefas, feedback e alterações | A ausência de ata não prova que não houve apresentação; prova que a validação formal não está documentada. |
+
+A leitura correta é: o protótipo existe e pode ter sido apresentado; a equipe atribui uma validação às clientes, mas não há evidência formal que permita confirmar data, participantes, versão, tarefas e resultados. A conclusão completa dessa validação permanece no escopo da issue #164 e não é antecipada aqui.
 
 ### Atualizacao das atividades de ER em 30/11/2026
 
@@ -635,6 +649,147 @@ Quando uma tecnica nao for executada, registrar o motivo,
 a reprogramacao ou a alternativa proposta, sem atribuir
 resultados inexistentes a atividade.
 
+### Síntese das atividades de ER { #sintese-atividades-er }
+
+A leitura consolidada abaixo usa os estados **Executada**, **Parcialmente executada**, **Não executada** e **Sem evidência localizada**. A tabela histórica anterior usa outra legenda; a correspondência é: **Registrada** = Executada; **Parcial** = Parcialmente executada; **Não aplicada** = Não executada; **Sem registro** = Sem evidência localizada. **Prevista** era usado na tabela histórica para uma data futura; na síntese, as técnicas correspondentes aparecem como **Não executada** ou **Sem evidência localizada**, conforme a fonte.
+
+| Atividade de ER | Situação | O que foi executado | Evidência | Lacuna principal |
+| --- | --- | --- | --- | --- |
+| Elicitação e Descoberta | **Parcialmente executada** | Entrevista semiestruturada, workshops de refinamento e priorização e análise de soluções existentes | R01, R03, R05 e R07 | Recrutamento externo, diário financeiro, entrevista contextual e questionário não executados ou sem evidência; não houve observação direta dos hábitos. |
+| Análise e Consenso | **Parcialmente executada** | Análise de causa raiz, análise de escopo, viabilidade técnica, riscos, classificação dos requisitos, priorização MoSCoW, avaliação cruzada e validação do MVP | R01, R02, R05, R06, R07 e R08; [Riscos do projeto](riscos.md) | A análise de tarefas dependia do diário e das entrevistas contextuais e não tem execução comprovada; os requisitos acrescentados depois da priorização original não têm registro de repriorização com a cliente. |
+| Declaração | **Parcialmente executada** | Requisitos funcionais, não funcionais e regras de negócio; casos de uso UC01 a UC16; checklists em consolidação | [Requisitos Funcionais](requisitos_funcionais.md), [Requisitos Não Funcionais](requisitos_nao_funcionais.md), [Casos de uso](casos_de_uso.md) e seção 5.5 | A declaração dos requisitos e casos de uso existe; a consolidação de checklists e vínculos de alguns requisitos permanece parcial. |
+| Representação | **Parcialmente executada** | Wireframes de baixa fidelidade e protótipo navegável no Figma | [Página inicial](index.md#wireframes), Figma e [seção 5.6](#validacao-prototipos) | A representação existe, mas não há ata da validação dos wireframes com data, participantes, versão examinada e feedback; o teste de protótipo com tarefas não foi executado. |
+| Verificação e Validação | **Parcialmente executada** | Inspeção com checklist DoR, avaliação cruzada, demonstrações R09 e R10 e revisão do incremento | [Evidências da DoR](evidencias_dor.md), R06, R08, R09, R10 e seção 5.5 | Teste estruturado de protótipo, UAT em aparelho e homologação formal não comprovados. |
+| Organização e Atualização | **Parcialmente executada** | Backlog, matriz de rastreabilidade, registro de decisões e históricos de versões | GitHub Projects, seção 5.5, [Registro de decisões](decisoes.md) e históricos | Checklists e evidências de validação ainda parciais; as técnicas não executadas não têm decisão formal de reprogramação, substituição ou retirada. |
+
+Nenhuma das seis atividades foi classificada como integralmente executada: todas mantêm alguma etapa pendente ou evidência parcial.
+
+### Técnicas executadas: evidências e resultados { #tecnicas-executadas-er }
+
+A tabela cobre as técnicas com evidência localizada. Ela não repete os artefatos de apoio da seção 5.4. Os vínculos a requisitos foram limitados ao que as fontes registram; quando a fonte não permite atribuir um requisito, a coluna indica que não houve atribuição.
+
+| Atividade | Técnica e período | Participantes e responsável | Fonte | Resultado | Decisão e requisitos/UC afetados | Impacto no MVP ou incremento |
+| --- | --- | --- | --- | --- | --- | --- |
+| Elicitação e Descoberta | Entrevista semiestruturada, 29/08/2026 | Leinad Santos França; Natan (condução) e Bruno (perguntas e transcrição) | [R01](atas/posts/r01.md) | Problema, público-alvo, registro manual, semáforo, categorias, histórico e conquistas; recomendação de investimento descartada | Decisões de escopo da R01; RF07, RF15, RF19, RF37 a RF39, RN02, RN03, RF41 e RF44 a RF46 | Definiu o núcleo do produto; não observou hábitos reais. |
+| Análise e Consenso | Análise de causa raiz (Ishikawa), data não registrada | Equipe, com revisão da cliente; Erick e Evellyn | [Cenário](cenario.md#14-identificacao-da-oportunidade-ou-problema) | Causas 6M e enquadramento do problema | Sem decisão formal isolada; orientou escopo e riscos | Base do problema; não substitui observação. |
+| Elicitação e Descoberta e Análise | Análise de soluções existentes, 17/09/2026 a 08/10/2026 | Equipe; Dante | [R03](atas/posts/r03.md), [R05](atas/posts/r05.md), [R07](atas/posts/r07.md) e [Solução](solucao.md#25-pesquisa-de-mercado-e-analise-competitiva) | Comparação com Minhas Economias, Securo, Monekin e Parsa | Sem decisão D específica; diferenças registradas na Solução, seção 2.5; RF37 a RF39, RF44 a RF46 e RF55 | Orientou o recorte do MVP; não validou uso. |
+| Análise e Consenso | Viabilidade técnica e escolha do processo, 04/09/2026 | Integrantes da equipe; Bruno (formulário) e Caio (coordenação técnica) | [R02](atas/posts/r02.md) | DSDM, Kanban e formulário de conhecimentos com respostas parciais | Decisões de processo; sem RF direto | Organizou o desenvolvimento; não é validação de usuário. |
+| Análise e Consenso | Análise de riscos, 14/11/2026 | Equipe; Leonardo e Caio | [Riscos do projeto](riscos.md) | Lista de riscos, incluindo o R07 | Sem decisão D; risco R07 e mitigação por recrutamento; sem RF | Manteve o recrutamento como risco aberto. |
+| Elicitação e Descoberta | Workshop de refinamento, 17/09/2026 | Leinad; equipe; Natan | [R03](atas/posts/r03.md) | Importação, grupos, gamificação, login, categorias, recorrência e navegação | Decisões da R03; RF21, RF47 a RF50, RF60, CP7, CP8, RF37 a RF39, RF01, RF02, RF07, RF11, RF15, RF19, RF32, RF33, RF43, RF08, RF16, RF34 e RF35 | Ampliou o escopo; parte foi retirada pela D23. |
+| Análise e Consenso | Priorização MoSCoW, 25/09/2026 | Leinad e Maria Vitória; Alana não participou (explicação posterior por Natan); Erick e Natan na consolidação | [R05](atas/posts/r05.md), planilha de priorização e [MVP](mvp.md) | Notas de 1 a 4, matriz valor × esforço e MVP | Sem decisão D na R05; MVP priorizado e confirmado na R07 (D09); RF01 a RF56 | Definiu o MVP; não validou uso continuado. |
+| Verificação e Validação | Avaliação cruzada, 30/09/2026 e 05/10/2026 | Grupo Cybersetor; Caio, Dante, Evellyn e Erick | [R06](atas/posts/r06.md), [R08](atas/posts/r08.md) e tabela de feedback | Feedback aceito ou rejeitado com justificativa | Ajustes em RF e RNF; sem decisão D específica | Melhorou os requisitos; não substitui teste com usuários. |
+| Verificação e Validação | Validação do escopo do MVP, 02/10/2026 | Leinad, Maria Vitória e Alana; Natan (condução), Dante e Leonardo | [R07](atas/posts/r07.md) | Concordância com o recorte; grupos e relatórios fora; offline e local; código aberto; dados mínimos | D09 a D12; CP7, RF21, RF50, RF60, RF59, RNF26, RF01 e RNF32 | Fixou o MVP; não validou telas nem uso. |
+| Representação | Prototipação de baixa e média fidelidade, até 31/10/2026 | Bruno; Dante no consenso com as participantes | [Página inicial](index.md#wireframes), Figma e [R07](atas/posts/r07.md) | Wireframes e protótipo navegável | Nenhuma decisão de validação registrada; as telas orientam casos de uso e interface | Representação existe; validação com a cliente não comprovada. |
+| Declaração | Casos de uso e checklist, 27/10/2026 a 01/11/2026; consolidação até 30/11/2026 | Equipe; Leonardo | [Casos de uso](casos_de_uso.md) e seção 5.5 | UC01 a UC09 na etapa inicial; UC01 a UC16 e checklists consolidados até 30/11/2026 | Requisitos do MVP; D16 e D24 para categorias; sem decisão D para os demais | Base da implementação; checklists ainda parciais. |
+| Verificação e Validação | Demonstrações R09 e R10, 29/11/2026 e 30/11/2026 | Leinad, Maria Vitória, Natan, Dante e Bruno (R10) | [R09](atas/posts/r09.md#feedback-e-encaminhamentos) e [R10](atas/posts/r10.md#guia-da-gravacao-por-caso-de-uso) | Feedback sobre tutorial, metas, cores, ícones, autenticação, alertas, recorrência, calendário, conquistas, notificações e exclusão de conta | D28 e D30 a D33; UC01 a UC16 conforme a tabela de validação | Ajustes e decisões; não é teste estruturado nem homologação. |
+| Organização e Atualização | Backlog, matriz e históricos, ao longo do projeto | Equipe; Leonardo; Evellyn nas conciliações | GitHub Projects, seção 5.5 e históricos de versões | Backlog, matriz de rastreabilidade, decisões e históricos | Sem decisão D; rastreabilidade parcial | Rastreabilidade parcial; evidências de validação pendentes. |
+
+### Técnicas não executadas ou sem evidência localizada { #tecnicas-nao-executadas-er }
+
+A tabela individualiza as seis técnicas solicitadas na issue #161. **Nenhuma reprogramação, substituição ou retirada foi aprovada como decisão formal**: as colunas de encaminhamento são propostas pendentes de confirmação com a cliente e a equipe. A proposta de avaliação pós-disponibilização aguarda manifestação da cliente e não altera esta pendência. O cronograma preserva as datas originais e a proposta de reprogramação. **Sem evidência localizada** significa que não foi encontrado registro suficiente para afirmar que a técnica ocorreu; não comprova que ela não ocorreu. **Não executada** é usado apenas quando a fonte documenta a não realização.
+
+| Técnica | Planejamento original | Situação documentada | Dependências e motivo documentado | Limitação decorrente | Encaminhamento proposto |
+| --- | --- | --- | --- | --- | --- |
+| Recrutamento de participantes externos | 09/11/2026 a 12/11/2026; cliente e representantes dos segmentos; responsável Leonardo | **Sem evidência localizada** | Dependia da cliente e das representantes; não há confirmação de participantes no cronograma nem nas atas; risco R07 aberto | A amostra de cinco estudantes e três representantes de famílias não está comprovada; a validação ficou restrita à cliente e às representantes | Proposta pendente: retomar o recrutamento voluntário após alinhamento com a cliente, com critérios, consentimento e registro nominal ou anonimizado. |
+| Diário financeiro | 13/11/2026 a 19/11/2026; cinco estudantes e três representantes, durante sete dias; responsável Leonardo | **Sem evidência localizada** | Dependia do recrutamento; não há instrumento, participantes confirmados ou registros consolidados; o período não cabe integralmente no Timebox 5 | Não há dados sobre frequência, tempo, forma de registro ou dificuldades reais dos participantes | Proposta pendente: aplicar uma versão reduzida após a disponibilização, com dados fictícios, ou registrar a retirada com justificativa e limitação metodológica. |
+| Entrevista contextual | 24/11/2026 a 26/11/2026; dois estudantes e um representante, escolhidos entre os participantes do diário; Leonardo e Bruno | **Sem evidência localizada** | Dependia do diário e da seleção de participantes; não há notas de observação ou registro de sessão | Não há observação de como os participantes registram e consultam finanças hoje; a análise de tarefas fica sem insumo empírico | Proposta pendente: realizar com subamostra do diário, se houver, ou retirar com justificativa; a decisão não foi tomada. |
+| Análise de tarefas baseada nas observações | 26/11/2026 a 27/11/2026; equipe; responsável Bruno | **Sem evidência localizada** | Dependia dos diários e das entrevistas contextuais; não há evidências de observação para decompor as tarefas | Não há evidência de que a decomposição usada nos casos de uso e protótipos tenha sido validada com observação direta; a documentação não registra a origem detalhada dessa decomposição | Proposta pendente: executar após o diário e a entrevista, ou registrar explicitamente que a decomposição foi baseada em relatos e literatura. |
+| Questionário estruturado | Data a definir na repriorização de 13/11/2026 a 19/11/2026; estudantes e famílias recrutados pelas representantes; responsável Leonardo | **Não executada** | As dúvidas foram esclarecidas na reunião de diagnóstico (R01, 29/08/2026); não houve instrumento, amostra ou respostas consolidadas | Não há respostas comparáveis nem perfil quantitativo do público-alvo | Proposta pendente: aplicar um questionário curto na avaliação pós-disponibilização, separado do teste de tarefas e com participação voluntária. |
+| Teste de protótipo com tarefas junto à amostra prevista | 30/11/2026 a 03/12/2026; cinco estudantes e três representantes de famílias; condução indicada como Bruno na seção 5.1 e Natan no cronograma; observação de Leonardo | **Não executada** | Não foi localizada evidência da realização do recrutamento previsto; o cronograma afirma que os protótipos foram avaliados somente com as clientes, mas não há ata de validação localizada; a divergência de condução não foi resolvida | Não há taxa de conclusão, erros, comentários por tarefa ou evidência de usabilidade com a amostra prevista | Proposta pendente: executar na avaliação pós-disponibilização, com tarefas e dados fictícios; confirmar o responsável antes do início. |
+
+**Divergência de responsável pelo teste de protótipo:** a seção 5.1 registra Bruno na condução; o cronograma registra Natan. Não foi localizada ata, issue, comentário ou registro de planejamento que confirme um dos dois. A definição de papéis na seção 7.1 não atribui a condução do teste a nenhum dos dois. A divergência permanece pendente de confirmação e não deve ser usada para atribuir autoria da atividade.
+
+### Demonstrações R09 e R10: alcance e limites { #demonstracoes-r09-r10 }
+
+As duas sessões são demonstrações do aplicativo com coleta de feedback. Elas não são teste estruturado de usabilidade nem homologação formal. A tabela seguinte relaciona os feedbacks comprovados a decisões e requisitos; a coluna **Alcance** explicita o limite.
+
+| Sessão | Participantes | Feedback ou resultado | Decisão ou encaminhamento | Requisitos/UC | Alcance |
+| --- | --- | --- | --- | --- | --- |
+| R09, 29/11/2026 | Leinad, Maria Vitória, Natan e Dante | Maria Vitória avaliou positivamente o tutorial opcional | Preservar a possibilidade de ignorar o tutorial | UC15 e RF55 | Feedback; não é teste com amostra. |
+| R09, 29/11/2026 | Leinad, Maria Vitória, Natan e Dante | Dúvidas sobre a representação das metas de investimento | Ajustar o fluxo de valores guardados e revalidar | UC12, RF12, RF13, RF14 e RF20 | Feedback; a correção precisa de revalidação. |
+| R09, 29/11/2026 | Leinad, Maria Vitória, Natan e Dante | Pedido de cores distintas e ícones nas categorias | Ajustar a interface e conferir a versão reavaliada | UC03, UC06 e UC09; RF19 e RF39 | Feedback; não comprova usabilidade com usuários externos. |
+| R09, 29/11/2026 | Leinad, Maria Vitória, Natan e Dante | Falhas de cadastro e entrada | Corrigir e repetir os cenários de autenticação | UC10, RF01 e RF02 | Falha registrada; a R10 mostra a correção. |
+| R09, 29/11/2026 | Leinad, Maria Vitória, Natan e Dante | Tentativa de alerta de limite sem confirmação de recebimento | Verificar o alerta em aparelho | UC05 e UC14; RF37, RF38 e RF58 | Pendente; não comprova o comportamento no aparelho. |
+| R10, 30/11/2026 | Leinad, Maria Vitória, Natan, Dante e Bruno | Concordância com a repetição de avisos e com alertas para metas de gasto | Registrar D31 e detalhar a periodicidade | UC05 e UC12; RF37, RF38 e RF58 | Concordância; não é homologação. |
+| R10, 30/11/2026 | Leinad, Maria Vitória, Natan, Dante e Bruno | Leinad preferiu o calendário para consultar as receitas do mês; a transcrição não registra a escolha de Maria Vitória nesse trecho | Registrar a preferência no UC03; calendário implementado pelo commit `c5174ef` ([PR #153](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/153)); o PR #139 é apenas correção documental de rastreabilidade | UC03; RF40 | Preferência registrada; implementação presente, sem alternância com lista; aceite formal específico não comprovado. |
+| R10, 30/11/2026 | Leinad, Maria Vitória, Natan, Dante e Bruno | Leinad defendeu identificar lançamentos futuros como previstos e considerá-los na projeção do mês | Registrar D32 | UC01, UC02, UC03, UC05, UC09 e UC12; RF07, RF09, RF10, RF15, RF17, RF18 e RF43 | Regra registrada; identificação visual de "Previsto" ainda pendente. |
+| R10, 30/11/2026 | Leinad, Maria Vitória, Natan, Dante e Bruno | Concordância com o prazo de até 30 dias para remoção dos dados | Registrar a confirmação e manter a pendência de execução | UC11 e RN04 | Concordância; não comprova a exclusão real. |
+| R10, 30/11/2026 | Leinad, Maria Vitória, Natan, Dante e Bruno | Maria Vitória propôs ativar avisos ao criar a primeira meta, com opção de desativar; Leinad concordou | Registrar a proposta da R10; D25 define preferências inicialmente desativadas e D27 trata permissões e sincronização | UC14; RF58 | Proposta registrada; comportamento no aparelho e implementação pendentes. D27 não registra a ativação na primeira meta. |
+
+**D30 não está associada à escolha de calendário.** A D30 trata do resultado do mês, do saldo anterior e do saldo acumulado. A D32 trata de recorrências, datas e lançamentos previstos. A preferência por calendário pertence ao UC03 e foi registrada na R10.
+
+| Conceito | O que as R09 e R10 comprovam | O que não comprovam |
+| --- | --- | --- |
+| Demonstração do aplicativo | Apresentação de fluxos e telas em sessão registrada, com data e participantes | Teste com amostra, ambiente controlado ou aparelho real. |
+| Feedback das clientes | Opiniões e concordâncias registradas nas atas | Aceite formal de todos os fluxos ou da versão final. |
+| Aprovação atribuída pela equipe | Leitura da equipe sobre o feedback recebido | Homologação de negócio ou cumprimento dos níveis 2 e 3 do DoD. |
+| Teste estruturado de usabilidade | Nada por si só | Tarefas, métricas, erros e amostra prevista. |
+| Homologação formal | Nada por si só | Aceite da versão final por commit ou APK. |
+
+A ausência de observação direta limita a compreensão dos hábitos financeiros do público-alvo e a validação da hipótese de utilização continuada. As demonstrações não substituem o diário financeiro, a entrevista contextual ou o teste com usuários externos.
+
+### Proposta de avaliação pós-disponibilização { #avaliacao-pos-disponibilizacao }
+
+A equipe elaborou uma proposta de avaliação pós-disponibilização do UniCash, com acompanhamento longitudinal de quatro semanas, destinada à investigação da hipótese de valor do MVP. A proposta **aguarda manifestação da cliente**. Sua execução está condicionada à confirmação da proposta, ao recrutamento dos participantes e à definição das condições de avaliação. Não há, nesta branch, comprovante da manifestação da cliente; ele será incorporado à documentação quando estiver disponível. A proposta ainda **não foi executada** e é complementar: não substitui o diário financeiro, a entrevista contextual ou o teste de protótipo previsto antes do desenvolvimento. O objetivo é avaliar a hipótese de valor do MVP descrita em [Solução](solucao.md#diferencial-do-produto-e-hipotese-de-valor-do-mvp): registro individual, sem conta e sem internet, com semáforo de limites e conquistas. O público-alvo é o mesmo da hipótese: estudantes universitários e famílias com renda limitada.
+
+| Item | Situação |
+| --- | --- |
+| Disponibilização do APK | **Registrada na release v1.0.0**; o asset existe, mas isso não comprova envio, instalação, uso ou avaliação. |
+| Envio do APK às clientes | **Registrado em [Evidências da DoD](evidencias_dod.md)** em 08/12/2026; não comprova instalação, uso ou avaliação. |
+| Retorno das clientes sobre o APK | **Registrado em [Evidências da DoD](evidencias_dod.md)** como feedback de entrega; não comprova a avaliação longitudinal nem a homologação formal por fluxo. |
+| Teste informado pela equipe | **Samsung Galaxy S25**, informado pela equipe; data, versão do Android e resultados por fluxo não registrados; sem vídeo ou outro registro do aparelho. |
+| Teste gravado em aparelho | **09/12/2026**, **Samsung Galaxy A56**, **Android 16**, APK UniCash v1.0.0; gravação de aproximadamente 3 min 02 s; ações e resultados por fluxo na [tabela da gravação](fluxos_verificacao_dod.md#gravacao-em-android-de-09122026). A gravação cobre apenas os fluxos registrados; não comprova todos os 16 UCs, a avaliação longitudinal ou a homologação formal. O arquivo original não foi disponibilizado publicamente por conter dados de login e notificações. |
+| Manifestação da cliente sobre a proposta | **Aguardando retorno.** Não há comprovante disponível; ele será incorporado à documentação quando houver manifestação. |
+| Recrutamento dos participantes | **Pendente de execução.** |
+| Aplicação dos instrumentos | **Pendente de execução.** |
+| Acompanhamento longitudinal | **Pendente de execução.** |
+| Resultados da avaliação | **Ainda indisponíveis.** |
+| Validação empírica da hipótese de valor | **Ainda não comprovada.** |
+| Homologação formal do aplicativo | **Distinta da manifestação sobre a proposta; não comprovada.** |
+
+O teste informado pela equipe em um **Samsung Galaxy S25** e o **teste gravado em 09/12/2026 em um Samsung Galaxy A56 com Android 16**, ambos com o APK UniCash v1.0.0, estão registrados em [Evidências da DoD](evidencias_dod.md) e na [tabela da gravação](fluxos_verificacao_dod.md#gravacao-em-android-de-09122026). A gravação do A56 registra apenas os fluxos e trechos listados; ela não comprova que todos os 16 UCs foram testados no aparelho. O teste do S25 é um relato sem gravação e sem resultados por fluxo. Nenhum dos dois comprova a execução da avaliação longitudinal, o teste estruturado de usabilidade com a amostra prevista, a coleta de resultados ou a homologação formal. O retorno das clientes sobre o APK é feedback de entrega e não substitui a avaliação longitudinal ou a homologação formal por fluxo. O mesmo registro informa que o APK não oferece criptografia própria da base local nem bloqueio de acesso no app; esses limites devem ser considerados na avaliação e não são resolvidos por eventual manifestação favorável sobre a proposta.
+
+**Recrutamento e critérios.** A participação deve ser voluntária, articulada pela cliente e pelas representantes dos segmentos. A referência é de cinco estudantes universitários e três representantes de famílias, admitindo-se pós-graduandos indicados pela cliente. Critérios de inclusão: maioridade, responsabilidade pelo próprio orçamento ou pelo orçamento doméstico, uso atual de planilha, caderno ou aplicativo e disponibilidade para quatro semanas. Critérios de exclusão: integrantes da equipe, pessoas sem disponibilidade para o acompanhamento e pessoas que não possam consentir. A seleção deve registrar como o participante foi convidado, sem constrangimento e sem contrapartida financeira.
+
+**Roteiro de tarefas essenciais.** As tarefas devem usar dados fictícios e ser aplicadas em aparelho ou Expo Go, conforme a versão disponível: (1) abrir o aplicativo sem conta e registrar uma receita e uma despesa fictícias; (2) criar uma categoria e um limite, registrar uma despesa e ler o indicador; (3) criar uma meta e registrar um valor guardado; (4) consultar o resumo e navegar entre meses; (5) usar o modo offline e reabrir o aplicativo; (6) criar uma conta, sincronizar e verificar a restauração em outro aparelho, quando disponível; (7) ativar uma notificação de limite e verificar o comportamento no aparelho, quando o APK permitir. Não solicitar extratos, comprovantes ou dados financeiros reais.
+
+**Teste de tarefas e avaliação longitudinal.** O teste de tarefas com dados fictícios é uma avaliação transversal de compreensão e execução em uma sessão; ele não mede a manutenção de hábitos. A avaliação longitudinal de quatro semanas mede recorrência e retenção. Para preservar a privacidade, a equipe não deve exigir o compartilhamento de valores, extratos ou informações financeiras identificáveis; a recorrência pode ser acompanhada por contagem de dias com registro e por autorrelato, sem leitura dos valores. O uso de dados fictícios no teste não comprova hábitos financeiros reais.
+
+**Questionário curto.** Antes do uso: perfil, forma atual de controle, frequência de registro e expectativas. Depois de cada semana e ao final: facilidade de uso, clareza dos termos, confiança nos dados, utilidade percebida, intenção de continuar, principal dificuldade e sugestão. Usar escala de 1 a 5 e um campo aberto, com identificador anônimo.
+
+**Entrevista de acompanhamento.** Realizar uma entrevista de 20 a 30 minutos ao final das quatro semanas: quais fluxos foram usados, em que momentos, quais barreiras levaram à interrupção, que informações inspiraram confiança ou desconfiança, como o participante percebeu a privacidade e o que mudaria. A entrevista não deve pedir valores, extratos ou identificação de contas reais.
+
+**Indicadores.** A avaliação deve registrar, por participante e por tarefa, conclusão sem ajuda, tempo, erros e pontos de abandono; por semana, dias com registro (contagem de eventos, sem leitura dos valores), semanas ativas e retenção; ao final, proporção de participantes que registraram movimentações em pelo menos cinco dias por semana durante as quatro semanas, facilidade percebida, utilidade, confiança e intenção de continuar. A meta numérica de sucesso ainda deve ser definida com a cliente antes do início; a proposta ainda não tem manifestação da cliente e não estabeleceu um limiar numérico.
+
+| Dimensão | Indicador | Como coletar |
+| --- | --- | --- |
+| Conclusão | Tarefas concluídas sem ajuda, tempo e erros | Observação do roteiro e registro por tarefa |
+| Dificuldades | Pontos de abandono, dúvidas e pedidos de ajuda | Observação, questionário e entrevista |
+| Recorrência | Dias com registro por semana, semanas ativas e retenção | Contagem de dias com registro no aplicativo, sem leitura de valores, e autorrelato |
+| Percepção | Facilidade, utilidade, confiança e intenção de continuar | Questionário curto e entrevista |
+| Privacidade | Desconforto, incidentes e dúvidas sobre dados | Questionário, entrevista e registro de incidentes |
+
+**Cuidados com a privacidade.** A participação exige consentimento informado, explicando finalidade, duração, voluntariedade e possibilidade de retirada. As tarefas usam dados fictícios; não devem ser solicitados extratos bancários, números de conta, senhas ou informações financeiras identificáveis desnecessárias. Esses cuidados valem também para o acompanhamento longitudinal: a equipe não deve solicitar valores ou extratos, apenas a contagem de dias com registro e o autorrelato. Os registros devem usar identificadores anônimos, ficar em local restrito à equipe e ser eliminados após a análise, conforme o RNF32 e a LGPD. Capturas de tela com dados reais não devem ser coletadas.
+
+**Limitações.** A execução depende de recrutamento efetivo, disponibilidade de APK ou Expo Go, verificação das notificações em aparelho, capacidade da equipe e condições de segurança da versão avaliada. A amostra é de conveniência e não permite generalização estatística. Os resultados não substituem a homologação formal nem comprovam, por si sós, a hipótese de uso continuado.
+
+**Situação da proposta e próximos passos.** A equipe elaborou a proposta, que aguarda manifestação da cliente. Não há transcrição, ata ou link de comprovante nesta branch; o comprovante será incorporado quando estiver disponível. A ausência de comprovante decorre da ausência de confirmação até o momento, não de uma rejeição. A proposta não autoriza retirar, substituir ou encerrar automaticamente o diário financeiro, a entrevista contextual, a análise de tarefas ou o teste de protótipo. O próximo passo é obter a manifestação da cliente, recrutar os participantes e definir o cronograma de execução.
+
+### Consistência entre documentos e pendências { #consistencia-er }
+
+| Documento | O que registra | Consistência com esta síntese |
+| --- | --- | --- |
+| [Engenharia de Requisitos](engenharia_de_requisitos.md) | Processo planejado na seção 5.1 e evidências na seção 5.6 | Recebe a síntese por atividade, as técnicas executadas e as não executadas. |
+| [Cronograma](cronograma.md#tecnicas-de-er-previstas-no-processo) | Datas originais, situação e reprogramação proposta | Mantém as datas originais e aponta para esta síntese; a divergência de condução permanece pendente e a afirmação sobre a validação dos protótipos está contextualizada na [seção 5.6](#validacao-prototipos). |
+| [Registro de decisões](decisoes.md) | D09 a D12, D16, D20, D23, D24, D27, D28 e D30 a D33 | Não há decisão aprovada sobre reprogramar, substituir ou retirar as técnicas não executadas; as propostas permanecem pendentes. |
+| [Solução](solucao.md#base-empirica-da-hipotese) | Hipótese de valor do MVP e ausência de observação direta | A proposta pós-disponibilização foi vinculada e aguarda manifestação da cliente; a execução e a validação empírica permanecem pendentes. |
+| [MVP](mvp.md) | Escopo, incrementos e validação por caso de uso | Não foi alterado nesta issue; integração, publicação e homologação permanecem estados distintos. |
+| [Evidências da DoD](evidencias_dod.md) | Disponibilização do APK, teste informado em aparelho e envio às clientes em 08/12/2026 | São etapas distintas da manifestação da cliente sobre a proposta, da execução da avaliação e da homologação formal. |
+| [Requisitos Funcionais](requisitos_funcionais.md) e [Requisitos Não Funcionais](requisitos_nao_funcionais.md) | RFs, RNFs e regras de negócio | Os identificadores citados foram preservados; não houve criação de requisito novo. |
+| [R09](atas/posts/r09.md) e [R10](atas/posts/r10.md) | Demonstrações, feedback e encaminhamentos | São tratadas como demonstração e feedback, não como teste estruturado ou homologação. |
+
+A leitura consolidada é: as técnicas executadas sustentam o problema, o escopo, a priorização, a declaração e a representação inicial; as técnicas de observação direta e o teste com a amostra prevista não foram executados ou não têm evidência localizada. Por isso, a hipótese de uso continuado permanece uma proposta e a homologação formal não está comprovada. A proposta de avaliação pós-disponibilização aguarda manifestação da cliente e não foi executada; seus resultados ainda não existem.
+
 ## Histórico de versões
 
 | Versão | Data | Descrição | Autor |
@@ -659,3 +814,4 @@ resultados inexistentes a atividade.
 | 1.17 | 30/11/2026 | Concilia a validacao original do MVP, as mudancas posteriores, os resultados das tecnicas de ER, o feedback da R09 e as contribuicoes individuais (issue #85) | Evellyn Rocha |
 | 1.18 | 30/11/2026 | Concilia matriz detalhada, cobertura funcional, checklists e evidencias tecnicas (issue #86) | Evellyn Rocha |
 | 1.19 | 08/12/2026 | Registra a integração dos 16 UCs à main pelo PR #154 e distingue publicação, homologação e correspondência do APK (issue #160) | Leonardo Ramiro Alves de Oliveira |
+| 1.20 | 08/12/2026 | Consolida a execução das técnicas de ER, individualiza as técnicas não executadas, registra o alcance das R09/R10, registra a proposta de avaliação pós-disponibilização ainda aguardando manifestação da cliente, mantém pendente a divergência de condução do teste de protótipo e concilia as evidências do teste gravado no Galaxy A56 e a referência do calendário ao PR #153 (issue #161) | Leonardo Ramiro Alves de Oliveira |
