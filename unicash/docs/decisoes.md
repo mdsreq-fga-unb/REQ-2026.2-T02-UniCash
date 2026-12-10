@@ -409,6 +409,7 @@ permanecem pendentes.
 | **Data** | 27/11/2026 |
 | **Origem** | Ajustes do fluxo C e do FA01 em resposta à revisão da implementação do UC11. |
 | **Decisão** | Sem conta, a pessoa pode apagar a base local depois de confirmar, inclusive offline. Com conta, a solicitação exige conexão e senha atual. O app limpa a base da conta após o recebimento do pedido no servidor. A remoção remota é processada diariamente pelo GitHub Actions, no plano Spark. O prazo máximo no Firestore é de 30 dias após a confirmação, e os dados devem sair dos backups em até 60 dias. |
+| **Comportamento na implementação** | Após o recebimento do pedido, o app bloqueia a entrada conforme a [D35](#d35). Enquanto o cadastro anterior existir no Firebase Authentication, tentar cadastrar o mesmo e-mail retorna «e-mail já em uso». A reutilização depende da remoção desse cadastro pela fila. |
 | **Motivo** | Permitir a limpeza dos dados locais sem exigir conta e garantir que o pedido remoto seja recebido antes do encerramento da sessão. |
 | **Alternativas descartadas** | Enfileirar no aparelho, para envio posterior, um pedido de exclusão de conta feito offline. |
 | **Requisitos afetados** | UC11, RF05, RN04, RN06 e RNF34. Relacionado ao RNF17. |
@@ -493,7 +494,7 @@ permanecem pendentes.
 | **Motivo** | O UC11 já definia o registro do pedido com conexão e a limpeza local após o recebimento, mas não diferenciava os estados da exclusão, não definia as mensagens de cada estado nem a forma de o usuário saber da conclusão ou da falha. |
 | **Alternativas descartadas** | Avisar a conclusão por e-mail, que exigiria um serviço de envio fora do plano gratuito do Firebase; permitir a entrada na conta durante o processamento, o que deixaria o usuário usar uma conta cujas gravações estão bloqueadas; apresentar a exclusão como concluída no recebimento do pedido. |
 | **Requisitos afetados** | RF05, RN04, RNF32; UC10 e UC11. |
-| **Situação da implementação** | A exclusão de conta, a limpeza local do modo sem conta e o bloqueio da entrada durante a exclusão foram implementados no [PR #137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/137), integrado à branch de desenvolvimento em 30/11/2026, com as mensagens desta proposta. A publicação das regras no Firebase e a primeira execução da fila de remoção ainda não foram registradas. |
+| **Situação da implementação** | A exclusão de conta, a limpeza local do modo sem conta e o bloqueio da entrada durante a exclusão foram implementados no [PR #137](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/137), integrado à branch de desenvolvimento em 30/11/2026, com as mensagens desta proposta. Em 08/12/2026, a fila concluiu 2 remoções no Firebase real, com 0 falhas e 0 pedidos vencidos na execução. [Log da fila](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/48196828464) |
 | **Comunicação** | Proposta registrada na documentação. Pendente de validação com a cliente e as representantes, inclusive dos textos das mensagens e da ausência de aviso individual da conclusão. |
 | **Validação (R10)** | Na [R10](atas/posts/r10.md), a cliente Leinad concordou com o prazo de até 30 dias para a remoção dos dados do servidor depois da solicitação. Os estados, as mensagens e a ausência de aviso individual da conclusão não foram tratados e continuam pendentes. |
 
@@ -513,14 +514,14 @@ permanecem pendentes.
 ## Pendências do registro
 
 - **D36:** validar com a cliente e as representantes os estados, a regra da última sincronização e as mensagens; deixar de apresentar o estado "Pendente" quando não houver conta ou sessão.
-- **D35:** o prazo de 30 dias foi aceito na R10; validar os estados, as mensagens e a ausência de aviso individual da conclusão; registrar a publicação das regras e a primeira execução da fila de remoção.
+- **D35:** o prazo de 30 dias foi aceito na R10; validar os estados, as mensagens e a ausência de aviso individual da conclusão.
 - **D34:** validar com a cliente e as representantes a exigência de e-mail na conta opcional, que substitui parcialmente a D12; confirmar a política de senha e a validade das ligações sem prazo fixo.
 - **D33:** validar as situações do progresso e do prazo e a ausência de conclusão nas metas de gasto; implementar a meta de gasto sobre o total de despesas ([issue #158](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/158)).
 - **D32:** validar a recorrência anual em 29 de fevereiro e a edição de séries com ocorrências alteradas; implementar a identificação "Previsto" nas listas e no resumo (issue #140).
 - **D31:** validar com a cliente e as representantes o tratamento do mês sem receitas, a fronteira de 100%, a regra de travessia e os textos das faixas; implementar a repetição a cada nova travessia ([issue #157](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/157)) e os alertas de limite das metas de gasto.
 - **D30:** adequar o aplicativo e os testes do UC04 e do UC08 ao saldo acumulado e aos novos nomes ([issue #143](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/143)).
 
-- **D29:** validar a exigência de conexão para excluir uma conta, confirmar a execução da fila no ambiente-alvo e registrar a política e a evidência de expiração dos backups.
+- **D29:** validar a exigência de conexão para excluir uma conta e registrar a política e a evidência de expiração dos backups.
 
 - **D28:** definir a forma de apresentar as conquistas com os níveis de bronze, prata e ouro sugeridos na R10 e os critérios de cada nível; confirmar com as clientes os dois critérios de selo e os 100 pontos por meta de investimento alcançada. Vincular a evidência de aceite antes de encerrar a pendência do DoR do UC13.
 
@@ -558,3 +559,5 @@ permanecem pendentes.
 | 1.21 | 01/12/2026 | Registra na D32 as confirmações da R10 sobre o último dia do mês e os lançamentos previstos (issue #104) | Dante Scarpati |
 | 1.22 | 01/12/2026 | Revisa a D33 para a meta de gasto sobre o total de despesas e as duas formas de registrar o valor guardado, conforme a R10, e ajusta o item 4 da D31 (issue #106) | Dante Scarpati |
 | 1.23 | 01/12/2026 | Registra na D28 a preferência por níveis de bronze, prata e ouro e na D34 a demonstração sem concordância sobre o e-mail, conforme a R10 (issues #106 e #108) | Dante Scarpati |
+| 1.24 | 08/12/2026 | Esclarece quando o e-mail pode ser reutilizado após a solicitação de exclusão. | Equipe UniCash |
+| 1.25 | 08/12/2026 | Registra o processamento confirmado da fila de exclusão no Firebase real. | Equipe UniCash |

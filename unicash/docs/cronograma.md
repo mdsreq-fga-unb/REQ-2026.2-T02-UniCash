@@ -71,8 +71,8 @@ A coluna **Evidências registradas** cita apenas o que pode ser conferido: atas,
 | 20/10/2026 a 29/10/2026 | 21/10/2026 a 29/10/2026 | Timebox 3 | Concluída com pendências | Issues de correção da Unidade 2 ([#16](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/16) a [#27](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/27)) abertas em 21/10/2026; ajustes do DoR e do DoD em 23/10/2026; RN09 a RN20 em 26/10/2026 e 27/10/2026; RF65 a RF67 ([D16](decisoes.md#d16)); [UC01 a UC05](casos_de_uso.md) em 27/10/2026 e suas issues ([#28](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/28) a [#32](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/32)) em 28/10/2026; ajuste de requisitos ([#13](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/13), concluída em 28/10/2026); paleta ([D17](decisoes.md#d17)); stack ([D18](decisoes.md#d18)) em 29/10/2026. | O timebox foi usado em ER e decisões de arquitetura: incremento funcional, testes, demonstração e feedback previstos sem registro; ata de revisão do timebox. |
 | 30/10/2026 a 12/11/2026 | 30/10/2026 a 12/11/2026 | Timebox 4 | Concluída com pendências | Firebase ([D19](decisoes.md#d19)); ambiente Expo Go e EAS com CI e CD ([#33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/33)), atualização da stack ([#34](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/34)), arquivos de comunidade ([#35](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/35)) e configuração do GitHub Project ([#36](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/36)), concluídas em 31/10/2026; detalhamento dos UC01 a UC03 em 31/10/2026 e 01/11/2026; [checklists de DoR](evidencias_dor.md); Registro de decisões em 03/11/2026; repaginação do site ([#12](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/12), concluída em 04/11/2026); matriz de rastreabilidade em 04/11/2026; UC06 a UC09 e suas issues ([#43](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/43) a [#46](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/46)) em 04/11/2026; [D20](decisoes.md#d20) em 05/11/2026; revisão dos RNFs ([D21](decisoes.md#d21), [#21](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/21)). | UC01 ([#28](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/28)) concluído em 16/11/2026 e UC02 ([#29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29)) integrado posteriormente em 19/11/2026 pelo PR #55, ambos no marco Timebox 4; checklist estruturado dos casos de uso; comunicação das [D18](decisoes.md#d18) a [D21](decisoes.md#d21) à cliente; inclusão no catálogo do RF68, citado no UC07; issues da Unidade 2 ainda abertas. |
 | 13/11/2026 a 19/11/2026 | Sem registro localizado | Revisão e validação | Prazo encerrado; execucao a comprovar | Sem ata especifica de revisao localizada. | Revisão do incremento do Timebox 4; estimativa de esforço dos RF59, RF61 e RF62, sem valor no campo Estimate do Kanban (os RF63 e RF64 foram retirados pela [D23](decisoes.md#d23)); repriorização MoSCoW do escopo dos Timeboxes 5 e 6. |
-| 24/11/2026 a 03/12/2026 | 24/11/2026 em diante | Timebox 5 | Em andamento | Incrementos integrados na develop, conforme a tabela de escopo por timebox. | Demonstração registrada na [R09](atas/posts/r09.md), em 29/11/2026; [demonstrações, feedback e situação do aceite por caso de uso](engenharia_de_requisitos.md#situacao-da-validacao-por-caso-de-uso); encerramento do timebox a comprovar. |
-| 04/12/2026 a 10/12/2026 | Não iniciada | Implantação (Timebox 6) | Prevista, condicionada aos criterios de entrada | Não se aplica. | Confirmar estabilidade, testes e riscos antes da implantacao. |
+| 24/11/2026 a 03/12/2026 | 24/11/2026 a 03/12/2026 (fechamento retrospectivo em 08/12/2026) | Timebox 5 | Concluída com pendências | Incrementos integrados na `develop`; demonstrações na [R09](atas/posts/r09.md) e na [R10](atas/posts/r10.md); integração à `main` pelo PR #154 em 30/11/2026, 22:12 BRT; release `v1.0.0` publicada em 01/12/2026, 09:43 BRT, com APK; tag apontando para o commit de 01/12/2026, 09:30 BRT; CI `46641043476` no commit `396a840`. Detalhes em [Processo, timeboxes e versão entregue](processo_e_entrega.md). | Ata contemporânea de planejamento/revisão; homologação formal; UC14; alertas em aparelho; correspondência APK–EAS–commit; itens ainda abertos. Após 08/12, as issues #141, #142, #144, #150, #151, #152 e #156 foram encerradas com evidências parciais, detalhadas na [seção de replanejamento](#atualizacao-replanejamento-0812). |
+| 04/12/2026 a 10/12/2026 | 04/12/2026 a 10/12/2026 (em andamento) | Implantação (Timebox 6) | Em andamento; não concluída | PR #177 e PR #178 integrados à documentação; PRs #186 a #190 abertos; teste gravado no Galaxy A56 em 09/12; deploy do site em 10/12. | Revisão e integração dos PRs abertos; P0/P1 remanescentes; homologação formal; avaliação longitudinal não executada. |
 | 11/12/2026 a 17/12/2026 | Não iniciada | Pós-projeto | Prevista | Não se aplica. | Não se aplica. |
 
 ## Planejamento e fechamento dos timeboxes
@@ -87,10 +87,13 @@ Os Timeboxes 1 a 3 não tiveram reunião de planejamento nem de revisão registr
 | Timebox 2 (25/09 a 08/10) | Priorizar os requisitos e validar o MVP com a cliente | Erick, Natan e Caio; priorização sem responsável | MVP priorizado e validado; grupos e automação de relatórios saem do MVP ([D09](decisoes.md#d09)) e o funcionamento sem internet entra ([D10](decisoes.md#d10)) | Wireframes sem ata de validação e checklist estruturado: passaram ao Timebox 3 e seguem sem registro. Ata de revisão: não feita |
 | Timebox 3 (21/10 a 29/10) | Corrigir a Unidade 2 e detalhar o MVP em casos de uso | Natan, Evellyn e Dante (casos de uso); Erick (requisitos); correções conforme a [participação registrada](#participacao-registrada-dos-integrantes) | UC01 a UC05 escritos; arquitetura definida como aplicativo móvel com base local ([D18](decisoes.md#d18)) | Issues da Unidade 2, incremento de software, testes e demonstração: passaram ao Timebox 4. Ata de revisão: não feita |
 | Timebox 4 (30/10 a 12/11) | Base local, uso sem conta e cadastro de receitas e despesas (CP1, CP5) | Bruno (ambiente), Natan (UC01) e Evellyn (UC02) | UC01 implementado com testes e integrado à `develop`; arquitetura local-first com conta opcional ([D20](decisoes.md#d20)) e retirada da importação, dos comprovantes e do backup por arquivo ([D23](decisoes.md#d23)) | UC02 [#29](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/29): integrado posteriormente pelos PRs #55 e #73. Demonstração do UC01 à cliente e ata de revisão: pendentes, a fazer na Revisão e validação (13/11 a 19/11) |
+| Timebox 5 (24/11 a 03/12) | Implementar e estabilizar o núcleo financeiro, os indicadores, as metas, as notificações e o tutorial; preparar a implantação (CP2, CP3, CP4, CP6 e CP8) | Dante (UC03), Leonardo (UC06); demais frentes conforme autoria dos PRs registrada em [Processo, timeboxes e versão entregue](processo_e_entrega.md) | 16 UCs integrados à `develop`; integração à `main` pelo PR #154 em 30/11/2026, 22:12 BRT; demonstrações R09/R10; release `v1.0.0` publicada em 01/12/2026, 09:43 BRT, com APK; CI verde no commit `396a840` | Homologação formal, UC14, alertas em aparelho, sincronização real, publicação das Rules, migração nativa e correspondência APK–EAS–commit. O fechamento é retrospectivo e está detalhado em [Processo, timeboxes e versão entregue](processo_e_entrega.md). |
 
 As evidências de cada timebox (atas, issues, decisões e pull requests) estão na [tabela de situação](#situacao-das-etapas) acima e não são repetidas aqui.
 
-A partir do Timebox 5, a abertura e o fechamento passam a ser registrados no momento em que ocorrem, numa ata de planejamento e numa ata de revisão, seguindo os três registros descritos em [Cadência adotada](#cadencia-adotada).
+O fechamento do Timebox 5 é retrospectivo e está detalhado em [Processo, timeboxes e versão entregue](processo_e_entrega.md). Não foi localizada uma ata contemporânea de planejamento ou de revisão desse timebox.
+
+A partir do Timebox 6, a abertura e o fechamento devem ser registrados no momento em que ocorrem, numa ata de planejamento e numa ata de revisão, seguindo os três registros descritos em [Cadência adotada](#cadencia-adotada).
 
 ## Escopo por timebox
 
@@ -184,13 +187,15 @@ Antes da implantacao prevista para 04/12/2026:
 - Registrar as limitacoes e os resultados da validacao.
 - Confirmar o recorte de entrega com a cliente.
 
+A situação verificada de cada critério, com evidência e pendência, está consolidada em [Processo, timeboxes e versão entregue](processo_e_entrega.md).
+
 Caso algum criterio bloqueador nao seja atendido,
 reavaliar a implantacao com a equipe e a cliente.
 Nao considerar a data prevista como evidencia de entrega.
 
 ## Técnicas de ER previstas no processo
 
-As técnicas abaixo constam da [seção 5.1](engenharia_de_requisitos.md), ainda não foram executadas e não têm issue no Kanban. Os períodos são propostos e dependem do recrutamento pela cliente e pelas representantes; se não houver participantes suficientes, o corte é registrado no Registro de decisões. Cada técnica deve ganhar uma issue com responsável antes do início.
+As técnicas abaixo constam da [seção 5.1](engenharia_de_requisitos.md) e não têm issue no Kanban. Os períodos são propostos e dependem do recrutamento pela cliente e pelas representantes; se não houver participantes suficientes, o corte deve ser registrado no Registro de decisões. A situação consolidada, com a distinção entre técnicas executadas, não executadas e sem evidência localizada, está na [seção 5.6](engenharia_de_requisitos.md#sintese-atividades-er). Cada técnica deve ganhar uma issue com responsável antes do início.
 
 | Técnica | Período previsto | Participantes | Responsáveis | Situação |
 | --- | --- | --- | --- | --- |
@@ -198,8 +203,12 @@ As técnicas abaixo constam da [seção 5.1](engenharia_de_requisitos.md), ainda
 | Diário financeiro | 13/11/2026 a 19/11/2026 | Cinco estudantes e três representantes de famílias, durante sete dias | Leonardo | Prazo vencido; execucao nao comprovada |
 | Entrevista contextual | 24/11/2026 a 26/11/2026 | Dois estudantes e um representante de família, escolhidos entre os participantes do diário | Leonardo e Bruno | Prazo vencido; reprogramacao condicionada ao diario |
 | Análise de tarefas | 26/11/2026 a 27/11/2026 | Equipe | Bruno | Prazo vencido; reprogramacao condicionada as evidencias |
-| Teste de protótipo com tarefas | 30/11/2026 a 03/12/2026 (previsto) | Cinco estudantes e três representantes de famílias (previstos) | Natan, na condução, e Leonardo, na observação | Teste externo não realizado por falta de recrutamento. Os protótipos foram validados somente com as clientes. |
+| Teste de protótipo com tarefas | 30/11/2026 a 03/12/2026 (previsto) | Cinco estudantes e três representantes de famílias (previstos) | Natan (condução; ver divergência na [seção 5.6](engenharia_de_requisitos.md#tecnicas-nao-executadas-er)) e Leonardo (observação) | Teste externo não realizado por falta de recrutamento. Os protótipos foram validados somente com as clientes. |
 | Questionário | A definir na repriorização de 13/11/2026 a 19/11/2026 | Estudantes e famílias recrutados pelas representantes dos segmentos | Leonardo | Nao aplicado; nova data a definir, se mantido |
+
+**Divergência de responsável pelo teste de protótipo:** a [seção 5.1](engenharia_de_requisitos.md#desenvolvimento-evolutivo) registra Bruno na condução; esta tabela registra Natan. Não foi localizada ata, issue, comentário ou registro de planejamento que confirme um dos dois. A definição de papéis na [seção 7.1](interacao.md) não atribui a condução do teste a nenhum dos dois. A divergência permanece **pendente de confirmação** e não deve ser usada para atribuir a condução a nenhum dos dois.
+
+**Validação dos protótipos:** esta tabela registra que os protótipos foram validados somente com as clientes; a seção 5.6 de ER registra que não há ata dessa validação. A afirmação da equipe não substitui o registro formal. A existência do protótipo e sua eventual apresentação não comprovam a validação; o detalhamento está na [seção 5.6](engenharia_de_requisitos.md#validacao-prototipos). A conclusão permanece no escopo da issue #164.
 
 Até 13/11/2026, nenhuma das datas do diário financeiro, da entrevista contextual e da análise de tarefas foi reprogramada. O questionário não foi aplicado como instrumento estruturado: as dúvidas foram esclarecidas na reunião de diagnóstico (R01, 29/08/2026), com gravação no Teams (ver [seção 5.6](engenharia_de_requisitos.md#56-registro-das-decisoes-e-evidencias-de-execucao)).
 
@@ -226,6 +235,8 @@ no restante do Timebox 5 se iniciado agora.
 A equipe deve decidir se transporta a atividade
 ou adota uma tecnica reduzida, registrando
 a justificativa e as limitacoes metodologicas.
+
+A proposta de avaliação pós-disponibilização está na [seção 5.6](engenharia_de_requisitos.md#avaliacao-pos-disponibilizacao); ela aguarda manifestação da cliente, e sua execução permanece pendente, condicionada à confirmação da proposta, ao recrutamento dos participantes e à definição das condições de avaliação. A proposta não substitui as técnicas previstas. O comprovante da manifestação da cliente será incorporado à documentação quando estiver disponível.
 
 A [R09](atas/posts/r09.md) registra demonstracao e feedback do aplicativo,
 mas nao substitui o diario financeiro, as entrevistas
@@ -338,7 +349,7 @@ A [seção 4.1](estrategia.md#41-estrategia-priorizada) compromete a equipe com 
 | --- | --- | --- |
 | Testes automatizados | O UC01 foi integrado com testes de unidade, serviço, telas e regras do Firestore, configurados com Jest em `mobile/` ([PR #48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48)) | **Parcial:** há testes do UC01. Faltam os testes das regras de saldo, orçamento e metas, que dependem do UC04, UC05 e UC08 (Timebox 5) |
 | Integração contínua | O workflow `mobile-ci.yml` executa lint, verificação de tipos e `expo-doctor` a cada pull request ([PR #33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33)). O [PR #50](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/50), mesclado na `develop` em 14/11/2026, inclui os testes e as Security Rules no pipeline | **Parcial:** o pipeline da `develop` já executa os testes e as Security Rules, mas o PR #50 foi mesclado com a verificação de lint, tipos, testes e build falhando; só a verificação das Security Rules passou |
-| Entrega contínua | O EAS Build gera o APK a cada versão publicada ([PR #33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33)) | Configurada; ainda sem versão publicada do aplicativo |
+| Entrega contínua | O EAS Build gera o APK a cada versão publicada ([PR #33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33)) | **Histórico (17/11/2026):** configurada; ainda sem versão publicada. **Evolução:** a [release v1.0.0](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/releases/tag/v1.0.0) foi publicada em 01/12/2026, 09:43 BRT, com APK anexado; a tag `694a995f617743070934523aef69ca61cea1db82` aponta para o commit de 01/12/2026, 09:30 BRT. O [Mobile CI 46641043476](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/46641043476) passou 2/2 no commit `396a840`, não no commit exato da tag. O [Mobile Release 46646829792](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/46646829792) foi cancelado e não publicou o APK. A associação APK–EAS–commit ainda não está comprovada. |
 | Revisão por pull request | Os PRs [#33](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/33), [#34](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/34) e [#35](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/35) tiveram revisão registrada. Os PRs [#47](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/47) e [#48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48), do aplicativo, e os PRs de documentação de 31/10 a 03/11 foram integrados sem revisão | **Não cumprida de forma consistente:** falta exigir revisão aprovada e CI verde na proteção das branches `develop` e `main` |
 
 ### Evolução das evidências de construção
@@ -362,6 +373,11 @@ A [R09](atas/posts/r09.md) comprova a demonstração
 e a coleta de feedback em 29/11/2026, mas não
 o aceite integral do incremento.
 
+Em 01/12/2026, a [release v1.0.0](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/releases/tag/v1.0.0)
+foi publicada com um APK anexado. O [Mobile CI 46641043476](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/46641043476)
+passou no commit `396a840`, anterior à tag; o [Mobile Release 46646829792](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/actions/runs/46646829792)
+foi cancelado. O CI verde e o APK disponível não comprovam, isoladamente, a correspondência entre APK, build EAS e commit.
+
 ### Escopo efetivamente integrado e aceite
 
 O [PR #69](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/69), integrado em 24/11/2026, implementou o resumo financeiro, os totais, o seletor mensal e a lista por dia. Naquela versão, metas e tutorial eram placeholders e a escolha entre lista e calendário aguardava a cliente. O PR relata 74 suítes e 1325 testes aprovados.
@@ -370,32 +386,62 @@ A [R09](atas/posts/r09.md) registra a demonstração do aplicativo em 29/11/2026
 
 ### Evidências de revisão em 29/11/2026
 
+**Levantamento histórico de 29/11/2026:**
+
 - PRs com aprovação registrada: #50, #55, #58, #68, #69, #76, #119 e #132.
 - PRs sem revisão formal registrada: #48, #57 e #121.
 - PRs com alterações solicitadas e sem aprovação registrada: #118 e #120.
 
-A integração não comprova sucesso do CI nem aceite da cliente.
+**Verificação atualizada em 09/12/2026 (API do GitHub):**
 
-## Atualização do replanejamento em 08/12/2026 { #atualizacao-replanejamento-0812 }
+- [#48](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/48), [#57](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/57), [#73](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/73), [#117](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/117), [#121](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/121), [#126](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/126), [#136](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/136), [#139](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/139), [#153](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/153) e [#154](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/154): nenhuma revisão formal registrada.
+- [#118](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/118): alterações solicitadas por Erick em 25/11/2026; nenhuma aprovação posterior registrada.
+- [#120](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/120): alterações solicitadas por Natan em 26/11/2026, em duas rodadas; nenhuma aprovação posterior registrada.
+- [#177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177): integrado em `ebc376b`; o retorno do monitor é um comentário de revisão, sem revisão formal registrada.
 
-Esta seção registra a situação observada em **08/12/2026** e uma proposta operacional para o restante do prazo acadêmico. O plano original, o replanejamento de 30/11 e as datas históricas permanecem preservados; esta atualização não substitui os registros anteriores nem comprova atividades realizadas. A linha do Timebox 5 na tabela de situação e o diagrama do topo permanecem como registros históricos; a leitura atualizada é a desta seção.
+**Verificação atualizada em 10/12/2026 (API do GitHub):**
+
+- [#178](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/178): integrado em `dbda4b4` às 13:26 BRT, com autorização do monitor; sem revisão formal registrada no GitHub.
+- [#179](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/179): aberto, sem revisão formal registrada; este PR.
+- [#186](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/186) a [#190](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/190): abertos, destinados à `main`, com CI verde e sem revisão formal; não integrados.
+- [#182](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/182) e [#185](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/185): não incorporados a esta branch.
+
+**Como ler os estados:**
+
+| Estado | Significado |
+| --- | --- |
+| Comentário informal | Observação no PR sem revisão formal submetida; não equivale a aprovação. |
+| Revisão registrada | Revisão submetida no GitHub, com estado próprio. |
+| Aprovação | Revisão com estado `APPROVED`; não substitui o aceite da cliente. |
+| Alterações solicitadas | Revisão com estado `CHANGES_REQUESTED`; não é aprovação. |
+| CI aprovado | Verificação automatizada concluída com sucesso; não substitui revisão humana. |
+| Merge | Integração do código ou da documentação; não comprova revisão nem homologação. |
+| Aceite da cliente | Registro de validação da cliente; distinto de revisão, CI e merge. |
+
+A ausência de revisão formal registrada não prova que não tenha havido revisão informal. A integração também não comprova sucesso do CI nem aceite da cliente.
+
+**Orientação atual do monitor ([#84](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/84)):** cada PR deverá ser revisado por outro integrante antes do merge; os PRs deverão entrar um por vez; a branch seguinte deverá ser atualizada após cada integração; os conflitos e testes deverão ser verificados novamente. Para esta rodada, o monitor sugeriu integrar o [#182](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/182) antes do [#177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177); a sugestão não foi executada nesta preparação. Não há evidência de proteção obrigatória de branches configurada, e nenhuma configuração administrativa foi alterada. A [#84](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/84) permanece aberta e tem outros encaminhamentos; este registro é complementar e não a declara integralmente resolvida.
+
+## Atualização do replanejamento em 08/12/2026, revisada em 10/12/2026 { #atualizacao-replanejamento-0812 }
+
+Esta seção registra a situação observada em **08/12/2026**, preservada como fotografia histórica, e a revisão feita em **10/12/2026**, data da entrega acadêmica. O plano original, o replanejamento de 30/11 e as datas históricas permanecem preservados; esta atualização não substitui os registros anteriores nem comprova atividades realizadas. A linha do Timebox 5 na tabela de situação e o diagrama do topo permanecem como registros históricos; a leitura atualizada é a desta seção.
 
 !!! warning "Registro de replanejamento"
-    A capacidade em horas não está confirmada, as estimativas não estão registradas e o dia 08/12 já está em andamento. As datas de 09/12 e 10/12 são uma **proposta operacional condicionada à capacidade**, não evidência de execução. O prazo de 10/12 é o prazo acadêmico para correções e encaminhamento de PRs; não é o prazo de homologação formal ou de implantação segura.
+    A capacidade em horas não está confirmada e as estimativas não estão registradas. As datas de 08/12 e 09/12 já passaram; 10/12 é o prazo acadêmico para correções, documentação e encaminhamento de PRs, não o prazo de homologação formal ou de implantação segura. O que foi efetivamente comprovado até 10/12 está separado do que permanece pendente.
 
-| Apontamento | Situação |
+| Apontamento | Situação em 10/12/2026 |
 | --- | --- |
-| 1. Fechamento efetivo do Timebox 5 | **Atendido** |
-| 2. Capacidade e responsabilidades | **Parcialmente atendido**: distribuição documentada; horas, estimativas, dependências e revisores não confirmados |
-| 3. Priorização das pendências | **Atendido**: 7 P0, 14 P1 e 20 P2 |
-| 4. Dependências e testes integrados | **Atendido**: matriz proposta; nenhum teste declarado como executado |
-| 5. Destino das técnicas de ER | **Atendido**: técnicas preservadas; avaliação aprovada, não executada |
-| 6. Critérios de entrada na implantação | **Atendido**: sete critérios avaliados; reavaliação pendente |
-| 7. Cronograma atualizado | **Atendido**: proposta operacional; histórico preservado |
+| 1. Fechamento efetivo do Timebox 5 | **Atendido**: fechamento retrospectivo documentado, com pendências preservadas. |
+| 2. Capacidade e responsabilidades | **Parcialmente atendido**: distribuição documentada e atribuições do GitHub atualizadas; horas, estimativas e revisores ainda não confirmados. |
+| 3. Priorização das pendências | **Atendido**: classificação histórica de 7 P0, 14 P1 e 20 P2 preservada; situação atual detalhada abaixo. |
+| 4. Dependências e testes integrados | **Parcialmente atendido**: matriz revisada; parte das evidências foi registrada, mas não há homologação por fluxo. |
+| 5. Destino das técnicas de ER | **Atendido**: técnicas preservadas; proposta de avaliação aguardando manifestação da cliente e não executada. |
+| 6. Critérios de entrada na implantação | **Atendido**: sete critérios reavaliados em 10/12; nenhum foi declarado integralmente comprovado sem ressalva. |
+| 7. Cronograma atualizado | **Atendido**: plano original, replanejamento e resultado observado até 10/12 separados. |
 
 ### Fechamento efetivo do Timebox 5 { #fechamento-timebox-5-0812 }
 
-O período original foi **24/11/2026 a 03/12/2026**. O fechamento retrospectivo foi elaborado no âmbito da #160 e está consolidado no [PR #177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177) e no [processo_e_entrega.md na branch da #160](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/docs-issue-160-processo-esw/unicash/docs/processo_e_entrega.md). Esta tabela resume as categorias de fechamento e **não repete** a tabela dos 16 UCs, disponível no PR #177. Não foi localizada ata contemporânea de planejamento ou revisão do Timebox 5; o registro é retrospectivo.
+O período original foi **24/11/2026 a 03/12/2026**. O fechamento retrospectivo foi elaborado no âmbito da #160 e está consolidado em [Processo, timeboxes e versão entregue](processo_e_entrega.md), integrado pelo [PR #177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177). Esta tabela resume as categorias de fechamento e **não repete** a tabela dos 16 UCs, disponível no documento integrado. Não foi localizada ata contemporânea de planejamento ou revisão do Timebox 5; o registro é retrospectivo.
 
 | Categoria | Atividades | Responsáveis conforme distribuição ou autoria comprovada | Evidência | Limite ou pendência |
 | --- | --- | --- | --- | --- |
@@ -405,36 +451,49 @@ O período original foi **24/11/2026 a 03/12/2026**. O fechamento retrospectivo 
 | **Transportadas para a implantação** | Correções P0/P1, testes integrados, retestes, consolidação de evidências e encaminhamento de PRs | Equipe, conforme distribuição da seção de capacidade | Issues #71, #133, #140 a #152, #155 a #158, #163, #165 e #168 a #171 | Dependem de capacidade confirmada e da conclusão das dependências externas. |
 | **Encaminhadas ao pós-projeto** | Avaliação longitudinal de quatro semanas; técnicas de ER não executadas; melhorias P2 cujo transporte for decidido; homologação final | Leonardo e Evellyn (ER); Erick (#171); equipe | [PR #178](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/178) e issues de documentação | A avaliação não cabe até 10/12; não há data de início confirmada; o transporte de P2 depende de decisão. |
 
+**Atualização em 10/12/2026.** O fechamento acima é a fotografia de 08/12. Depois dessa data, sete issues relacionadas foram encerradas. O encerramento administrativo não equivale, por si só, à comprovação integral do requisito.
+
+| Issue | Encerramento | Alcance registrado | Limite que permanece |
+| --- | --- | --- | --- |
+| [#141](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/141) | Encerrada em 08/12/2026 | Persistência com encerramento forçado | A página de RNFs ainda não detalha a execução do caso exigido pelo RNF35; o encerramento não cobre todos os UCs. |
+| [#142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/142) | Encerrada em 08/12/2026 | Publicação das Security Rules e validação de envio, restauração e convergência no Firebase real, conforme relato da equipe, em UC01, UC02, UC06, UC08, UC12 e UC16 | Não cobre a fila de exclusão, a sincronização de preferências, o isolamento entre contas nem a homologação formal. |
+| [#144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/144) | Encerrada em 09/12/2026 | Calendário de receitas implementado no commit `c5174ef`, do PR #153, e coberto por teste do Resumo | A posição de Maria Vitória e o aceite do calendário pelas duas participantes não estão comprovados. |
+| [#150](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/150) | Encerrada em 09/12/2026 | Textos e política de dados do tutorial | A validação com as clientes e representantes não está detalhada nesta página. |
+| [#151](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/151) | Encerrada em 09/12/2026 | Execução 11 da fila processou dois pedidos, com dois removidos e nenhuma falha | Prazo da RN04, política de backups, validação da D35, responsável operacional e homologação formal permanecem pendentes. |
+| [#152](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/152) | Encerrada em 09/12/2026 | Registro documental da pendência de estado de sincronização sem sessão no UC16 | O commit de encerramento é documental; a verificação de que “Pendente” desaparece e “Sincronização inativa” aparece não está comprovada. |
+| [#156](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/156) | Encerrada em 09/12/2026 | Migração nativa do SQLite a partir de base antiga | A evidência de preservação de dados e vínculos não está detalhada nesta página; a correspondência com o APK publicado não foi refeita. |
+
 ### Capacidade e responsabilidades { #capacidade-responsabilidades-0812 }
 
-A distribuição abaixo foi **comunicada por Leonardo** e considera a troca de issues com Evellyn. Ela não comprova disponibilidade em horas nem está refletida integralmente no GitHub. A coluna “GitHub” registra os responsáveis efetivamente atribuídos na consulta de 08/12/2026.
+A distribuição abaixo foi **comunicada por Leonardo** e considera a troca de issues com Evellyn. Ela não comprova disponibilidade em horas nem está refletida integralmente no GitHub. A coluna “GitHub em 08/12” preserva a fotografia histórica; a coluna “GitHub em 10/12” registra a consulta atual.
 
-| Integrante | Issues na distribuição comunicada | Atribuições efetivamente no GitHub | Divergência |
-| --- | --- | --- | --- |
-| **Leonardo** | #160, #161, #162, #166, #172, #173 e #176 | #160, #161, #166, #172 e #173 sem responsável; #162 e #176 em Evellyn | A troca de #162 e #176 com Evellyn não está refletida; as demais estão sem atribuição. |
-| **Evellyn** | #85, #86, #91, #116, #164, #167 e #175 | #85, #86, #91, #116, #167 e #175 em Evellyn; #164 sem responsável | #164 sem atribuição; #162 e #176 estão em Evellyn, mas a distribuição as coloca em Leonardo; #165 está em Evellyn, mas a distribuição a coloca em Bruno. |
-| **Natan** | #141, #142, #151, #152, #156 e #170 | #141, #142, #151, #152, #156 e #170 em Natan | Sem divergência. |
-| **Dante** | #71, #146, #147, #149, #155, #157 e #158 | Todas sem responsável no GitHub | A distribuição não está refletida no GitHub. |
-| **Erick** | #84, #144, #150, #159, #168, #169 e #171 | #84 em Evellyn; #144, #150, #159, #168, #169 e #171 sem responsável | #84 está em Evellyn no GitHub; as demais estão sem atribuição. |
-| **Bruno** | #133, #140, #143, #145, #148, #163 e #165 | #133 em Bruno; #165 em Evellyn; #140, #143, #145, #148 e #163 sem responsável | #165 está em Evellyn; as demais estão sem atribuição. |
-| **Caio** | Não incluído na distribuição | Nenhuma issue aberta atribuída | Não foram atribuídas tarefas; não há evidência de disponibilidade ou acordo. |
+| Integrante | Issues na distribuição comunicada | GitHub em 08/12/2026 | GitHub em 10/12/2026 | Leitura atual |
+| --- | --- | --- | --- | --- |
+| **Leonardo** | #160, #161, #162, #166, #172, #173 e #176 | #160, #161, #166, #172 e #173 sem responsável; #162 e #176 em Evellyn | As sete issues estão em Leonardo | Divergência resolvida. #160 e #161 têm PRs integrados (#177 e #178), mas as issues seguem abertas aguardando validação do monitor; #172 está neste PR. |
+| **Evellyn** | #85, #86, #91, #116, #164, #167 e #175 | #85, #86, #91, #116, #167 e #175 em Evellyn; #164 sem responsável; #162, #165 e #176 também nela | #85, #86, #91, #116, #164, #167 e #175 em Evellyn | #164 passou a estar atribuída; #162 e #176 foram para Leonardo; #165 ficou sem responsável. |
+| **Natan** | #141, #142, #151, #152, #156 e #170 | As seis issues em Natan | #170 aberta em Natan; #141, #142, #151, #152 e #156 encerradas | Atribuição preservada. O encerramento dessas cinco issues não equivale à cobertura integral dos requisitos. |
+| **Dante** | #71, #146, #147, #149, #155, #157 e #158 | Todas sem responsável no GitHub | Todas sem responsável no GitHub | A distribuição continua não refletida no GitHub. |
+| **Erick** | #84, #144, #150, #159, #168, #169 e #171 | #84 em Evellyn; as demais sem responsável | #84 em Evellyn; #144 e #150 encerradas; #159, #168, #169 e #171 sem responsável | Atribuição de #84 não corresponde à distribuição; #144 e #150 foram encerradas. |
+| **Bruno** | #133, #140, #143, #145, #148, #163 e #165 | #133 em Bruno; #165 em Evellyn; as demais sem responsável | #133 em Bruno; #165, #140, #143, #145, #148 e #163 sem responsável | Bruno é autor dos PRs #186 a #190; autoria de PR não equivale a assignee. #163 segue sem correção em PR. |
+| **Caio** | Não incluído na distribuição | Nenhuma issue aberta atribuída | Nenhuma issue aberta atribuída | Não foram atribuídas tarefas; não há evidência de disponibilidade ou acordo. |
 
 A tabela seguinte separa **capacidade confirmada** de **estimativa preliminar**. Não há horas confirmadas, estimativas registradas ou histórico de horas efetivamente utilizadas para nenhum integrante.
 
-| Integrante | Trabalho previsto | Estado atual | Dependências | Disponibilidade em horas | Estimativa de esforço | Revisão necessária | Prazo acordado |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| **Leonardo** | Consolidar #160, #161, #172 e #173; conciliar #162 e #176 com Evellyn; apoiar revisão e fechamento | PRs #177 e #178 abertos; #172 em elaboração; #162 e #176 em Evellyn no GitHub | Integração dos PRs #177/#178; conciliação de responsáveis; evidências de #160/#161 | **Não confirmada** | **Não registrada** | Monitor Enzo (issues do professor); revisor interno a designar (internas) | 10/12/2026 (comunicado) |
-| **Evellyn** | #85, #86, #91, #116, #164, #167 e #175; conciliar #162, #176 e #165 | #85, #86, #91, #116, #167 e #175 atribuídas; #164 sem responsável; #162, #165 e #176 também nela | Resultados do PR #178; revisão de casos de uso; validação de protótipos | **Não confirmada** | **Não registrada** | Monitor Enzo (issues do professor); revisor interno a designar (internas) | 10/12/2026 (comunicado) |
-| **Natan** | #141, #142, #151, #152, #156 e #170 | Issues atribuídas; PR #137 integrado; evidências de APK em `evidencias_dod.md` | Firebase real e Rules, aparelho, fila de exclusão, APK/EAS | **Não confirmada** | **Não registrada** | Monitor Enzo (issues do professor); revisor interno a designar (internas) | 10/12/2026 (comunicado) |
-| **Dante** | #71, #146, #147, #149, #155, #157 e #158 | Todas sem responsável no GitHub; pendências de cálculo, alertas e metas | Decisões D28, D31 e D33; validação ou conciliação com a cliente; testes de UC05/UC09/UC12 | **Não confirmada** | **Não registrada** | Monitor Enzo (issues do professor); revisor interno a designar (internas) | 10/12/2026 (comunicado) |
-| **Erick** | #84, #144, #150, #159, #168, #169 e #171 | #84 em Evellyn; as demais sem responsável no GitHub | Fechamento de #160/#161, APK, homologação e evidências de DoD | **Não confirmada** | **Não registrada** | Monitor Enzo (issues do professor); revisor interno a designar (internas) | 10/12/2026 (comunicado) |
-| **Bruno** | #133, #140, #143, #145, #148, #163 e #165 | #133 em Bruno; #165 em Evellyn; as demais sem responsável no GitHub | Decisões D30/D31, testes em aparelho, RNFs e E2E | **Não confirmada** | **Não registrada** | Monitor Enzo (issues do professor); revisor interno a designar (internas) | 10/12/2026 (comunicado) |
+| Integrante | Trabalho previsto em 10/12/2026 | Estado em 10/12/2026 | Disponibilidade em horas | Revisão necessária |
+| --- | --- | --- | --- | --- |
+| **Leonardo** | Consolidar #160, #161, #172 e #173; conciliar #162 e #176 com Evellyn; apoiar revisão e fechamento | #177 e #178 integrados; #172 em revisão no PR #179; #173 em PR próprio; #160 e #161 aguardam validação do monitor | **Não confirmada** | Monitor Enzo (issues do professor); revisor interno a designar (internas) |
+| **Evellyn** | #85, #86, #91, #116, #164, #167 e #175 | Todas abertas e atribuídas; #164 trata da validação dos protótipos | **Não confirmada** | Monitor Enzo (issues do professor); revisor interno a designar (internas) |
+| **Natan** | #170 e acompanhamento das evidências de #141, #142, #151, #152 e #156 | #170 aberta; as demais encerradas, com limites registrados na tabela de encerramentos | **Não confirmada** | Monitor Enzo (issues do professor); revisor interno a designar (internas) |
+| **Dante** | #71, #146, #147, #149, #155, #157 e #158 | Issues abertas, sem responsável no GitHub; pendências de cálculo, alertas e metas | **Não confirmada** | Monitor Enzo (issues do professor); revisor interno a designar (internas) |
+| **Erick** | #84, #144, #150, #159, #168, #169 e #171 | #84 em Evellyn; #144 e #150 encerradas; #159, #168, #169 e #171 abertas sem responsável | **Não confirmada** | Monitor Enzo (issues do professor); revisor interno a designar (internas) |
+| **Bruno** | #133, #140, #143, #145, #148, #163 e #165; PRs #186 a #190 | #133 atribuída; #186 a #190 abertos, sem revisão formal; #163 sem PR | **Não confirmada** | Monitor Enzo (issues do professor); revisor interno a designar (internas) |
+| **Caio** | Nenhum trabalho atribuído | Sem issue aberta atribuída | **Não confirmada** | Não se aplica |
 
-**Leitura da capacidade.** A quantidade de issues não é estimativa de horas. Não há **capacidade confirmada**, **estimativa preliminar registrada** nem **horas efetivamente utilizadas**; o trabalho restante é o conjunto de issues abertas. Não há dado que permita afirmar que o escopo cabe até 10/12. O dia 08/12 já está em andamento e não deve ser tratado como capacidade futura integral. A distribuição é uma alocação nominal; a confirmação de horas, revisores e dependências ainda é necessária. Caio não foi incluído porque não há evidência de disponibilidade ou acordo. Os revisores internos também não estão designados.
+**Leitura da capacidade.** A quantidade de issues não é estimativa de horas. Não há **capacidade confirmada**, **estimativa preliminar registrada** nem **horas efetivamente utilizadas**. A distribuição é uma alocação nominal; a confirmação de horas, revisores e dependências continua necessária. Caio não foi incluído porque não há evidência de disponibilidade ou acordo. Os revisores internos também não estão designados.
 
-**Situação do segundo apontamento:** parcialmente atendido. A distribuição foi documentada, mas a disponibilidade em horas, as estimativas de trabalho restante, as dependências e impedimentos e os responsáveis pelas revisões ainda não foram confirmados.
+**Situação do segundo apontamento:** parcialmente atendido. A distribuição e as atribuições do GitHub foram atualizadas, mas a disponibilidade em horas, as estimativas de trabalho restante, as dependências e impedimentos e os responsáveis pelas revisões ainda não foram confirmados.
 
-**Mensagem proposta para Leonardo.** O texto abaixo é uma sugestão; não foi enviado.
+**Mensagem proposta em 08/12/2026.** O texto abaixo é um registro histórico; não foi enviado e não substitui a confirmação de capacidade.
 
 > Olá, Leonardo! Para fechar o replanejamento da #172, preciso que cada integrante confirme até 10/12 a disponibilidade em horas nos dias 08, 09 e 10/12, as dependências externas (cliente, Firebase, aparelho) e quem fará a revisão de cada PR. A distribuição de issues não equivale a capacidade; sem essas confirmações, o cronograma não pode afirmar que o escopo cabe no prazo. Pode consolidar as respostas e indicar quais P0/P1 devem ser preservados?
 
@@ -444,24 +503,34 @@ A classificação abaixo é uma **proposta técnica de priorização para a impl
 
 A coluna **Dados reais** indica se a pendência impede uma avaliação segura com dados reais. “Parcial” significa que a avaliação controlada com dados fictícios pode ocorrer, mas o fluxo afetado não deve ser considerado validado para uso real.
 
+**Situação em 10/12/2026.** A classificação histórica é preservada sem reclassificação. A tabela abaixo resume o estado atual das issues nominalmente listadas nas seções seguintes.
+
+| Prioridade histórica | Total | Encerradas | Correção em PR aberto | Abertas sem PR | Leitura |
+| --- | --- | --- | --- | --- | --- |
+| **P0** | 7 | 4: #141, #142, #151 e #156 | 1: #143 no PR #188 | 2: #158 e #163 | Quatro P0 encerradas com alcance parcial; a correção de saldo está em PR, não integrada; duas P0 seguem sem correção. |
+| **P1** | 14 | 0 | 2: #140 no PR #187 e #148 no PR #189 | 12 | Nenhuma P1 encerrada; duas têm correção em branch e as demais seguem abertas. |
+| **P2** | 20 (histórico) | 3: #144, #150 e #152 | 1: #145 no PR #186 | 15 nominalmente listadas | A tabela nominal cobre 19 issues; a contagem histórica de 20 é preservada. A #174 retorna HTTP 410 e não foi inventariada. |
+
+Os PRs #186 a #190 estão abertos, destinados à `main`, com CI verde e sem revisão formal registrada. Eles não estão integrados à `main` nem ao APK v1.0.0. As issues #160 e #161 têm PRs documentais integrados (#177 e #178), mas permanecem abertas aguardando validação do monitor. A #172 é o objeto deste PR.
+
 | Issue | Tema | Tipo | Dados reais | Observação |
 | --- | --- | --- | --- | --- |
-| [#141](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/141) | Persistência com encerramento forçado | Evidência de teste ausente (RNF35) | **Bloqueia** | Risco de perda ou corrupção durante a gravação; executar com dados fictícios antes de dados reais. |
-| [#142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/142) | Sincronização real e isolamento | Evidência de teste ausente e risco conhecido | **Bloqueia uso com conta** | Firebase real e Rules não comprovados; risco de exposição ou perda. |
-| [#143](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/143) | Saldo acumulado e novos nomes | Divergência confirmada de cálculo (D30) | **Bloqueia leitura correta** | O saldo pode ser interpretado incorretamente; corrigir antes de dados reais. |
-| [#151](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/151) | Exclusão de conta e limpeza local | Implementação parcial e validação pendente | **Bloqueia contas reais** | PR #137 integrado; faltam validação, Rules no Firebase, primeira execução da fila e definição da política de retenção/backups. |
-| [#156](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/156) | Migração nativa do SQLite | Evidência de teste ausente | **Bloqueia atualização de base existente** | Risco de perda ou corrupção; instalação nova não cobre a migração. |
-| [#158](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/158) | Meta de gasto sobre o total de despesas | Divergência confirmada de cálculo (D33) | **Bloqueia metas corretas** | O cálculo atual soma uma categoria; não afeta o saldo, mas distorce a meta. |
-| [#163](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/163) | RNF25, RNF35, RNF26 e RNF36 | Condição mínima não demonstrada | **Bloqueia dados reais** | Sem criptografia local; persistência forçada e sincronização real pendentes. |
+| [#141](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/141) | Persistência com encerramento forçado | Evidência de teste | **Bloqueia** | Encerrada em 08/12/2026; a cobertura do RNF35 por todos os UCs não está detalhada nesta página. |
+| [#142](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/142) | Sincronização real e isolamento | Evidência de teste e risco conhecido | **Bloqueia uso com conta** | Encerrada em 08/12/2026; Rules publicadas e envio, restauração e convergência validados em seis UCs conforme relato da equipe. Não cobre fila de exclusão, preferências, isolamento entre contas ou homologação. |
+| [#143](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/143) | Saldo acumulado e novos nomes | Divergência de cálculo (D30) | **Bloqueia leitura correta** | Correção proposta no PR #188, aberto e sem revisão formal; não integrada à `main` nem ao APK v1.0.0. |
+| [#151](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/151) | Exclusão de conta e limpeza local | Implementação e validação | **Bloqueia contas reais** | Encerrada em 09/12/2026; a execução 11 processou dois pedidos. Prazo da RN04, backups, D35, responsável operacional e homologação permanecem pendentes. |
+| [#156](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/156) | Migração nativa do SQLite | Evidência de teste | **Bloqueia atualização de base existente** | Encerrada em 09/12/2026; a evidência não foi revalidada no APK v1.0.0 nem detalhada nesta página. |
+| [#158](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/158) | Meta de gasto sobre o total de despesas | Divergência de cálculo (D33) | **Bloqueia metas corretas** | Aberta, sem PR localizado. O cálculo atual soma uma categoria; distorce a meta. |
+| [#163](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/163) | RNF25, RNF35, RNF26 e RNF36 | Condição mínima não demonstrada | **Bloqueia dados reais** | Aberta, sem PR localizado. Sem criptografia local; persistência forçada, sincronização e isolamento ainda exigem ressalvas. |
 
 | Issue | Tema | Tipo | Dados reais | Observação |
 | --- | --- | --- | --- | --- |
 | [#71](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/71) | Homologar faixa percentual de 1% a 100% | Validação pendente | Parcial | D24 implementada e normalizada; aceite da cliente pendente. |
 | [#133](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/133) | Testes E2E com Maestro | Evidência de teste ausente | Parcial | Prints e vídeos dos fluxos; começa pelo UC13. |
-| [#140](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/140) | Identificação de lançamentos previstos | Falha de compreensão (D32) | Parcial | Lançamentos futuros já entram nas somas do mês; sem a marcação “Previsto”, valores projetados podem ser lidos como realizados. |
+| [#140](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/140) | Identificação de lançamentos previstos | Falha de compreensão (D32) | Parcial | Correção proposta no PR #187, aberto e sem revisão formal; não integrada à `main` nem ao APK v1.0.0. |
 | [#146](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/146) | Alertas de limite das metas de gasto | Falha funcional | Parcial | RN03, RF37 e RF38; hoje os alertas são apenas de categoria. |
 | [#147](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/147) | Preferência “limite” do UC14 nos alertas | Falha funcional | Parcial | Desligar o alerta no Perfil não afeta o UC05. |
-| [#148](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/148) | Roteiros em aparelho e tamanhos de tela | Evidência de teste ausente | Parcial | UC07 e RNF20; execução manual pendente. |
+| [#148](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/148) | Roteiros em aparelho e tamanhos de tela | Evidência de teste | Parcial | Testes Maestro do UC07 em dois tamanhos de tela propostos no PR #189, aberto e sem revisão formal; não integrados à `main`. |
 | [#149](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/149) | Validação da D28 e do critério das metas de gasto | Validação pendente | Parcial | Selos e metas; aceite das clientes. |
 | [#155](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/155) | Recálculo de indicadores e alertas após categorias | Verificação de risco | Parcial | Pode afetar UC05 e UC09 após criar, editar ou excluir categorias. |
 | [#157](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/157) | Nova travessia da faixa de limite | Falha funcional | Parcial | D31; hoje o alerta é emitido no máximo uma vez por mês. |
@@ -478,18 +547,18 @@ A coluna **Dados reais** indica se a pendência impede uma avaliação segura co
 | [#86](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/86) | Rastreabilidade detalhada | Documentação | Não | Matriz detalhada e vínculos. |
 | [#91](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/91) | Organização e atualização | Documentação | Não | Propagar mudanças entre catálogo, cronograma e issues. |
 | [#116](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/116) | Rastreabilidade após revisão | Documentação | Não | Atualizar após a revisão dos casos de uso. |
-| [#144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/144) | Lista ou calendário no Resumo | Apresentação e decisão | Não | R10 registrou preferência pelo calendário; implementação e registro pendentes. |
-| [#145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/145) | Percentual com uma casa decimal | Apresentação | Não | RN21; ajuste e teste da tela. |
-| [#150](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/150) | Textos e política de dados do tutorial | Documentação e validação | Não | UC15; validação com as clientes. |
-| [#152](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/152) | Indicação de sincronização inativa | Apresentação e compreensão | Não | D36; o texto afeta a compreensão da disponibilidade e recuperação, mas não há evidência de perda de dados; mantida P2. |
+| [#144](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/144) | Lista ou calendário no Resumo | Apresentação e decisão | Não | Encerrada em 09/12/2026; calendário implementado no commit `c5174ef`, do PR #153. A posição de Maria Vitória e o aceite das duas participantes permanecem pendentes. |
+| [#145](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/145) | Percentual com uma casa decimal | Apresentação | Não | Correção proposta no PR #186, aberto e sem revisão formal; não integrada à `main` nem ao APK v1.0.0. |
+| [#150](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/150) | Textos e política de dados do tutorial | Documentação e validação | Não | Encerrada em 09/12/2026; a validação com as clientes e representantes não está detalhada nesta página. |
+| [#152](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/152) | Indicação de sincronização inativa | Apresentação e compreensão | Não | Encerrada em 09/12/2026 com registro documental; a ausência de “Pendente” e a presença de “Sincronização inativa” não estão comprovadas nesta página. |
 | [#159](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/159) | Visão de produto e limites da versão | Documentação | Não | Reconciliar valor prometido e alcance real. |
-| [#160](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/160) | Processo de ESW | Documentação e processo | Não | PR #177. |
-| [#161](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/161) | Processo de ER | Documentação e processo | Não | PR #178. |
+| [#160](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/160) | Processo de ESW | Documentação e processo | Não | PR #177 integrado; issue aberta aguardando validação do monitor. |
+| [#161](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/161) | Processo de ER | Documentação e processo | Não | PR #178 integrado em 10/12/2026; issue aberta aguardando validação do monitor. |
 | [#162](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/162) | Requisitos funcionais | Documentação e consistência | Não | RF34/RF35, RF12 a RF14/RF20/RF36, RF37/RF38, RF58 e RF05. |
 | [#164](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/164) | Validação dos protótipos | Representação e validação | Não | Sem ata de validação localizada; não antecipar a #164. |
 | [#166](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/166) | Organização entre GitPages e GitHub | Documentação | Não | Conciliar estados e datas. |
 | [#167](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/167) | DoR após mudanças de regras | Documentação e validação | Não | Reavaliar casos de uso. |
-| [#172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/172) | Cronograma | Planejamento | Não | Esta issue. |
+| [#172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/172) | Cronograma | Planejamento | Não | Esta issue; correções neste PR #179. |
 | [#173](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/173) | Site e indicadores da entrega | Documentação | Não | Reconciliar indicadores e evidências. |
 | [#175](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/175) | Casos de uso | Documentação | Não | Revisar objetivos, fluxos e regras. |
 | [#176](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/176) | Diagrama de casos de uso | Documentação e representação | Não | Revisar notação e semântica UML. |
@@ -500,26 +569,26 @@ A coluna **Dados reais** indica se a pendência impede uma avaliação segura co
 
 ### Dependências e testes integrados { #dependencias-testes-0812 }
 
-A matriz de dependências de 30/11 é preservada. Esta atualização acrescenta os grupos de teste integrado e os responsáveis conforme a distribuição comunicada. **Nenhum teste abaixo está sendo declarado como executado**; a coluna de evidência indica o que existe e a situação atual.
+A matriz de dependências de 30/11 é preservada. Esta atualização acrescenta os grupos de teste integrado e os responsáveis conforme a distribuição comunicada. **A matriz não declara homologação**: a coluna de evidência separa o que foi registrado do que permanece pendente.
 
 | Grupo de UCs | Issues e responsáveis | Decisão ou regra | Dependência | Teste integrado necessário | Resultado esperado | Evidência disponível | Situação atual |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| UC01 e UC02 | #140 (Bruno); #141 (Natan) | D32, RN12, RNF35 e RN06 | Movimentações, recorrências, previstos e persistência | Criar, editar e excluir receita e despesa; recorrência; lançamento previsto; encerramento forçado; reabrir offline | Dados preservados; totais e previstos corretos | PRs #48, #55 e #73; R09 e R10; PR #177 | Parcial; #140 e #141 abertos. |
-| UC02 e UC06 | #155 (Dante); #156 (Natan); #43 fechada | D24, RN13, RN14 e RF67 | Categorias, despesas, séries e exclusão | Criar, editar e excluir categoria e limite; usar em despesa; excluir com despesa e série; recalcular indicadores | Despesas preservadas; vínculos e indicadores corretos | PRs #58, #73 e #76; #155 e #156 abertos | Parcial; migração e recálculo pendentes. |
-| UC03, UC04 e UC08 | #143 (Bruno); #144 (Erick) | D30, RF34, RF35, RN15 e RN16; preferência da R10 pelo calendário | Resumo, saldo anterior, saldo acumulado, saldo inicial e troca de mês | Registrar movimentações; navegar entre meses; conferir saldos; lista e calendário | Continuidade e totais consistentes | PRs #68, #69 e #119; R10 | Parcial; #143 é P0. |
-| UC05, UC06, UC09 e UC12 | #71, #145, #146, #147, #155, #157 e #158 (Dante e Bruno) | D31, RN03, RF37 a RF39; D33, RF12 a RF14, RF20 e RF36; D24 | Limites, consumo, metas, alertas e categorias | Limite em 80% e 100%; nova travessia; percentual; meta sobre total de despesas; recálculo após categoria; preferência | Indicadores corretos; sem alerta perdido ou duplicado; meta total | PRs #80, #118 e #120; R10 | Parcial; #158 é P0; #146, #147 e #157 são P1. |
-| UC05, UC13 e UC14 | #133, #146, #147, #149, #157 e #171 (Dante, Bruno e Erick) | D28, D31, D27, RF44 a RF46 e RF58 | Alertas, conquistas, preferências e permissões | Alerta de limite; conquista; permissão permitida e negada; preferência desligada; aparelho | Notificação somente com preferência e permissão; conquista correta | R10; PRs #127 e #132; UAT do UC14 pendente | Parcial; comportamento no aparelho pendente. |
-| UC10, UC11 e UC16 | #142, #151 e #152 (Natan); #163 (Bruno); #171 (Erick) | D29, D35, D36, RN04, RN06, RN07, RNF26 e RNF36 | Autenticação, exclusão de conta, sincronização, restauração e isolamento | Cadastro e login; exclusão e limpeza; sincronização e restauração em dois aparelhos; sincronização inativa; contas diferentes | Sem acesso cruzado; exclusão completa; convergência das réplicas | PRs #81, #137 e #121; Rules no emulador | Parcial; P0 para uso com dados reais. |
+| UC01 e UC02 | #140 (Bruno); #141 (Natan) | D32, RN12, RNF35 e RN06 | Movimentações, recorrências, previstos e persistência | Criar, editar e excluir receita e despesa; recorrência; lançamento previsto; encerramento forçado; reabrir offline | Dados preservados; totais e previstos corretos | PRs #48, #55 e #73; R09 e R10; PR #177; #141 encerrada | Parcial; #140 tem correção no PR #187, não integrada. |
+| UC02 e UC06 | #155 (Dante); #156 (Natan); #43 fechada | D24, RN13, RN14 e RF67 | Categorias, despesas, séries e exclusão | Criar, editar e excluir categoria e limite; usar em despesa; excluir com despesa e série; recalcular indicadores | Despesas preservadas; vínculos e indicadores corretos | PRs #58, #73 e #76; #156 encerrada; #155 aberta | Parcial; migração encerrada com evidência não revalidada no APK; recálculo pendente. |
+| UC03, UC04 e UC08 | #143 (Bruno); #144 (Erick) | D30, RF34, RF35, RN15 e RN16; preferência da R10 pelo calendário | Resumo, saldo anterior, saldo acumulado, saldo inicial e troca de mês | Registrar movimentações; navegar entre meses; conferir saldos; lista e calendário | Continuidade e totais consistentes | PRs #68, #69 e #119; R10; #144 encerrada; calendário no PR #153 | Parcial; #143 tem correção no PR #188, não integrada; aceite do calendário pendente. |
+| UC05, UC06, UC09 e UC12 | #71, #145, #146, #147, #155, #157 e #158 (Dante e Bruno) | D31, RN03, RF37 a RF39; D33, RF12 a RF14, RF20 e RF36; D24 | Limites, consumo, metas, alertas e categorias | Limite em 80% e 100%; nova travessia; percentual; meta sobre total de despesas; recálculo após categoria; preferência | Indicadores corretos; sem alerta perdido ou duplicado; meta total | PRs #80, #118 e #120; R10; #145 no PR #186 | Parcial; #158 é P0 sem PR; #186 não integrado; #146, #147 e #157 abertas. |
+| UC05, UC13 e UC14 | #133, #146, #147, #149, #157 e #171 (Dante, Bruno e Erick) | D28, D31, D27, RF44 a RF46 e RF58 | Alertas, conquistas, preferências e permissões | Alerta de limite; conquista; permissão permitida e negada; preferência desligada; aparelho | Notificação somente com preferência e permissão; conquista correta | R10; PRs #127 e #132; UAT do UC14 pendente | Parcial; comportamento no aparelho e homologação do UC14 pendentes. |
+| UC10, UC11 e UC16 | #142, #151 e #152 (Natan); #163 (Bruno); #171 (Erick) | D29, D35, D36, RN04, RN06, RN07, RNF26 e RNF36 | Autenticação, exclusão de conta, sincronização, restauração e isolamento | Cadastro e login; exclusão e limpeza; sincronização e restauração em dois aparelhos; sincronização inativa; contas diferentes | Sem acesso cruzado; exclusão completa; convergência das réplicas | PRs #81, #137 e #121; #142, #151 e #152 encerradas; Rules publicadas conforme relato | Parcial; #142 e #151 têm evidência real com alcance limitado; #152 é documental; #163 e #171 abertas. |
 
 ### Destino das técnicas de ER e funcionalidades pendentes { #destino-er-0812 }
 
-O [PR #178](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/178) e o [arquivo da branch da #161](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/blob/docs-issue-161-processo-er/unicash/docs/engenharia_de_requisitos.md) registram a situação das técnicas de ER. A proposta de avaliação longitudinal foi aprovada pela cliente, conforme confirmação de Leonardo; o comprovante documental ainda precisa ser vinculado. A aprovação **não autoriza** retirar, substituir ou encerrar automaticamente as demais técnicas.
+A [seção de Engenharia de Requisitos](engenharia_de_requisitos.md#avaliacao-pos-disponibilizacao) registra a situação das técnicas de ER. A proposta de avaliação longitudinal foi elaborada pela equipe e **aguarda manifestação da cliente**; não há comprovante de aprovação. A proposta **não foi executada** e não autoriza retirar, substituir ou encerrar automaticamente as demais técnicas.
 
 | Item | Situação | Destino proposto | Condição ou decisão necessária |
 | --- | --- | --- | --- |
 | Recrutamento externo, diário financeiro, entrevista contextual e análise de tarefas | Sem evidência localizada | Avaliação controlada no pós-projeto, com dados fictícios; registro das limitações | Recrutamento, consentimento, disponibilidade e decisão formal sobre manter, substituir ou retirar. |
 | Questionário estruturado e teste de protótipo com tarefas | Não executados | Avaliação controlada no pós-projeto, com dados fictícios; registro das limitações | Recrutamento, consentimento, disponibilidade e decisão formal sobre manter, substituir ou retirar. |
-| Avaliação longitudinal de quatro semanas | Aprovada pela cliente; não executada | Pós-projeto, após a implantação e o recrutamento | Não cabe até 10/12; não há data de início confirmada; depende de segurança e disponibilidade. |
+| Avaliação longitudinal de quatro semanas | Aguardando manifestação da cliente; não executada | Pós-projeto, após a implantação e o recrutamento | Não cabe até 10/12; não há data de início confirmada; depende de confirmação da proposta, recrutamento, segurança e disponibilidade. |
 | Correções P0/P1 | Pendentes | Antes da implantação ou da avaliação com dados reais | Capacidade confirmada, dependências externas e retestes. |
 | Melhorias P2 | Pendentes | A definir: correção no prazo acadêmico ou pós-projeto, conforme capacidade, impacto e decisão | Não bloqueiam a operação essencial; não há transporte automático para o pós-projeto. |
 | Grupos, importação e backup por arquivo | Fora do MVP | Pós-projeto | Já retirados pela D09 e pela D23; não reabrir sem decisão. |
@@ -533,40 +602,42 @@ O [PR #178](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/178) e
 | Diário financeiro | Hábitos de registro ao longo de vários dias | Sem evidência localizada |
 | Entrevista contextual | Contexto real de registro e consulta das finanças | Sem evidência localizada |
 | Análise de tarefas | Decomposição das tarefas baseada em observações | Sem evidência localizada |
-| Acompanhamento longitudinal | Uso continuado por quatro semanas | Aprovado pela cliente; não executado |
+| Acompanhamento longitudinal | Uso continuado por quatro semanas | Aguardando manifestação da cliente; não executado |
 
-A avaliação exclusivamente com dados fictícios não equivale à observação dos hábitos financeiros reais. Não há exigência de compartilhamento de informações financeiras pessoais. Nenhuma técnica foi formalmente retirada; qualquer retirada, substituição ou encerramento depende de decisão registrada e não é autorizada apenas pela aprovação da avaliação longitudinal. O período original de pós-projeto (11/12/2026 a 17/12/2026) tem sete dias e não comporta sozinho uma avaliação de quatro semanas; ela poderá ultrapassar esse período, conforme disponibilidade, recrutamento e condições de segurança da versão. O envio do APK, o teste informado no Galaxy S25 e o feedback positivo das clientes não comprovam a execução da avaliação nem a homologação formal.
+A avaliação exclusivamente com dados fictícios não equivale à observação dos hábitos financeiros reais. Não há exigência de compartilhamento de informações financeiras pessoais. Nenhuma técnica foi formalmente retirada; qualquer retirada, substituição ou encerramento depende de decisão registrada e não é autorizada apenas pela proposta de avaliação longitudinal. O período original de pós-projeto (11/12/2026 a 17/12/2026) tem sete dias e não comporta sozinho uma avaliação de quatro semanas; ela poderá ultrapassar esse período, conforme disponibilidade, recrutamento e condições de segurança da versão. O envio do APK, o relato do Galaxy S25, a gravação de 09/12/2026 no Galaxy A56 com Android 16 e o feedback positivo das clientes não comprovam a execução da avaliação nem a homologação formal.
 
 ### Critérios de entrada na implantação { #criterios-entrada-0812 }
 
-Os critérios são os já definidos pela equipe e consolidados no [PR #177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177). A avaliação abaixo incorpora as evidências de [Evidências da DoD](evidencias_dod.md) e os registros de 08/12/2026.
+Os critérios são os já definidos pela equipe e consolidados no [PR #177](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/177). A avaliação abaixo incorpora as evidências de [Evidências da DoD](evidencias_dod.md), a [gravação em Android de 09/12/2026](fluxos_verificacao_dod.md#gravacao-em-android-de-09122026), os encerramentos de 08/12 e 09/12 e os PRs abertos em 10/12/2026.
 
 | Critério | Situação | Fonte e data | Pendência ou dependência | Ação necessária |
 | --- | --- | --- | --- | --- |
 | Identificação da versão candidata e do commit | **Parcialmente atendido** | PR #154 (`33607d7`), tag `694a995`, `main` (`ea651c65`) e APK da release; PR #177 | APK–EAS–commit não comprovado | Registrar a correspondência ou formalizar a limitação. |
-| Testes automatizados e CI | **Parcialmente atendido** | Mobile CI `46641043476`, 2/2 no commit `396a840`; tag sem CI; Mobile Release cancelada; PR #177 | CI não executado no commit exato da tag | Registrar a relação entre commit, tag e CI. |
-| Verificação dos fluxos essenciais em dispositivo | **Parcialmente atendido** | Teste informado no Galaxy S25, sem vídeo ou resultado por fluxo; vídeos do UC04 no iPhone; smoke do UC06; Evidências da DoD | Notificações, data, versão do Android e resultados por fluxo ausentes | Executar e registrar os fluxos essenciais e as notificações. |
-| Registro e correção de defeitos bloqueadores | **Parcialmente atendido** | R09 registra falha de autenticação; R10 mostra a correção; issues P0 abertas; PR #177 | Falta registro consolidado de defeitos e correções | Corrigir ou aceitar formalmente cada P0 antes de dados reais. |
-| Integridade dos dados e isolamento entre contas | **Parcialmente atendido** | Testes automatizados e Security Rules no emulador; #142, #151, #156 e #163 abertos | Firebase real, Rules publicadas, criptografia local e migração pendentes | Executar testes reais e registrar resultados. |
-| Registro das limitações e resultados de validação | **Parcialmente atendido** | R09, R10, matriz de ER e Evidências da DoD; PR #177 | Checklists e evidências manuais incompletos; avaliação longitudinal não executada | Consolidar limitações e evidências por fluxo. |
+| Testes automatizados e CI | **Parcialmente atendido** | Mobile CI `46641043476`, 2/2 no commit `396a840`; CI verde nos PRs #186 a #190; tag sem CI; Mobile Release cancelada; PR #177 | CI não executado no commit exato da tag; PRs ainda sem revisão formal | Registrar a relação entre commit, tag e CI e revisar os PRs abertos. |
+| Verificação dos fluxos essenciais em dispositivo | **Parcialmente atendido** | Relato do Galaxy S25, sem vídeo ou resultados por fluxo; gravação de 09/12/2026 no Galaxy A56, Android 16, APK v1.0.0, com ações e resultados por fluxo; vídeos do UC04 no iPhone; smoke do UC06; Evidências da DoD | A gravação cobre apenas os fluxos registrados; notificações, data do S25, versão do Android e resultados por fluxo do S25 ausentes | Executar e registrar os fluxos restantes e as notificações; não generalizar a gravação para todos os UCs. |
+| Registro e correção de defeitos bloqueadores | **Parcialmente atendido** | R09 registra falha de autenticação; R10 mostra a correção; #143 tem correção no PR #188; #140 no PR #187; #145 no PR #186; #158 e #163 abertas; PR #177 | Correções em PR não integradas; #158 e #163 sem correção localizada; falta registro consolidado de defeitos e correções | Revisar e integrar os PRs; corrigir ou aceitar formalmente cada P0 antes de dados reais. |
+| Integridade dos dados e isolamento entre contas | **Parcialmente atendido** | #142 e #151 encerradas com evidência real; #156 encerrada; #163 aberta; Rules publicadas conforme relato da equipe; testes automatizados e Emulator Suite | #142 não cobre fila de exclusão, preferências nem isolamento entre contas; #151 não comprova prazo da RN04, backups ou D35; criptografia local e migração revalidada no APK pendentes | Registrar o alcance e as limitações; testar isolamento, prazos e backups; manter #163 aberta. |
+| Registro das limitações e resultados de validação | **Parcialmente atendido** | R09, R10, matriz de ER, Evidências da DoD, fluxos de verificação e gravação do A56; PR #177 e PR #178 | Checklists e evidências manuais incompletos; avaliação longitudinal não executada; proposta aguardando manifestação da cliente | Consolidar limitações e evidências por fluxo; não tratar a gravação como homologação. |
 | Confirmação do recorte de entrega com a cliente | **Parcialmente atendido** | 15 dos 16 UCs com feedback positivo; UC14 pendente; APK enviado em 08/12 com retorno positivo relatado | Homologação formal por fluxo e aceite da versão final ausentes | Registrar o aceite por fluxo ou manter a pendência. |
 
-**Estados distintos da avaliação.** A disponibilização do APK, o envio às clientes, o feedback positivo relatado, o teste controlado com dados fictícios, o uso com dados financeiros reais, a implantação segura e a homologação formal são estados distintos. O teste controlado com dados fictícios não elimina os riscos dos defeitos de saldo (#143) e de metas (#158); esses defeitos devem ser registrados como limitações dos fluxos avaliados. A ausência de risco imediato aos dados reais não significa que os cálculos estejam corretos.
+**Estados distintos da avaliação.** A disponibilização do APK, o envio às clientes, o feedback positivo relatado, o teste controlado com dados fictícios, o uso com dados financeiros reais, a implantação segura e a homologação formal são estados distintos. A gravação do Galaxy A56 registra apenas os fluxos e trechos listados; não comprova todos os 16 UCs nem o aceite formal. O teste controlado com dados fictícios não elimina os riscos dos defeitos de saldo (#143) e de metas (#158); esses defeitos devem ser registrados como limitações dos fluxos avaliados. A ausência de risco imediato aos dados reais não significa que os cálculos estejam corretos.
 
-**Conclusão dos critérios.** A implantação não está integralmente concluída. O APK foi disponibilizado e enviado, e há teste informado e feedback positivo, mas não há homologação formal por fluxo nem correspondência comprovada entre APK, EAS e commit. A data de 10/12 é o prazo acadêmico para correções e PRs, não uma data de implantação segura.
+**PRs abertos em 10/12/2026.** Os PRs #186 (percentual com uma casa), #187 (lançamentos previstos), #188 (saldo acumulado), #189 (Maestro do UC07 em dois tamanhos de tela) e #190 (proposta de melhorias de usabilidade) estão abertos, sem revisão formal. Os quatro primeiros têm CI verde. Eles não estão integrados à `main` nem ao APK v1.0.0; portanto, não alteram os critérios até a integração e a revalidação.
+
+**Conclusão dos critérios.** A implantação não está integralmente concluída. O APK foi disponibilizado e enviado, há relato de teste no S25 e gravação no A56, e foram encerradas issues com evidências parciais. Ainda não há homologação formal por fluxo, correspondência comprovada entre APK, EAS e commit, isolamento entre contas comprovado, criptografia local ou avaliação longitudinal. A data de 10/12 é o prazo acadêmico para correções e PRs, não uma data de implantação segura.
 
 Além dos sete critérios, permanece a condição já prevista no cronograma: quando um critério bloqueador não for atendido, a implantação deve ser reavaliada com a equipe e a cliente. Não há evidência de que essa reavaliação tenha ocorrido; ela permanece pendente.
 
 ### Cronograma operacional proposto { #cronograma-operacional-0812 }
 
-As datas abaixo são uma **proposta condicionada à capacidade confirmada**. O dia 08/12 já está em andamento; 09/12 e 10/12 não estão concluídos.
+A tabela separa o plano, o resultado efetivamente observado até **10/12/2026** e o que permanece pendente. As datas de 08/12 e 09/12 já passaram e não são apresentadas como planejamento futuro.
 
-| Data | Situação observada | Ação proposta | Condição | Evidência esperada |
-| --- | --- | --- | --- | --- |
-| **08/12/2026** | APK enviado às clientes; PRs #177 e #178 abertos; capacidade não confirmada; P0 identificados | Triagem, confirmação de disponibilidade, revisores e prioridades; iniciar P0 possíveis | Respostas dos integrantes e dependências externas | Matriz de capacidade preenchida, P0 atribuídos e riscos registrados. |
-| **09/12/2026** | Proposta; não executada | Correções P0/P1 e testes, respeitando o WIP | Capacidade confirmada e dependências disponíveis | PRs, testes e evidências por fluxo. |
-| **10/12/2026** | Proposta; não executada | Retestes, consolidação de evidências e encaminhamento dos PRs para revisão | Correções concluídas e revisores definidos | PRs prontos para revisão; não significa homologação. |
-| **Pós-projeto** | Proposta; não iniciada | Avaliação longitudinal de quatro semanas, técnicas de ER e melhorias P2 | Aprovação da cliente, recrutamento, segurança e disponibilidade | Resultados da avaliação e registro das limitações. |
+| Data | Plano original ou replanejado | Resultado observado até 10/12/2026 | Pendências e encaminhamento |
+| --- | --- | --- | --- |
+| **08/12/2026** | Triagem, confirmação de disponibilidade, revisores e prioridades; iniciar P0 possíveis | APK enviado às clientes; PR #177 integrado; PR #178 aberto; #141 e #142 encerradas; capacidade e revisores não confirmados | A confirmação de capacidade nunca foi registrada; #160 e #161 seguem abertas. |
+| **09/12/2026** | Correções P0/P1 e testes, respeitando o WIP | Gravação no Galaxy A56 e atualização das evidências; #144, #150, #151, #152 e #156 encerradas; #178 corrigido e publicado | As correções P0/P1 não foram concluídas; #143, #158 e #163 permanecem. |
+| **10/12/2026** | Retestes, consolidação de evidências e encaminhamento dos PRs para revisão | PR #178 integrado em `dbda4b4` às 13:26 BRT; Pages com build e deploy success; PR #179 em atualização; PRs #186 a #190 abertos, com CI verde e sem revisão formal | Revisão e integração dos PRs abertos; P0/P1 remanescentes; aceite da cliente; homologação formal não concluída. |
+| **Pós-projeto** | Avaliação longitudinal de quatro semanas, técnicas de ER e melhorias P2 | Não iniciado; proposta aguardando manifestação da cliente | Confirmação da proposta, recrutamento, consentimento, segurança e disponibilidade. |
 
 O diagrama da linha do tempo no início desta página é **histórico** e foi preservado; a proposta operacional está na tabela acima.
 
@@ -575,7 +646,10 @@ O diagrama da linha do tempo no início desta página é **histórico** e foi pr
 ### Limitações e bloqueios { #limitacoes-0812 }
 
 - A capacidade em horas, as estimativas e o histórico de horas não estão registrados; não é possível comprovar que o escopo cabe até 10/12.
-- Os PRs #177 e #178 permanecem abertos; os históricos 1.19 e 1.20 não estão nesta branch.
+- Os PRs #177 e #178 foram integrados; os históricos 1.19 a 1.22 estão nesta branch. As issues #160 e #161 seguem abertas aguardando validação do monitor.
+- O encerramento de #142, #151 e #152 não comprova, isoladamente, isolamento entre contas, prazos da RN04, política de backups, validação da D35 ou homologação formal.
+- Os PRs #186 a #190 estão abertos, sem revisão formal e sem integração à `main`; não devem ser atribuídos ao APK v1.0.0.
+- A gravação do Galaxy A56 cobre apenas os fluxos registrados e não equivale à homologação de todos os UCs.
 - Dependem de validação da cliente ou de conciliação do registro: #71, #143, #144, #149, #150 e #171.
 - Dependem de Firebase real e Rules: #142, #151 e #163.
 - Dependem de aparelho e notificações: #141, #148 e #171.
@@ -583,7 +657,7 @@ O diagrama da linha do tempo no início desta página é **histórico** e foi pr
 - Depende de identificação da versão: #170.
 - Não há exportação atual do Kanban; o WIP real e os revisores não estão confirmados.
 - Caio não foi incluído na distribuição; não há evidência de disponibilidade ou acordo.
-- A avaliação longitudinal de quatro semanas não cabe no prazo acadêmico e não tem data de início confirmada.
+- A avaliação longitudinal de quatro semanas aguarda manifestação da cliente, não foi executada e não tem data de início confirmada.
 - A classificação P0/P1/P2 é técnica e não altera a classificação MoSCoW aprovada.
 
 ## Histórico de versões
@@ -609,6 +683,7 @@ O diagrama da linha do tempo no início desta página é **histórico** e foi pr
 | 1.16 | 29/11/2026 | Atualiza cronograma e evidencias de revisao (#84) | Evellyn Rocha |
 | 1.17 | 30/11/2026 | Distingue registros historicos do Kanban, atualiza evidencias de construcao e registra a R09 (issue #91) | Evellyn Rocha |
 | 1.18 | 30/11/2026 | Atualiza incrementos, dependencias, capacidade do Timebox 5 e previsoes de ER (issue #97) | Evellyn Rocha |
-| 1.21 | 08/12/2026 | Atualiza o replanejamento em 08/12/2026: fechamento do Timebox 5, capacidade e responsabilidades, prioridades P0/P1/P2 com distinção entre criticidade técnica e prioridade acadêmica, dependências, critérios de entrada e destino das técnicas de ER (issue #172) | Leonardo Ramiro Alves de Oliveira |
-
-> **Ordenação das versões:** o PR #177 reserva a versão 1.19 e o PR #178 reserva a 1.20 em `cronograma.md`. Esta branch usa 1.21; a posição final depende da ordem de integração. Em 08/12/2026, os dois PRs permanecem abertos e a ordenação 1.19/1.20/1.21 continua válida. Nenhum dos dois commits foi incorporado.
+| 1.19 | 08/12/2026 | Registra o fechamento retrospectivo do Timebox 5 e a versao v1.0.0, distinguindo integracao, publicacao e homologacao (issue #160) | Leonardo Ramiro Alves de Oliveira |
+| 1.20 | 09/12/2026 | Atualiza as evidências de entrega e a verificação de revisão dos PRs, incluindo o levantamento complementar de PRs sem revisão formal (#73, #117, #126, #136, #139 e #153), registra a orientação de revisão antes do merge e complementa a #84 sem encerrá-la (issues #84 e #160) | Leonardo Ramiro Alves de Oliveira |
+| 1.21 | 08/12/2026 | Registra a síntese das técnicas de ER, a divergência de responsável pelo teste de protótipo, a proposta de avaliação pós-disponibilização ainda aguardando manifestação da cliente e a conciliação de evidências posteriores (issue #161) | Leonardo Ramiro Alves de Oliveira |
+| 1.22 | 10/12/2026 | Revisa o replanejamento em 10/12/2026: fechamento do Timebox 5, atribuições e capacidade, prioridades P0/P1/P2, dependências, critérios de entrada, situação dos PRs #186 a #190, evidências do Galaxy A56, proposta de avaliação aguardando manifestação da cliente e situação da entrega acadêmica (issue #172) | Leonardo Ramiro Alves de Oliveira |

@@ -1,9 +1,9 @@
 # Evidências da Definition of Done
 
-Esta página reúne as evidências de aplicação da **Definition of Done (DoD)**
-nos itens concluídos. Os critérios normativos permanecem em
-[Definition of Ready e Definition of Done](dor_dod.md); esta página contém
-somente os registros visuais e a identificação dos itens validados.
+Esta página reúne as evidências de aplicação da **Definition of Done (DoD)**.
+Os critérios normativos estão em [Definition of Ready e Definition of Done](dor_dod.md).
+A versão v1.0.0 tem uma [matriz por caso de uso e roteiros de verificação](fluxos_verificacao_dod.md),
+com o índice da gravação em Android e os critérios ainda pendentes.
 
 As capturas foram registradas nos itens do backlog do GitHub e mostram o
 checklist do DoD preenchido e validado pela equipe.
@@ -23,9 +23,10 @@ O APK não oferece criptografia própria da base local nem bloqueio de acesso no
 
 | Evidência | Registro | A complementar |
 | --- | --- | --- |
-| Teste em aparelho | A equipe informou que testou o APK da v1.0.0 em um Samsung Galaxy S25 com a atualização mais recente do Android disponível na ocasião. O teste ficou sem vídeo ou outro registro do aparelho. | Data, versão exata do Android e resultados por fluxo. |
-| Notificações (UC05/UC14) | O recebimento dos alertas no aparelho segue sem confirmação específica. | Registrar o resultado com notificações permitidas e bloqueadas e verificar os alertas de limite e conquistas conforme as preferências. |
-| Envio e retorno das clientes | A equipe informou o envio do APK da v1.0.0 em **08/12/2026** e relatou que, na entrega, as clientes disseram que o app estava ótimo e atendeu às suas expectativas. | Canal e comprovante do envio, registro direto do retorno e resultados de homologação por fluxo. |
+| Teste gravado em aparelho | Em **09/12/2026**, a equipe testou o APK **UniCash v1.0.0** em um **Samsung Galaxy A56 com Android 16**. As ações e os resultados por fluxo estão na [tabela da gravação de 09/12](fluxos_verificacao_dod.md#gravacao-em-android-de-09122026). | Os cenários ainda pendentes constam na [matriz por caso de uso](fluxos_verificacao_dod.md#matriz-por-caso-de-uso). |
+| Relato de teste sem gravação | A equipe informou um teste do APK v1.0.0 em um Samsung Galaxy S25. | Data, versão exata do Android e resultados por fluxo. |
+| Notificações (UC05/UC14) | Os avisos de limite e a tela de preferências estão registrados na [tabela da gravação de 09/12](fluxos_verificacao_dod.md#gravacao-em-android-de-09122026). | Reproduzir o disparo por travessia e conferir o efeito das permissões e preferências de alertas e conquistas. |
+| Envio e retorno das clientes | O APK foi enviado em **08/12/2026**, via WhatsApp. A [issue #171](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/171#issuecomment-7548556650) registra o retorno geral positivo de Leinad. | Resultados de homologação por fluxo em aparelho. |
 
 ## UC01 — Gerenciar receitas
 
@@ -41,4 +42,5 @@ O APK não oferece criptografia própria da base local nem bloqueio de acesso no
 | Versão | Data | Descrição | Autor |
 | --- | --- | --- | --- |
 | 1.1 | 08/12/2026 | Registra instalação, limitações, teste e envio do APK v1.0.0. | Equipe UniCash |
-
+| 1.2 | 09/12/2026 | Vincula a matriz por UC, os roteiros da #168 e os trechos observados em Android. | Equipe UniCash |
+| 1.3 | 09/12/2026 | Identifica o aparelho, o Android e a versão do APK da gravação e vincula o registro das ações e dos resultados por fluxo. | Equipe UniCash |
