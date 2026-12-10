@@ -1,0 +1,22 @@
+# Escolhe uma data no calendário nativo do Android. O calendário abre no mês atual: o campo
+# começa vazio (receita) ou com hoje (despesa). Parâmetro: DATA (DD/MM/AAAA).
+# Pressupõe o emulador em inglês ("Previous month", "Next month" e "OK" do DatePickerDialog).
+appId: br.unb.unicash
+---
+- tapOn:
+    id: "campo-data"
+- runScript: data-calendario.js
+- repeat:
+    while:
+      true: ${output.voltas > 0}
+    commands:
+      - tapOn: "Previous month"
+      - runScript: passo-calendario.js
+- repeat:
+    while:
+      true: ${output.voltas < 0}
+    commands:
+      - tapOn: "Next month"
+      - runScript: passo-calendario.js
+- tapOn: ${output.dia}
+- tapOn: "OK"

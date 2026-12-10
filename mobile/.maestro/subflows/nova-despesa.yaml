@@ -1,0 +1,15 @@
+# Registra uma despesa única pelo formulário do UC02.
+# Parâmetros: TITULO, VALOR (ex.: "100,00"), DATA (DD/MM/AAAA). DEEP_LINK vem do fluxo que chama.
+appId: br.unb.unicash
+---
+- openLink: ${DEEP_LINK}despesas/nova
+- tapOn: "Ex.: Conta de energia"
+- inputText: ${TITULO}
+- tapOn: "0,00"
+- inputText: ${VALOR}
+- hideKeyboard
+- runFlow:
+    file: escolher-data.yaml
+    env: { DATA: "${DATA}" }
+- tapOn: "Salvar despesa"
+- waitForAnimationToEnd

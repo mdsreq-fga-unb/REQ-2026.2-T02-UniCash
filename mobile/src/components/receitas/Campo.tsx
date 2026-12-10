@@ -22,6 +22,7 @@ export function Campo({ rotulo, erro, prefixo, acao, abaixo, compacto, style, ao
           accessibilityRole="button"
           accessibilityLabel={rotulo}
           accessibilityValue={{ text: rest.value || rest.placeholder }}
+          testID={rest.testID}
           onPress={aoPressionar}
           disabled={rest.editable === false}
           style={[estilos.entrada, compacto && estilos.entradaCompacta, erro && estilos.entradaErro]}

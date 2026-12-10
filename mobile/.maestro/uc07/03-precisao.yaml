@@ -1,0 +1,20 @@
+# UC07 · RNF07/RN21: receitas de R$ 0,10 e R$ 0,20 no mesmo mês somam exatamente R$ 0,30 no detalhe.
+appId: br.unb.unicash
+name: "UC07 03 - Precisão dos valores"
+tags: [uc07]
+env:
+  DEEP_LINK: "unicash://"
+  TELA: "padrao"
+---
+- runFlow: ../subflows/abrir-app-limpo.yaml
+- runScript: ../subflows/datas-uc07.js
+- runFlow: { file: ../subflows/nova-receita.yaml, env: { TITULO: "Troco A", VALOR: "0,10", DATA: "${output.dataM0}" } }
+- runFlow: { file: ../subflows/nova-receita.yaml, env: { TITULO: "Troco B", VALOR: "0,20", DATA: "${output.dataM0}" } }
+- openLink: ${DEEP_LINK}
+- scrollUntilVisible:
+    element:
+      id: "evolucao-detalhe"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "Receitas R\\$.0,30 · Despesas R\\$.0,00"
+- takeScreenshot: artefatos/uc07/${TELA}-04-precisao

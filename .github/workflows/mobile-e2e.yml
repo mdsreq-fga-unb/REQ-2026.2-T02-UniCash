@@ -90,7 +90,7 @@ jobs:
           TOKEN: ${{ github.token }}
           DESTINO: pr-${{ github.event.pull_request.number || 'manual' }}/execucao-${{ github.run_id }}-${{ github.run_attempt }}
         run: |
-          # Os diretórios de saída do Maestro têm espaços no nome (ex.: "UC13 01 - Estado vazio"),
+          # Os diretórios de saída do Maestro têm espaços no nome (ex.: "UC07 02 - Gráfico e toque na barra"),
           # então a lista é lida linha a linha, sem separar por palavras.
           arquivos=$(find . \( -path ./node_modules -prune \) -o \( -path '*artefatos*' \( -name '*.png' -o -name '*.mp4' \) -print \))
           if [ -z "$arquivos" ]; then echo "Nenhum print ou vídeo gerado."; exit 0; fi
@@ -103,15 +103,18 @@ jobs:
             echo "# Evidências dos testes E2E (Maestro), geradas pelo workflow mobile-e2e.yml" > "$RUNNER_TEMP/evid/README.md"
           fi
           lista=""
-          mkdir -p "$RUNNER_TEMP/evid/$DESTINO/uc13"
           while IFS= read -r f; do
             base=$(basename "$f")
             # Prints de falha do Maestro (saida/<data>/<fluxo>/screenshots/) têm o mesmo nome em
             # todos os fluxos; o nome do fluxo vai na frente para um não sobrescrever o outro.
             case "$f" in
-              */saida/*/screenshots/*) base="$(basename "$(dirname "$(dirname "$f")")")-$base" ;;
+              */saida*/*/screenshots/*) base="$(basename "$(dirname "$(dirname "$f")")")-$base" ;;
             esac
-            nome="uc13/$(echo "$base" | tr ' ' '-')"
+            # Pasta do caso de uso tirada do caminho ou do nome do fluxo (ex.: artefatos/uc07/,
+            # "UC13 01 - Estado vazio"); o vídeo e o que não tem UC vão para geral/.
+            uc=$(echo "$f" | grep -oiE 'uc[0-9]{2}' | tail -1 | tr '[:upper:]' '[:lower:]')
+            nome="${uc:-geral}/$(echo "$base" | tr ' ' '-')"
+            mkdir -p "$RUNNER_TEMP/evid/$DESTINO/${uc:-geral}"
             cp "$f" "$RUNNER_TEMP/evid/$DESTINO/$nome"
             lista="$lista $nome"
           done <<< "$arquivos"
@@ -129,7 +132,7 @@ jobs:
         env:
           URL_EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          node ../.github/scripts/resumo-e2e.mjs .maestro/artefatos/relatorio.xml "${{ steps.evidencias.outputs.url }}" ${{ steps.evidencias.outputs.lista }} -- resumo-e2e.md
+          node ../.github/scripts/resumo-e2e.mjs .maestro/artefatos/relatorio.xml,.maestro/artefatos/relatorio-360dp.xml "${{ steps.evidencias.outputs.url }}" ${{ steps.evidencias.outputs.lista }} -- resumo-e2e.md
           cat resumo-e2e.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Comentar resultado no PR
@@ -143,7 +146,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: e2e-uc13
+          name: e2e-maestro
           path: |
             mobile/.maestro/artefatos/
             mobile/artefatos/

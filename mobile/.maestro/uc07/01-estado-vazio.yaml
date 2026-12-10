@@ -1,0 +1,19 @@
+# UC07 · FA02: sem lançamentos, o resumo mostra o estado vazio e a seção "Evolução mensal" não aparece.
+# TELA identifica o tamanho de tela nos prints (padrão ou 360dp, ver rodar-ci.sh).
+appId: br.unb.unicash
+name: "UC07 01 - Estado vazio"
+tags: [uc07]
+env:
+  DEEP_LINK: "unicash://"
+  TELA: "padrao"
+---
+- runFlow: ../subflows/abrir-app-limpo.yaml
+# O estado vazio fica abaixo dos atalhos: em telas pequenas é preciso rolar.
+- scrollUntilVisible:
+    element: "Ver tutorial"
+    direction: DOWN
+    timeout: 20000
+- assertVisible: "Nenhum lançamento ainda"
+- assertVisible: "Ver tutorial"
+- assertNotVisible: "Evolução mensal"
+- takeScreenshot: artefatos/uc07/${TELA}-01-estado-vazio

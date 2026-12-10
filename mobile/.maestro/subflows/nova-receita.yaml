@@ -7,11 +7,9 @@ appId: br.unb.unicash
 - inputText: ${TITULO}
 - tapOn: "0,00"
 - inputText: ${VALOR}
-- tapOn:
-    text: "DD/MM/AAAA"
-    index: 0
-- eraseText: 12
-- inputText: ${DATA}
 - hideKeyboard
+- runFlow:
+    file: escolher-data.yaml
+    env: { DATA: "${DATA}" }
 - tapOn: "Salvar receita"
 - waitForAnimationToEnd

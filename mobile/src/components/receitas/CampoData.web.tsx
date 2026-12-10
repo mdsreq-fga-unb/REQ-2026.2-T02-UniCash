@@ -2,7 +2,7 @@ import { mascararData } from '@/features/receitas/dates';
 import { Campo } from './Campo';
 import type { CampoDataProps } from './CampoData';
 
-export function CampoData({ mesReferencia, onChangeText, rotulo, value, compacto, erro, abaixo, editable }: CampoDataProps) {
+export function CampoData({ mesReferencia, onChangeText, rotulo, value, compacto, erro, abaixo, editable, testID }: CampoDataProps) {
   return (
     <Campo
       rotulo={rotulo}
@@ -11,6 +11,7 @@ export function CampoData({ mesReferencia, onChangeText, rotulo, value, compacto
       erro={erro}
       abaixo={abaixo}
       editable={editable}
+      testID={testID}
       placeholder={mesReferencia ? 'AAAA-MM' : 'DD/MM/AAAA'}
       keyboardType="number-pad"
       onChangeText={(texto) => onChangeText(mesReferencia

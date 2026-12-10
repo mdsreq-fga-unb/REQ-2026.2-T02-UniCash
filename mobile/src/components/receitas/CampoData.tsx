@@ -7,7 +7,7 @@ import { cores, raio } from '@/lib/theme';
 import { IconePrototipo } from '@/components/IconePrototipo';
 import { Campo, type CampoProps } from './Campo';
 
-export type CampoDataProps = Pick<CampoProps, 'rotulo' | 'compacto' | 'erro' | 'abaixo' | 'editable'> & {
+export type CampoDataProps = Pick<CampoProps, 'rotulo' | 'compacto' | 'erro' | 'abaixo' | 'editable' | 'testID'> & {
   value: string;
   onChangeText: (valor: string) => void;
   mesReferencia?: boolean;
