@@ -503,7 +503,7 @@ A classificação abaixo é uma **proposta técnica de priorização para a impl
 
 A coluna **Dados reais** indica se a pendência impede uma avaliação segura com dados reais. “Parcial” significa que a avaliação controlada com dados fictícios pode ocorrer, mas o fluxo afetado não deve ser considerado validado para uso real.
 
-**Situação em 10/12/2026.** A classificação histórica é preservada sem reclassificação. A tabela abaixo resume o estado atual das issues nominalmente listadas nas seções seguintes.
+**Situação em 10/12/2026.** O conjunto relacionado ao replanejamento tem **41 issues** na classificação histórica: 7 P0, 14 P1 e 20 P2. A consulta nominal recuperou 40; a #174 retorna HTTP 410 e não foi inventariada. A classificação é preservada sem reclassificação. A tabela abaixo resume o estado atual das issues nominalmente listadas nas seções seguintes.
 
 | Prioridade histórica | Total | Encerradas | Correção em PR aberto | Abertas sem PR | Leitura |
 | --- | --- | --- | --- | --- | --- |
@@ -650,10 +650,10 @@ O diagrama da linha do tempo no início desta página é **histórico** e foi pr
 - O encerramento de #142, #151 e #152 não comprova, isoladamente, isolamento entre contas, prazos da RN04, política de backups, validação da D35 ou homologação formal.
 - Os PRs #186 a #190 estão abertos, sem revisão formal e sem integração à `main`; não devem ser atribuídos ao APK v1.0.0.
 - A gravação do Galaxy A56 cobre apenas os fluxos registrados e não equivale à homologação de todos os UCs.
-- Dependem de validação da cliente ou de conciliação do registro: #71, #143, #144, #149, #150 e #171.
-- Dependem de Firebase real e Rules: #142, #151 e #163.
-- Dependem de aparelho e notificações: #141, #148 e #171.
-- Dependem de migração nativa: #156.
+- Dependem de validação da cliente ou de conciliação do registro: #71, #143, #149 e #171; #144 e #150 estão encerradas, mas a validação correspondente não está comprovada.
+- Dependem de Firebase real e Rules: #163; #142 e #151 foram encerradas com evidência real de alcance parcial.
+- Dependem de aparelho e notificações: #148 e #171; #141 foi encerrada, mas a cobertura do RNF35 por todos os UCs não está detalhada.
+- Depende de migração nativa: #156 foi encerrada; a revalidação no APK v1.0.0 permanece pendente.
 - Depende de identificação da versão: #170.
 - Não há exportação atual do Kanban; o WIP real e os revisores não estão confirmados.
 - Caio não foi incluído na distribuição; não há evidência de disponibilidade ou acordo.
