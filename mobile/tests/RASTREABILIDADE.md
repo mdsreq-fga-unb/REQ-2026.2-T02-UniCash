@@ -528,7 +528,9 @@ Limites mínimos em `jest.config.js` para `src/**/evolucao/**` (e `src/**/resumo
 
 ## UC05 — Monitorar limites de gastos
 
-A [issue #32](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/32) e o [manual do UC05](MANUAL-UC05.md) registram o escopo entregue, a integração com UC09 e RF12 e os cenários de notificação em aparelho, incluindo offline. A cobertura automatizada da EX02 está em [alertas-uc05.test.ts](service/alertas-uc05.test.ts).
+A [issue #32](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/32) e o [manual do UC05](MANUAL.md#uc05--monitorar-limites-de-gastos) registram o escopo entregue, a integração com UC09 e RF12 e os cenários de notificação em aparelho, incluindo offline. A cobertura automatizada da EX02 está em [alertas-uc05.test.ts](service/alertas-uc05.test.ts). O mesmo arquivo cobre a nova travessia do limite (RN03), a preferência do UC14 e as metas de gasto (RN22). Os avisos das metas de gasto não são sincronizados.
+
+O recálculo dos indicadores do UC09 e dos alertas do UC05 ao criar, editar ou excluir categorias ([issue #155](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/155)) está em [categorias-recalculo.test.ts](service/categorias-recalculo.test.ts).
 
 ## UC14 — Configurar notificações (D25)
 

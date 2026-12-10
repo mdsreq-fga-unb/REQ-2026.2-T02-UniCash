@@ -386,6 +386,24 @@ describe('Persistência local e sincronização (RN06, RN07, RF62)', () => {
     expect(mockNuvem.get(caminhoAlerta)).toMatchObject({ gasto_centavos: 8000 });
   });
 
+  it('mantém só no aparelho o aviso de uma meta de gasto (UC05, UC12)', async () => {
+    await notificationPreferences.definir('limite', true);
+    await criarMeta({ objetivo: 'Economizar', tipo: 'gasto', valorAlvoCentavos: 10_000, prazo: '2026-12-31' });
+    await registrarDespesa({
+      data: '2026-10-16', titulo: 'Compra', valorCentavos: 8000, categoriaId: null,
+      descricao: null, fixaOuVariavel: null, essencial: null, recorrencia: null,
+    });
+    const emitir = jest.fn(async () => {});
+    const notificador = { disponivel: async () => true, emitir };
+    await emitirAlertasPendentes(notificador);
+    await sincronizarPendentes();
+    await restaurarDaNuvem();
+    await emitirAlertasPendentes(notificador);
+
+    expect([...mockNuvem.keys()].filter((caminho) => caminho.includes('/alertas/'))).toEqual([]);
+    expect(emitir).toHaveBeenCalledTimes(1);
+  });
+
   it('remove alertas já sincronizados após excluir a categoria offline (UC05)', async () => {
     await notificationPreferences.definir('limite', true);
     const id = await criarCategoria({ nome: 'Compras', limite: { tipo: 'valor', valor: 10000 } });
