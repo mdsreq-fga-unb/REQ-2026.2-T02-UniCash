@@ -2,8 +2,14 @@
 appId: br.unb.unicash
 ---
 - openLink: ${DEEP_LINK}perfil
+# A linha Conquistas fica no fim do Perfil, fora da tela inicial.
+- scrollUntilVisible:
+    element:
+      id: "abrir-conquistas"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: "abrir-conquistas"
 - extendedWaitUntil:
-    visible: "Total de pontos"
+    visible: "XP total"
     timeout: 10000

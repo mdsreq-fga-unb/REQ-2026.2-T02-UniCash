@@ -38,7 +38,11 @@ env:
 # Passos 5 e 6: tocar na barra de dois meses atrás leva o seletor e o detalhe para esse mês.
 - tapOn:
     id: ${output.barraM2}
-- assertVisible: "Receitas R\\$.800,00 · Despesas R\\$.450,00"
+# O detalhe fica abaixo do gráfico: rola até ele antes de conferir o texto.
+- scrollUntilVisible:
+    element: "Receitas R\\$.800,00 · Despesas R\\$.450,00"
+    direction: DOWN
+    timeout: 20000
 - scrollUntilVisible:
     element:
       id: "mes-selecionado"

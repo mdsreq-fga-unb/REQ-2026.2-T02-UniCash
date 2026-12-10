@@ -8,6 +8,11 @@ env:
   TELA: "padrao"
 ---
 - runFlow: ../subflows/abrir-app-limpo.yaml
+# O estado vazio fica abaixo dos atalhos: em telas pequenas é preciso rolar.
+- scrollUntilVisible:
+    element: "Ver tutorial"
+    direction: DOWN
+    timeout: 20000
 - assertVisible: "Nenhum lançamento ainda"
 - assertVisible: "Ver tutorial"
 - assertNotVisible: "Evolução mensal"
