@@ -2,11 +2,16 @@ import { getDb } from '@/db/database';
 import { criarCategoria, editarCategoria, excluirCategoria, semearCategoriasPadrao } from '@/features/categorias/service';
 import { editarDespesa, excluirDespesa, registrarDespesa } from '@/features/despesas/service';
 import type { DespesaInput } from '@/features/despesas/types';
-import { registrarReceita } from '@/features/receitas/service';
-import { definirPreferenciaAlerta, type Alerta } from '@/features/alertas/service';
+import { criarMeta, editarMeta, excluirMeta } from '@/features/metas/service';
+import type { MetaInput } from '@/features/metas/types';
+import { editarReceita, registrarReceita } from '@/features/receitas/service';
+import type { Alerta } from '@/features/alertas/service';
+import { definirSessao } from '@/features/conta/sessao';
+import { notificationPreferences } from '@/features/notificacoes/preferencias';
 import { emitirAlertasPendentes } from '@/features/alertas/notificacoes';
 import { instalarBanco, type BancoFalso } from '../helpers/fakeDb';
 import { input } from '../helpers/dados';
+import { fixarHoje, restaurarTempo } from '../helpers/tempo';
 
 describe('UC05 — Monitorar limites de gastos', () => {
   let banco: BancoFalso;
@@ -34,6 +39,7 @@ describe('UC05 — Monitorar limites de gastos', () => {
 
   beforeEach(async () => {
     banco = instalarBanco();
+    await notificationPreferences.definir('limite', true);
     categoriaId = await criarCategoria({ nome: 'Mercado', limite: { tipo: 'valor', valor: 10_000 } });
   });
 
@@ -52,10 +58,10 @@ describe('UC05 — Monitorar limites de gastos', () => {
     expect(alertas()[1]).toMatchObject({ tipo: 'ultrapassagem', gasto_centavos: 10001 });
     await emitirAlertasPendentes(local);
     expect(local.emitir).toHaveBeenCalledTimes(2);
-    expect(local.emitir.mock.calls[0][2]).toContain('Mercado (2026-10)');
+    expect(local.emitir.mock.calls[0][2]).toContain('Categoria Mercado (2026-10)');
   });
 
-  it('gera só ultrapassagem em um salto, deduplica no mês e volta a emitir no mês seguinte', async () => {
+  it('gera só ultrapassagem em um salto e emite de novo na nova travessia e no mês seguinte', async () => {
     const local = notificador();
     await registrarDespesa(despesa(15000));
     expect(alertas().map((a) => a.tipo)).toEqual(['ultrapassagem']);
@@ -64,13 +70,66 @@ describe('UC05 — Monitorar limites de gastos', () => {
     const id = banco.despesas()[0].id;
     await editarDespesa(id, despesa(7000));
     await editarDespesa(id, despesa(15000));
+    expect(alertas()).toEqual([expect.objectContaining({ tipo: 'ultrapassagem', emitido_em: null })]);
     await emitirAlertasPendentes(local);
-    expect(local.emitir).toHaveBeenCalledTimes(1);
+    expect(local.emitir).toHaveBeenCalledTimes(2);
 
     await registrarDespesa(despesa(15000, { data: '2026-11-01' }));
     await emitirAlertasPendentes(local);
-    expect(local.emitir).toHaveBeenCalledTimes(2);
+    expect(local.emitir).toHaveBeenCalledTimes(3);
     expect(alertas().map((a) => a.periodo)).toEqual(['2026-10', '2026-11']);
+  });
+
+  /** Altera o gasto passo a passo, emite após cada um e devolve os avisos apresentados. */
+  async function avisosAoGastar(...gastos: number[]) {
+    const local = notificador();
+    const avisos: string[][] = [];
+    await registrarDespesa(despesa(gastos[0]));
+    const { id } = banco.despesas()[0];
+    for (const [i, gasto] of gastos.entries()) {
+      if (i > 0) await editarDespesa(id, despesa(gasto));
+      local.emitir.mockClear();
+      await emitirAlertasPendentes(local);
+      avisos.push(local.emitir.mock.calls.map(([, titulo]) => titulo));
+    }
+    return avisos;
+  }
+  const PROXIMO = ['Limite de gastos próximo'];
+  const ULTRAPASSADO = ['Limite de gastos ultrapassado'];
+
+  it.each([
+    ['nova aproximação após cair abaixo de 80%', [8000, 7999, 8000], [PROXIMO, [], PROXIMO]],
+    ['permanência na faixa de aproximação não repete', [8000, 9000, 10_000, 8500], [PROXIMO, [], [], []]],
+    ['permanência acima de 100% não repete', [10_001, 12_000, 15_000], [ULTRAPASSADO, [], []]],
+    ['volta de acima de 100% para a faixa de 80% a 100% não avisa', [10_001, 10_000, 8000], [ULTRAPASSADO, [], []]],
+    ['nova ultrapassagem a partir da faixa de 80% a 100%', [10_001, 9000, 10_001], [ULTRAPASSADO, [], ULTRAPASSADO]],
+    ['nova aproximação após ultrapassar e cair abaixo de 80%', [8000, 10_001, 5000, 8000], [PROXIMO, ULTRAPASSADO, [], PROXIMO]],
+    ['salto repetido de abaixo de 80% para acima de 100%', [10_001, 5000, 10_001], [ULTRAPASSADO, [], ULTRAPASSADO]],
+  ])('RN03: %s', async (_caso, gastos, esperados) => {
+    expect(await avisosAoGastar(...gastos)).toEqual(esperados);
+  });
+
+  it('RN03: o limite alterado também provoca nova travessia', async () => {
+    const local = notificador();
+    await registrarDespesa(despesa(8000));
+    await emitirAlertasPendentes(local);
+    await editarCategoria(categoriaId, { nome: 'Mercado', limite: { tipo: 'valor', valor: 20_000 } });
+    await editarCategoria(categoriaId, { nome: 'Mercado', limite: { tipo: 'valor', valor: 10_000 } });
+    await emitirAlertasPendentes(local);
+    expect(local.emitir).toHaveBeenCalledTimes(2);
+  });
+
+  it('RN03: a receita alterada provoca nova travessia do limite percentual', async () => {
+    const local = notificador();
+    await editarCategoria(categoriaId, { nome: 'Mercado', limite: { tipo: 'percentual_renda', valor: 5000 } });
+    await registrarReceita(input({ valorCentavos: 10_000 }));
+    const { id } = banco.receitas()[0];
+    await registrarDespesa(despesa(4000));
+    await emitirAlertasPendentes(local);
+    await editarReceita(id, input({ valorCentavos: 20_000 }));
+    await editarReceita(id, input({ valorCentavos: 10_000 }));
+    await emitirAlertasPendentes(local);
+    expect(local.emitir).toHaveBeenCalledTimes(2);
   });
 
   it('calcula limite percentual só quando há renda no período', async () => {
@@ -109,21 +168,201 @@ describe('UC05 — Monitorar limites de gastos', () => {
     expect(alertas()).toEqual([]);
   });
 
-  it.each(['aproximacao', 'ultrapassagem'] as const)(
-    'mantém o cálculo com %s desativado e emite apenas o outro tipo',
-    async (desativado) => {
-      await definirPreferenciaAlerta(desativado, false);
+  describe('preferência "limite" do UC14 (RF58)', () => {
+    it('sem escolha gravada, começa desligada e não emite (D25)', async () => {
+      banco.sqlite.exec('DELETE FROM preferencias_notificacao');
+      const local = notificador();
+      await registrarDespesa(despesa(8000));
+      await expect(emitirAlertasPendentes(local)).resolves.toBe(false);
+      expect(local.emitir).not.toHaveBeenCalled();
+      expect(local.disponivel).not.toHaveBeenCalled();
+    });
+
+    it('desligada, vale para os dois tipos, mantém o consumo e não guarda avisos para depois (FA06)', async () => {
+      const local = notificador();
+      await notificationPreferences.definir('limite', false);
       await registrarDespesa(despesa(8000));
       await registrarDespesa(despesa(11000, { data: '2026-09-16' }));
-
-      const local = notificador();
       await emitirAlertasPendentes(local);
-      expect(alertas()).toHaveLength(2);
-      expect(alertas().find((alerta) => alerta.tipo === desativado)?.emitido_em).toBeNull();
-      expect(alertas().find((alerta) => alerta.tipo !== desativado)?.emitido_em).toEqual(expect.any(String));
+      expect(banco.despesas()).toHaveLength(2);
+
+      await notificationPreferences.definir('limite', true);
+      await emitirAlertasPendentes(local);
+      expect(local.emitir).not.toHaveBeenCalled();
+
+      // A escolha vale a partir da próxima avaliação.
+      await registrarDespesa(despesa(2001));
+      await emitirAlertasPendentes(local);
+      expect(local.emitir.mock.calls.map(([, titulo]) => titulo)).toEqual(ULTRAPASSADO);
+    });
+
+    it('a preferência "conquistas" não interfere nos avisos de limite', async () => {
+      const local = notificador();
+      await notificationPreferences.definir('conquistas', false);
+      await registrarDespesa(despesa(8000));
+      await emitirAlertasPendentes(local);
       expect(local.emitir).toHaveBeenCalledTimes(1);
-    },
-  );
+    });
+
+    it('desligada no meio da emissão, interrompe os avisos restantes', async () => {
+      const local = notificador();
+      await registrarDespesa(despesa(8000));
+      await registrarDespesa(despesa(8000, { data: '2026-09-16' }));
+      local.emitir.mockImplementationOnce(async () => {
+        await notificationPreferences.definir('limite', false);
+      });
+      await expect(emitirAlertasPendentes(local)).resolves.toBe(true);
+      expect(local.emitir).toHaveBeenCalledTimes(1);
+    });
+
+    it('usa a escolha do dono da sessão e não descarta avisos de outro dono (RNF03)', async () => {
+      const local = notificador();
+      await registrarDespesa(despesa(8000));
+      try {
+        definirSessao({ status: 'ativa', uid: 'ana', email: 'ana@exemplo.com' });
+        await emitirAlertasPendentes(local);
+        expect(local.emitir).not.toHaveBeenCalled();
+        expect(alertas()).toHaveLength(1);
+      } finally {
+        definirSessao({ status: 'sem-sessao' });
+      }
+      await emitirAlertasPendentes(local);
+      expect(local.emitir).toHaveBeenCalledTimes(1);
+    });
+
+    it('falha ao ler a preferência não emite nem descarta o aviso', async () => {
+      const local = notificador();
+      await registrarDespesa(despesa(8000));
+      const ler = jest.spyOn(notificationPreferences, 'listar').mockRejectedValueOnce(new Error('falha'));
+      try {
+        await expect(emitirAlertasPendentes(local)).rejects.toThrow('falha');
+      } finally {
+        ler.mockRestore();
+      }
+      expect(alertas()).toHaveLength(1);
+      await emitirAlertasPendentes(local);
+      expect(local.emitir).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('metas de gasto (RN03, RN22)', () => {
+    const meta = (extra: Partial<MetaInput> = {}): MetaInput => ({
+      objetivo: 'Economizar', tipo: 'gasto', valorAlvoCentavos: 10_000, prazo: '2026-12-15', ...extra,
+    });
+    const semCategoria = (valor: number, extra: Partial<DespesaInput> = {}) =>
+      despesa(valor, { categoriaId: null, ...extra });
+
+    beforeEach(() => fixarHoje('2026-10-10'));
+    afterEach(restaurarTempo);
+
+    it('avisa em 80% e acima de 100% do total de despesas, identificando a meta na mensagem', async () => {
+      const local = notificador();
+      const id = await criarMeta(meta());
+      await editarCategoria(categoriaId, { nome: 'Mercado', limite: null });
+      await registrarDespesa(despesa(5000));
+      await registrarDespesa(semCategoria(2999));
+      expect(alertas()).toEqual([]);
+
+      await registrarDespesa(semCategoria(1));
+      expect(alertas()).toEqual([expect.objectContaining({ tipo: 'aproximacao', ref_id: id, gasto_centavos: 8000 })]);
+      await registrarDespesa(semCategoria(2000));
+      expect(alertas()).toHaveLength(1);
+      await emitirAlertasPendentes(local);
+      await registrarDespesa(semCategoria(1));
+      await emitirAlertasPendentes(local);
+
+      expect(local.emitir.mock.calls.map(([, titulo]) => titulo)).toEqual([...PROXIMO, ...ULTRAPASSADO]);
+      expect(local.emitir.mock.calls[0][2]).toMatch(/^Meta de gasto Economizar \(2026-10\): gasto de R\$\s100,00 de um limite de R\$\s100,00\.$/);
+    });
+
+    it('a meta e a categoria avisam de forma independente', async () => {
+      const local = notificador();
+      await criarMeta(meta({ valorAlvoCentavos: 20_000 }));
+      await registrarDespesa(despesa(8000));
+      await registrarDespesa(semCategoria(8000));
+      await emitirAlertasPendentes(local);
+      expect(local.emitir.mock.calls.map(([, , mensagem]) => mensagem.split(' (')[0]).sort())
+        .toEqual(['Categoria Mercado', 'Meta de gasto Economizar']);
+    });
+
+    it('segue a regra de nova travessia e avalia cada mês em separado', async () => {
+      const local = notificador();
+      await criarMeta(meta());
+      await registrarDespesa(semCategoria(8000));
+      await registrarDespesa(semCategoria(8000, { data: '2026-11-05' }));
+      await emitirAlertasPendentes(local);
+      const { id } = banco.despesas()[0];
+      await editarDespesa(id, semCategoria(7000));
+      await editarDespesa(id, semCategoria(8000));
+      await emitirAlertasPendentes(local);
+      expect(local.emitir).toHaveBeenCalledTimes(3);
+    });
+
+    it('considera só as despesas dentro da vigência', async () => {
+      await criarMeta(meta());
+      await registrarDespesa(semCategoria(20_000, { data: '2026-10-09' }));
+      await registrarDespesa(semCategoria(20_000, { data: '2026-12-16' }));
+      expect(alertas()).toEqual([]);
+      await registrarDespesa(semCategoria(8000, { data: '2026-12-15' }));
+      expect(alertas()).toEqual([expect.objectContaining({ tipo: 'aproximacao', periodo: '2026-12', gasto_centavos: 8000 })]);
+    });
+
+    it('criar a meta ou mudar o valor alvo também provoca a travessia', async () => {
+      await registrarDespesa(semCategoria(8500));
+      const id = await criarMeta(meta());
+      expect(alertas().map((a) => a.tipo)).toEqual(['aproximacao']);
+      await editarMeta(id, meta({ valorAlvoCentavos: 8000 }));
+      expect(alertas()).toEqual([expect.objectContaining({ tipo: 'ultrapassagem', limite_centavos: 8000 })]);
+      await editarMeta(id, meta({ valorAlvoCentavos: 50_000 }));
+      expect(alertas()).toEqual([]);
+    });
+
+    it('mudar o prazo recalcula o consumo da vigência', async () => {
+      const id = await criarMeta(meta());
+      await registrarDespesa(semCategoria(9000, { data: '2026-12-10' }));
+      expect(alertas()).toHaveLength(1);
+      await editarMeta(id, meta({ prazo: '2026-12-01' }));
+      expect(alertas()).toEqual([]);
+    });
+
+    it('excluir a meta descarta os avisos ainda não apresentados e mantém as despesas', async () => {
+      const local = notificador();
+      const id = await criarMeta(meta());
+      await registrarDespesa(semCategoria(8000));
+      await excluirMeta(id);
+      await emitirAlertasPendentes(local);
+      expect(alertas()).toEqual([]);
+      expect(local.emitir).not.toHaveBeenCalled();
+      expect(banco.despesas()).toHaveLength(1);
+    });
+
+    it('descarta o aviso pendente de uma meta excluída em outro aparelho', async () => {
+      const local = notificador();
+      const id = await criarMeta(meta());
+      await registrarDespesa(semCategoria(8000));
+      banco.sqlite.prepare("UPDATE metas SET excluido_em = '2026-10-16' WHERE id = ?").run(id);
+      await emitirAlertasPendentes(local);
+      expect(local.emitir).not.toHaveBeenCalled();
+      expect(alertas()).toEqual([]);
+    });
+
+    it('metas de investimento e metas sem início não avisam', async () => {
+      await criarMeta(meta({ tipo: 'investimento', valorAcumuladoCentavos: 9000 }));
+      const id = await criarMeta(meta());
+      banco.sqlite.prepare('UPDATE metas SET inicio = NULL WHERE id = ?').run(id);
+      await registrarDespesa(semCategoria(8000));
+      expect(alertas()).toEqual([]);
+    });
+
+    it('com o tipo "limite" desligado, a meta não avisa', async () => {
+      const local = notificador();
+      await notificationPreferences.definir('limite', false);
+      await criarMeta(meta());
+      await registrarDespesa(semCategoria(8000));
+      await emitirAlertasPendentes(local);
+      expect(local.emitir).not.toHaveBeenCalled();
+    });
+  });
 
   it('remove um alerta já emitido ao excluir a categoria', async () => {
     await registrarDespesa(despesa(8000));

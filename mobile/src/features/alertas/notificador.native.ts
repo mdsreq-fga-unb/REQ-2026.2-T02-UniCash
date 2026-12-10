@@ -31,13 +31,7 @@ export const notificadorLocal: NotificadorDeLimite = {
     return (await Notifications.requestPermissionsAsync()).granted;
   },
   async emitir(identifier, title, body) {
-    const [agendadas, apresentadas] = await Promise.all([
-      Notifications.getAllScheduledNotificationsAsync(),
-      Notifications.getPresentedNotificationsAsync(),
-    ]);
-    if (agendadas.some((notificacao) => notificacao.identifier === identifier) ||
-        apresentadas.some(({ request }) => request.identifier === identifier)) return;
-
+    // Com o mesmo identificador, o aviso de uma nova travessia substitui o anterior na bandeja.
     await Notifications.scheduleNotificationAsync({
       identifier,
       content: { title, body },

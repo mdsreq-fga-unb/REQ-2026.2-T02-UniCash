@@ -140,7 +140,6 @@ export default function Perfil() {
           <Text style={estilos.tituloSecao} accessibilityRole="header">Finanças</Text>
           <Linha rotulo="Categorias" onPress={() => router.push('/categorias')} />
           <Linha rotulo="Configurações financeiras" onPress={() => router.push('/configuracoes-financeiras')} />
-          <Linha rotulo="Preferências de alertas" onPress={() => router.push('/preferencias-alertas')} />
         </View>
         {ativa && <Linha rotulo="Sair" icone="sair" onPress={abrirSaida} />}
       </ScrollView>

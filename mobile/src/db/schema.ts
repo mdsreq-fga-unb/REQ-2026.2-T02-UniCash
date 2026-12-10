@@ -457,6 +457,7 @@ export const DDL_PREFERENCIAS_ALERTAS_V8 = `
   );
 `;
 
+/** Sem uso desde que o UC05 passou a seguir o tipo "limite" do UC14 (D25); mantida pelas migrações. */
 export const DDL_PREFERENCIAS_ALERTAS_POR_TIPO = `
   CREATE TABLE IF NOT EXISTS preferencias_alertas_por_tipo (
     tipo TEXT PRIMARY KEY NOT NULL CHECK (tipo IN ('aproximacao', 'ultrapassagem')),

@@ -1,7 +1,7 @@
 
 import Database from 'better-sqlite3';
 import { getDb } from '@/db/database';
-import { ESQUEMA_SQL } from '@/db/schema';
+import { DDL_PREFERENCIAS_NOTIFICACAO, ESQUEMA_SQL } from '@/db/schema';
 
 export interface BancoFalso {
   sqlite: Database.Database;
@@ -23,7 +23,7 @@ export interface BancoFalso {
 /** Instala um SQLite em memória no lugar de getDb(), com a mesma semântica de transação do expo-sqlite. */
 export function instalarBanco(): BancoFalso {
   const sqlite = new Database(':memory:');
-  sqlite.exec(ESQUEMA_SQL);
+  sqlite.exec(ESQUEMA_SQL + DDL_PREFERENCIAS_NOTIFICACAO);
   let falharEm: number | null = null;
 
   const banco: BancoFalso = {

@@ -3,6 +3,7 @@ import { getDb } from '@/db/database';
 import { consultarConquistas } from '@/features/conquistas/consulta';
 import { avaliarEEmitir } from '@/features/conquistas/emissao';
 import { criarEmissorSimulado } from '@/features/conquistas/emissor';
+import { notificationPreferences } from '@/features/notificacoes/preferencias';
 import { criarPermissaoSimulada } from '@/features/notificacoes/permissao.simulada';
 import { emitirAlertasPendentes } from '@/features/alertas/notificacoes';
 import { consultarAlertas } from '@/features/saldo/alertas';
@@ -333,6 +334,7 @@ describe('Persistência local e sincronização (RN06, RN07, RF62)', () => {
   });
 
   it('sincroniza o alerta offline uma vez e restaura sem uma nova notificação (UC05)', async () => {
+    await notificationPreferences.definir('limite', true);
     const categoria = inserirCategoria({ limite_tipo: 'valor', limite_centavos: 10000 });
     await registrarDespesa({
       data: '2026-10-16',
@@ -368,9 +370,42 @@ describe('Persistência local e sincronização (RN06, RN07, RF62)', () => {
       sync_status: 'sincronizado',
     });
     expect(emitir).toHaveBeenCalledTimes(1);
+
+    // RN03: a nova travessia no mesmo mês avisa outra vez, mesmo após restaurar o registro da nuvem.
+    const { id, titulo, data } = banco.despesas()[0];
+    const comValor = (valorCentavos: number) => ({
+      data, titulo, valorCentavos, categoriaId: categoria.id,
+      descricao: null, fixaOuVariavel: null, essencial: null, recorrencia: null,
+    });
+    await editarDespesa(id, comValor(5000));
+    await editarDespesa(id, comValor(8500));
+    await restaurarDaNuvem();
+    await emitirAlertasPendentes(notificador);
+    expect(emitir).toHaveBeenCalledTimes(2);
+    await sincronizarPendentes();
+    expect(mockNuvem.get(caminhoAlerta)).toMatchObject({ gasto_centavos: 8000 });
+  });
+
+  it('mantém só no aparelho o aviso de uma meta de gasto (UC05, UC12)', async () => {
+    await notificationPreferences.definir('limite', true);
+    await criarMeta({ objetivo: 'Economizar', tipo: 'gasto', valorAlvoCentavos: 10_000, prazo: '2026-12-31' });
+    await registrarDespesa({
+      data: '2026-10-16', titulo: 'Compra', valorCentavos: 8000, categoriaId: null,
+      descricao: null, fixaOuVariavel: null, essencial: null, recorrencia: null,
+    });
+    const emitir = jest.fn(async () => {});
+    const notificador = { disponivel: async () => true, emitir };
+    await emitirAlertasPendentes(notificador);
+    await sincronizarPendentes();
+    await restaurarDaNuvem();
+    await emitirAlertasPendentes(notificador);
+
+    expect([...mockNuvem.keys()].filter((caminho) => caminho.includes('/alertas/'))).toEqual([]);
+    expect(emitir).toHaveBeenCalledTimes(1);
   });
 
   it('remove alertas já sincronizados após excluir a categoria offline (UC05)', async () => {
+    await notificationPreferences.definir('limite', true);
     const id = await criarCategoria({ nome: 'Compras', limite: { tipo: 'valor', valor: 10000 } });
     await registrarDespesa({
       data: '2026-10-16', titulo: 'Compra', valorCentavos: 8000, categoriaId: id,

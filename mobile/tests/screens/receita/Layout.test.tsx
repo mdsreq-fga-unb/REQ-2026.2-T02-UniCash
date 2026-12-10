@@ -13,7 +13,6 @@ jest.mock('@/features/alertas/useNotificacoesDeLimite', () => ({
 }));
 
 const ROTAS_COM_BANCO = [
-  'preferencias-alertas',
   'tutorial',
   'configuracoes-financeiras',
   'saldo-inicial',

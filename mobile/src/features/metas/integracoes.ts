@@ -1,10 +1,8 @@
 /**
- * Ponto de integração para consumidores de metas (UC03, UC05 e UC09).
+ * Ponto de integração para consumidores de metas.
  *
- * A UC03 consome o resumo mensal por contrato próprio. Alertas e indicadores
- * das UC05/UC09 ainda não estão integrados à `develop`; este registro permite
- * que essas funcionalidades reajam às mudanças de metas quando forem
- * incorporadas, sem criar um segundo mecanismo de alertas.
+ * A UC03 consome o resumo mensal por contrato próprio, e os alertas das metas
+ * de gasto (UC05) são recalculados na transação de `service.ts`.
  *
  * Nenhum cálculo de alerta, pontuação ou conquista é implementado aqui. A
  * notificação ocorre depois do commit e não participa da transação SQLite;

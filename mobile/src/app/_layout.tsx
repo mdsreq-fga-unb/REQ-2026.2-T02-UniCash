@@ -52,7 +52,6 @@ type EstadoPreparacao = 'preparando' | 'pronto' | 'erro';
  * semeadura/mapeamento de categorias terminarem.
  */
 const TELAS_COM_BANCO = [
-  'preferencias-alertas',
   'configuracoes-financeiras',
   'saldo-inicial',
   'categorias/index',

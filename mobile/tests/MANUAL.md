@@ -146,18 +146,21 @@ Os testes de [ResumoFinanceiro](screens/ResumoFinanceiro.test.tsx) cobrem falhas
 
 ## UC05 — Monitorar limites de gastos
 
-Use um Android ou iPhone com o aplicativo carregado e as notificações autorizadas no sistema. No Início, abra **Preferências de alertas** e habilite **Alertas de aproximação** e **Alertas de ultrapassagem** e use duas categorias sem despesas no mês, cada uma com limite fixo de R$ 100,00.
+Use um Android ou iPhone com o aplicativo carregado e as notificações autorizadas no sistema. Em **Perfil → Notificações**, ligue **Alertas de limite (80% e 100%)** e use duas categorias sem despesas no mês, cada uma com limite fixo de R$ 100,00.
 
 | Cenário | Passos | Resultado esperado | Evidência |
 | --- | --- | --- | --- |
 | Online e deduplicação | Na primeira categoria, registre R$ 80,00. Depois some R$ 20,00 e, por fim, R$ 0,01. Reabra o app. | Uma aproximação em R$ 80,00, nenhuma nova notificação em R$ 100,00 e uma ultrapassagem em R$ 100,01. Reabrir não repete os alertas. | Pendente |
+| Nova travessia no mês | Depois do cenário anterior, edite uma despesa para o total voltar a R$ 70,00 e, em seguida, para R$ 80,00. | Nenhuma notificação em R$ 70,00 e uma nova aproximação em R$ 80,00. | Pendente |
 | Offline e reconexão | Com o app já carregado, desligue Wi-Fi e dados móveis. Na segunda categoria, registre R$ 80,00 e depois R$ 20,01. Confira as despesas na lista e as notificações com a rede desligada. Religando a rede, volte ao app. | As despesas ficam salvas. As notificações de aproximação e ultrapassagem aparecem antes da reconexão, com categoria, gasto e limite. A reconexão não repete os alertas. | Pendente |
 
 Anexe ao PR #118 um vídeo ou capturas de cada cenário. Registre modelo, versão do sistema, versão do app ou commit testado e data. Na gravação offline, mostre o estado da conexão antes do lançamento e na emissão. Se testar a sincronização, use uma conta de teste confirmada, iniciada antes de desligar a rede.
 
+Para conferir uma meta de gasto, crie uma meta de R$ 100,00 e registre, com a data de hoje, despesas que somem R$ 80,00 e depois R$ 100,01, uma delas sem categoria. Os avisos começam com **Meta de gasto** e o objetivo da meta. Os avisos dos limites começam com **Categoria** e saem em separado.
+
 Para conferir um limite percentual, use uma terceira categoria com limite de 20% e renda mensal de R$ 500,00. Registre R$ 80,00 em despesas vinculadas para obter um alerta de aproximação. Edite para R$ 100,01 para obter o alerta de ultrapassagem. Confira o limite de R$ 100,00 no texto.
 
-O app tem também o interruptor **Alertas de limite (80% e 100%)** em **Perfil → Notificações**. No código deste ZIP, a emissão do UC05 lê as preferências por tipo da tela **Preferências de alertas**. Registre separadamente no UC14 se desligar o interruptor do Perfil afeta os alertas na prática.
+O interruptor **Alertas de limite (80% e 100%)** do Perfil vale para a aproximação e a ultrapassagem. Ele começa desligado, e os avisos que ocorrerem com ele desligado não aparecem quando for ligado. A integração é conferida no roteiro do UC14.
 
 ## UC06 — Gerenciar categorias
 
@@ -296,7 +299,7 @@ Registre as evidências por cenário. A política de backup de 60 dias e o prazo
 4. **Cancelamento e exclusão.** Edite uma meta e cancele. Confira os dados anteriores. No detalhe, tente excluir e cancele a confirmação, depois repita e confirme. A meta sai da lista e os lançamentos continuam nas listas e nos totais. Se houver uma meta de gasto criada em uma versão anterior para uma categoria, confira no detalhe o aviso de que ela passou a considerar todas as despesas e que o aviso some depois de editar e salvar a meta.
 5. **Offline e restauração.** Com conta confirmada e envio ativo, crie ou edite uma meta em modo avião. Confira a pendência e o progresso local após reabrir. Reconecte, aguarde o envio e confira a recuperação em outra instalação da mesma conta. Se testar concorrência, edite objetivo e valor alvo em aparelhos diferentes enquanto estiverem offline, reconecte ambos e confira a convergência das duas alterações.
 
-As integrações de metas com o recálculo dos alertas/progresso de categorias (FA04 e FA07) e a mensagem de acesso negado no app (EX06) estão parciais nesta versão. Veja a [rastreabilidade do UC12](RASTREABILIDADE.md#8-uc12--gerenciar-metas-financeiras).
+A mensagem de acesso negado no app (EX06) está parcial nesta versão. Veja a [rastreabilidade do UC12](RASTREABILIDADE.md#8-uc12--gerenciar-metas-financeiras).
 
 ## UC13 — Conquistas
 
@@ -320,7 +323,7 @@ Aparelho físico ou emulador (o Expo Go serve: o UC14 usa só permissões, sem p
 | 9 | Abrir e sair do Perfil sem tocar em nada | Nada é gravado | FA08 |
 | 10 | Conferir a lista | Não aparecem lembrete diário, mês sem movimentação, prazos de metas, atividade dos grupos nem saldo negativo | FA04, D25 |
 
-Para conferir a integração com o UC05, mantenha a permissão do sistema e as preferências por tipo do UC05 habilitadas. Use duas categorias novas, com limite de R$ 100,00. Cruze 80% em uma categoria com o interruptor **Alertas de limite (80% e 100%)** do Perfil ligado e na outra com ele desligado. O comportamento esperado para a integração é suprimir a segunda notificação. Se ela aparecer, registre falha na integração e guarde a evidência dos dois estados.
+Para conferir a integração com o UC05, mantenha a permissão do sistema habilitada. Use duas categorias novas, com limite de R$ 100,00. Cruze 80% em uma categoria com o interruptor **Alertas de limite (80% e 100%)** do Perfil ligado e na outra com ele desligado. A segunda notificação não deve aparecer, nem ao religar o interruptor. Se ela aparecer, registre a falha e guarde a evidência dos dois estados.
 
 ## UC15 — Conhecer o aplicativo pelo tutorial
 
