@@ -158,10 +158,15 @@ export async function comRecalculoDeAlertas<T>(
         [...dados, faixa.tipo, consumo.ref_id, consumo.periodo, uid],
       );
     } else {
+      // RN03: cada travessia do limiar gera um novo aviso, mesmo que o mês já tenha um emitido.
       await tx.runAsync(
         `INSERT INTO alertas
            (tipo, ref_id, periodo, categoria_nome, gasto_centavos, limite_centavos, proprietario_uid)
-         VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT (tipo, ref_id, periodo) DO NOTHING`,
+         VALUES (?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT (tipo, ref_id, periodo) DO UPDATE SET
+           categoria_nome = excluded.categoria_nome, gasto_centavos = excluded.gasto_centavos,
+           limite_centavos = excluded.limite_centavos, emitido_em = NULL
+         WHERE alertas.proprietario_uid IS NULL OR alertas.proprietario_uid = excluded.proprietario_uid`,
         [faixa.tipo, consumo.ref_id, consumo.periodo, ...dados, uid],
       );
     }

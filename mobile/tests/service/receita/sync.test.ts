@@ -368,6 +368,20 @@ describe('Persistência local e sincronização (RN06, RN07, RF62)', () => {
       sync_status: 'sincronizado',
     });
     expect(emitir).toHaveBeenCalledTimes(1);
+
+    // RN03: a nova travessia no mesmo mês avisa outra vez, mesmo após restaurar o registro da nuvem.
+    const { id, titulo, data } = banco.despesas()[0];
+    const comValor = (valorCentavos: number) => ({
+      data, titulo, valorCentavos, categoriaId: categoria.id,
+      descricao: null, fixaOuVariavel: null, essencial: null, recorrencia: null,
+    });
+    await editarDespesa(id, comValor(5000));
+    await editarDespesa(id, comValor(8500));
+    await restaurarDaNuvem();
+    await emitirAlertasPendentes(notificador);
+    expect(emitir).toHaveBeenCalledTimes(2);
+    await sincronizarPendentes();
+    expect(mockNuvem.get(caminhoAlerta)).toMatchObject({ gasto_centavos: 8000 });
   });
 
   it('remove alertas já sincronizados após excluir a categoria offline (UC05)', async () => {

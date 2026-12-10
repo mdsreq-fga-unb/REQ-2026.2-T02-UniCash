@@ -64,6 +64,7 @@ export async function sincronizarAlertas(sqlite: SQLiteDatabase, uid: string) {
   }
 }
 
+/** Um aviso ainda não apresentado neste aparelho não é trocado pelo já emitido na nuvem (RN03). */
 export async function restaurarAlertas(sqlite: SQLiteDatabase, uid: string) {
   const snapshot = await getDocs(collection(firestore, 'usuarios', uid, 'alertas'));
   if (!snapshot.docs.length) return;
@@ -94,7 +95,8 @@ export async function restaurarAlertas(sqlite: SQLiteDatabase, uid: string) {
            categoria_nome = excluded.categoria_nome, gasto_centavos = excluded.gasto_centavos,
            limite_centavos = excluded.limite_centavos, emitido_em = excluded.emitido_em,
            sync_status = 'sincronizado', proprietario_uid = excluded.proprietario_uid
-         WHERE alertas.proprietario_uid IS NULL OR alertas.proprietario_uid = excluded.proprietario_uid`,
+         WHERE alertas.emitido_em IS NOT NULL
+           AND (alertas.proprietario_uid IS NULL OR alertas.proprietario_uid = excluded.proprietario_uid)`,
         [dados.tipo, refLocal, dados.periodo, dados.categoria_nome, dados.gasto_centavos,
           dados.limite_centavos, dados.emitido_em, uid],
       );

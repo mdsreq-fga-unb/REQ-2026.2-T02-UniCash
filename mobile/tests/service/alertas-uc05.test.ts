@@ -2,7 +2,7 @@ import { getDb } from '@/db/database';
 import { criarCategoria, editarCategoria, excluirCategoria, semearCategoriasPadrao } from '@/features/categorias/service';
 import { editarDespesa, excluirDespesa, registrarDespesa } from '@/features/despesas/service';
 import type { DespesaInput } from '@/features/despesas/types';
-import { registrarReceita } from '@/features/receitas/service';
+import { editarReceita, registrarReceita } from '@/features/receitas/service';
 import { definirPreferenciaAlerta, type Alerta } from '@/features/alertas/service';
 import { emitirAlertasPendentes } from '@/features/alertas/notificacoes';
 import { instalarBanco, type BancoFalso } from '../helpers/fakeDb';
@@ -55,7 +55,7 @@ describe('UC05 — Monitorar limites de gastos', () => {
     expect(local.emitir.mock.calls[0][2]).toContain('Mercado (2026-10)');
   });
 
-  it('gera só ultrapassagem em um salto, deduplica no mês e volta a emitir no mês seguinte', async () => {
+  it('gera só ultrapassagem em um salto e emite de novo na nova travessia e no mês seguinte', async () => {
     const local = notificador();
     await registrarDespesa(despesa(15000));
     expect(alertas().map((a) => a.tipo)).toEqual(['ultrapassagem']);
@@ -64,13 +64,66 @@ describe('UC05 — Monitorar limites de gastos', () => {
     const id = banco.despesas()[0].id;
     await editarDespesa(id, despesa(7000));
     await editarDespesa(id, despesa(15000));
+    expect(alertas()).toEqual([expect.objectContaining({ tipo: 'ultrapassagem', emitido_em: null })]);
     await emitirAlertasPendentes(local);
-    expect(local.emitir).toHaveBeenCalledTimes(1);
+    expect(local.emitir).toHaveBeenCalledTimes(2);
 
     await registrarDespesa(despesa(15000, { data: '2026-11-01' }));
     await emitirAlertasPendentes(local);
-    expect(local.emitir).toHaveBeenCalledTimes(2);
+    expect(local.emitir).toHaveBeenCalledTimes(3);
     expect(alertas().map((a) => a.periodo)).toEqual(['2026-10', '2026-11']);
+  });
+
+  /** Altera o gasto passo a passo, emite após cada um e devolve os avisos apresentados. */
+  async function avisosAoGastar(...gastos: number[]) {
+    const local = notificador();
+    const avisos: string[][] = [];
+    await registrarDespesa(despesa(gastos[0]));
+    const { id } = banco.despesas()[0];
+    for (const [i, gasto] of gastos.entries()) {
+      if (i > 0) await editarDespesa(id, despesa(gasto));
+      local.emitir.mockClear();
+      await emitirAlertasPendentes(local);
+      avisos.push(local.emitir.mock.calls.map(([, titulo]) => titulo));
+    }
+    return avisos;
+  }
+  const PROXIMO = ['Limite de gastos próximo'];
+  const ULTRAPASSADO = ['Limite de gastos ultrapassado'];
+
+  it.each([
+    ['nova aproximação após cair abaixo de 80%', [8000, 7999, 8000], [PROXIMO, [], PROXIMO]],
+    ['permanência na faixa de aproximação não repete', [8000, 9000, 10_000, 8500], [PROXIMO, [], [], []]],
+    ['permanência acima de 100% não repete', [10_001, 12_000, 15_000], [ULTRAPASSADO, [], []]],
+    ['volta de acima de 100% para a faixa de 80% a 100% não avisa', [10_001, 10_000, 8000], [ULTRAPASSADO, [], []]],
+    ['nova ultrapassagem a partir da faixa de 80% a 100%', [10_001, 9000, 10_001], [ULTRAPASSADO, [], ULTRAPASSADO]],
+    ['nova aproximação após ultrapassar e cair abaixo de 80%', [8000, 10_001, 5000, 8000], [PROXIMO, ULTRAPASSADO, [], PROXIMO]],
+    ['salto repetido de abaixo de 80% para acima de 100%', [10_001, 5000, 10_001], [ULTRAPASSADO, [], ULTRAPASSADO]],
+  ])('RN03: %s', async (_caso, gastos, esperados) => {
+    expect(await avisosAoGastar(...gastos)).toEqual(esperados);
+  });
+
+  it('RN03: o limite alterado também provoca nova travessia', async () => {
+    const local = notificador();
+    await registrarDespesa(despesa(8000));
+    await emitirAlertasPendentes(local);
+    await editarCategoria(categoriaId, { nome: 'Mercado', limite: { tipo: 'valor', valor: 20_000 } });
+    await editarCategoria(categoriaId, { nome: 'Mercado', limite: { tipo: 'valor', valor: 10_000 } });
+    await emitirAlertasPendentes(local);
+    expect(local.emitir).toHaveBeenCalledTimes(2);
+  });
+
+  it('RN03: a receita alterada provoca nova travessia do limite percentual', async () => {
+    const local = notificador();
+    await editarCategoria(categoriaId, { nome: 'Mercado', limite: { tipo: 'percentual_renda', valor: 5000 } });
+    await registrarReceita(input({ valorCentavos: 10_000 }));
+    const { id } = banco.receitas()[0];
+    await registrarDespesa(despesa(4000));
+    await emitirAlertasPendentes(local);
+    await editarReceita(id, input({ valorCentavos: 20_000 }));
+    await editarReceita(id, input({ valorCentavos: 10_000 }));
+    await emitirAlertasPendentes(local);
+    expect(local.emitir).toHaveBeenCalledTimes(2);
   });
 
   it('calcula limite percentual só quando há renda no período', async () => {

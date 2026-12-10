@@ -151,6 +151,7 @@ Use um Android ou iPhone com o aplicativo carregado e as notificações autoriza
 | Cenário | Passos | Resultado esperado | Evidência |
 | --- | --- | --- | --- |
 | Online e deduplicação | Na primeira categoria, registre R$ 80,00. Depois some R$ 20,00 e, por fim, R$ 0,01. Reabra o app. | Uma aproximação em R$ 80,00, nenhuma nova notificação em R$ 100,00 e uma ultrapassagem em R$ 100,01. Reabrir não repete os alertas. | Pendente |
+| Nova travessia no mês | Depois do cenário anterior, edite uma despesa para o total voltar a R$ 70,00 e, em seguida, para R$ 80,00. | Nenhuma notificação em R$ 70,00 e uma nova aproximação em R$ 80,00. | Pendente |
 | Offline e reconexão | Com o app já carregado, desligue Wi-Fi e dados móveis. Na segunda categoria, registre R$ 80,00 e depois R$ 20,01. Confira as despesas na lista e as notificações com a rede desligada. Religando a rede, volte ao app. | As despesas ficam salvas. As notificações de aproximação e ultrapassagem aparecem antes da reconexão, com categoria, gasto e limite. A reconexão não repete os alertas. | Pendente |
 
 Anexe ao PR #118 um vídeo ou capturas de cada cenário. Registre modelo, versão do sistema, versão do app ou commit testado e data. Na gravação offline, mostre o estado da conexão antes do lançamento e na emissão. Se testar a sincronização, use uma conta de teste confirmada, iniciada antes de desligar a rede.
