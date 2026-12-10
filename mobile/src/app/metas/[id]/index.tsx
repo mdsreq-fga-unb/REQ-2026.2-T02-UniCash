@@ -3,12 +3,14 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, raio } from '@/lib/theme';
-import { CampoDinheiro } from '@/components/receitas/CampoDinheiro';
+import { cores, raio, botao } from '@/lib/theme';
+import { AporteRapido } from '@/components/metas/AporteRapido';
+import { useAvisoDesfazer } from '@/components/ui/useAvisoDesfazer';
 import { OpcoesModal } from '@/components/receitas/OpcoesModal';
 import { useMeta, type ReferenciaMes } from '@/features/metas/useMetas';
-import { adicionarValorGuardado, excluirMeta } from '@/features/metas/service';
-import { EntradaMetaInvalida, MSG_META } from '@/features/metas/validation';
+import { desfazerValorGuardado, excluirMeta, restaurarMetaExcluida } from '@/features/metas/service';
+import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
+import { MSG_META } from '@/features/metas/validation';
 import { META_EXCLUIDA, setFeedback } from '@/features/metas/feedback';
 import { formatarPercentual, rotuloSync, rotuloTipoMeta } from '@/features/metas/formato';
 import {
@@ -26,7 +28,7 @@ import {
   situacaoDaVigencia,
 } from '@/features/metas/periodo';
 import { formatarBR, formatarDataHora, hojeISO } from '@/features/receitas/dates';
-import { formatarBRL, parseValor } from '@/features/receitas/money';
+import { formatarBRL } from '@/features/receitas/money';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 
 export default function DetalheMeta() {
@@ -41,38 +43,8 @@ export default function DetalheMeta() {
   const [excluindo, setExcluindo] = useState(false);
   const [erroGeral, setErroGeral] = useState<string | null>(null);
   const emOperacao = useRef(false);
-  const [adicionandoValor, setAdicionandoValor] = useState(false);
-  const [novoValor, setNovoValor] = useState('');
-  const [salvandoValor, setSalvandoValor] = useState(false);
-  const [erroValor, setErroValor] = useState<string | undefined>();
-
-  async function salvarValorGuardado() {
-    if (emOperacao.current) return;
-    const valor = parseValor(novoValor);
-    if (!valor.ok) {
-      setErroValor(valor.erro === 'limite' ? MSG_META.valorAcumuladoLimite
-        : 'Informe um valor maior que zero, com até duas casas decimais.');
-      return;
-    }
-    emOperacao.current = true;
-    setSalvandoValor(true);
-    setErroValor(undefined);
-    try {
-      await adicionarValorGuardado(id, valor.centavos);
-    } catch (erro) {
-      setErroValor(erro instanceof EntradaMetaInvalida
-        ? erro.message : MSG_META.falhaSalvar);
-      return;
-    } finally {
-      emOperacao.current = false;
-      setSalvandoValor(false);
-    }
-    setAdicionandoValor(false);
-    setNovoValor('');
-    sincronizarEmSegundoPlano();
-    void recarregar();
-  }
-
+  // Aporte rápido: aviso com "Desfazer" após guardar um valor.
+  const avisos = useAvisoDesfazer();
 
   useFocusEffect(
     useCallback(() => {
@@ -96,7 +68,15 @@ export default function DetalheMeta() {
     try {
       await excluirMeta(id);
       sincronizarEmSegundoPlano();
-      setFeedback(META_EXCLUIDA);
+      setFeedback({
+        ...META_EXCLUIDA,
+        texto: meta ? `Meta “${meta.objetivo}” excluída.` : META_EXCLUIDA.texto,
+        desfazer: async () => {
+          await restaurarMetaExcluida(id);
+          sincronizarEmSegundoPlano();
+          avisarBaseAtualizada();
+        },
+      });
       router.dismissTo('/metas');
     } catch {
       setErroGeral(MSG_META.falhaExcluir);
@@ -302,30 +282,21 @@ export default function DetalheMeta() {
         </View>
 
         {meta.tipo === 'investimento' && (
-          adicionandoValor ? (
-            <View style={estilos.secao}>
-              <Text style={estilos.secaoTitulo}>Adicionar valor guardado</Text>
-              <Text style={estilos.textoSuave}>Informe apenas o novo valor. Ele será somado ao total da meta.</Text>
-              <CampoDinheiro rotulo="Novo valor guardado" prefixo="R$"
-                value={novoValor} onChangeText={setNovoValor} erro={erroValor} editable={!salvandoValor} />
-              <Pressable accessibilityRole="button" disabled={salvandoValor}
-                onPress={() => void salvarValorGuardado()} style={estilos.botao}>
-                <Text style={estilos.botaoTexto}>{salvandoValor ? 'Salvando…' : 'Adicionar à meta'}</Text>
-              </Pressable>
-              <Pressable accessibilityRole="button" disabled={salvandoValor} style={estilos.excluir}
-                onPress={() => {
-                  setAdicionandoValor(false);
-                  setErroValor(undefined);
-                  setNovoValor('');
-                }}>
-                <Text style={estilos.excluirTexto}>Cancelar</Text>
-              </Pressable>
-            </View>
-          ) : (
-            <Pressable accessibilityRole="button" onPress={() => setAdicionandoValor(true)} style={estilos.botao}>
-              <Text style={estilos.botaoTexto}>Adicionar valor guardado</Text>
-            </Pressable>
-          )
+          <View style={estilos.secao}>
+            <AporteRapido
+              metaId={meta.id}
+              objetivo={meta.objetivo}
+              onAporte={(centavos) => {
+                void recarregar();
+                avisos.mostrar(`${formatarBRL(centavos)} guardados em “${meta.objetivo}”.`, () => {
+                  void desfazerValorGuardado(meta.id, centavos)
+                    .then(() => { sincronizarEmSegundoPlano(); return recarregar(); })
+                    .catch(() => avisos.mostrar('Não foi possível desfazer. Edite o valor guardado na meta.'));
+                });
+              }}
+              onErro={(mensagem) => avisos.mostrar(mensagem)}
+            />
+          </View>
         )}
 
         {erroGeral ? (
@@ -347,7 +318,7 @@ export default function DetalheMeta() {
 
         <Pressable
           onPress={() => setConfirmando(true)}
-          disabled={excluindo || salvandoValor}
+          disabled={excluindo}
           style={estilos.excluir}
           accessibilityRole="button"
         >
@@ -365,6 +336,7 @@ export default function DetalheMeta() {
         opcoes={[{ rotulo: 'Excluir', destrutiva: true, onPress: () => void confirmarExclusao() }]}
         onCancelar={() => setConfirmando(false)}
       />
+      {avisos.aviso}
     </SafeAreaView>
   );
 }
@@ -390,40 +362,40 @@ const estilos = StyleSheet.create({
   conteudo: { paddingHorizontal: 16, paddingBottom: 32 },
   cabecalho: { flexDirection: 'row', alignItems: 'center', minHeight: 58, gap: 10 },
   voltar: { width: 28, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  titulo: { flex: 1, fontSize: 18, fontWeight: '600', color: cores.marinho },
+  titulo: { flex: 1, fontSize: 18, fontWeight: '600', color: cores.textoPrincipal },
   cartaoProgresso: {
-    borderWidth: 1, borderColor: cores.borda, borderRadius: raio.cartao,
+    borderWidth: 1, borderColor: cores.bordaSutil, borderRadius: raio.cartao,
     padding: 14, alignItems: 'center', marginBottom: 16, gap: 8,
   },
   linhaMeta: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10,
-    paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: cores.borda,
+    paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: cores.bordaSutil,
   },
-  valorMeta: { flexShrink: 1, fontSize: 14, fontWeight: '600', color: cores.marinho, textAlign: 'right' },
-  textoSuave: { fontSize: 13, color: cores.textoSuave, marginTop: 4 },
-  textoClaro: { fontSize: 13, color: cores.primaria },
+  valorMeta: { flexShrink: 1, fontSize: 14, fontWeight: '600', color: cores.textoPrincipal, textAlign: 'right' },
+  textoSuave: { fontSize: 13, color: cores.textoSecundario, marginTop: 4 },
+  textoClaro: { fontSize: 13, color: cores.textoSecundario },
   sync: { fontSize: 12, fontWeight: '600', marginTop: 8 },
   syncPendente: { color: cores.erro },
   syncOk: { color: cores.sucesso },
   secao: {
     borderWidth: 1,
-    borderColor: cores.borda,
+    borderColor: cores.bordaSutil,
     borderRadius: raio.cartao,
     padding: 14,
     marginBottom: 14,
     gap: 4,
   },
-  secaoTitulo: { fontSize: 15, fontWeight: '700', color: cores.marinho, marginBottom: 4 },
-  percentual: { fontSize: 36, fontWeight: '700', color: cores.marinho },
+  secaoTitulo: { fontSize: 15, fontWeight: '700', color: cores.textoPrincipal, marginBottom: 4 },
+  percentual: { fontSize: 36, fontWeight: '700', color: cores.textoPrincipal },
   barra: {
     alignSelf: 'stretch',
     height: 12,
     borderRadius: raio.pilula,
-    backgroundColor: cores.claro,
+    backgroundColor: cores.trilha,
     overflow: 'hidden',
   },
   barraCheia: { height: 12, backgroundColor: cores.primaria, borderRadius: raio.pilula },
-  aviso: { fontSize: 12, color: cores.primaria, marginTop: 6, lineHeight: 17 },
+  aviso: { fontSize: 12, color: cores.textoSecundario, marginTop: 6, lineHeight: 17 },
   navegacaoPeriodo: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -433,26 +405,13 @@ const estilos = StyleSheet.create({
   seta: { paddingHorizontal: 14, paddingVertical: 6 },
   setaInativa: { opacity: 0.25 },
   setaTexto: { fontSize: 28, color: cores.primaria, fontWeight: '700', lineHeight: 30 },
-  periodoTexto: { fontSize: 15, fontWeight: '700', color: cores.marinho },
-  botao: {
-    backgroundColor: cores.primaria,
-    borderRadius: 8, minHeight: 44, flexDirection: 'row', gap: 8,
-    alignItems: 'center', justifyContent: 'center', marginTop: 4,
-  },
-  botaoTexto: { color: cores.branco, fontWeight: '700', fontSize: 15 },
-  excluir: {
-    flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', minHeight: 46,
-    borderWidth: 1.5, borderColor: cores.marinho, borderRadius: 8, marginTop: 16,
-  },
-  excluirTexto: { color: cores.marinho, fontWeight: '600', fontSize: 15 },
+  periodoTexto: { fontSize: 15, fontWeight: '700', color: cores.textoPrincipal },
+  botao: { ...botao.medidas, backgroundColor: cores.primaria, flexDirection: 'row', gap: 8, marginTop: 4 },
+  botaoTexto: { ...botao.texto, color: cores.textoInverso },
+  excluir: { ...botao.medidas, flexDirection: 'row', gap: 8, borderColor: cores.secundaria, marginTop: 16 },
+  excluirTexto: { ...botao.texto, color: cores.textoPrincipal },
   erro: { color: cores.erro, fontSize: 14, textAlign: 'center', marginVertical: 8 },
-  tentar: {
-    marginTop: 12,
-    borderWidth: 1.5,
-    borderColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-  },
-  tentarTexto: { color: cores.primaria, fontWeight: '700' },
+  tentar: { ...botao.medidas, marginTop: 12,
+    borderColor: cores.primaria },
+  tentarTexto: { ...botao.texto, color: cores.primaria },
 });

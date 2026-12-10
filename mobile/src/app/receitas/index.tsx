@@ -3,11 +3,11 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from '
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSessao } from '@/features/conta/sessao';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { FiltroReceitas } from '@/components/receitas/FiltroReceitas';
 import { ReceitaItem } from '@/components/receitas/ReceitaItem';
 import { formatarBRL } from '@/features/receitas/money';
-import { consumirFeedback, type Feedback } from '@/lib/feedback';
+import { type Feedback } from '@/lib/feedback';
 import { ouvirBaseAtualizada } from '@/lib/baseAtualizada';
 import { contarPendentes } from '@/features/receitas/pendencias';
 import { useReceitas } from '@/features/receitas/useReceitas';
@@ -19,6 +19,10 @@ import {
 import { MSG } from '@/features/receitas/validation';
 import type { Filtro } from '@/features/receitas/types';
 import { lerMesDeParametros } from '@/features/receitas/dates';
+import Animated from 'react-native-reanimated';
+import { useEntradaUnica } from '@/lib/movimento';
+import { BotaoVoltar, estilosCabecalho } from '@/components/ui/BotaoVoltar';
+import { useConfirmacaoDeRetorno } from '@/components/ui/useAvisoDesfazer';
 
 function filtroMesCorrente(): Filtro {
   const n = new Date();
@@ -31,6 +35,8 @@ export default function ListaReceitas() {
 }
 
 function Conteudo() {
+  // Itens entram em cascata só na primeira abertura da lista na sessão.
+  const { entrada } = useEntradaUnica('receitas');
   // Vindo do resumo (UC03), abre no mês que estava selecionado lá.
   const params = useLocalSearchParams<{ ano?: string; mes?: string }>();
   const [filtro, setFiltro] = useState<Filtro>(() => {
@@ -39,6 +45,8 @@ function Conteudo() {
   });
   const { itens, total, carregando, erroLeitura, recarregar } = useReceitas(filtro);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  // Confirmação de criar, editar ou excluir, com "Desfazer" quando houver; erros seguem no aviso do topo.
+  const confirmacao = useConfirmacaoDeRetorno({ distanciaDoRodape: 88, aoReceberErro: setFeedback });
   const [pendentes, setPendentes] = useState(0);
 
   const atualizarPendentes = useCallback(async () => {
@@ -59,7 +67,6 @@ function Conteudo() {
     useCallback(() => {
       let ativo = true;
 
-      setFeedback(consumirFeedback());
       void recarregar();
       void atualizarPendentes();
 
@@ -106,7 +113,10 @@ function Conteudo() {
   return (
     <SafeAreaView style={estilos.tela} edges={['top']}>
       <View style={estilos.cabecalho}>
-        <Text style={estilos.titulo}>Receitas</Text>
+        <View style={estilosCabecalho.grupo}>
+          <BotaoVoltar />
+          <Text style={estilos.titulo} accessibilityRole="header">Receitas</Text>
+        </View>
         {pendentes > 0 ? (
           <View style={estilos.pendentes}>
             <Text style={estilos.pendentesTexto}>
@@ -141,11 +151,13 @@ function Conteudo() {
             </View>
           </View>
         }
-        renderItem={({ item }) => (
-          <ReceitaItem
-            receita={item}
-            onPress={() => router.push({ pathname: '/receitas/[id]', params: { id: item.id } })}
-          />
+        renderItem={({ item, index }) => (
+          <Animated.View entering={index < 12 ? entrada(index) : undefined}>
+            <ReceitaItem
+              receita={item}
+              onPress={() => router.push({ pathname: '/receitas/[id]', params: { id: item.id } })}
+            />
+          </Animated.View>
         )}
         ListFooterComponent={
           itens.length > 0 ? (
@@ -179,6 +191,7 @@ function Conteudo() {
       >
         <Text style={estilos.fabTexto}>+</Text>
       </Pressable>
+      {confirmacao.aviso}
     </SafeAreaView>
   );
 }
@@ -193,37 +206,38 @@ const estilos = StyleSheet.create({
     paddingTop: 12,
     paddingBottom: 10,
   },
-  titulo: { fontSize: 20, fontWeight: '700', color: cores.marinho },
+  titulo: { fontSize: 20, fontWeight: '700', color: cores.textoPrincipal },
   pendentes: {
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: cores.primaria,
+    borderColor: cores.alerta,
+    backgroundColor: cores.alertaSuave,
     borderRadius: raio.pilula,
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  pendentesTexto: { fontSize: 12, color: cores.primaria, fontWeight: '600' },
+  pendentesTexto: { fontSize: 12, color: cores.alerta, fontWeight: '600' },
   conteudo: { paddingHorizontal: 20, paddingBottom: 110 },
   banner: { borderRadius: raio.cartao, padding: 14, marginBottom: 12 },
   bannerOk: { backgroundColor: cores.primaria },
   bannerErro: { backgroundColor: cores.erro },
-  bannerTexto: { color: cores.branco, fontSize: 13, fontWeight: '600' },
+  bannerTexto: { color: cores.textoInverso, fontSize: 13, fontWeight: '600' },
   chips: { flexDirection: 'row', marginBottom: 12 },
   total: {
-    backgroundColor: cores.fundoSuave,
+    backgroundColor: cores.superficie,
     borderRadius: raio.cartao,
     padding: 14,
     marginBottom: 6,
   },
-  totalRotulo: { fontSize: 12, color: cores.textoSuave },
-  totalValor: { fontSize: 18, fontWeight: '800', color: cores.sucesso, marginTop: 2 },
-  dica: { fontSize: 12, color: cores.textoSuave, textAlign: 'center', marginTop: 16 },
+  totalRotulo: { fontSize: 12, color: cores.textoSecundario },
+  totalValor: { fontSize: 18, fontWeight: '800', color: cores.receita, marginTop: 2 },
+  dica: { fontSize: 12, color: cores.textoSecundario, textAlign: 'center', marginTop: 16 },
   vazio: { alignItems: 'center', paddingVertical: 40 },
-  vazioTitulo: { fontSize: 16, fontWeight: '700', color: cores.marinho },
-  vazioTexto: { fontSize: 14, color: cores.textoSuave, marginTop: 6, textAlign: 'center' },
+  vazioTitulo: { fontSize: 16, fontWeight: '700', color: cores.textoPrincipal },
+  vazioTexto: { fontSize: 14, color: cores.textoSecundario, marginTop: 6, textAlign: 'center' },
   erro: { color: cores.erro, fontSize: 14, textAlign: 'center' },
-  tentar: { marginTop: 12, borderWidth: 1.5, borderColor: cores.primaria, borderRadius: raio.botao, paddingVertical: 10, paddingHorizontal: 20 },
-  tentarTexto: { color: cores.primaria, fontWeight: '700' },
+  tentar: { ...botao.medidas, marginTop: 12, borderColor: cores.primaria },
+  tentarTexto: { ...botao.texto, color: cores.primaria },
   fab: {
     position: 'absolute',
     right: 20,
@@ -236,5 +250,5 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
     elevation: 4,
   },
-  fabTexto: { color: cores.branco, fontSize: 30, lineHeight: 34, fontWeight: '400' },
+  fabTexto: { color: cores.textoInverso, fontSize: 30, lineHeight: 34, fontWeight: '400' },
 });

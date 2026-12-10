@@ -10,7 +10,7 @@ import { setFeedback } from '@/lib/feedback';
 import { MSG } from '@/features/receitas/validation';
 import type { Receita, Recorrencia } from '@/features/receitas/types';
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 
 const UNIDADE: Record<string, [string, string]> = { dia: ['dia', 'dias'], mes: ['mês', 'meses'], ano: ['ano', 'anos'] };
 
@@ -153,42 +153,42 @@ const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
   cabecalho: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, minHeight: 48, gap: 10 },
   voltar: { width: 28, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  titulo: { fontSize: 18, fontWeight: '700', color: cores.marinho },
+  titulo: { fontSize: 18, fontWeight: '700', color: cores.textoPrincipal },
   conteudo: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 28 },
   topo: { alignItems: 'center', marginBottom: 24 },
   avatar: {
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: cores.claro,
+    backgroundColor: cores.neutroSuave,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 6,
   },
-  avatarTexto: { color: cores.primaria, fontWeight: '700', fontSize: 20 },
-  nome: { fontSize: 16, fontWeight: '700', color: cores.marinho, textAlign: 'center' },
-  valor: { fontSize: 32, fontWeight: '800', color: cores.sucesso, marginTop: 4 },
+  avatarTexto: { color: cores.textoPrincipal, fontWeight: '700', fontSize: 20 },
+  nome: { fontSize: 16, fontWeight: '700', color: cores.textoPrincipal, textAlign: 'center' },
+  valor: { fontSize: 32, fontWeight: '800', color: cores.receita, marginTop: 4 },
   tag: {
     borderWidth: 1,
-    borderColor: cores.claro,
+    borderColor: cores.bordaSutil,
     borderRadius: raio.pilula,
     paddingHorizontal: 12,
     paddingVertical: 6,
     marginTop: 8,
-    backgroundColor: cores.branco,
+    backgroundColor: cores.fundo,
   },
-  tagTexto: { fontSize: 13, color: cores.marinho },
+  tagTexto: { fontSize: 13, color: cores.textoPrincipal },
   cartao: {
     borderWidth: 1,
-    borderColor: cores.claro,
+    borderColor: cores.bordaSutil,
     borderRadius: raio.cartao,
     paddingHorizontal: 16,
     paddingVertical: 8,
     marginBottom: 20,
   },
-  linha: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: cores.borda },
-  rotulo: { fontSize: 14, color: cores.primaria, marginRight: 16 },
-  linhaValor: { flex: 1, fontSize: 14, fontWeight: '700', color: cores.marinho, textAlign: 'right' },
+  linha: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: cores.bordaSutil },
+  rotulo: { fontSize: 14, color: cores.textoSecundario, marginRight: 16 },
+  linhaValor: { flex: 1, fontSize: 14, fontWeight: '700', color: cores.textoPrincipal, textAlign: 'right' },
   primario: {
     backgroundColor: cores.primaria,
     borderRadius: 8,
@@ -198,17 +198,10 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  primarioTexto: { color: cores.branco, fontWeight: '700', fontSize: 14 },
-  contorno: {
-    borderWidth: 1.5,
-    borderColor: cores.marinho,
-    borderRadius: 8,
-    minHeight: 46,
+  primarioTexto: { color: cores.textoInverso, fontWeight: '700', fontSize: 14 },
+  contorno: { ...botao.medidas, borderColor: cores.secundaria,
     flexDirection: 'row',
     gap: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 16,
-  },
-  contornoTexto: { color: cores.marinho, fontWeight: '700', fontSize: 14 },
+    marginTop: 16 },
+  contornoTexto: { ...botao.texto, color: cores.textoPrincipal },
 });

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { router } from 'expo-router';
 import { OpcoesModal } from './OpcoesModal';
-import { excluirReceita, ReceitaIndisponivel } from '@/features/receitas/service';
+import { excluirReceita, ReceitaIndisponivel, restaurarReceitaExcluida } from '@/features/receitas/service';
+import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
 import { formatarBR } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import { setFeedback } from '@/lib/feedback';
@@ -39,7 +40,16 @@ export function useExclusao(alvo: AlvoExclusao | null, rotaLista: '/receitas' | 
     try {
       await excluirReceita(a.id, escopo);
       sincronizarEmSegundoPlano();
-      setFeedback({ tipo: 'sucesso', texto: 'Receita excluída.' });
+      // Só esta receita: "Desfazer" restaura. Exclusões de série (próximas/todas) não têm desfazer.
+      setFeedback({
+        tipo: 'sucesso',
+        texto: `Receita “${a.titulo}” excluída.`,
+        desfazer: escopo === 'esta' ? async () => {
+          await restaurarReceitaExcluida(a.id);
+          sincronizarEmSegundoPlano();
+          avisarBaseAtualizada();
+        } : undefined,
+      });
     } catch (e) {
       // EX06 ou EX03: em ambos o fluxo D volta à lista
       setFeedback({ tipo: 'erro', texto: e instanceof ReceitaIndisponivel ? MSG.indisponivel : MSG.falhaSalvar });

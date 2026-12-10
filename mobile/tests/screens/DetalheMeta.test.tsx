@@ -172,7 +172,7 @@ describe('Detalhe da meta (UC12)', () => {
 
     await fireEvent.press(screen.getByText('Excluir'));
     await waitFor(() => expect(excluir).toHaveBeenCalledWith('m1'));
-    expect(consumirFeedback()).toEqual(META_EXCLUIDA);
+    expect(consumirFeedback()).toMatchObject({ tipo: META_EXCLUIDA.tipo, texto: 'Meta “Viagem” excluída.', desfazer: expect.any(Function) });
     expect(router.dismissTo).toHaveBeenCalledWith('/metas');
   });
 

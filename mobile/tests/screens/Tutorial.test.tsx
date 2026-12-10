@@ -118,13 +118,14 @@ it('não repete a oferta automática quando a preferência já existe', async ()
 it('abre cada tela de destino e preserva a etapa para continuar quando voltar', async () => {
   (useLocalSearchParams as jest.Mock).mockReturnValue({});
   await render(<Tutorial />);
-  for (const [acao, rota] of [
+  // A primeira etapa já é "Registre uma receita"; o aviso "Bom saber" fica no fim.
+  for (const [indice, [acao, rota]] of ([
     ['Registrar receita', destinos['registrar-receita']],
     ['Registrar despesa', destinos['registrar-despesa']],
-    ['Ver exemplo de meta', '/tutorial/criar-meta'],
+    ['Criar uma meta', destinos['criar-meta']],
     ['Ver meu resumo', '/tutorial/resumo'],
-  ] as const) {
-    await tocar('Avançar');
+  ] as const).entries()) {
+    if (indice > 0) await tocar('Avançar');
     await tocar(acao);
     expect(router.push).toHaveBeenLastCalledWith(rota);
     expect(screen.getByRole('button', { name: acao })).toBeTruthy();

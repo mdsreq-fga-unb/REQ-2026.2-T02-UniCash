@@ -27,6 +27,7 @@ import type {
   DespesaInput,
 } from '@/features/despesas/types';
 import { cores } from '@/lib/theme';
+import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
 
 export default function EditarDespesa() {
   const { id, origem } = useLocalSearchParams<{ id: string; origem?: string }>();
@@ -98,12 +99,23 @@ export default function EditarDespesa() {
     setErro(null);
 
     try {
+      // Lançamento único editado: "Desfazer" regrava os valores anteriores.
+      const anterior: DespesaInput | null = despesa && !despesa.recorrencia_id && !dados.recorrencia ? {
+        data: despesa.data, titulo: despesa.titulo, valorCentavos: despesa.valor_centavos,
+        descricao: despesa.descricao, categoriaId: despesa.categoria_id,
+        fixaOuVariavel: despesa.fixa_ou_variavel, essencial: despesa.essencial, recorrencia: null,
+      } : null;
       await editarDespesa(id, dados, escopo);
       sincronizarEmSegundoPlano(); // falha aqui não afeta a edição (EX03)
 
       setFeedback({
         tipo: 'sucesso',
-        texto: 'Despesa atualizada com sucesso!',
+        texto: `Despesa “${dados.titulo}” atualizada.`,
+        desfazer: anterior ? async () => {
+          await editarDespesa(id, anterior, 'esta');
+          sincronizarEmSegundoPlano();
+          avisarBaseAtualizada();
+        } : undefined,
       });
 
       router.dismissTo(rotaLista);

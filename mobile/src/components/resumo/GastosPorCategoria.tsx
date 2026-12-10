@@ -3,18 +3,18 @@ import type { EstadoConsumo } from '@/components/consumo/IndicadoresConsumo';
 import { IconePrototipo, type NomeIcone } from '@/components/IconePrototipo';
 import type { SlugCategoriaPadrao } from '@/features/categorias/padroes';
 import { formatarBRL } from '@/features/receitas/money';
-import { cores, raio } from '@/lib/theme';
+import { cores, paletaCategorias, raio } from '@/lib/theme';
 
 const categoriasPadrao: Record<SlugCategoriaPadrao, { cor: string; icone: NomeIcone }> = {
-  casa: { cor: '#C2410C', icone: 'resumo' },
-  alimentacao: { cor: '#15803D', icone: 'categoriaAlimentacao' },
-  mobilidade: { cor: '#2563EB', icone: 'categoriaMobilidade' },
-  estudos: { cor: '#7E22CE', icone: 'categoriaEstudos' },
-  saude: { cor: '#BE123C', icone: 'categoriaSaude' },
-  lazer: { cor: '#DB2777', icone: 'categoriaLazer' },
-  reserva_financeira: { cor: '#A16207', icone: 'categoriaReserva' },
+  casa: { cor: paletaCategorias.padrao.casa, icone: 'resumo' },
+  alimentacao: { cor: paletaCategorias.padrao.alimentacao, icone: 'categoriaAlimentacao' },
+  mobilidade: { cor: paletaCategorias.padrao.mobilidade, icone: 'categoriaMobilidade' },
+  estudos: { cor: paletaCategorias.padrao.estudos, icone: 'categoriaEstudos' },
+  saude: { cor: paletaCategorias.padrao.saude, icone: 'categoriaSaude' },
+  lazer: { cor: paletaCategorias.padrao.lazer, icone: 'categoriaLazer' },
+  reserva_financeira: { cor: paletaCategorias.padrao.reserva_financeira, icone: 'categoriaReserva' },
 };
-const coresProprias = ['#047A84', '#78350F', '#4338CA', '#3F6212', '#86198F', '#0369A1'];
+const coresProprias = paletaCategorias.proprias;
 
 const percentual = new Intl.NumberFormat('pt-BR', { style: 'percent', maximumFractionDigits: 1 });
 const diametro = 116;
@@ -37,7 +37,7 @@ export function GastosPorCategoria({ estado, total, variante = 'relatorio', onTe
     const identidade = item.categoriaPadrao ? categoriasPadrao[item.categoriaPadrao] : undefined;
     return {
       ...item,
-      cor: identidade?.cor ?? coresPorId.get(item.categoriaId) ?? '#64748B',
+      cor: identidade?.cor ?? coresPorId.get(item.categoriaId) ?? paletaCategorias.semCategoria,
       icone: identidade?.icone,
     };
   });
@@ -53,10 +53,10 @@ export function GastosPorCategoria({ estado, total, variante = 'relatorio', onTe
     ...categorias.filter((item) => !outras.includes(item)),
     ...(semCategoria > 0 ? [{
       categoriaId: 'sem-categoria', nome: 'Sem categoria ativa', gastoCentavos: semCategoria,
-      cor: '#64748B', icone: undefined,
+      cor: paletaCategorias.semCategoria, icone: undefined,
     }] : []),
     ...(outras.length ? [{
-      categoriaId: 'outras', nome: 'Outras', cor: '#292524', icone: undefined,
+      categoriaId: 'outras', nome: 'Outras', cor: paletaCategorias.outras, icone: undefined,
       gastoCentavos: outras.reduce((valor, item) => valor + item.gastoCentavos, 0),
     }] : []),
   ];
@@ -134,7 +134,7 @@ export function GastosPorCategoria({ estado, total, variante = 'relatorio', onTe
 function MarcadorCategoria({ cor, icone }: { cor: string; icone?: NomeIcone }) {
   return (
     <View style={[estilos.marcador, { backgroundColor: cor }]}>
-      {icone ? <IconePrototipo nome={icone} tamanho={16} style={{ tintColor: cores.branco }} /> : null}
+      {icone ? <IconePrototipo nome={icone} tamanho={16} style={{ tintColor: cores.textoInverso }} /> : null}
     </View>
   );
 }
@@ -153,16 +153,16 @@ function MeiaFatia({ cor, inicio, angulo }: { cor: string; inicio: number; angul
 }
 
 const estilos = StyleSheet.create({
-  cartao: { borderRadius: raio.cartao, borderWidth: 1, borderColor: cores.borda, padding: 14, gap: 10, marginBottom: 12 },
+  cartao: { borderRadius: raio.cartao, borderWidth: 1, borderColor: cores.bordaSutil, padding: 14, gap: 10, marginBottom: 12 },
   topo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
-  titulo: { color: cores.marinho, fontWeight: '700', fontSize: 15 },
+  titulo: { color: cores.textoPrincipal, fontWeight: '700', fontSize: 15 },
   link: { color: cores.primaria, fontWeight: '600', fontSize: 13 },
-  texto: { color: cores.marinho, fontSize: 13 },
-  total: { color: cores.marinho, fontSize: 20, fontWeight: '700' },
+  texto: { color: cores.textoPrincipal, fontSize: 13 },
+  total: { color: cores.textoPrincipal, fontSize: 20, fontWeight: '700' },
   categoria: { gap: 4 },
   linhaRelatorio: { flexDirection: 'row', alignItems: 'center', columnGap: 12 },
-  percentual: { minWidth: 40, textAlign: 'right', color: cores.marinho, fontSize: 13, fontWeight: '600' },
-  trilha: { height: 8, backgroundColor: '#E8EAEE', borderRadius: 4, overflow: 'hidden' },
+  percentual: { minWidth: 40, textAlign: 'right', color: cores.textoPrincipal, fontSize: 13, fontWeight: '600' },
+  trilha: { height: 8, backgroundColor: cores.trilha, borderRadius: 4, overflow: 'hidden' },
   barra: { height: 8, borderRadius: 4 },
   dados: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 14 },
   disco: { width: diametro, height: diametro },

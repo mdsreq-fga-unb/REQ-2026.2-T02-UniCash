@@ -3,7 +3,9 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { DespesaForm } from '@/components/despesas/DespesaForm';
-import { registrarDespesa } from '@/features/despesas/service';
+import { excluirDespesa, registrarDespesa } from '@/features/despesas/service';
+import { formatarBRL } from '@/features/receitas/money';
+import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
 import { MSG_DESPESA } from '@/features/despesas/validation';
 import { setFeedback } from '@/lib/feedback';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
@@ -23,12 +25,20 @@ export default function NovaDespesa() {
     setErro(null);
 
     try {
-      await registrarDespesa(dados);
+      const id = await registrarDespesa(dados);
       sincronizarEmSegundoPlano(); // falha aqui não afeta o registro (EX03)
 
+      // Confirmação específica (o quê e quanto) e "Desfazer" para a despesa única recém-criada.
       setFeedback({
         tipo: 'sucesso',
-        texto: 'Despesa cadastrada com sucesso!',
+        texto: dados.recorrencia
+          ? `Despesa recorrente “${dados.titulo}” registrada.`
+          : `Despesa “${dados.titulo}” de ${formatarBRL(dados.valorCentavos)} registrada.`,
+        desfazer: id ? async () => {
+          await excluirDespesa(id);
+          sincronizarEmSegundoPlano();
+          avisarBaseAtualizada();
+        } : undefined,
       });
 
       // Depois de trocar o tipo, volta para a lista de despesas, não para a lista de onde veio.

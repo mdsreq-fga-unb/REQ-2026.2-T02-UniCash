@@ -3,9 +3,9 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from '
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { useSessao } from '@/features/conta/sessao';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { useCategorias } from '@/features/categorias/useCategorias';
-import { consumirFeedback, type Feedback } from '@/features/categorias/feedback';
+import { type Feedback } from '@/features/categorias/feedback';
 import { centesimosParaTextoPercentual } from '@/features/categorias/formato';
 import { formatarBRL } from '@/features/receitas/money';
 import { MSG_CAT, mensagemConflitoSemeadura } from '@/features/categorias/validation';
@@ -13,6 +13,8 @@ import { adicionarMeses, hojeISO, nomeMes } from '@/features/receitas/dates';
 import { useConsumoMensal } from '@/features/consumo/useConsumoMensal';
 import { IndicadorCategoria, IndicadoresConsumo, type EstadoConsumo } from '@/components/consumo/IndicadoresConsumo';
 import type { Categoria } from '@/features/categorias/types';
+import { BotaoVoltar, estilosCabecalho } from '@/components/ui/BotaoVoltar';
+import { useConfirmacaoDeRetorno } from '@/components/ui/useAvisoDesfazer';
 
 /** Texto do limite (RF65/RF66). */
 function textoLimite(c: Categoria): string {
@@ -77,6 +79,8 @@ export default function ListaCategorias() {
 function Conteudo() {
   const { itens, carregando, erroLeitura, erroSemeadura, conflitosSemeadura, recarregar } = useCategorias();
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  // Confirmação de criar, editar ou excluir, com "Desfazer" quando houver; erros seguem no aviso do topo.
+  const confirmacao = useConfirmacaoDeRetorno({ distanciaDoRodape: 24, aoReceberErro: setFeedback });
 
   const [periodo, setPeriodo] = useState(() => hojeISO().slice(0, 7));
   const { estado: consumo, tentarNovamente } = useConsumoMensal(periodo, !carregando && !erroLeitura);
@@ -91,7 +95,6 @@ function Conteudo() {
   // Ao voltar de outra tela: mensagem pendente (uma única vez) e recarrega (EX05).
   useFocusEffect(
     useCallback(() => {
-      setFeedback(consumirFeedback());
       void recarregar();
     }, [recarregar]),
   );
@@ -99,7 +102,10 @@ function Conteudo() {
   return (
     <SafeAreaView style={estilos.tela} edges={['top']}>
       <View style={estilos.cabecalho}>
-        <Text style={estilos.titulo}>Categorias</Text>
+        <View style={estilosCabecalho.grupo}>
+          <BotaoVoltar />
+          <Text style={estilos.titulo} accessibilityRole="header">Categorias</Text>
+        </View>
       </View>
 
       <FlatList
@@ -207,12 +213,13 @@ function Conteudo() {
       >
         <Text style={estilos.fabTexto}>+</Text>
       </Pressable>
+      {confirmacao.aviso}
     </SafeAreaView>
   );
 }
 
 const estilos = StyleSheet.create({
-  consumo: { padding: 14, marginBottom: 14, gap: 10, backgroundColor: cores.fundoSuave, borderRadius: raio.cartao },
+  consumo: { padding: 14, marginBottom: 14, gap: 10, backgroundColor: cores.superficie, borderRadius: raio.cartao },
   periodo: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   mudarMes: { color: cores.primaria, fontSize: 24, paddingHorizontal: 12 },
   tela: { flex: 1, backgroundColor: cores.fundo },
@@ -224,60 +231,54 @@ const estilos = StyleSheet.create({
     paddingTop: 12,
     paddingBottom: 10,
   },
-  titulo: { fontSize: 20, fontWeight: '700', color: cores.marinho },
+  titulo: { fontSize: 20, fontWeight: '700', color: cores.textoPrincipal },
   conteudo: { paddingHorizontal: 20, paddingBottom: 110 },
   banner: { borderRadius: raio.cartao, padding: 14, marginBottom: 12 },
   bannerOk: { backgroundColor: cores.primaria },
   bannerErro: { backgroundColor: cores.erro },
-  bannerTexto: { color: cores.branco, fontSize: 13, fontWeight: '600' },
+  bannerTexto: { color: cores.textoInverso, fontSize: 13, fontWeight: '600' },
   item: {
-    backgroundColor: cores.fundoSuave,
+    backgroundColor: cores.superficie,
     borderRadius: raio.cartao,
     padding: 14,
     marginBottom: 10,
   },
   itemLinha: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  itemNome: { fontSize: 15, fontWeight: '700', color: cores.marinho, flexShrink: 1 },
+  itemNome: { fontSize: 15, fontWeight: '700', color: cores.textoPrincipal, flexShrink: 1 },
   etiqueta: {
     fontSize: 11,
     fontWeight: '600',
-    color: cores.primaria,
+    color: cores.textoSecundario,
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: cores.primaria,
+    borderColor: cores.bordaControle,
     borderRadius: raio.pilula,
     paddingHorizontal: 8,
     paddingVertical: 2,
   },
-  itemLimite: { fontSize: 13, color: cores.textoSuave, marginTop: 4 },
+  itemLimite: { fontSize: 13, color: cores.textoSecundario, marginTop: 4 },
   atalho: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: cores.borda,
+    borderTopColor: cores.bordaSutil,
     marginTop: 10,
     paddingTop: 10,
   },
-  atalhoContagem: { fontSize: 12, color: cores.textoSuave },
+  atalhoContagem: { fontSize: 12, color: cores.textoSecundario },
   atalhoTexto: { fontSize: 12, fontWeight: '700', color: cores.primaria },
-  dica: { fontSize: 12, color: cores.textoSuave, textAlign: 'center', marginTop: 16 },
+  dica: { fontSize: 12, color: cores.textoSecundario, textAlign: 'center', marginTop: 16 },
   vazio: { alignItems: 'center', paddingVertical: 40 },
-  vazioTitulo: { fontSize: 16, fontWeight: '700', color: cores.marinho },
-  vazioTexto: { fontSize: 14, color: cores.textoSuave, marginTop: 6, textAlign: 'center' },
+  vazioTitulo: { fontSize: 16, fontWeight: '700', color: cores.textoPrincipal },
+  vazioTexto: { fontSize: 14, color: cores.textoSecundario, marginTop: 6, textAlign: 'center' },
   erro: { color: cores.erro, fontSize: 14, textAlign: 'center' },
-  tentar: {
-    marginTop: 12,
-    borderWidth: 1.5,
-    borderColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-  },
-  tentarTexto: { color: cores.primaria, fontWeight: '700' },
+  tentar: { ...botao.medidas, marginTop: 12,
+    borderColor: cores.primaria },
+  tentarTexto: { ...botao.texto, color: cores.primaria },
   tentarBanner: {
     alignSelf: 'flex-start',
-    backgroundColor: cores.branco,
+    backgroundColor: cores.fundo,
     borderRadius: raio.botao,
     paddingVertical: 6,
     paddingHorizontal: 12,
@@ -296,5 +297,5 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
     elevation: 4,
   },
-  fabTexto: { color: cores.branco, fontSize: 30, lineHeight: 34, fontWeight: '400' },
+  fabTexto: { color: cores.textoInverso, fontSize: 30, lineHeight: 34, fontWeight: '400' },
 });

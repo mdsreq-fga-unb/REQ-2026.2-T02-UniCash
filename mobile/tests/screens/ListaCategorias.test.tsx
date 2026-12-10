@@ -168,7 +168,8 @@ describe('Lista de categorias (fluxo A do UC06)', () => {
     listar.mockResolvedValue([]);
     await render(<ListaCategorias />);
 
-    expect(await screen.findByText('✓  Categoria criada no dispositivo.')).toBeTruthy();
+    // Sucesso vira aviso no rodapé.
+    expect(await screen.findByText('Categoria criada no dispositivo.')).toBeTruthy();
   });
 
   it('exibe feedback de erro com prefixo e cor de erro', async () => {

@@ -476,3 +476,35 @@ describe('Resumo aberto pela etapa do tutorial (UC15)', () => {
     expect(await screen.findByTestId('saldo')).toHaveTextContent('R$ 925,65');
   });
 });
+
+describe('Guardar dinheiro direto no Resumo', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+  });
+
+  it('um toque em +100 guarda na meta de investimento e oferece "Desfazer"', async () => {
+    const banco = instalarBanco();
+    const { criarMeta } = jest.requireActual('@/features/metas/service') as typeof import('@/features/metas/service');
+    const id = await criarMeta({
+      objetivo: 'Viagem', tipo: 'investimento', valorAlvoCentavos: 100_000,
+      prazo: adicionarDias(primeiroDiaDoMes(atual.ano, atual.mes), 300), categoriaId: null, valorAcumuladoCentavos: 10_000,
+    });
+    calcular.mockResolvedValue(resumo({
+      metas: [{
+        id, titulo: 'Viagem', tipo: 'investimento', alvoCentavos: 100_000, realizadoCentavos: 10_000,
+        situacaoProgresso: 'em_andamento', situacaoPrazo: 'em_vigor', situacaoVigencia: 'em_vigor',
+      }],
+    }));
+    await render(<ResumoFinanceiro />);
+
+    expect(await screen.findByText('Guardar dinheiro')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Guardar R$ 100,00 em Viagem' }));
+
+    await waitFor(() => expect(screen.getByText('R$ 100,00 guardados em “Viagem”.')).toBeTruthy());
+    const acumulado = () => (banco.sqlite.prepare('SELECT valor_acumulado_centavos AS v FROM metas').get() as { v: number }).v;
+    expect(acumulado()).toBe(20_000);
+
+    await fireEvent.press(screen.getByRole('button', { name: 'Desfazer' }));
+    await waitFor(() => expect(acumulado()).toBe(10_000));
+  });
+});

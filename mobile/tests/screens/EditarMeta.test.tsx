@@ -76,7 +76,7 @@ describe('Editar meta (UC12)', () => {
       valorAcumuladoCentavos: null,
     });
     await waitFor(() => expect(router.dismissTo).toHaveBeenCalledWith('/metas'));
-    expect(consumirFeedback()).toEqual(META_SALVA);
+    expect(consumirFeedback()).toMatchObject({ tipo: META_SALVA.tipo, texto: 'Meta “Viagem longa” atualizada.', desfazer: expect.any(Function) });
   });
 
   it('meta inexistente volta para a lista', async () => {

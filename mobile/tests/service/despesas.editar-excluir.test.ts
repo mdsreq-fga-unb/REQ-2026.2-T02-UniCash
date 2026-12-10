@@ -3,6 +3,7 @@ import {
   registrarDespesa,
   editarDespesa,
   excluirDespesa,
+  restaurarDespesaExcluida,
   listarDespesas,
   DespesaIndisponivel,
   FalhaPersistencia,
@@ -119,6 +120,17 @@ describe('Editar e excluir despesas', () => {
 
     expect(banco.despesas()).toHaveLength(1);
     expect(banco.despesas()[0].excluido_em).toBeTruthy();
+    expect(banco.despesas()[0].sync_status).toBe('pendente');
+  });
+
+  it('"Desfazer" restaura a despesa excluída e a marca para sincronizar', async () => {
+    await registrarDespesa(inputDespesa());
+    const id = banco.despesas()[0].id;
+    await excluirDespesa(id);
+
+    await restaurarDespesaExcluida(id);
+
+    expect(banco.despesas()[0].excluido_em).toBeNull();
     expect(banco.despesas()[0].sync_status).toBe('pendente');
   });
 

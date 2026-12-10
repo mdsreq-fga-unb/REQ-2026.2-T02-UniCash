@@ -187,6 +187,24 @@ export function adicionarValorGuardado(id: string, centavos: number): Promise<vo
   });
 }
 
+/**
+ * Desfaz um valor guardado recém-adicionado ("Desfazer" do aporte rápido): subtrai do total,
+ * sem deixar negativo. Subtrair (e não restaurar um total antigo) preserva aportes feitos em seguida.
+ */
+export function desfazerValorGuardado(id: string, centavos: number): Promise<void> {
+  return atualizarMeta(id, (atual) => {
+    if (atual.tipo !== 'investimento') throw new EntradaMetaInvalida(MSG_META.valorAcumuladoNaoSeAplica);
+    return {
+      objetivo: atual.objetivo,
+      tipo: atual.tipo,
+      valorAlvoCentavos: atual.valor_alvo_centavos,
+      prazo: atual.prazo,
+      categoriaId: atual.categoria_id,
+      valorAcumuladoCentavos: Math.max(0, (atual.valor_acumulado_centavos ?? 0) - centavos),
+    };
+  });
+}
+
 async function atualizarMeta(id: string, obterDados: (atual: Meta) => MetaInput): Promise<void> {
   await transacao(async (tx) => {
     const atual = await tx.getFirstAsync<Meta>(
@@ -292,5 +310,18 @@ export function contarPendentesMetas(): Promise<number> {
       "SELECT COUNT(*) AS n FROM metas WHERE sync_status = 'pendente'",
     );
     return r?.n ?? 0;
+  });
+}
+
+/**
+ * Desfaz uma exclusão recente ("Desfazer" do aviso): tira a lápide e marca para sincronizar,
+ * para que a restauração também chegue à nuvem.
+ */
+export function restaurarMetaExcluida(id: string): Promise<void> {
+  return transacao(async (tx) => {
+    await tx.runAsync(
+      `UPDATE metas SET excluido_em = NULL, sync_status = 'pendente', atualizado_em = ? WHERE id = ?`,
+      [agora(), id],
+    );
   });
 }

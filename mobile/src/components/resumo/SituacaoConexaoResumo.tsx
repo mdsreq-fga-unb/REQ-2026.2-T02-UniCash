@@ -26,9 +26,9 @@ const estilos = StyleSheet.create({
   aviso: {
     flexDirection: 'row', gap: 10, padding: 12, marginBottom: 8,
     borderWidth: 1, borderStyle: 'dashed', borderColor: cores.primaria,
-    borderRadius: raio.cartao, backgroundColor: cores.fundoSuave,
+    borderRadius: raio.cartao, backgroundColor: cores.infoSuave,
   },
   conteudo: { flex: 1 },
-  titulo: { color: cores.marinho, fontWeight: '700', fontSize: 13 },
-  mensagem: { color: cores.primaria, fontSize: 12 },
+  titulo: { color: cores.textoPrincipal, fontWeight: '700', fontSize: 13 },
+  mensagem: { color: cores.textoSecundario, fontSize: 12 },
 });

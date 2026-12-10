@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 
 import { useSessao } from '@/features/conta/sessao';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { FiltroDespesas } from '@/components/despesas/FiltroDespesas';
 import { DespesaItem } from '@/components/despesas/DespesaItem';
 import { formatarBRL } from '@/features/receitas/money';
@@ -29,11 +29,14 @@ import {
   sincronizarPendentes,
 } from '@/features/receitas/sync';
 import {
-  consumirFeedback,
   type Feedback,
 } from '@/lib/feedback';
 import type { FiltroDespesa } from '@/features/despesas/types';
 import { lerMesDeParametros } from '@/features/receitas/dates';
+import Animated from 'react-native-reanimated';
+import { useEntradaUnica } from '@/lib/movimento';
+import { BotaoVoltar, estilosCabecalho } from '@/components/ui/BotaoVoltar';
+import { useConfirmacaoDeRetorno } from '@/components/ui/useAvisoDesfazer';
 
 function filtroMesCorrente(): FiltroDespesa {
   const hoje = new Date();
@@ -51,6 +54,8 @@ export default function ListaDespesas() {
 }
 
 function Conteudo() {
+  // Itens entram em cascata só na primeira abertura da lista na sessão.
+  const { entrada } = useEntradaUnica('despesas');
   const params = useLocalSearchParams<{ categoriaId?: string; ano?: string; mes?: string }>();
   const categoriaParam =
     typeof params.categoriaId === 'string' && params.categoriaId.length > 0
@@ -64,6 +69,8 @@ function Conteudo() {
   });
   const [categoria, setCategoria] = useState<string | null>(categoriaParam);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  // Confirmação de criar, editar ou excluir, com "Desfazer" quando houver; erros seguem no aviso do topo.
+  const confirmacao = useConfirmacaoDeRetorno({ distanciaDoRodape: 88, aoReceberErro: setFeedback });
   const parametroAplicado = useRef<string | null>(categoriaParam);
 
   const {
@@ -114,7 +121,6 @@ function Conteudo() {
         setCategoria(categoriaParam);
       }
 
-      setFeedback(consumirFeedback());
       void atualizarPendentes();
 
       if (primeiraFocada.current) {
@@ -167,7 +173,10 @@ function Conteudo() {
   return (
     <SafeAreaView style={estilos.tela} edges={['top']}>
       <View style={estilos.cabecalho}>
-        <Text style={estilos.titulo}>Despesas</Text>
+        <View style={estilosCabecalho.grupo}>
+          <BotaoVoltar />
+          <Text style={estilos.titulo} accessibilityRole="header">Despesas</Text>
+        </View>
         {pendentes > 0 ? (
           <View style={estilos.pendentes}>
             <Text style={estilos.pendentesTexto}>
@@ -270,17 +279,19 @@ function Conteudo() {
             </View>
           </View>
         }
-        renderItem={({ item }) => (
-          <DespesaItem
-            despesa={item}
-            categoriaNome={nomeCategoriaPorId(item.categoria_id, categorias)}
-            onPress={() =>
-              router.push({
-                pathname: '/despesas/[id]',
-                params: { id: item.id },
-              })
-            }
-          />
+        renderItem={({ item, index }) => (
+          <Animated.View entering={index < 12 ? entrada(index) : undefined}>
+            <DespesaItem
+              despesa={item}
+              categoriaNome={nomeCategoriaPorId(item.categoria_id, categorias)}
+              onPress={() =>
+                router.push({
+                  pathname: '/despesas/[id]',
+                  params: { id: item.id },
+                })
+              }
+            />
+          </Animated.View>
         )}
         ListFooterComponent={
           itens.length > 0 ? (
@@ -337,6 +348,7 @@ function Conteudo() {
       >
         <Text style={estilos.fabTexto}>+</Text>
       </Pressable>
+      {confirmacao.aviso}
     </SafeAreaView>
   );
 }
@@ -357,10 +369,10 @@ const estilos = StyleSheet.create({
   titulo: {
     fontSize: 20,
     fontWeight: '700',
-    color: cores.marinho,
+    color: cores.textoPrincipal,
   },
   pendentes: {
-    backgroundColor: cores.fundoSuave,
+    backgroundColor: cores.alertaSuave,
     borderRadius: raio.botao,
     paddingHorizontal: 10,
     paddingVertical: 4,
@@ -368,7 +380,7 @@ const estilos = StyleSheet.create({
   pendentesTexto: {
     fontSize: 12,
     fontWeight: '600',
-    color: cores.textoSuave,
+    color: cores.alerta,
   },
   conteudo: {
     paddingHorizontal: 20,
@@ -390,10 +402,10 @@ const estilos = StyleSheet.create({
     fontWeight: '600',
   },
   feedbackTextoSucesso: {
-    color: cores.branco,
+    color: cores.textoInverso,
   },
   feedbackTextoErro: {
-    color: cores.branco,
+    color: cores.textoInverso,
   },
   chips: {
     flexDirection: 'row',
@@ -419,38 +431,38 @@ const estilos = StyleSheet.create({
   },
   categoriaChip: {
     borderWidth: 1,
-    borderColor: cores.borda,
+    borderColor: cores.bordaControle,
     borderRadius: raio.campo,
     paddingHorizontal: 12,
     paddingVertical: 6,
     marginRight: 8,
-    backgroundColor: cores.branco,
+    backgroundColor: cores.fundo,
   },
   categoriaChipAtivo: {
     backgroundColor: cores.primaria,
     borderColor: cores.primaria,
   },
-  categoriaChipTexto: { fontSize: 12, color: cores.marinho },
-  categoriaChipTextoAtivo: { color: cores.branco, fontWeight: '600' },
+  categoriaChipTexto: { fontSize: 12, color: cores.textoPrincipal },
+  categoriaChipTextoAtivo: { color: cores.textoInverso, fontWeight: '600' },
   total: {
-    backgroundColor: cores.fundoSuave,
+    backgroundColor: cores.superficie,
     borderRadius: raio.cartao,
     padding: 14,
     marginBottom: 6,
   },
   totalRotulo: {
     fontSize: 12,
-    color: cores.textoSuave,
+    color: cores.textoSecundario,
   },
   totalValor: {
     fontSize: 18,
     fontWeight: '800',
-    color: cores.erro,
+    color: cores.despesa,
     marginTop: 2,
   },
   dica: {
     fontSize: 12,
-    color: cores.textoSuave,
+    color: cores.textoSecundario,
     textAlign: 'center',
     marginTop: 16,
   },
@@ -461,11 +473,11 @@ const estilos = StyleSheet.create({
   vazioTitulo: {
     fontSize: 16,
     fontWeight: '700',
-    color: cores.marinho,
+    color: cores.textoPrincipal,
   },
   vazioTexto: {
     fontSize: 14,
-    color: cores.textoSuave,
+    color: cores.textoSecundario,
     marginTop: 6,
     textAlign: 'center',
   },
@@ -474,18 +486,9 @@ const estilos = StyleSheet.create({
     fontSize: 14,
     textAlign: 'center',
   },
-  tentar: {
-    marginTop: 12,
-    borderWidth: 1.5,
-    borderColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-  },
-  tentarTexto: {
-    color: cores.primaria,
-    fontWeight: '700',
-  },
+  tentar: { ...botao.medidas, marginTop: 12,
+    borderColor: cores.primaria },
+  tentarTexto: { ...botao.texto, color: cores.primaria },
   fab: {
     position: 'absolute',
     right: 20,
@@ -499,7 +502,7 @@ const estilos = StyleSheet.create({
     elevation: 4,
   },
   fabTexto: {
-    color: cores.branco,
+    color: cores.textoInverso,
     fontSize: 30,
     lineHeight: 34,
     fontWeight: '400',

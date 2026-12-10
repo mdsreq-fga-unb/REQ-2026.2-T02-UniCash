@@ -72,7 +72,7 @@ const emSerie = () => ({
 });
 
 const abrirSubcategoria = () =>
-  fireEvent.press(screen.getByRole('button', { name: 'Subcategoria (opcional)' }));
+  fireEvent.press(screen.getByRole('button', { name: 'Categoria (opcional)' }));
 
 describe('Editar despesa', () => {
   beforeEach(() => {
@@ -244,6 +244,40 @@ describe('Editar despesa', () => {
 
     expect(consumirFeedback()?.tipo).toBe('sucesso');
     expect(sincronizarEmSegundoPlano).toHaveBeenCalledTimes(1);
+  });
+
+  it('"Desfazer" volta a despesa aos valores anteriores', async () => {
+    buscar.mockResolvedValue(unica());
+    editar.mockResolvedValue(undefined);
+
+    await render(<EditarDespesa />);
+    await screen.findByText('Editar despesa');
+    await fireEvent.changeText(screen.getByLabelText('Valor'), '2.000,00');
+    await fireEvent.press(screen.getByText('Salvar alterações'));
+    await waitFor(() => expect(router.dismissTo).toHaveBeenCalled());
+
+    const feedback = consumirFeedback();
+    expect(feedback?.desfazer).toEqual(expect.any(Function));
+    await feedback!.desfazer!();
+
+    const original = unica().despesa;
+    expect(editar).toHaveBeenLastCalledWith(
+      'abc',
+      expect.objectContaining({ valorCentavos: original.valor_centavos, titulo: original.titulo }),
+      'esta',
+    );
+    expect(sincronizarEmSegundoPlano).toHaveBeenCalledTimes(2);
+  });
+
+  it('cancelar volta sem gravar', async () => {
+    buscar.mockResolvedValue(unica());
+
+    await render(<EditarDespesa />);
+    await screen.findByText('Editar despesa');
+    await fireEvent.press(screen.getByText('Cancelar'));
+
+    expect(router.back).toHaveBeenCalledTimes(1);
+    expect(editar).not.toHaveBeenCalled();
   });
 
   it('dados inválidos não são gravados', async () => {

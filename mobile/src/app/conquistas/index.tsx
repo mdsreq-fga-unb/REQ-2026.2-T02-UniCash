@@ -7,9 +7,11 @@ import { ItemPontuacao } from '@/components/conquistas/ItemPontuacao';
 import { ItemSelo } from '@/components/conquistas/ItemSelo';
 import { avaliarEEmitir } from '@/features/conquistas/emissao';
 import { MSG } from '@/features/conquistas/mensagens';
+import { niveisDosSelos } from '@/features/conquistas/niveis';
 import { useConquistas } from '@/features/conquistas/useConquistas';
 import { useSessao } from '@/features/conta/sessao';
-import { cores, raio } from '@/lib/theme';
+import { cores, botao } from '@/lib/theme';
+import { BotaoVoltar, estilosCabecalho } from '@/components/ui/BotaoVoltar';
 
 /** UC13 fluxo B: área "Conquistas" (protótipo CQ1, CQ3, CQ4 e CQ6). */
 export default function Conquistas() {
@@ -21,10 +23,8 @@ export default function Conquistas() {
 
   return (
     <SafeAreaView style={estilos.tela} edges={['top', 'bottom']}>
-      <View style={estilos.cabecalho}>
-        <Pressable accessibilityRole="button" onPress={() => router.back()} hitSlop={8}>
-          <Text style={estilos.voltar}>Voltar</Text>
-        </Pressable>
+      <View style={[estilos.cabecalho, estilosCabecalho.grupo]}>
+        <BotaoVoltar />
         <Text style={estilos.tituloTela} accessibilityRole="header">{MSG.titulo}</Text>
       </View>
       {negado ? <AcessoNegado /> : <ConteudoConquistas />}
@@ -57,6 +57,7 @@ function ConteudoConquistas() {
   }
 
   const { resumo } = estado;
+  const niveis = niveisDosSelos(resumo.selos);
   const semNada = resumo.selos.length === 0 && resumo.pontuacoes.length === 0;
 
   return (
@@ -77,7 +78,7 @@ function ConteudoConquistas() {
             <View>
               <Text style={estilos.secao} accessibilityRole="header">{MSG.selosConquistados(resumo.selos.length)}</Text>
               {resumo.selos.map((s) => (
-                <ItemSelo key={s.chave} selo={s} />
+                <ItemSelo key={s.chave} selo={s} nivel={niveis.get(s.chave) ?? { nivel: 'bronze' }} />
               ))}
             </View>
           )}
@@ -109,15 +110,15 @@ function AcessoNegado() {
 
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
-  cabecalho: { gap: 8, paddingHorizontal: 16, paddingTop: 16 },
+  cabecalho: { paddingHorizontal: 16, paddingTop: 8 },
   voltar: { color: cores.primaria, fontSize: 15, fontWeight: '600' },
-  tituloTela: { fontSize: 22, fontWeight: '700', color: cores.marinho },
+  tituloTela: { fontSize: 22, fontWeight: '700', color: cores.textoPrincipal },
   conteudo: { padding: 16, gap: 20 },
-  secao: { fontSize: 17, fontWeight: '700', color: cores.marinho, marginBottom: 4 },
+  secao: { fontSize: 17, fontWeight: '700', color: cores.textoPrincipal, marginBottom: 4 },
   vazio: { alignItems: 'center', gap: 8, paddingVertical: 24 },
   centro: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 24 },
-  mensagem: { fontSize: 16, fontWeight: '600', color: cores.marinho, textAlign: 'center' },
-  detalhe: { fontSize: 14, color: cores.textoSuave, textAlign: 'center' },
-  botao: { marginTop: 8, backgroundColor: cores.primaria, borderRadius: raio.botao, paddingVertical: 12, paddingHorizontal: 20 },
-  botaoTexto: { color: cores.branco, fontWeight: '600', fontSize: 15 },
+  mensagem: { fontSize: 16, fontWeight: '600', color: cores.textoPrincipal, textAlign: 'center' },
+  detalhe: { fontSize: 14, color: cores.textoSecundario, textAlign: 'center' },
+  botao: { ...botao.medidas, marginTop: 8, backgroundColor: cores.primaria },
+  botaoTexto: { ...botao.texto, color: cores.textoInverso },
 });

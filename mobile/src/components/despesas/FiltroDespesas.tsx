@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { CampoData } from '../receitas/CampoData';
 import { Segmentado } from '../receitas/Segmentado';
 import {
@@ -241,7 +241,7 @@ export function FiltroDespesas({ filtro, onChange, titulo = 'Filtrar despesas' }
 }
 
 const estilos = StyleSheet.create({
-  tudoTexto: { fontSize: 14, color: cores.textoSuave, textAlign: 'center', paddingVertical: 8 },
+  tudoTexto: { fontSize: 14, color: cores.textoSecundario, textAlign: 'center', paddingVertical: 8 },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -249,20 +249,20 @@ const estilos = StyleSheet.create({
     gap: 6,
     maxWidth: '100%',
     borderWidth: 1,
-    borderColor: cores.claro,
+    borderColor: cores.bordaControle,
     borderRadius: raio.pilula,
     paddingHorizontal: 12,
     paddingVertical: 7,
-    backgroundColor: cores.branco,
+    backgroundColor: cores.fundo,
   },
-  chipTexto: { flexShrink: 1, fontSize: 12, color: cores.marinho, fontWeight: '600' },
+  chipTexto: { flexShrink: 1, fontSize: 12, color: cores.textoPrincipal, fontWeight: '600' },
   fundo: { flex: 1 },
-  folha: { flex: 1, backgroundColor: cores.branco },
+  folha: { flex: 1, backgroundColor: cores.fundo },
   cabecalho: { flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingHorizontal: 16, gap: 10 },
   voltar: { width: 28, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  titulo: { flex: 1, fontSize: 18, fontWeight: '600', color: cores.marinho },
+  titulo: { flex: 1, fontSize: 18, fontWeight: '600', color: cores.textoPrincipal },
   conteudo: { paddingHorizontal: 16, paddingVertical: 8 },
-  secao: { fontSize: 16, fontWeight: '600', color: cores.marinho, marginBottom: 16 },
+  secao: { fontSize: 16, fontWeight: '600', color: cores.textoPrincipal, marginBottom: 16 },
   datas: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   data: { flexGrow: 1, flexBasis: 145 },
   navMes: {
@@ -276,18 +276,12 @@ const estilos = StyleSheet.create({
     color: cores.primaria,
     fontWeight: '700',
   },
-  mes: { fontSize: 16, fontWeight: '700', color: cores.marinho },
+  mes: { fontSize: 16, fontWeight: '700', color: cores.textoPrincipal },
   erro: { color: cores.erro, fontSize: 12, marginTop: 4 },
-  botoes: { flexDirection: 'row', gap: 10, padding: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: cores.borda },
-  limpar: {
-    flex: 1,
-    borderWidth: 1,
-    borderColor: cores.borda,
-    borderRadius: 8,
-    paddingVertical: 13,
-    alignItems: 'center',
-  },
-  limparTexto: { color: cores.marinho, fontWeight: '700' },
+  botoes: { flexDirection: 'row', gap: 10, padding: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: cores.bordaSutil },
+  limpar: { ...botao.medidas, flex: 1,
+    borderColor: cores.bordaControle },
+  limparTexto: { ...botao.texto, color: cores.textoPrincipal },
   aplicar: {
     flex: 1,
     backgroundColor: cores.primaria,
@@ -295,5 +289,5 @@ const estilos = StyleSheet.create({
     paddingVertical: 13,
     alignItems: 'center',
   },
-  aplicarTexto: { color: cores.branco, fontWeight: '700' },
+  aplicarTexto: { color: cores.textoInverso, fontWeight: '700' },
 });

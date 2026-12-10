@@ -7,7 +7,8 @@ import {
 } from '@testing-library/react-native';
 
 import NovaDespesa from '@/app/despesas/nova';
-import { registrarDespesa } from '@/features/despesas/service';
+import { excluirDespesa, registrarDespesa } from '@/features/despesas/service';
+import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
 import { MSG_DESPESA } from '@/features/despesas/validation';
 import { setFeedback } from '@/lib/feedback';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
@@ -22,7 +23,10 @@ jest.mock('react-native-safe-area-context', () =>
 
 jest.mock('@/features/despesas/service', () => ({
   registrarDespesa: jest.fn(),
+  excluirDespesa: jest.fn().mockResolvedValue(undefined),
 }));
+
+jest.mock('@/lib/baseAtualizada', () => ({ avisarBaseAtualizada: jest.fn() }));
 
 jest.mock('@/lib/feedback', () => ({
   setFeedback: jest.fn(),
@@ -178,12 +182,30 @@ describe('Tela de nova despesa', () => {
     );
 
     await waitFor(() => {
+      // Confirmação específica: o quê e quanto. Sem id (mock), não há "Desfazer".
       expect(setFeedback).toHaveBeenCalledWith({
         tipo: 'sucesso',
-        texto: 'Despesa cadastrada com sucesso!',
+        texto: 'Despesa “Conta de energia” de R$ 150,00 registrada.',
+        desfazer: undefined,
       });
       expect(router.back).toHaveBeenCalledTimes(1);
     });
+  });
+
+  it('"Desfazer" exclui a despesa recém-criada', async () => {
+    registrar.mockResolvedValue('d1');
+
+    await render(<NovaDespesa />);
+    fireEvent.press(screen.getByText('Salvar despesa'));
+
+    await waitFor(() => expect(setFeedback).toHaveBeenCalled());
+    const { desfazer } = (setFeedback as jest.Mock).mock.calls.at(-1)[0];
+    expect(desfazer).toEqual(expect.any(Function));
+
+    await desfazer();
+    expect(excluirDespesa).toHaveBeenCalledWith('d1');
+    expect(sincronizarEmSegundoPlano).toHaveBeenCalled();
+    expect(avisarBaseAtualizada).toHaveBeenCalled();
   });
 
   it('mostra erro quando o cadastro falha', async () => {

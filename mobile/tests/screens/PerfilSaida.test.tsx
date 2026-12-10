@@ -20,10 +20,10 @@ afterEach(() => {
   jest.clearAllMocks();
 });
 
-it.each(['Sair da conta', 'Sair'])('abre a confirmação pelo botão %s', async (nome) => {
+it('abre a confirmação pelo único botão de sair', async () => {
   definirSessao({ status: 'ativa', uid: 'conta-perfil', email: 'teste@example.com' });
   await render(<Perfil />);
-  await fireEvent.press(await screen.findByRole('button', { name: nome }));
+  await fireEvent.press(await screen.findByRole('button', { name: 'Sair da conta' }));
 
   expect(router.push).toHaveBeenCalledWith({ pathname: '/conta', params: { sair: '1' } });
 });

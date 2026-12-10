@@ -22,14 +22,14 @@ export function ItemInterruptor({ rotulo, valor, desabilitado, onAlternar, testI
         accessibilityRole="switch"
         accessibilityLabel={rotulo}
         accessibilityState={{ checked: valor, disabled: !!desabilitado }}
-        trackColor={{ false: cores.borda, true: cores.primaria }}
-        thumbColor={cores.branco}
+        trackColor={{ false: cores.bordaControle, true: cores.primaria }}
+        thumbColor={cores.fundo}
       />
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
-  item: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 46, gap: 12, borderBottomWidth: 1, borderBottomColor: cores.borda },
-  rotulo: { flex: 1, fontSize: 15, color: cores.marinho },
+  item: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 46, gap: 12, borderBottomWidth: 1, borderBottomColor: cores.bordaSutil },
+  rotulo: { flex: 1, fontSize: 15, color: cores.textoPrincipal },
 });

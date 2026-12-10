@@ -1,7 +1,8 @@
-import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
-import { cores, raio } from '@/lib/theme';
+import { ActivityIndicator, StyleSheet, Text } from 'react-native';
+import { cores, botao } from '@/lib/theme';
+import { Pressionavel } from '@/components/ui/Pressionavel';
 
-type Tipo = 'primario' | 'contorno' | 'link' | 'perigo';
+type Tipo = 'primario' | 'contorno' | 'link' | 'perigo' | 'perigoLink' | 'perigoContorno';
 
 interface Props {
   rotulo: string;
@@ -14,9 +15,12 @@ interface Props {
 
 export function Botao({ rotulo, onPress, tipo = 'primario', carregando, desabilitado, testID }: Props) {
   const inativo = desabilitado || carregando;
-  const corTexto = tipo === 'primario' || tipo === 'perigo' ? cores.branco : cores.primaria;
+  const corTexto = tipo === 'primario' || tipo === 'perigo'
+    ? cores.textoInverso
+    : tipo === 'perigoLink' || tipo === 'perigoContorno' ? cores.erro
+    : tipo === 'contorno' ? cores.textoPrincipal : cores.primaria;
   return (
-    <Pressable
+    <Pressionavel
       testID={testID}
       onPress={onPress}
       disabled={inativo}
@@ -28,18 +32,21 @@ export function Botao({ rotulo, onPress, tipo = 'primario', carregando, desabili
       {carregando ? (
         <ActivityIndicator color={corTexto} />
       ) : (
-        <Text style={[estilos.texto, { color: corTexto }, tipo === 'link' && estilos.textoLink]}>{rotulo}</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85}
+          style={[estilos.texto, { color: corTexto }, (tipo === 'link' || tipo === 'perigoLink') && estilos.textoLink]}>{rotulo}</Text>
       )}
-    </Pressable>
+    </Pressionavel>
   );
 }
 
 const estilos = StyleSheet.create({
-  base: { alignItems: 'center', justifyContent: 'center', borderRadius: raio.botao, paddingVertical: 14, minHeight: 48 },
+  base: { ...botao.medidas },
   primario: { backgroundColor: cores.primaria },
   perigo: { backgroundColor: cores.erro },
-  contorno: { backgroundColor: cores.branco, borderWidth: 1, borderColor: cores.primaria },
+  contorno: { backgroundColor: cores.fundo, borderColor: cores.bordaControle },
   link: { paddingVertical: 10, minHeight: 44 },
-  texto: { fontSize: 15, fontWeight: '700' },
+  perigoLink: { paddingVertical: 10, minHeight: 44 },
+  perigoContorno: { backgroundColor: cores.fundo, borderColor: cores.erro },
+  texto: { ...botao.texto },
   textoLink: { fontWeight: '600', fontSize: 14 },
 });

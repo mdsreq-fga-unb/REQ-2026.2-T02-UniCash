@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { cores, raio } from '@/lib/theme';
+import { cores, botao } from '@/lib/theme';
 import { Campo } from '../receitas/Campo';
 import { CampoDinheiro } from '../receitas/CampoDinheiro';
 import { Segmentado } from '../receitas/Segmentado';
@@ -200,7 +200,7 @@ export function CategoriaForm({
           accessibilityRole="button"
           accessibilityLabel={textoSalvar}
         >
-          {salvando ? <ActivityIndicator color={cores.branco} /> : <Text style={estilos.salvarTexto}>{textoSalvar}</Text>}
+          {salvando ? <ActivityIndicator color={cores.textoInverso} /> : <Text style={estilos.salvarTexto}>{textoSalvar}</Text>}
         </Pressable>
         <Pressable onPress={onCancelar} disabled={salvando} style={estilos.secundario} accessibilityRole="button">
           <Text style={estilos.secundarioTexto}>Cancelar</Text>
@@ -215,17 +215,17 @@ const estilos = StyleSheet.create({
   cabecalho: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 12 },
   voltar: { paddingHorizontal: 10 },
   voltarTexto: { fontSize: 30, color: cores.primaria, fontWeight: '700', lineHeight: 32 },
-  titulo: { fontSize: 18, fontWeight: '700', color: cores.marinho },
+  titulo: { fontSize: 18, fontWeight: '700', color: cores.textoPrincipal },
   conteudo: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 24 },
   bloco: { marginBottom: 14 },
-  rotulo: { fontSize: 13, fontWeight: '600', color: cores.marinho, marginBottom: 6 },
-  sufixo: { fontSize: 15, color: cores.textoSuave, marginLeft: 8 },
-  dica: { fontSize: 12, color: cores.primaria, marginTop: 6 },
-  dicaPadrao: { fontSize: 12, color: cores.textoSuave, marginTop: 6 },
+  rotulo: { fontSize: 13, fontWeight: '600', color: cores.textoPrincipal, marginBottom: 6 },
+  sufixo: { fontSize: 15, color: cores.textoSecundario, marginLeft: 8 },
+  dica: { fontSize: 12, color: cores.textoSecundario, marginTop: 6 },
+  dicaPadrao: { fontSize: 12, color: cores.textoSecundario, marginTop: 6 },
   erroGeral: { color: cores.erro, fontSize: 14, fontWeight: '600', marginTop: 12 },
-  rodape: { padding: 20, paddingTop: 12, borderTopWidth: 1, borderTopColor: cores.borda },
-  salvar: { backgroundColor: cores.primaria, borderRadius: raio.botao, paddingVertical: 14, alignItems: 'center', marginTop: 4 },
-  salvarTexto: { color: cores.branco, fontWeight: '700', fontSize: 15 },
-  secundario: { alignItems: 'center', paddingVertical: 14 },
-  secundarioTexto: { color: cores.primaria, fontWeight: '600', fontSize: 14 },
+  rodape: { padding: 20, paddingTop: 12, borderTopWidth: 1, borderTopColor: cores.bordaSutil },
+  salvar: { ...botao.medidas, backgroundColor: cores.primaria, marginTop: 4 },
+  salvarTexto: { ...botao.texto, color: cores.textoInverso },
+  secundario: { ...botao.medidas },
+  secundarioTexto: { ...botao.texto, color: cores.primaria },
 });

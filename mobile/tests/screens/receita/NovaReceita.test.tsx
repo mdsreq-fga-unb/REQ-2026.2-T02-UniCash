@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import Nova from '@/app/receitas/nova';
-import { FalhaPersistencia, registrarReceita } from '@/features/receitas/service';
+import { excluirReceita, FalhaPersistencia, registrarReceita } from '@/features/receitas/service';
 import { consumirFeedback } from '@/lib/feedback';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 import { MSG } from '@/features/receitas/validation';
@@ -12,6 +12,7 @@ jest.mock('react-native-safe-area-context', () => require('react-native-safe-are
 jest.mock('@/features/receitas/service', () => ({
   ...jest.requireActual('@/features/receitas/service'),
   registrarReceita: jest.fn(),
+  excluirReceita: jest.fn(async () => {}),
 }));
 jest.mock('@/features/receitas/sync', () => ({
   sincronizarPendentes: jest.fn().mockResolvedValue(false),
@@ -32,6 +33,19 @@ describe('Nova receita (fluxo A, protótipo F4)', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     consumirFeedback();
+  });
+
+  it('a confirmação permite desfazer: exclui a receita recém-criada', async () => {
+    registrar.mockResolvedValue('r-nova');
+    await render(<Nova />);
+    await preencherValido();
+    await salvar();
+    await waitFor(() => expect(router.back).toHaveBeenCalled());
+
+    const feedback = consumirFeedback();
+    expect(feedback?.texto).toBe('Receita “Freela de design” de R$ 150,00 registrada.');
+    await feedback?.desfazer?.();
+    expect(excluirReceita).toHaveBeenCalledWith('r-nova');
   });
 
   it('apresenta o formulário de nova receita', async () => {
@@ -56,7 +70,8 @@ describe('Nova receita (fluxo A, protótipo F4)', () => {
     expect(sincronizarEmSegundoPlano).toHaveBeenCalledTimes(1);
     expect(consumirFeedback()).toEqual({
       tipo: 'sucesso',
-      texto: 'Salvo no dispositivo. Sincronização pendente.',
+      texto: 'Receita “Freela de design” de R$ 150,00 registrada.',
+      desfazer: undefined,
     });
   });
 

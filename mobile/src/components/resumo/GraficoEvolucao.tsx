@@ -95,7 +95,7 @@ const estilos = StyleSheet.create({
   legenda: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, marginBottom: 8 },
   itemLegenda: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   amostra: { width: 12, height: 12, borderRadius: 3 },
-  textoLegenda: { fontSize: 13, color: cores.marinho },
+  textoLegenda: { fontSize: 13, color: cores.textoPrincipal },
   // RNF20: as 6 colunas dividem a largura disponível (flex: 1), em qualquer tamanho de tela.
   grafico: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
   coluna: {
@@ -108,13 +108,13 @@ const estilos = StyleSheet.create({
     borderColor: 'transparent',
     minHeight: 44,
   },
-  colunaAtiva: { backgroundColor: cores.fundoSuave, borderColor: cores.primaria },
+  colunaAtiva: { backgroundColor: cores.primariaSuave, borderColor: cores.primaria },
   barras: { height: ALTURA_BARRAS, flexDirection: 'row', alignItems: 'flex-end', gap: 2 },
   barra: { width: 10, borderTopLeftRadius: 3, borderTopRightRadius: 3 },
-  rotuloMes: { fontSize: 12, color: cores.textoSuave, marginTop: 4 },
-  rotuloAtivo: { color: cores.marinho, fontWeight: '700' },
-  rotuloAno: { fontSize: 10, color: cores.textoSuave },
+  rotuloMes: { fontSize: 12, color: cores.textoSecundario, marginTop: 4 },
+  rotuloAtivo: { color: cores.textoPrincipal, fontWeight: '700' },
+  rotuloAno: { fontSize: 10, color: cores.textoSecundario },
   detalhe: { marginTop: 8, gap: 2 },
-  detalheMes: { fontSize: 13, fontWeight: '700', color: cores.marinho },
-  detalheValor: { fontSize: 13, color: cores.textoSuave },
+  detalheMes: { fontSize: 13, fontWeight: '700', color: cores.textoPrincipal },
+  detalheValor: { fontSize: 13, color: cores.textoSecundario },
 });

@@ -13,7 +13,7 @@ import { input } from '../../helpers/dados';
  * Para cada operação, descobre quantas gravações ela faz e repete falhando em cada uma delas.
  */
 async function verificarAtomicidade(
-  preparar: (banco: BancoFalso) => Promise<void>,
+  preparar: (banco: BancoFalso) => Promise<unknown>,
   operacao: (banco: BancoFalso) => Promise<unknown>,
 ) {
   let banco = instalarBanco();

@@ -1,3 +1,4 @@
+import { escalaConsumo } from '@/lib/theme';
 import { calcularSaldo, calcularSaldoAnterior, indicadorSaldo } from '@/features/saldo/calculo';
 import { formatarBRL } from '@/features/receitas/money';
 
@@ -22,23 +23,23 @@ describe('saldo mensal', () => {
   it('exibe o percentual com uma casa decimal sem alterar a faixa', () => {
     expect(indicadorSaldo(52, 100).texto).toBe('52,0% da receita disponível');
     expect(indicadorSaldo(8001, 10000)).toEqual({
-      cor: '#854D0E',
+      cor: escalaConsumo.atencao,
       texto: '80,0% da receita disponível',
     });
   });
 
   it.each([
-    [91, 100, '#166534'],
-    [90, 100, '#854D0E'],
-    [81, 100, '#854D0E'],
-    [80, 100, '#9A3412'],
-    [52, 100, '#9A3412'],
-    [50, 100, '#9A3412'],
-    [49, 100, '#B91C1C'],
-    [0, 100, '#B91C1C'],
-    [-1, 100, '#B91C1C'],
-    [0, 0, '#171717'],
-    [-1, 0, '#171717'],
+    [91, 100, escalaConsumo.baixo],
+    [90, 100, escalaConsumo.atencao],
+    [81, 100, escalaConsumo.atencao],
+    [80, 100, escalaConsumo.proximo],
+    [52, 100, escalaConsumo.proximo],
+    [50, 100, escalaConsumo.proximo],
+    [49, 100, escalaConsumo.acima],
+    [0, 100, escalaConsumo.acima],
+    [-1, 100, escalaConsumo.acima],
+    [0, 0, escalaConsumo.semReferencia],
+    [-1, 0, escalaConsumo.semReferencia],
   ])('usa a faixa correta para saldo %i e receitas %i', (saldo, receitas, cor) => {
     expect(indicadorSaldo(saldo, receitas).cor).toBe(cor);
   });

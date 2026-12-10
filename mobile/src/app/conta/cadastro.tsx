@@ -5,14 +5,11 @@ import { Campo } from '@/components/receitas/Campo';
 import { Aviso } from '@/components/conta/Aviso';
 import { Botao } from '@/components/conta/Botao';
 import { CampoSenha } from '@/components/conta/CampoSenha';
-import { CartaoSemConta } from '@/components/conta/CartaoSemConta';
-import { RodapeSemConta } from '@/components/conta/RodapeSemConta';
 import { TelaConta } from '@/components/conta/TelaConta';
 import { mensagemDoErro } from '@/features/conta/erros';
 import { obterServicoConta } from '@/features/conta/service';
 import { ErroConta } from '@/features/conta/types';
 import { validarCadastro, type ErrosConta } from '@/features/conta/validation';
-import { salvarContinuidadeSemConta } from '@/features/conta/onboarding';
 import { cores } from '@/lib/theme';
 
 /** [A2] Cadastro · acesso opcional — fluxo A (RF01). */
@@ -51,18 +48,10 @@ export default function Cadastro() {
 
   return (
     <TelaConta
-      titulo="Uma conta, se você quiser"
-      subtitulo="Criar conta é opcional. Comece a organizar seu dinheiro sem cadastro."
-      rodape={<RodapeSemConta />}
+      titulo="Criar sua conta"
+      subtitulo="Com uma conta, seus dados ficam guardados na nuvem e você pode usar o UniCash em outros aparelhos."
+      onVoltar={voltar}
     >
-      <CartaoSemConta
-        onContinuar={() => {
-          void salvarContinuidadeSemConta();
-          router.replace('/');
-        }}
-      />
-
-      <Text style={estilos.secao}>OU CRIE UMA CONTA</Text>
       <Campo
         rotulo="Nome (opcional)"
         value={nome}
@@ -99,13 +88,19 @@ export default function Cadastro() {
 
       {erroGeral ? <Aviso tipo="erro" texto={erroGeral} /> : null}
 
-      <Botao rotulo="Criar conta" tipo="contorno" onPress={criar} carregando={criando} testID="criar-conta" />
-      <Botao rotulo="Já tenho conta · Entrar" tipo="link" onPress={() => router.replace('/conta/entrar')} />
+      <Botao rotulo="Criar conta" onPress={criar} carregando={criando} testID="criar-conta" />
+      <Botao rotulo="Já tenho conta? Entrar" tipo="link" onPress={() => router.replace('/conta/entrar')} />
     </TelaConta>
   );
 }
 
+
+/** Volta para a tela anterior; aberta direto (sem histórico), vai para as boas-vindas. */
+function voltar() {
+  if (router.canGoBack()) router.back();
+  else router.replace('/conta/boas-vindas');
+}
+
 const estilos = StyleSheet.create({
-  secao: { fontSize: 12, fontWeight: '700', color: cores.primaria, marginBottom: 12, letterSpacing: 0.3 },
-  dica: { fontSize: 12, color: cores.primaria, marginBottom: 12, lineHeight: 17 },
+  dica: { fontSize: 12, color: cores.textoSecundario, marginBottom: 12, lineHeight: 17 },
 });

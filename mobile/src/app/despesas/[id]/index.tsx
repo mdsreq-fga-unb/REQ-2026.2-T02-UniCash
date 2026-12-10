@@ -24,7 +24,7 @@ import { nomeCategoriaPorId } from '@/features/despesas/categorias';
 import type { Despesa } from '@/features/despesas/types';
 import { useExclusaoDespesas } from '@/components/despesas/useExclusaoDespesas';
 import { IconePrototipo } from '@/components/IconePrototipo';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 
 const UNIDADE: Record<string, [string, string]> = {
   dia: ['dia', 'dias'],
@@ -327,12 +327,8 @@ const estilos = StyleSheet.create({
     padding: 24,
   },
   erroTexto: { color: cores.erro, textAlign: 'center' },
-  tentar: {
-    marginTop: 12,
-    padding: 12,
-    backgroundColor: cores.primaria,
-    borderRadius: raio.botao,
-  },
+  tentar: { ...botao.medidas, marginTop: 12,
+    backgroundColor: cores.primaria },
   cabecalho: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -341,44 +337,44 @@ const estilos = StyleSheet.create({
     gap: 10,
   },
   voltar: { width: 28, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  titulo: { fontSize: 18, fontWeight: '700', color: cores.marinho },
+  titulo: { fontSize: 18, fontWeight: '700', color: cores.textoPrincipal },
   conteudo: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 28 },
   topo: { alignItems: 'center', marginBottom: 24 },
   avatar: {
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: cores.claro,
+    backgroundColor: cores.neutroSuave,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 6,
   },
-  avatarTexto: { color: cores.primaria, fontWeight: '700', fontSize: 20 },
+  avatarTexto: { color: cores.textoPrincipal, fontWeight: '700', fontSize: 20 },
   nome: {
     fontSize: 16,
     fontWeight: '700',
-    color: cores.marinho,
+    color: cores.textoPrincipal,
     textAlign: 'center',
   },
   valor: {
     fontSize: 32,
     fontWeight: '800',
-    color: cores.erro,
+    color: cores.despesa,
     marginTop: 4,
   },
   tag: {
     borderWidth: 1,
-    borderColor: cores.claro,
+    borderColor: cores.bordaSutil,
     borderRadius: raio.pilula,
     paddingHorizontal: 12,
     paddingVertical: 6,
     marginTop: 8,
-    backgroundColor: cores.branco,
+    backgroundColor: cores.fundo,
   },
-  tagTexto: { fontSize: 13, color: cores.marinho },
+  tagTexto: { fontSize: 13, color: cores.textoPrincipal },
   cartao: {
     borderWidth: 1,
-    borderColor: cores.claro,
+    borderColor: cores.bordaSutil,
     borderRadius: raio.cartao,
     paddingHorizontal: 16,
     paddingVertical: 8,
@@ -389,14 +385,14 @@ const estilos = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: cores.borda,
+    borderBottomColor: cores.bordaSutil,
   },
-  rotulo: { fontSize: 14, color: cores.primaria, marginRight: 16 },
+  rotulo: { fontSize: 14, color: cores.textoSecundario, marginRight: 16 },
   linhaValor: {
     flex: 1,
     fontSize: 14,
     fontWeight: '700',
-    color: cores.marinho,
+    color: cores.textoPrincipal,
     textAlign: 'right',
   },
   tentarCategoria: {
@@ -418,24 +414,13 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
   },
   primarioTexto: {
-    color: cores.branco,
+    color: cores.textoInverso,
     fontWeight: '700',
     fontSize: 14,
   },
-  destrutivo: {
-    borderWidth: 1.5,
-    borderColor: cores.marinho,
-    borderRadius: 8,
-    minHeight: 44,
+  destrutivo: { ...botao.medidas, borderColor: cores.secundaria,
     flexDirection: 'row',
     gap: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginTop: 16,
-  },
-  destrutivoTexto: {
-    color: cores.marinho,
-    fontWeight: '700',
-    fontSize: 14,
-  },
+    marginTop: 16 },
+  destrutivoTexto: { ...botao.texto, color: cores.textoPrincipal },
 });

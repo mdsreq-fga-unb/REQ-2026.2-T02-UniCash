@@ -43,8 +43,8 @@ export function DialogoConta({ visivel, titulo, texto, erro, acoes, onFechar, te
 }
 
 const estilos = StyleSheet.create({
-  fundo: { flex: 1, backgroundColor: 'rgba(8,47,73,0.55)', justifyContent: 'center', padding: 24 },
-  cartao: { backgroundColor: cores.branco, borderRadius: 16, padding: 20 },
-  titulo: { fontSize: 18, fontWeight: '700', color: cores.marinho, marginBottom: 8 },
-  texto: { fontSize: 14, color: cores.textoSuave, lineHeight: 20, marginBottom: 16 },
+  fundo: { flex: 1, backgroundColor: cores.veu, justifyContent: 'center', padding: 24 },
+  cartao: { backgroundColor: cores.fundo, borderRadius: 16, padding: 20 },
+  titulo: { fontSize: 18, fontWeight: '700', color: cores.textoPrincipal, marginBottom: 8 },
+  texto: { fontSize: 14, color: cores.textoSecundario, lineHeight: 20, marginBottom: 16 },
 });

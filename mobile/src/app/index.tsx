@@ -1,13 +1,20 @@
 import { useCallback, useRef, useState, type ComponentRef } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { IconePrototipo, type NomeIcone } from '@/components/IconePrototipo';
+import { IconePrototipo } from '@/components/IconePrototipo';
+import { BarraProgresso } from '@/components/ui/BarraProgresso';
+import { Icone, type NomeIconeSistema } from '@/components/ui/Icone';
+import { Pressionavel } from '@/components/ui/Pressionavel';
+import { useEntradaUnica } from '@/lib/movimento';
+import { tatil } from '@/lib/tatil';
+import { syncService } from '@/features/sincronizacao/service';
 import { CalendarioReceitas } from '@/components/resumo/CalendarioReceitas';
 import { GastosPorCategoria } from '@/components/resumo/GastosPorCategoria';
 import { SituacaoConexaoResumo } from '@/components/resumo/SituacaoConexaoResumo';
 import { useEstadoSincronizacao } from '@/features/sincronizacao/useEstadoSincronizacao';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 import { lerMesDeParametros, mesAnterior, nomeMes, primeiroDiaDoMes, proximoMes } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import { MSG_FALHA_CALCULO, type ResumoMensal } from '@/features/resumo/service';
@@ -28,6 +35,11 @@ import { PainelSaldo } from '@/components/saldo/PainelSaldo';
 import { useSessao } from '@/features/conta/sessao';
 import { continuarSemContaNestaSessao } from '@/features/conta/onboarding';
 import { consultarNomeDoPerfil } from '@/features/conta/perfil';
+import { PrimeirosPassos } from '@/components/onboarding/PrimeirosPassos';
+import { useConfirmacaoDeRetorno } from '@/components/ui/useAvisoDesfazer';
+import { AporteRapido } from '@/components/metas/AporteRapido';
+import { desfazerValorGuardado } from '@/features/metas/service';
+import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 
 function mesCorrente() {
   const n = new Date();
@@ -51,7 +63,7 @@ export default function Home() {
     return () => { ativo = false; };
   }, [uid]));
 
-  if (sessao.status !== 'ativa' && !continuarSemContaNestaSessao()) return <Redirect href="/conta/cadastro" />;
+  if (sessao.status !== 'ativa' && !continuarSemContaNestaSessao()) return <Redirect href="/conta/boas-vindas" />;
   const nome = sessao.status === 'ativa'
     ? (perfil?.uid === sessao.uid ? perfil.nome : undefined) ?? sessao.nome
     : undefined;
@@ -66,6 +78,10 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
   contaAtiva?: boolean;
 }) {
   const rolagem = useRef<ComponentRef<typeof ScrollView>>(null);
+  // Cascata só na primeira abertura do Resumo na sessão.
+  const { animar: animarEntrada, entrada } = useEntradaUnica(noTutorial ? 'resumo-tutorial' : 'resumo');
+  // Ao voltar de um cadastro: "Despesa … registrada" com "Desfazer", acima dos botões de lançar.
+  const confirmacao = useConfirmacaoDeRetorno({ distanciaDoRodape: 92, ativo: !noTutorial });
   const posicaoRelatorios = useRef(0);
   const { estado: sincronizacao } = useEstadoSincronizacao(!noTutorial);
   const abrirRelatorios = () => rolagem.current?.scrollTo({ y: posicaoRelatorios.current });
@@ -107,6 +123,20 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
     }, [recarregarEvolucao]),
   );
 
+  // Puxar para atualizar: com conta, sincroniza antes de recalcular; sem conta, só recalcula.
+  const [atualizando, setAtualizando] = useState(false);
+  async function puxarParaAtualizar() {
+    setAtualizando(true);
+    try {
+      if (contaAtiva) await syncService.sincronizarAgora();
+    } catch {
+      // Sem rede: o resumo local continua valendo; o chip de status mostra a situação.
+    } finally {
+      await Promise.all([recarregar(), recarregarEvolucao()]);
+      setAtualizando(false);
+    }
+  }
+
   if (ofertaTutorial.verificando) {
     return (
       <SafeAreaView style={estilos.tela}>
@@ -117,7 +147,12 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
 
   return (
     <SafeAreaView style={estilos.tela} edges={['top']}>
-      <ScrollView ref={rolagem} contentContainerStyle={estilos.conteudo}>
+      <ScrollView ref={rolagem} contentContainerStyle={estilos.conteudo}
+        refreshControl={noTutorial ? undefined : (
+          <RefreshControl refreshing={atualizando} onRefresh={() => void puxarParaAtualizar()}
+            colors={[cores.primaria]} tintColor={cores.primaria}
+            title={contaAtiva ? 'Sincronizando…' : 'Atualizando…'} titleColor={cores.textoSecundario} />
+        )}>
         <View style={estilos.cabecalho}>
           <Text style={estilos.titulo} accessibilityRole="header">
             {noTutorial ? 'Resumo financeiro' : nome ? `Olá, ${nome}` : 'Olá'}
@@ -182,6 +217,9 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
           />
         )}
 
+        {/* Onboarding no uso: checklist dos três primeiros passos, até concluir ou dispensar. */}
+        {!noTutorial && !falhou && resumoDoPeriodo ? <PrimeirosPassos /> : null}
+
         {falhou ? (
           <View style={estilos.vazio}>
             <Text style={estilos.erro}>{MSG_FALHA_CALCULO}</Text>
@@ -197,10 +235,31 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
           <Conteudo resumo={resumoDoPeriodo} mostrarTotais />
         ) : null}
 
-        {!noTutorial && !resumoDoPeriodo?.semLancamentos && <Atalhos onRelatorios={abrirRelatorios} />}
+        {!noTutorial && !resumoDoPeriodo?.semLancamentos && (
+          <Animated.View entering={entrada(1)}>
+            <Atalhos onRelatorios={abrirRelatorios} />
+          </Animated.View>
+        )}
+
+        {/* Guardar dinheiro em um toque, sem sair do Resumo: metas de investimento em vigor. */}
+        {!noTutorial && !falhou && resumoDoPeriodo ? (
+          <GuardarNasMetas
+            metas={resumoDoPeriodo.metas}
+            onAporte={(meta, centavos) => {
+              void recarregar();
+              confirmacao.mostrar(`${formatarBRL(centavos)} guardados em “${meta.titulo}”.`, () => {
+                void desfazerValorGuardado(meta.id, centavos)
+                  .then(() => { sincronizarEmSegundoPlano(); return recarregar(); })
+                  .catch(() => confirmacao.mostrar('Não foi possível desfazer. Edite o valor guardado na meta.'));
+              });
+            }}
+            onErro={(mensagem) => confirmacao.mostrar(mensagem)}
+          />
+        ) : null}
 
         {!noTutorial && (
-          <View onLayout={(evento) => { posicaoRelatorios.current = evento.nativeEvent.layout.y; }}>
+          <Animated.View entering={entrada(2)}
+            onLayout={(evento) => { posicaoRelatorios.current = evento.nativeEvent.layout.y; }}>
             <SecaoEvolucao
               evolucao={evolucao.evolucao}
               falhou={evolucao.falhou}
@@ -209,12 +268,14 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
               onSelecionar={escolherMes}
               onTentarNovamente={() => void recarregarEvolucao()}
             />
-          </View>
+          </Animated.View>
         )}
 
         {!noTutorial && resumoDoPeriodo && !resumoDoPeriodo.semLancamentos && (
-          <GastosPorCategoria estado={consumo.estado} total={resumoDoPeriodo.totalDespesasCentavos}
-            variante="pizza" onTentarNovamente={consumo.tentarNovamente} />
+          <Animated.View entering={entrada(3)}>
+            <GastosPorCategoria estado={consumo.estado} total={resumoDoPeriodo.totalDespesasCentavos}
+              variante="pizza" onTentarNovamente={consumo.tentarNovamente} />
+          </Animated.View>
         )}
 
         {!noTutorial && !resumoDoPeriodo?.semLancamentos && (
@@ -230,28 +291,40 @@ export function ResumoFinanceiro({ noTutorial = false, nome, contaAtiva = false 
               <Text accessibilityRole="header" style={estilos.secaoTitulo}>Consumo por categoria</Text>
               <IndicadoresConsumo estado={consumo.estado} aoTentarNovamente={consumo.tentarNovamente} />
             </View>
-            {resumoDoPeriodo && <Conteudo resumo={resumoDoPeriodo} />}
+            {resumoDoPeriodo && <Conteudo resumo={resumoDoPeriodo} animarEntrada={animarEntrada} />}
           </View>
         )}
       </ScrollView>
+      {!noTutorial && <AcoesDeLancamento />}
+      {confirmacao.aviso}
     </SafeAreaView>
   );
 }
 
-function Conteudo({ resumo, mostrarTotais }: { resumo: ResumoMensal; mostrarTotais?: boolean }) {
+/** Cor da barra pelo significado: limite de gasto perto do fim fica em alerta, estourado em erro. */
+function corDaMeta(tipo: string, pct: number) {
+  if (tipo === 'gasto') return pct >= 100 ? cores.erro : pct >= 80 ? cores.alerta : cores.primaria;
+  return pct >= 100 ? cores.sucesso : cores.primaria;
+}
+
+function Conteudo({ resumo, mostrarTotais, animarEntrada = false }: {
+  resumo: ResumoMensal;
+  mostrarTotais?: boolean;
+  animarEntrada?: boolean;
+}) {
   return (
     <View>
       {mostrarTotais ? (
         <View style={estilos.linha}>
           <View style={estilos.cartao}>
             <Text style={estilos.rotulo}>Receitas</Text>
-            <Text style={[estilos.valor, { color: cores.sucesso }]} testID="total-receitas">
+            <Text style={[estilos.valor, { color: cores.receita }]} testID="total-receitas">
               {formatarBRL(resumo.totalReceitasCentavos)}
             </Text>
           </View>
           <View style={estilos.cartao}>
             <Text style={estilos.rotulo}>Despesas</Text>
-            <Text style={[estilos.valor, { color: cores.erro }]} testID="total-despesas">
+            <Text style={[estilos.valor, { color: cores.despesa }]} testID="total-despesas">
               {formatarBRL(resumo.totalDespesasCentavos)}
             </Text>
           </View>
@@ -266,7 +339,7 @@ function Conteudo({ resumo, mostrarTotais }: { resumo: ResumoMensal; mostrarTota
       />
 
       <View style={estilos.secao}>
-        <Text style={estilos.secaoTitulo}>Metas do período</Text>
+        <Text accessibilityRole="header" style={estilos.secaoTitulo}>Metas do período</Text>
         {resumo.metas.length === 0 ? (
           <Text style={estilos.textoSuave}>Nenhuma meta no período.</Text>
         ) : (
@@ -297,9 +370,7 @@ function Conteudo({ resumo, mostrarTotais }: { resumo: ResumoMensal; mostrarTota
                   </Text>
                 ) : (
                   <>
-                    <View style={estilos.barra}>
-                      <View style={[estilos.barraCheia, { width: `${pctBarra}%` }]} />
-                    </View>
+                    <BarraProgresso percentual={pctBarra} cor={corDaMeta(m.tipo, pct)} animarEntrada={animarEntrada} />
                     <Text style={estilos.textoSuave}>
                       {formatarBRL(realizado)} de {formatarBRL(m.alvoCentavos)}
                     </Text>
@@ -310,6 +381,34 @@ function Conteudo({ resumo, mostrarTotais }: { resumo: ResumoMensal; mostrarTota
           })
         )}
       </View>
+    </View>
+  );
+}
+
+/** Metas de investimento em vigor com os botões de aporte rápido (até três, as mais próximas do prazo vêm do resumo). */
+function GuardarNasMetas({ metas, onAporte, onErro }: {
+  metas: ResumoMensal['metas'];
+  onAporte: (meta: ResumoMensal['metas'][number], centavos: number) => void;
+  onErro: (mensagem: string) => void;
+}) {
+  const investimentos = metas
+    .filter((m) => m.tipo === 'investimento' && m.situacaoVigencia === 'em_vigor')
+    .slice(0, 3);
+  if (investimentos.length === 0) return null;
+  return (
+    <View style={estilos.secao} testID="guardar-nas-metas">
+      <Text accessibilityRole="header" style={estilos.secaoTitulo}>Guardar dinheiro</Text>
+      {investimentos.map((m) => (
+        <View key={m.id} style={estilos.guardarMeta}>
+          <View style={estilos.metaTopo}>
+            <Text style={estilos.metaTitulo}>{m.titulo}</Text>
+            <Text style={estilos.textoSuave}>
+              {formatarBRL(m.realizadoCentavos ?? 0)} de {formatarBRL(m.alvoCentavos)}
+            </Text>
+          </View>
+          <AporteRapido metaId={m.id} objetivo={m.titulo} onAporte={(c) => onAporte(m, c)} onErro={onErro} />
+        </View>
+      ))}
     </View>
   );
 }
@@ -363,36 +462,52 @@ function abrirConquistas() {
   router.push('/conquistas');
 }
 
+/** Atalhos secundários em uma linha. Lançar fica na barra fixa do rodapé (zona do polegar). */
 function Atalhos({ onRelatorios }: { onRelatorios?: () => void }) {
   return (
     <View style={estilos.atalhos}>
-      <Text accessibilityRole="header" style={estilos.secaoTitulo}>Atalhos</Text>
-      <View style={estilos.atalhosLinha}>
-        <Atalho rotulo="Nova despesa" icone="menos" onPress={() => router.push('/despesas/nova')} />
-        <Atalho rotulo="Nova receita" icone="mais" onPress={() => router.push('/receitas/nova')} />
-      </View>
-      <View style={estilos.atalhosLinha}>
-        {onRelatorios && <Atalho rotulo="Relatórios" icone="relatorios" onPress={onRelatorios} />}
-        <Atalho rotulo="Categorias" icone="categorias" onPress={() => router.push('/categorias')} />
-        {!onRelatorios && <Atalho rotulo="Conquistas" onPress={abrirConquistas} />}
-      </View>
-      {onRelatorios && (
-        <View style={estilos.atalhosLinha}>
-          <Atalho rotulo="Conquistas" onPress={abrirConquistas} />
-        </View>
-      )}
+      <Atalho rotulo="Categorias" icone="categorias" onPress={() => router.push('/categorias')} />
+      <Atalho rotulo="Conquistas" icone="conquistas" onPress={abrirConquistas} />
+      {onRelatorios && <Atalho rotulo="Relatórios" icone="relatorios" onPress={onRelatorios} />}
     </View>
   );
 }
 
-function Atalho({ rotulo, icone, onPress }: { rotulo: string; icone?: NomeIcone; onPress: () => void }) {
+function Atalho({ rotulo, icone, onPress }: { rotulo: string; icone: NomeIconeSistema; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel={rotulo} onPress={onPress} style={estilos.atalho}>
-      {icone ? <IconePrototipo nome={icone} tamanho={22} /> : (
-        <Text accessible={false} style={estilos.atalhoSelo}>★</Text>
-      )}
-      <Text style={estilos.atalhoTexto}>{rotulo}</Text>
-    </Pressable>
+    <Pressionavel accessibilityRole="button" accessibilityLabel={rotulo} onPress={onPress} style={estilos.atalho}>
+      <Icone nome={icone} tamanho={18} cor={cores.textoPrincipal} />
+      <Text style={estilos.atalhoTexto} numberOfLines={1}>{rotulo}</Text>
+    </Pressionavel>
+  );
+}
+
+/**
+ * Lançar é a tarefa mais frequente: dois botões fixos acima da barra de abas, sempre à mão,
+ * inclusive durante o carregamento e na falha do cálculo.
+ */
+function AcoesDeLancamento() {
+  return (
+    <View style={estilos.acoes}>
+      <Pressionavel
+        accessibilityRole="button"
+        accessibilityLabel="Nova despesa"
+        onPress={() => { tatil.leve(); router.push('/despesas/nova'); }}
+        style={[estilos.acao, estilos.acaoPrincipal]}
+      >
+        <Icone nome="despesa" tamanho={20} cor={cores.textoInverso} />
+        <Text style={estilos.acaoPrincipalTexto}>Nova despesa</Text>
+      </Pressionavel>
+      <Pressionavel
+        accessibilityRole="button"
+        accessibilityLabel="Nova receita"
+        onPress={() => { tatil.leve(); router.push('/receitas/nova'); }}
+        style={[estilos.acao, estilos.acaoSecundaria]}
+      >
+        <Icone nome="receita" tamanho={20} cor={cores.primariaPressionada} />
+        <Text style={estilos.acaoSecundariaTexto}>Nova receita</Text>
+      </Pressionavel>
+    </View>
   );
 }
 
@@ -420,10 +535,10 @@ function EstadoVazio() {
  */
 const estilos = StyleSheet.create({
   tela: { flex: 1, backgroundColor: cores.fundo },
-  conteudo: { paddingHorizontal: 16, paddingTop: 4, paddingBottom: 40 },
+  conteudo: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24 },
   cabecalho: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   ajuda: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 8 },
-  titulo: { flexShrink: 1, fontSize: 18, fontWeight: '600', color: cores.marinho },
+  titulo: { flexShrink: 1, fontSize: 22, lineHeight: 28, fontWeight: '600', color: cores.textoPrincipal },
   offline: {
     flexDirection: 'row', gap: 5, alignItems: 'center', paddingHorizontal: 8, paddingVertical: 5,
     borderWidth: 1, borderStyle: 'dashed', borderColor: cores.primaria, borderRadius: raio.pilula,
@@ -432,53 +547,69 @@ const estilos = StyleSheet.create({
     flexDirection: 'row', gap: 6, alignItems: 'center', paddingHorizontal: 10, paddingVertical: 5,
     borderWidth: 1, borderColor: cores.primaria, borderRadius: raio.pilula,
   },
-  offlineTexto: { color: cores.marinho, fontSize: 11, fontWeight: '600' },
-  seletor: { flexDirection: 'row', gap: 4, alignItems: 'center', marginBottom: 2 },
-  seta: { minWidth: 40, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  setaTexto: { fontSize: 21, color: cores.primaria },
+  offlineTexto: { color: cores.textoPrincipal, fontSize: 11, fontWeight: '600' },
+  seletor: { flexDirection: 'row', gap: 4, alignItems: 'center', marginBottom: 8 },
+  seta: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', borderRadius: raio.pilula },
+  setaTexto: { fontSize: 24, color: cores.primaria },
   rotuloMes: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 4 },
-  mes: { fontSize: 13, color: cores.primaria },
-  periodoRelatorio: { fontSize: 12, color: cores.primaria, marginBottom: 8 },
-  atalhos: { gap: 10, marginBottom: 16 },
-  atalhosLinha: { flexDirection: 'row', gap: 10 },
+  mes: { fontSize: 15, fontWeight: '600', color: cores.textoPrincipal },
+  periodoRelatorio: { fontSize: 12, color: cores.textoSecundario, marginBottom: 8 },
+  atalhos: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 20 },
   atalho: {
-    flexGrow: 1, flexBasis: 0, minHeight: 68, padding: 8, alignItems: 'center', justifyContent: 'center', gap: 6,
-    borderWidth: 1, borderColor: cores.borda, borderRadius: raio.botao,
+    flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 44, paddingHorizontal: 14,
+    borderRadius: raio.pilula, backgroundColor: cores.neutroSuave,
   },
-  atalhoSelo: { color: cores.marinho, fontSize: 22, lineHeight: 22 },
-  atalhoTexto: { color: cores.marinho, textAlign: 'center', fontSize: 12, fontWeight: '500' },
+  atalhoTexto: { color: cores.textoPrincipal, fontSize: 14, fontWeight: '600' },
+  tituloGrupo: { fontSize: 17, lineHeight: 24, fontWeight: '600', color: cores.textoPrincipal, marginTop: 12, marginBottom: 12 },
+  acoes: {
+    flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 12,
+    backgroundColor: cores.fundo, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: cores.bordaSutil,
+  },
+  acao: {
+    flex: 1, minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
+    borderRadius: raio.pilula,
+  },
+  acaoPrincipal: {
+    backgroundColor: cores.primaria,
+    shadowColor: cores.primaria, shadowOpacity: 0.25, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 3,
+  },
+  acaoPrincipalTexto: { color: cores.textoInverso, fontSize: 15, fontWeight: '600' },
+  acaoSecundaria: { backgroundColor: cores.primariaSuave },
+  acaoSecundariaTexto: { color: cores.primariaPressionada, fontSize: 15, fontWeight: '600' },
+  falha: { alignItems: 'stretch', paddingVertical: 24 },
   linha: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginBottom: 12 },
   cartao: {
     flexGrow: 1,
     flexBasis: 140,
-    backgroundColor: cores.fundoSuave,
+    backgroundColor: cores.superficie,
     borderRadius: raio.cartao,
     padding: 14,
   },
-  rotulo: { fontSize: 12, color: cores.textoSuave },
+  rotulo: { fontSize: 12, color: cores.textoSecundario },
   valor: { fontSize: 18, fontWeight: '800', marginTop: 2 },
-  secao: { borderWidth: 1, borderColor: cores.borda, borderRadius: raio.cartao, padding: 14, marginBottom: 12, gap: 8 },
-  secaoTitulo: { fontSize: 15, fontWeight: '700', color: cores.marinho },
-  textoSuave: { fontSize: 13, color: cores.textoSuave },
-  meta: { gap: 4 },
+  secao: { backgroundColor: cores.superficie, borderRadius: 16, padding: 16, marginBottom: 12, gap: 10 },
+  secaoTitulo: { fontSize: 17, lineHeight: 24, fontWeight: '600', color: cores.textoPrincipal },
+  textoSuave: { fontSize: 13, color: cores.textoSecundario },
+  meta: { gap: 6 },
+  guardarMeta: { gap: 8, paddingTop: 4 },
   metaTopo: { flexDirection: 'row', justifyContent: 'space-between' },
-  metaTitulo: { fontSize: 14, fontWeight: '600', color: cores.marinho, flexShrink: 1 },
-  barra: { height: 8, borderRadius: raio.pilula, backgroundColor: cores.fundoSuave, overflow: 'hidden' },
-  barraCheia: { height: 8, backgroundColor: cores.primaria },
-  botaoContorno: {
-    flexGrow: 1,
-    flexBasis: 140,
-    borderWidth: 1.5,
-    borderColor: cores.primaria,
-    borderRadius: raio.botao,
-    paddingVertical: 10,
-    paddingHorizontal: 16,
-    alignItems: 'center',
-    marginTop: 12,
+  metaTitulo: { fontSize: 14, fontWeight: '600', color: cores.textoPrincipal, flexShrink: 1 },
+  dia: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 8,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: cores.bordaSutil,
   },
-  botaoContornoTexto: { color: cores.primaria, fontWeight: '700' },
+  diaRotulo: { fontSize: 14, color: cores.textoPrincipal },
+  diaValor: { fontSize: 14, fontWeight: '700', color: cores.receita },
+  botaoContorno: { ...botao.medidas, flexGrow: 1,
+    flexBasis: 140,
+    borderColor: cores.primaria,
+    marginTop: 12 },
+  botaoContornoTexto: { ...botao.texto, color: cores.primaria },
   vazio: { alignItems: 'stretch', paddingVertical: 32 },
-  vazioTitulo: { fontSize: 16, fontWeight: '700', color: cores.marinho, textAlign: 'center' },
-  vazioTexto: { fontSize: 14, color: cores.textoSuave, marginTop: 6, textAlign: 'center' },
+  vazioTitulo: { fontSize: 16, fontWeight: '700', color: cores.textoPrincipal, textAlign: 'center' },
+  vazioTexto: { fontSize: 14, color: cores.textoSecundario, marginTop: 6, textAlign: 'center' },
   erro: { color: cores.erro, fontSize: 14, textAlign: 'center' },
 });

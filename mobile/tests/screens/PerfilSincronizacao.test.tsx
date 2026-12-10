@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import Perfil from '@/app/perfil';
 import TelaSincronizacao from '@/app/sincronizacao';
 import { definirSessao } from '@/features/conta/sessao';
@@ -74,10 +75,13 @@ it('conserva a preferência e avisa se a gravação no Perfil falhar', async () 
   expect(screen.getByRole('switch', { name: rotulo, checked: true })).toBeTruthy();
 });
 
-it('exibe a opção de entrar ao usar o Perfil sem conta', async () => {
+it('sem conta, convida a criar conta ou entrar e não mostra a sincronização', async () => {
   definirSessao({ status: 'sem-sessao' });
   await render(<Perfil />);
 
-  expect(await screen.findByRole('button', { name: 'Entrar' })).toBeTruthy();
+  expect(await screen.findByRole('button', { name: 'Criar conta' })).toBeTruthy();
+  await fireEvent.press(screen.getByRole('button', { name: 'Já tenho conta' }));
+  expect(router.push).toHaveBeenCalledWith('/conta/entrar');
+  expect(screen.queryByText('Sincronização')).toBeNull();
   expect(screen.queryByRole('switch', { name: rotulo })).toBeNull();
 });

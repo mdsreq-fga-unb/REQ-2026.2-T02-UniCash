@@ -10,7 +10,22 @@ import { PERCENTUAL_MAX_CENTESIMOS, PERCENTUAL_MIN_CENTESIMOS } from '@/features
 export const PRAGMAS_SQL = `
     PRAGMA journal_mode = WAL;
     PRAGMA foreign_keys = ON;
+    PRAGMA busy_timeout = 5000;
   `;
+
+/**
+ * Espera pelo lock de escrita em vez de falhar na hora com "database is locked". Vale por
+ * conexão, então também é aplicado em cada transação exclusiva (ver database.ts).
+ */
+export const PRAGMA_ESPERA_LOCK = 'PRAGMA busy_timeout = 5000;';
+
+/**
+ * Escrita que não altera nada, só para a transação pegar o lock de escrita logo no início
+ * (efeito de BEGIN IMMEDIATE, que o expo-sqlite não oferece). Sem isso, uma transação que lê
+ * antes de gravar recebe "database is locked" na hora se outra conexão gravar no meio,
+ * sem passar pelo busy_timeout.
+ */
+export const RESERVAR_ESCRITA_SQL = 'UPDATE categorias SET id = id WHERE 0;';
 
 /**
  * Limite técnico seguro para percentuais em centésimos (Number.MAX_SAFE_INTEGER).

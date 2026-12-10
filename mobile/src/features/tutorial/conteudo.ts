@@ -9,12 +9,6 @@ export const MSG_ABERTURA_TUTORIAL = 'Não foi possível abrir o tutorial. Tente
 
 export const etapas = [
   {
-    id: 'informacao',
-    titulo: 'Conheça o UniCash',
-    texto: 'O UniCash organiza e mostra as informações sobre o seu dinheiro. Ele não aumenta sua renda nem garante a redução de dívidas.',
-    termos: [],
-  },
-  {
     id: 'receita',
     titulo: 'Registre uma receita',
     texto: 'Para registrar o dinheiro que entrou, informe um título, o valor e a data. Confira os dados antes de salvar.',
@@ -36,7 +30,7 @@ export const etapas = [
     texto: 'Escolha um objetivo, quanto você quer guardar e até quando. Assim você pode acompanhar quanto falta.',
     termos: ['meta'],
     destino: 'criar-meta',
-    acao: 'Ver exemplo de meta',
+    acao: 'Criar uma meta',
   },
   {
     id: 'resumo',
@@ -46,11 +40,17 @@ export const etapas = [
     destino: 'resumo',
     acao: 'Ver meu resumo',
   },
+  {
+    id: 'informacao',
+    titulo: 'Bom saber',
+    texto: 'O UniCash organiza e mostra as informações sobre o seu dinheiro. Ele não aumenta sua renda nem garante a redução de dívidas.',
+    termos: [],
+  },
 ] as const;
 
 export const destinos = {
   'registrar-receita': { pathname: '/receitas/nova', params: { tutorial: '1' } },
   'registrar-despesa': { pathname: '/despesas/nova', params: { tutorial: '1' } },
-  'criar-meta': '/tutorial/criar-meta',
+  'criar-meta': { pathname: '/metas/nova', params: { tutorial: '1' } },
   resumo: '/tutorial/resumo',
 } as const;

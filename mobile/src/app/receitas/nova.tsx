@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ReceitaForm } from '@/components/receitas/ReceitaForm';
-import { registrarReceita } from '@/features/receitas/service';
+import { excluirReceita, registrarReceita } from '@/features/receitas/service';
+import { formatarBRL } from '@/features/receitas/money';
+import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
 import { setFeedback } from '@/lib/feedback';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 import { MSG } from '@/features/receitas/validation';
@@ -21,8 +23,19 @@ export default function NovaReceita() {
     setSalvando(true);
     setErro(null);
     try {
-      await registrarReceita(dados); // só confirma após o commit (RNF35)
-      setFeedback({ tipo: 'sucesso', texto: 'Salvo no dispositivo. Sincronização pendente.' });
+      const id = await registrarReceita(dados); // só confirma após o commit (RNF35)
+      // Confirmação específica (o quê e quanto) e "Desfazer" para a receita única recém-criada.
+      setFeedback({
+        tipo: 'sucesso',
+        texto: dados.recorrencia
+          ? `Receita recorrente “${dados.titulo}” registrada.`
+          : `Receita “${dados.titulo}” de ${formatarBRL(dados.valorCentavos)} registrada.`,
+        desfazer: id ? async () => {
+          await excluirReceita(id);
+          sincronizarEmSegundoPlano();
+          avisarBaseAtualizada();
+        } : undefined,
+      });
       sincronizarEmSegundoPlano(); // falha aqui não afeta o registro (EX04)
       // Depois de trocar o tipo, volta para a lista de receitas, não para a lista de onde veio.
       if (trocouTipo && tutorial !== '1' && origem !== 'movimentacoes') router.replace('/receitas');

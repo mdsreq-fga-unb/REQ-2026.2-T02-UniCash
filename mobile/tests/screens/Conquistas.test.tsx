@@ -3,7 +3,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import Conquistas from '@/app/conquistas/index';
 import DetalheSelo from '@/app/conquistas/[chave]';
 import { avaliar } from '@/features/conquistas/avaliacao';
-import { consultarConquistas, consultarSelo, FalhaLeituraConquistas } from '@/features/conquistas/consulta';
+import { consultarConquistas, FalhaLeituraConquistas } from '@/features/conquistas/consulta';
 import { METAS_EXEMPLO } from '@/features/conquistas/metas';
 import { definirSessao } from '@/features/conta/sessao';
 
@@ -26,7 +26,6 @@ const cheio = avaliar({
 const vazio = avaliar({ meses: [], metas: [] });
 
 const consultar = consultarConquistas as jest.Mock;
-const selo = consultarSelo as jest.Mock;
 const params = useLocalSearchParams as jest.Mock;
 
 beforeEach(() => {
@@ -50,7 +49,8 @@ describe('UC13 - área Conquistas', () => {
       expect(screen.getByText('31/10')).toBeTruthy();
       expect(screen.getByText('Primeira meta concluída')).toBeTruthy();
       expect(screen.getByText('XP por meta concluída')).toBeTruthy();
-      expect(screen.getByText('Reserva de emergência · +100 XP')).toBeTruthy();
+      expect(screen.getByText('Reserva de emergência')).toBeTruthy();
+      expect(screen.getAllByText('+100 XP').length).toBeGreaterThan(0);
       expect(screen.getByText('15/10/2026')).toBeTruthy();
     });
 
@@ -66,7 +66,7 @@ describe('UC13 - área Conquistas', () => {
       await render(<Conquistas />);
 
       expect(await screen.findByText(`Nível ${nivel}`)).toBeTruthy();
-      expect(screen.getByText(new RegExp(medalha))).toBeTruthy();
+      expect(screen.getAllByText(new RegExp(medalha)).length).toBeGreaterThan(0);
       expect(screen.getByText(`${xpRestante} XP para o próximo nível`)).toBeTruthy();
       expect(screen.getByLabelText(new RegExp(`Nível ${nivel}[.] Medalha de ${medalha}`))).toBeTruthy();
     });
@@ -88,7 +88,7 @@ describe('UC13 - área Conquistas', () => {
     it('tocar no selo abre o detalhe', async () => {
       consultar.mockResolvedValue(cheio);
       await render(<Conquistas />);
-      fireEvent.press(await screen.findByLabelText('No verde em outubro, 31/10'));
+      fireEvent.press(await screen.findByLabelText('No verde em outubro, medalha de bronze, 31/10'));
       expect(router.push).toHaveBeenCalledWith({ pathname: '/conquistas/[chave]', params: { chave: 'no-verde:2026-10' } });
     });
   });
@@ -96,10 +96,12 @@ describe('UC13 - área Conquistas', () => {
   describe('US3 - detalhe do selo [CQ2]', () => {
     it('selo "No verde" mostra os dados do mês e leva ao resumo', async () => {
       params.mockReturnValue({ chave: 'no-verde:2026-10' });
-      selo.mockResolvedValue(cheio.selos[0]);
+      consultar.mockResolvedValue(cheio);
       await render(<DetalheSelo />);
 
       expect(await screen.findByText('Conquistado em 31/10/2026')).toBeTruthy();
+      expect(screen.getByText('Medalha de Bronze')).toBeTruthy();
+      expect(screen.getByText(/no verde para chegar à Prata/)).toBeTruthy();
       expect(screen.getByText('Saldo positivo no mês')).toBeTruthy();
       expect(screen.getByText('Outubro/2026')).toBeTruthy();
       expect(screen.getByText('R$ 3.200,00')).toBeTruthy();
@@ -112,11 +114,12 @@ describe('UC13 - área Conquistas', () => {
 
     it('selo de primeira meta mostra a meta e a data', async () => {
       params.mockReturnValue({ chave: 'primeira-meta' });
-      selo.mockResolvedValue(cheio.selos.find((s) => s.chave === 'primeira-meta'));
+      consultar.mockResolvedValue(cheio);
       await render(<DetalheSelo />);
 
       expect(await screen.findByText('Viagem de julho')).toBeTruthy();
       expect(screen.getByText('Conquistado em 12/09/2026')).toBeTruthy();
+      expect(screen.getByText('Medalha de Ouro')).toBeTruthy();
     });
 
     it('mostra o selo e a meta quando a data da conquista é indeterminável', async () => {
@@ -125,7 +128,7 @@ describe('UC13 - área Conquistas', () => {
         metas: [{ id: 'reserva', titulo: 'Reserva', concluidaEm: null }],
       });
       params.mockReturnValue({ chave: 'primeira-meta' });
-      selo.mockResolvedValue(r.selos[0]);
+      consultar.mockResolvedValue(r);
       await render(<DetalheSelo />);
 
       expect(await screen.findByText('Reserva')).toBeTruthy();
@@ -134,7 +137,7 @@ describe('UC13 - área Conquistas', () => {
 
     it('selo que não vale mais (FA08) avisa e volta à lista', async () => {
       params.mockReturnValue({ chave: 'no-verde:2026-08' });
-      selo.mockResolvedValue(null);
+      consultar.mockResolvedValue(vazio);
       await render(<DetalheSelo />);
 
       expect(await screen.findByText(/não está mais disponível/)).toBeTruthy();

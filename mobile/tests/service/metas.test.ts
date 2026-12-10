@@ -6,8 +6,11 @@ import {
   MetaIndisponivel,
   buscarMeta,
   contarPendentesMetas,
+  adicionarValorGuardado,
   criarMeta,
+  desfazerValorGuardado,
   editarMeta,
+  restaurarMetaExcluida,
   excluirMeta,
   listarMetas,
 } from '@/features/metas/service';
@@ -32,6 +35,38 @@ describe('Serviço de metas (UC12)', () => {
   });
 
   const metas = () => banco.sqlite.prepare('SELECT * FROM metas ORDER BY id').all() as any[];
+
+  it('"Desfazer" da exclusão restaura a meta e marca para sincronizar', async () => {
+    const id = await criarMeta(input());
+    await excluirMeta(id);
+    expect(await listarMetas()).toHaveLength(0);
+
+    await restaurarMetaExcluida(id);
+    expect((await listarMetas()).map((m) => m.id)).toEqual([id]);
+    expect(metas()[0]).toMatchObject({ excluido_em: null, sync_status: 'pendente' });
+  });
+
+  describe('aporte rápido (valor guardado)', () => {
+    it('soma aportes e "Desfazer" subtrai só o último, sem ficar negativo', async () => {
+      const id = await criarMeta(input({ valorAcumuladoCentavos: 1_000 }));
+      await adicionarValorGuardado(id, 5_000);
+      await adicionarValorGuardado(id, 10_000);
+      expect(metas()[0].valor_acumulado_centavos).toBe(16_000);
+
+      await desfazerValorGuardado(id, 10_000);
+      expect(metas()[0].valor_acumulado_centavos).toBe(6_000);
+      expect(metas()[0].sync_status).toBe('pendente');
+
+      await desfazerValorGuardado(id, 50_000);
+      expect(metas()[0].valor_acumulado_centavos).toBe(0);
+    });
+
+    it('não se aplica a meta de gasto', async () => {
+      criarCategoriaAtiva();
+      const id = await criarMeta(input({ tipo: 'gasto', categoriaId: 'c1', valorAcumuladoCentavos: null }));
+      await expect(desfazerValorGuardado(id, 100)).rejects.toThrow(EntradaMetaInvalida);
+    });
+  });
 
   function criarCategoriaAtiva(id = 'c1', nome = 'Mercado', padrao = 0): string {
     banco.sqlite

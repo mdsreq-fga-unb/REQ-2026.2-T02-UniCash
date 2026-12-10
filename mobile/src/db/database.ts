@@ -1,7 +1,7 @@
 import * as SQLite from 'expo-sqlite';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { auth } from '@/lib/firebase';
-import { PRAGMAS_SQL } from './schema';
+import { PRAGMA_ESPERA_LOCK, PRAGMAS_SQL, RESERVAR_ESCRITA_SQL } from './schema';
 import { migrarSeNecessario } from './migrations';
 
 const BANCO_SEM_CONTA = 'unicash.db';
@@ -15,6 +15,29 @@ export function nomeBancoDoDono(uid: string): string {
   return `unicash-conta-${Array.from(uid, c => c.codePointAt(0)!.toString(16)).join('-')}.db`;
 }
 
+/**
+ * Cada `withExclusiveTransactionAsync` do expo-sqlite abre uma conexão própria, sem `busy_timeout`.
+ * Gravações em sequência rápida (dados de exemplo, reavaliação de conquistas e alertas depois de
+ * cada commit) disputavam o lock e falhavam com "database is locked". Aqui as transações exclusivas
+ * do app entram numa fila, pegam o lock de escrita logo no início e esperam por ele alguns
+ * segundos antes de desistir.
+ * Uma transação nunca deve abrir outra dentro dela: use o `tx` recebido.
+ */
+function serializarTransacoesExclusivas(db: SQLite.SQLiteDatabase): void {
+  if (typeof db.withExclusiveTransactionAsync !== 'function') return;
+  const original = db.withExclusiveTransactionAsync.bind(db);
+  let fila: Promise<unknown> = Promise.resolve();
+  db.withExclusiveTransactionAsync = (tarefa) => {
+    const vez = fila.then(() => original(async (txn) => {
+      await txn.execAsync(PRAGMA_ESPERA_LOCK);
+      await txn.execAsync(RESERVAR_ESCRITA_SQL);
+      await tarefa(txn);
+    }));
+    fila = vez.catch(() => undefined);
+    return vez;
+  };
+}
+
 function abrirBanco(nome: string): Promise<SQLite.SQLiteDatabase> {
   if (removendo.has(nome)) return Promise.reject(new Error('Base em remoção'));
   let promessa = bancos.get(nome);
@@ -23,6 +46,7 @@ function abrirBanco(nome: string): Promise<SQLite.SQLiteDatabase> {
       const db = await SQLite.openDatabaseAsync(nome);
       await db.execAsync(PRAGMAS_SQL);
       await migrarSeNecessario(db);
+      serializarTransacoesExclusivas(db);
       return db;
     })().catch(e => { bancos.delete(nome); throw e; });
     bancos.set(nome, promessa);

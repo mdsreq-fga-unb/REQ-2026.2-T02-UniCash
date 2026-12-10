@@ -190,19 +190,22 @@ async function excluirSerie(tx: SQLiteDatabase, recId: string, ts: string) {
 
 // ---------------------------------------------------------------- registrar (A)
 
-export function registrarReceita(input: ReceitaInput) {
+/** Registra a receita. Devolve o id da receita única, ou null quando cria uma série. */
+export function registrarReceita(input: ReceitaInput): Promise<string | null> {
   return transacao(async (tx) => {
     const ts = agora();
     if (input.recorrencia) {
       await criarSerie(tx, { ...input, recorrencia: input.recorrencia }, ts);
-      return;
+      return null;
     }
+    const id = gerarId();
     await tx.runAsync(
       `INSERT INTO receitas
         (id, valor_centavos, data, titulo, descricao, recorrencia_id, sync_status, excluido_em, criado_em, atualizado_em)
        VALUES (?, ?, ?, ?, ?, NULL, 'pendente', NULL, ?, ?)`,
-      [gerarId(), input.valorCentavos, input.data, input.titulo, input.descricao, ts, ts],
+      [id, input.valorCentavos, input.data, input.titulo, input.descricao, ts, ts],
     );
+    return id;
   });
 }
 
@@ -354,5 +357,18 @@ export function excluirReceita(id: string, escopo: EscopoSerie = 'esta') {
       ts, ts, atual.recorrencia_id, atual.data,
     ]);
     if (rec) await encerrarSerieAntes(tx, rec, atual.data, ts);
+  });
+}
+
+/**
+ * Desfaz uma exclusão recente ("Desfazer" do aviso): tira a lápide e marca para sincronizar,
+ * para que a restauração também chegue à nuvem.
+ */
+export function restaurarReceitaExcluida(id: string): Promise<void> {
+  return transacao(async (tx) => {
+    await tx.runAsync(
+      `UPDATE receitas SET excluido_em = NULL, sync_status = 'pendente', atualizado_em = ? WHERE id = ?`,
+      [agora(), id],
+    );
   });
 }

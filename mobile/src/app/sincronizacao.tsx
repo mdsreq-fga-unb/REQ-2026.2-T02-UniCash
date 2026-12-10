@@ -6,7 +6,7 @@ import { ItemInterruptor } from '@/components/perfil/ItemInterruptor';
 import { useSessao } from '@/features/conta/sessao';
 import { mensagensSincronizacao, type CodigoSincronizacao, type EstadoSincronizacao } from '@/features/sincronizacao/contrato';
 import { alterarSincronizacaoAutomatica, syncService } from '@/features/sincronizacao/service';
-import { cores, raio } from '@/lib/theme';
+import { cores, raio, botao } from '@/lib/theme';
 
 const rotulos: Record<EstadoSincronizacao['status'], string> = {
   sincronizado: 'Sincronizado',
@@ -197,18 +197,15 @@ const estilos = StyleSheet.create({
   cabecalho: { gap: 12, marginBottom: 12 },
   voltar: { alignSelf: 'flex-start', minHeight: 44, justifyContent: 'center' },
   voltarTexto: { color: cores.primaria, fontSize: 16, fontWeight: '600' },
-  titulo: { color: cores.marinho, fontSize: 26, fontWeight: '700' },
-  destaque: { color: cores.marinho, fontSize: 16, fontWeight: '700' },
-  texto: { color: cores.textoSuave, fontSize: 15 },
+  titulo: { color: cores.textoPrincipal, fontSize: 26, fontWeight: '700' },
+  destaque: { color: cores.textoPrincipal, fontSize: 16, fontWeight: '700' },
+  texto: { color: cores.textoSecundario, fontSize: 15 },
   erroPreferencia: { color: cores.erro, fontSize: 15 },
   cartao: {
-    gap: 6, padding: 12, backgroundColor: cores.fundoSuave,
-    borderColor: cores.borda, borderWidth: 1, borderRadius: raio.cartao,
+    gap: 6, padding: 12, backgroundColor: cores.superficie,
+    borderColor: cores.bordaSutil, borderWidth: 1, borderRadius: raio.cartao,
   },
-  botao: {
-    alignItems: 'center', justifyContent: 'center', minHeight: 48,
-    padding: 12, borderRadius: raio.botao, backgroundColor: cores.primaria,
-  },
-  botaoTexto: { color: cores.branco, fontSize: 16, fontWeight: '700', textAlign: 'center' },
+  botao: { ...botao.medidas, backgroundColor: cores.primaria },
+  botaoTexto: { ...botao.texto, color: cores.textoInverso, textAlign: 'center' },
   separador: { height: 8 },
 });

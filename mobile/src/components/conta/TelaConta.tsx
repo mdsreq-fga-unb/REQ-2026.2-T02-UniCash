@@ -7,7 +7,7 @@ interface Props {
   titulo: string;
   subtitulo?: string;
   children: ReactNode;
-  /** Área fixa abaixo do conteúdo (ex.: RodapeSemConta). */
+  /** Área fixa abaixo do conteúdo rolável. */
   rodape?: ReactNode;
   onVoltar?: () => void;
 }
@@ -44,7 +44,7 @@ const estilos = StyleSheet.create({
   topo: { flexDirection: 'row', alignItems: 'center', marginBottom: 26 },
   voltar: { paddingRight: 12 },
   voltarTexto: { fontSize: 30, color: cores.primaria, fontWeight: '700', lineHeight: 32 },
-  marca: { fontSize: 15, fontWeight: '700', color: cores.marinho },
-  titulo: { fontSize: 22, fontWeight: '700', color: cores.marinho, marginBottom: 6 },
-  subtitulo: { fontSize: 14, color: cores.primaria, lineHeight: 20, marginBottom: 18 },
+  marca: { fontSize: 15, fontWeight: '700', color: cores.textoPrincipal },
+  titulo: { fontSize: 22, fontWeight: '700', color: cores.textoPrincipal, marginBottom: 6 },
+  subtitulo: { fontSize: 14, color: cores.textoSecundario, lineHeight: 20, marginBottom: 18 },
 });

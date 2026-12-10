@@ -1,16 +1,22 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { cores, raio } from '@/lib/theme';
 import { formatarBR } from '@/features/receitas/dates';
 import { formatarBRL } from '@/features/receitas/money';
 import type { Receita } from '@/features/receitas/types';
+import { Pressionavel } from '@/components/ui/Pressionavel';
 
-export function ReceitaItem({ receita, onPress, compacto = false }: {
+import { propsDeAcessibilidade, type AcoesDaLinha } from '@/components/ui/acoesDaLinha';
+
+
+export function ReceitaItem({ receita, onPress, compacto = false, acoes }: {
   receita: Receita;
   onPress: () => void;
   compacto?: boolean;
+  acoes?: AcoesDaLinha;
 }) {
   return (
-    <Pressable onPress={onPress} style={[estilos.linha, compacto && estilos.linhaCompacta]} accessibilityRole="button">
+    <Pressionavel escala={0.98} onPress={onPress} style={[estilos.linha, compacto && estilos.linhaCompacta]} accessibilityRole="button"
+      {...propsDeAcessibilidade(acoes)}>
       <View style={[estilos.avatar, compacto && estilos.avatarCompacto]}>
         <Text style={estilos.avatarTexto}>{receita.titulo.charAt(0).toUpperCase()}</Text>
       </View>
@@ -32,34 +38,35 @@ export function ReceitaItem({ receita, onPress, compacto = false }: {
       </View>
       <Text style={estilos.valor}>+ {formatarBRL(receita.valor_centavos)}</Text>
       {!compacto && <Text style={estilos.seta}>›</Text>}
-    </Pressable>
+    </Pressionavel>
   );
 }
 
 const estilos = StyleSheet.create({
   linha: {
+    backgroundColor: cores.fundo, // opaco: cobre as ações reveladas pelo deslizar
     flexDirection: 'row',
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#E0F2FE',
+    borderBottomColor: cores.bordaSutil,
   },
-  linhaCompacta: { minHeight: 59, borderBottomColor: cores.borda, paddingVertical: 10 },
+  linhaCompacta: { minHeight: 59, borderBottomColor: cores.bordaSutil, paddingVertical: 10 },
   avatarCompacto: { width: 36, height: 36, borderRadius: 18 },
-  subCompacto: { color: cores.primaria },
+  subCompacto: { color: cores.textoSecundario },
   avatar: {
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: cores.claro,
+    backgroundColor: cores.neutroSuave,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
   },
-  avatarTexto: { color: cores.marinho, fontWeight: '700', fontSize: 13 },
+  avatarTexto: { color: cores.textoPrincipal, fontWeight: '700', fontSize: 13 },
   meio: { flex: 1 },
-  titulo: { fontSize: 14, fontWeight: '600', color: cores.marinho },
-  sub: { fontSize: 12, color: cores.textoSuave, marginTop: 2 },
+  titulo: { fontSize: 14, fontWeight: '600', color: cores.textoPrincipal },
+  sub: { fontSize: 12, color: cores.textoSecundario, marginTop: 2 },
   chip: {
     alignSelf: 'flex-start',
     borderWidth: 1,
@@ -70,7 +77,7 @@ const estilos = StyleSheet.create({
     paddingVertical: 1,
     marginTop: 4,
   },
-  chipTexto: { fontSize: 10, color: cores.primaria },
-  valor: { fontSize: 14, fontWeight: '700', color: cores.sucesso, marginLeft: 8 },
-  seta: { fontSize: 20, color: cores.primaria, marginLeft: 6 },
+  chipTexto: { fontSize: 10, color: cores.textoSecundario },
+  valor: { fontSize: 14, fontWeight: '700', color: cores.receita, marginLeft: 8 },
+  seta: { fontSize: 20, color: cores.textoTerciario, marginLeft: 6 },
 });
