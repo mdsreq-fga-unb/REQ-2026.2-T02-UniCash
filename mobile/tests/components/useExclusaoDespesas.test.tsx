@@ -13,7 +13,9 @@ import type { AlvoExclusaoDespesa } from '@/components/despesas/useExclusaoDespe
 import {
   excluirDespesa,
   DespesaIndisponivel,
+  restaurarDespesaExcluida,
 } from '@/features/despesas/service';
+import { avisarBaseAtualizada } from '@/lib/baseAtualizada';
 import { setFeedback } from '@/lib/feedback';
 import { sincronizarEmSegundoPlano } from '@/features/receitas/sync';
 import { router } from 'expo-router';
@@ -66,8 +68,11 @@ jest.mock('@/components/receitas/OpcoesModal', () => {
   };
 });
 
+jest.mock('@/lib/baseAtualizada', () => ({ avisarBaseAtualizada: jest.fn() }));
+
 jest.mock('@/features/despesas/service', () => ({
   excluirDespesa: jest.fn(),
+  restaurarDespesaExcluida: jest.fn().mockResolvedValue(undefined),
   DespesaIndisponivel: class DespesaIndisponivel extends Error {},
 }));
 
@@ -124,6 +129,30 @@ describe('useExclusaoDespesas', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     excluirMock.mockResolvedValue(undefined);
+  });
+
+  it('"Desfazer" restaura a despesa excluída', async () => {
+    const { getByText } = await render(<Harness />);
+
+    await fireEvent.press(getByText('Iniciar exclusão'));
+    await fireEvent.press(getByText('Excluir'));
+    await waitFor(() => expect(feedbackMock).toHaveBeenCalled());
+
+    await feedbackMock.mock.lastCall![0].desfazer();
+
+    expect(restaurarDespesaExcluida).toHaveBeenCalledWith(alvo.id);
+    expect(sincronizarEmSegundoPlano).toHaveBeenCalledTimes(2);
+    expect(avisarBaseAtualizada).toHaveBeenCalledTimes(1);
+  });
+
+  it('cancelar a confirmação não exclui', async () => {
+    const { getByText, queryByText } = await render(<Harness />);
+
+    await fireEvent.press(getByText('Iniciar exclusão'));
+    await fireEvent.press(getByText('Cancelar'));
+
+    expect(queryByText('Excluir despesa?')).toBeNull();
+    expect(excluirMock).not.toHaveBeenCalled();
   });
 
   it('não inicia a exclusão quando não existe despesa selecionada', async () => {
