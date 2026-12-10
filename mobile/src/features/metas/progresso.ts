@@ -13,7 +13,7 @@ import type {
  * Progresso calculado de uma meta.
  *
  * `null` em valor/percentual significa que o valor realizado não pode ser
- * determinado (categoria ausente, investimento sem valor declarado ou início
+ * determinado (investimento sem valor declarado ou início
  * desconhecido). A interface não deve apresentar zero nesses casos.
  */
 export interface ProgressoMeta {

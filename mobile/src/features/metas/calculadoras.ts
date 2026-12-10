@@ -6,34 +6,22 @@ import type { ValorRealizadoCalculator } from './progresso';
 import type { Meta } from './types';
 
 /**
- * Soma as despesas ativas da categoria no período mensal inclusivo.
- *
- * Retorna null quando a meta não tem categoria, a categoria não está ativa ou
- * o período não existe. Nesses casos o progresso fica indisponível — nunca é
- * apresentado como zero artificial.
+ * RN22: soma todas as despesas ativas do período, de qualquer categoria ou sem
+ * categoria, inclusive as previstas. Sem período, o realizado é indeterminado.
  */
 export async function calcularRealizadoGasto(
-  meta: Pick<Meta, 'tipo' | 'categoria_id' | 'inicio' | 'prazo' | 'valor_alvo_centavos'>,
+  meta: Pick<Meta, 'tipo'>,
   periodo: PeriodoMensal | null,
   db?: SQLiteDatabase,
 ): Promise<number | null> {
-  if (meta.tipo !== 'gasto' || !meta.categoria_id || !periodo) return null;
+  if (meta.tipo !== 'gasto' || !periodo) return null;
 
   const conexao = db ?? (await getDb());
-  const categoria = await conexao.getFirstAsync<{ id: string }>(
-    'SELECT id FROM categorias WHERE id = ? AND excluido_em IS NULL',
-    [meta.categoria_id],
-  );
-  if (!categoria) return null;
-
-  const resultado = await conexao.getFirstAsync<{ total: number | null }>(
+  const resultado = await conexao.getFirstAsync<{ total: number }>(
     `SELECT COALESCE(SUM(valor_centavos), 0) AS total
        FROM despesas
-      WHERE excluido_em IS NULL
-        AND categoria_id = ?
-        AND data >= ?
-        AND data <= ?`,
-    [meta.categoria_id, periodo.inicio, periodo.fim],
+      WHERE excluido_em IS NULL AND data >= ? AND data <= ?`,
+    [periodo.inicio, periodo.fim],
   );
 
   return resultado?.total ?? 0;

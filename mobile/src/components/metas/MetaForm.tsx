@@ -6,7 +6,6 @@ import { Campo } from '@/components/receitas/Campo';
 import { CampoData } from '@/components/receitas/CampoData';
 import { CampoDinheiro } from '@/components/receitas/CampoDinheiro';
 import { Segmentado } from '@/components/receitas/Segmentado';
-import { useCategoriasAtivas } from '@/features/categorias/useCategoriasAtivas';
 import { centavosParaTexto } from '@/features/receitas/money';
 import { formatarBR } from '@/features/receitas/dates';
 import type {
@@ -23,7 +22,6 @@ function valoresIniciais(inicial?: MetaInput): FormMetaValores {
     tipo: inicial?.tipo ?? 'gasto',
     valorAlvo: inicial ? centavosParaTexto(inicial.valorAlvoCentavos) : '',
     prazo: inicial ? formatarBR(inicial.prazo) : '',
-    categoriaId: inicial?.categoriaId ?? '',
     valorAcumulado:
       inicial?.valorAcumuladoCentavos
         ? centavosParaTexto(inicial.valorAcumuladoCentavos)
@@ -59,19 +57,6 @@ export function MetaForm({
   const set = <K extends keyof FormMetaValores>(k: K, valor: FormMetaValores[K]) =>
     setV((p) => ({ ...p, [k]: valor }));
 
-  const {
-    itens: categorias,
-    carregando: carregandoCategorias,
-    erro: erroCategorias,
-    recarregar: recarregarCategorias,
-  } = useCategoriasAtivas();
-
-  const categoriaInicial = inicial?.categoriaId ?? '';
-  const categoriaInicialAusente =
-    inicial?.tipo === 'gasto' &&
-    (!categoriaInicial ||
-      (!carregandoCategorias && !categorias.some((c) => c.id === categoriaInicial)));
-
   const enviando = useRef(false);
   useEffect(() => {
     if (!salvando) enviando.current = false;
@@ -83,17 +68,8 @@ export function MetaForm({
       tipoAtual: tipoImutavel ? inicial?.tipo : undefined,
     });
 
-    if (
-      v.tipo === 'gasto' &&
-      !carregandoCategorias &&
-      v.categoriaId !== '' &&
-      !categorias.some((c) => c.id === v.categoriaId)
-    ) {
-      e.categoriaId = MSG_META.categoriaIndisponivel;
-    }
-
     setErros(e);
-    if (!dados || e.categoriaId) return;
+    if (!dados) return;
 
     enviando.current = true;
     const resultado = onSalvar(dados);
@@ -159,72 +135,12 @@ export function MetaForm({
           value={v.valorAlvo}
           onChangeText={(t) => set('valorAlvo', t)}
           erro={erros.valorAlvo}
+          abaixo={
+            v.tipo === 'gasto' ? <Text style={estilos.dica}>{MSG_META.abrangenciaGasto}</Text> : null
+          }
         />
 
-        {v.tipo === 'gasto' ? (
-          <View style={estilos.bloco}>
-            <Text style={estilos.rotulo}>Categoria</Text>
-
-            {carregandoCategorias ? (
-              <ActivityIndicator color={cores.primaria} style={estilos.carregandoCategorias} />
-            ) : null}
-
-            {erroCategorias ? (
-              <View style={estilos.avisoCategorias}>
-                <Text style={estilos.erro} accessibilityRole="alert">
-                  {MSG_META.falhaCategorias}
-                </Text>
-                <Pressable
-                  onPress={recarregarCategorias}
-                  accessibilityRole="button"
-                  style={estilos.tentarCategorias}
-                >
-                  <Text style={estilos.dica}>Tentar novamente</Text>
-                </Pressable>
-              </View>
-            ) : null}
-
-            {categoriaInicialAusente ? (
-              <Text style={estilos.avisoCategoriaAtual}>
-                {MSG_META.categoriaRemovida}
-              </Text>
-            ) : null}
-
-            <View style={estilos.categoriaOpcoes} accessibilityRole="radiogroup">
-              {categorias.map((c) => {
-                const ativa = v.categoriaId === c.id;
-                return (
-                  <Pressable
-                    key={c.id}
-                    onPress={() => set('categoriaId', c.id)}
-                    style={[estilos.categoriaChip, ativa && estilos.categoriaChipAtivo]}
-                    accessibilityRole="radio"
-                    accessibilityState={{ selected: ativa }}
-                  >
-                    <Text
-                      style={[
-                        estilos.categoriaChipTexto,
-                        ativa && estilos.categoriaChipTextoAtivo,
-                      ]}
-                    >
-                      {c.nome}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-            {!carregandoCategorias && categorias.length === 0 && !erroCategorias ? (
-              <Text style={estilos.avisoCategoriaAtual}>
-                Nenhuma categoria ativa. Cadastre uma categoria antes de criar a meta.
-              </Text>
-            ) : null}
-            {erros.categoriaId ? (
-              <Text style={estilos.erro} accessibilityRole="alert">
-                {erros.categoriaId}
-              </Text>
-            ) : null}
-          </View>
-        ) : (
+        {v.tipo === 'investimento' ? (
           <CampoDinheiro
             compacto
             rotulo="Total já guardado (opcional)"
@@ -241,7 +157,7 @@ export function MetaForm({
               </Text>
             }
           />
-        )}
+        ) : null}
 
         <CampoData
           compacto
@@ -297,22 +213,6 @@ const estilos = StyleSheet.create({
   dica: { fontSize: 12, color: cores.primaria, marginTop: 6 },
   erro: { color: cores.erro, fontSize: 12, marginTop: 4 },
   erroGeral: { color: cores.erro, fontSize: 14, fontWeight: '600', marginTop: 12 },
-  categoriaOpcoes: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  carregandoCategorias: { alignSelf: 'flex-start', marginBottom: 8 },
-  avisoCategorias: { marginBottom: 8 },
-  tentarCategorias: { alignSelf: 'flex-start', paddingVertical: 4 },
-  avisoCategoriaAtual: { fontSize: 12, color: cores.erro, marginBottom: 8, lineHeight: 17 },
-  categoriaChip: {
-    borderWidth: 1,
-    borderColor: cores.borda,
-    borderRadius: raio.campo,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    backgroundColor: cores.branco,
-  },
-  categoriaChipAtivo: { backgroundColor: cores.primaria, borderColor: cores.primaria },
-  categoriaChipTexto: { fontSize: 13, color: cores.marinho },
-  categoriaChipTextoAtivo: { color: cores.branco, fontWeight: '600' },
   rodape: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: 1, borderTopColor: cores.borda },
   salvar: {
     backgroundColor: cores.primaria,

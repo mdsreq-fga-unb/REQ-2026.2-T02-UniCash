@@ -64,7 +64,7 @@ describe('calculadoras reais de metas (UC12)', () => {
       .run();
   });
 
-  function despesa(id: string, valor: number, data: string, categoria = 'c1', excluida = false) {
+  function despesa(id: string, valor: number, data: string, categoria: string | null = 'c1', excluida = false) {
     banco.sqlite
       .prepare(
         `INSERT INTO despesas
@@ -74,31 +74,48 @@ describe('calculadoras reais de metas (UC12)', () => {
       .run(id, valor, data, categoria, excluida ? '2026-11-01T00:00:00Z' : null);
   }
 
-  it('soma despesas ativas da categoria no intervalo inclusivo', async () => {
+  it('soma as despesas ativas de qualquer categoria no intervalo inclusivo (RN22)', async () => {
     despesa('antes', 999, '2026-11-24');
     despesa('inicio', 100, '2026-11-25');
     despesa('meio', 200, '2026-11-28');
     despesa('fim', 300, '2026-11-30');
     despesa('depois', 999, '2026-12-01');
-    despesa('outra-categoria', 999, '2026-11-26', 'c2');
+    despesa('outra-categoria', 40, '2026-11-26', 'c2');
+    despesa('sem-categoria', 5, '2026-11-26', null);
     despesa('excluida', 999, '2026-11-26', 'c1', true);
 
-    expect(await calcularRealizadoGasto(meta(), periodo, db)).toBe(600);
+    expect(await calcularRealizadoGasto(meta(), periodo, db)).toBe(645);
   });
 
   it('mês sem despesas retorna zero real, não indisponível', async () => {
     expect(await calcularRealizadoGasto(meta(), periodo, db)).toBe(0);
   });
 
-  it('categoria ausente, excluída ou período nulo deixam o progresso indisponível', async () => {
-    expect(await calcularRealizadoGasto(meta({ categoria_id: null }), periodo, db)).toBeNull();
-    expect(await calcularRealizadoGasto(meta({ categoria_id: 'inexistente' }), periodo, db)).toBeNull();
-    expect(await calcularRealizadoGasto(meta(), null, db)).toBeNull();
-
+  it('ignora o vínculo antigo com uma categoria, ativa, excluída ou ausente', async () => {
+    despesa('d1', 100, '2026-11-26', 'c1');
+    despesa('d2', 200, '2026-11-26', 'c2');
     banco.sqlite
-      .prepare("UPDATE categorias SET excluido_em = '2026-11-01T00:00:00Z' WHERE id = 'c1'")
+      .prepare("UPDATE categorias SET excluido_em = '2026-11-01T00:00:00Z' WHERE id = 'c2'")
       .run();
-    expect(await calcularRealizadoGasto(meta(), periodo, db)).toBeNull();
+
+    for (const categoria_id of ['c1', 'c2', 'inexistente', null]) {
+      expect(await calcularRealizadoGasto(meta({ categoria_id }), periodo, db)).toBe(300);
+    }
+  });
+
+  it('inclui as despesas previstas do período', async () => {
+    jest.useFakeTimers({ now: new Date('2026-11-26T12:00:00'), doNotFake: ['nextTick', 'setImmediate'] });
+    try {
+      despesa('realizada', 100, '2026-11-26');
+      despesa('prevista', 250, '2026-11-30');
+      expect(await calcularRealizadoGasto(meta(), periodo, db)).toBe(350);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('período nulo deixa o progresso indisponível', async () => {
+    expect(await calcularRealizadoGasto(meta(), null, db)).toBeNull();
   });
 
   it('investimento usa o valor declarado, inclusive zero e nulo', () => {
@@ -138,33 +155,21 @@ describe('calculadoras reais de metas (UC12)', () => {
     expect(await calcularRealizadoGasto(meta(), periodo)).toBe(700);
   });
 
-  it('editar alvo ou categoria recalcula o realizado consultável, sem snapshot', async () => {
-    despesa('c1', 50_000, '2026-11-26', 'c1');
-    despesa('c2', 80_000, '2026-11-26', 'c2');
+  it('editar o alvo recalcula a situação consultável, sem snapshot', async () => {
+    despesa('d1', 50_000, '2026-11-26', 'c1');
+    despesa('d2', 30_000, '2026-11-26', 'c2');
 
     const id = await criarMeta({
       objetivo: 'Mercado',
       tipo: 'gasto',
       valorAlvoCentavos: 100_000,
       prazo: '2027-12-31',
-      categoriaId: 'c1',
     });
     banco.sqlite
       .prepare("UPDATE metas SET inicio = '2026-11-01' WHERE id = ?")
       .run(id);
 
     let atual = (await buscarMeta(id))!;
-    expect(await calcularRealizadoGasto(atual, periodo, db)).toBe(50_000);
-    expect(calcularProgresso(atual, 50_000, '2026-11-26', periodo).percentual).toBe(50.0);
-
-    await editarMeta(id, {
-      objetivo: 'Mercado',
-      tipo: 'gasto',
-      valorAlvoCentavos: 100_000,
-      prazo: '2027-12-31',
-      categoriaId: 'c2',
-    });
-    atual = (await buscarMeta(id))!;
     expect(await calcularRealizadoGasto(atual, periodo, db)).toBe(80_000);
     expect(
       calcularProgresso(atual, 80_000, '2026-11-26', periodo).situacaoProgresso,
@@ -175,7 +180,6 @@ describe('calculadoras reais de metas (UC12)', () => {
       tipo: 'gasto',
       valorAlvoCentavos: 200_000,
       prazo: '2027-12-31',
-      categoriaId: 'c2',
     });
     atual = (await buscarMeta(id))!;
     expect(calcularProgresso(atual, 80_000, '2026-11-26', periodo).percentual).toBe(40.0);
@@ -190,7 +194,6 @@ describe('calculadoras reais de metas (UC12)', () => {
       tipo: 'gasto',
       valorAlvoCentavos: 100_000,
       prazo: '2027-12-31',
-      categoriaId: 'c1',
     });
     banco.sqlite
       .prepare("UPDATE metas SET inicio = '2026-11-01' WHERE id = ?")
@@ -206,7 +209,6 @@ describe('calculadoras reais de metas (UC12)', () => {
       tipo: 'gasto',
       valorAlvoCentavos: 100_000,
       prazo: '2026-11-15',
-      categoriaId: 'c1',
     });
     atual = (await buscarMeta(id))!;
     const novoPeriodo = periodoDoMes(atual, 2026, 11)!;

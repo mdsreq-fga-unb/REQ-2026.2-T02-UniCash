@@ -5,7 +5,6 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { MetaForm } from '@/components/metas/MetaForm';
 import {
   buscarMeta,
-  CategoriaMetaIndisponivel,
   editarMeta,
   FalhaPersistenciaMeta,
   MetaIndisponivel,
@@ -65,7 +64,7 @@ export default function EditarMeta() {
         router.replace('/metas');
         return;
       }
-      if (e instanceof EntradaMetaInvalida || e instanceof CategoriaMetaIndisponivel) {
+      if (e instanceof EntradaMetaInvalida) {
         setErroGeral(e.message);
       } else if (e instanceof FalhaPersistenciaMeta) setErroGeral(MSG_META.falhaSalvar);
       else setErroGeral(MSG_META.falhaSalvar);
@@ -97,7 +96,6 @@ export default function EditarMeta() {
     tipo: meta.tipo,
     valorAlvoCentavos: meta.valor_alvo_centavos,
     prazo: meta.prazo,
-    categoriaId: meta.categoria_id,
     valorAcumuladoCentavos: meta.valor_acumulado_centavos,
   };
 

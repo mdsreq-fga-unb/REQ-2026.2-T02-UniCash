@@ -16,6 +16,7 @@ import {
   situacaoDoPrazo,
   situacaoDoProgresso,
 } from '@/features/metas/progresso';
+import { calcularRealizadoGasto } from '@/features/metas/calculadoras';
 import { periodoDoMes, situacaoDaVigencia } from '@/features/metas/periodo';
 
 /**
@@ -114,7 +115,6 @@ interface MetaResumo {
   valor_alvo_centavos: number;
   prazo: string;
   inicio: string | null;
-  categoria_id: string | null;
   valor_acumulado_centavos: number | null;
 }
 
@@ -131,7 +131,7 @@ async function metasDoPeriodo(
 
   const metas = await db.getAllAsync<MetaResumo>(
     `SELECT id, objetivo, tipo, valor_alvo_centavos, prazo, inicio,
-            categoria_id, valor_acumulado_centavos
+            valor_acumulado_centavos
        FROM metas
       WHERE excluido_em IS NULL
         AND (
@@ -184,25 +184,7 @@ async function metasDoPeriodo(
     const periodo = periodoDoMes(meta, ano, mes);
     if (!periodo) continue;
 
-    let realizado: number | null = null;
-    if (meta.categoria_id) {
-      const categoria = await db.getFirstAsync<{ id: string }>(
-        'SELECT id FROM categorias WHERE id = ? AND excluido_em IS NULL',
-        [meta.categoria_id],
-      );
-      if (categoria) {
-        const soma = await db.getFirstAsync<{ total: number | null }>(
-          `SELECT COALESCE(SUM(valor_centavos), 0) AS total
-             FROM despesas
-            WHERE excluido_em IS NULL
-              AND categoria_id = ?
-              AND data >= ?
-              AND data <= ?`,
-          [meta.categoria_id, periodo.inicio, periodo.fim],
-        );
-        realizado = soma?.total ?? 0;
-      }
-    }
+    const realizado = await calcularRealizadoGasto(meta, periodo, db);
 
     resultado.push({
       id: meta.id,

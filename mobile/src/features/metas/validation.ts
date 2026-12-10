@@ -19,12 +19,7 @@ export const MSG_META = {
   prazoAntesInicio: 'O prazo deve ser igual ou posterior ao início da meta.',
   tipoInvalido: 'Selecione o tipo da meta.',
   tipoImutavel: 'O tipo da meta não pode ser alterado após a criação.',
-  categoriaVazia: 'Selecione uma categoria para a meta de gasto.',
-  categoriaIndisponivel:
-    'A categoria selecionada não está disponível. Escolha outra categoria ativa.',
-  categoriaNaoSeAplica: 'Metas de investimento não possuem categoria vinculada.',
-  categoriaRemovida:
-    'Categoria não vinculada ou excluída. Escolha uma nova categoria para calcular o progresso.',
+  abrangenciaGasto: 'Limite mensal para o total das suas despesas, de todas as categorias.',
   valorAcumuladoInvalido:
     'O valor acumulado deve ser zero ou maior, com no máximo duas casas decimais.',
   valorAcumuladoLimite: 'O valor acumulado máximo permitido é R$ 999.999.999,99.',
@@ -37,10 +32,14 @@ export const MSG_META = {
   falhaSalvar: 'Não foi possível salvar. Nenhuma alteração foi feita. Tente novamente.',
   falhaLeitura: 'Não foi possível carregar as metas. Tente novamente.',
   falhaExcluir: 'Não foi possível excluir. Tente novamente.',
-  falhaCategorias: 'Não foi possível carregar as categorias.',
   exclusaoMantemLancamentos:
     'A meta será excluída. Os lançamentos associados serão mantidos. Esta ação não pode ser desfeita.',
 } as const;
+
+/** Aviso para metas de gasto gravadas quando o limite ainda era de uma única categoria. */
+export function avisoMetaDeCategoria(categoria: string): string {
+  return `Esta meta foi criada para a categoria ${categoria}. Agora, as metas de gasto consideram todas as despesas do mês. Revise o valor alvo, se precisar.`;
+}
 
 /** Entrada rejeitada na camada de serviço (defesa em profundidade). */
 export class EntradaMetaInvalida extends Error {}
@@ -50,7 +49,6 @@ export interface DadosMetaValidos {
   tipo: MetaTipo;
   valorAlvoCentavos: number;
   prazo: string;
-  categoriaId: string | null;
   valorAcumuladoCentavos: number | null;
 }
 
@@ -132,8 +130,6 @@ export function validarDadosMeta(
   if (!dataISOValida(prazo)) throw new EntradaMetaInvalida(MSG_META.prazoInvalido);
 
   if (input.tipo === 'gasto') {
-    const categoriaId = String(input.categoriaId ?? '').trim();
-    if (!categoriaId) throw new EntradaMetaInvalida(MSG_META.categoriaVazia);
     if (input.valorAcumuladoCentavos != null) {
       throw new EntradaMetaInvalida(MSG_META.valorAcumuladoNaoSeAplica);
     }
@@ -142,13 +138,8 @@ export function validarDadosMeta(
       tipo: input.tipo,
       valorAlvoCentavos: valor,
       prazo,
-      categoriaId,
       valorAcumuladoCentavos: null,
     };
-  }
-
-  if (input.categoriaId != null && String(input.categoriaId).trim() !== '') {
-    throw new EntradaMetaInvalida(MSG_META.categoriaNaoSeAplica);
   }
 
   const acumulado = input.valorAcumuladoCentavos;
@@ -158,7 +149,6 @@ export function validarDadosMeta(
       tipo: input.tipo,
       valorAlvoCentavos: valor,
       prazo,
-      categoriaId: null,
       valorAcumuladoCentavos: null,
     };
   }
@@ -174,7 +164,6 @@ export function validarDadosMeta(
     tipo: input.tipo,
     valorAlvoCentavos: valor,
     prazo,
-    categoriaId: null,
     valorAcumuladoCentavos: acumulado,
   };
 }
@@ -219,11 +208,6 @@ export function validarFormularioMeta(
     if (!prazoISO) erros.prazo = MSG_META.prazoInvalido;
   }
 
-  const categoriaId = v.categoriaId.trim();
-  if (tipoMetaValido(v.tipo) && v.tipo === 'gasto' && !categoriaId) {
-    erros.categoriaId = MSG_META.categoriaVazia;
-  }
-
   let valorAcumuladoCentavos: number | null = null;
   if (tipoMetaValido(v.tipo) && v.tipo === 'investimento' && v.valorAcumulado.trim()) {
     const acumulado = parseValorAcumulado(v.valorAcumulado);
@@ -247,7 +231,6 @@ export function validarFormularioMeta(
       tipo: v.tipo,
       valorAlvoCentavos: valorAlvoCentavos!,
       prazo: prazoISO!,
-      categoriaId: v.tipo === 'gasto' ? categoriaId : null,
       valorAcumuladoCentavos: v.tipo === 'investimento' ? valorAcumuladoCentavos : null,
     },
   };
