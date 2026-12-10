@@ -3,6 +3,7 @@ import { getDb } from '@/db/database';
 import { consultarConquistas } from '@/features/conquistas/consulta';
 import { avaliarEEmitir } from '@/features/conquistas/emissao';
 import { criarEmissorSimulado } from '@/features/conquistas/emissor';
+import { notificationPreferences } from '@/features/notificacoes/preferencias';
 import { criarPermissaoSimulada } from '@/features/notificacoes/permissao.simulada';
 import { emitirAlertasPendentes } from '@/features/alertas/notificacoes';
 import { consultarAlertas } from '@/features/saldo/alertas';
@@ -333,6 +334,7 @@ describe('Persistência local e sincronização (RN06, RN07, RF62)', () => {
   });
 
   it('sincroniza o alerta offline uma vez e restaura sem uma nova notificação (UC05)', async () => {
+    await notificationPreferences.definir('limite', true);
     const categoria = inserirCategoria({ limite_tipo: 'valor', limite_centavos: 10000 });
     await registrarDespesa({
       data: '2026-10-16',
@@ -385,6 +387,7 @@ describe('Persistência local e sincronização (RN06, RN07, RF62)', () => {
   });
 
   it('remove alertas já sincronizados após excluir a categoria offline (UC05)', async () => {
+    await notificationPreferences.definir('limite', true);
     const id = await criarCategoria({ nome: 'Compras', limite: { tipo: 'valor', valor: 10000 } });
     await registrarDespesa({
       data: '2026-10-16', titulo: 'Compra', valorCentavos: 8000, categoriaId: id,

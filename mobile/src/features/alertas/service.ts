@@ -1,6 +1,5 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-import { getDb } from '@/db/database';
 import { auth } from '@/lib/firebase';
 import { LIMIARES_ALERTA } from './config';
 
@@ -29,24 +28,6 @@ interface Consumo {
 
 type Escopo = 'despesas' | 'receitas' | 'categorias';
 type ReferenciaConsumo = Pick<Consumo, 'ref_id' | 'periodo'>;
-
-export async function lerPreferenciasAlertas(db: SQLiteDatabase): Promise<Record<TipoAlerta, boolean>> {
-  const preferencias = { aproximacao: true, ultrapassagem: true };
-  const linhas = await db.getAllAsync<{ tipo: TipoAlerta; ativo: number }>(
-    'SELECT tipo, ativo FROM preferencias_alertas_por_tipo',
-  );
-  for (const { tipo, ativo } of linhas) preferencias[tipo] = ativo === 1;
-  return preferencias;
-}
-
-export async function definirPreferenciaAlerta(tipo: TipoAlerta, ativo: boolean) {
-  const db = await getDb();
-  await db.runAsync(
-    `INSERT INTO preferencias_alertas_por_tipo (tipo, ativo) VALUES (?, ?)
-     ON CONFLICT (tipo) DO UPDATE SET ativo = excluded.ativo`,
-    [tipo, Number(ativo)],
-  );
-}
 
 async function consumos(tx: SQLiteDatabase, escopo: Escopo, referencia?: ReferenciaConsumo) {
   return tx.getAllAsync<Consumo>(

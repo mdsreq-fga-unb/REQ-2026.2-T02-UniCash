@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import Home from '@/app/index';
 import Perfil from '@/app/perfil';
+import { MSG_NOTIFICACOES } from '@/features/notificacoes/mensagens';
 import { MenuInferior } from '@/components/navegacao/MenuInferior';
 import { definirSessao } from '@/features/conta/sessao';
 import { resetarContinuidadeSemConta, salvarContinuidadeSemConta } from '@/features/conta/onboarding';
@@ -82,12 +83,12 @@ describe('Home (navegação da UC06)', () => {
     expect(router.push).toHaveBeenCalledWith('/perfil');
   });
 
-  it('abre as preferências de alertas de limite da UC05', async () => {
+  it('reúne as preferências de alertas na seção Notificações do Perfil, sem tela própria (D25)', async () => {
     await salvarContinuidadeSemConta();
     await render(<Perfil />);
 
-    await fireEvent.press(await screen.findByRole('button', { name: 'Preferências de alertas' }));
-    expect(router.push).toHaveBeenCalledWith('/preferencias-alertas');
+    expect(await screen.findByText(MSG_NOTIFICACOES.titulo)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Preferências de alertas' })).toBeNull();
   });
 
   it('mantém o acesso a Receitas', async () => {

@@ -146,7 +146,7 @@ Os testes de [ResumoFinanceiro](screens/ResumoFinanceiro.test.tsx) cobrem falhas
 
 ## UC05 — Monitorar limites de gastos
 
-Use um Android ou iPhone com o aplicativo carregado e as notificações autorizadas no sistema. No Início, abra **Preferências de alertas** e habilite **Alertas de aproximação** e **Alertas de ultrapassagem** e use duas categorias sem despesas no mês, cada uma com limite fixo de R$ 100,00.
+Use um Android ou iPhone com o aplicativo carregado e as notificações autorizadas no sistema. Em **Perfil → Notificações**, ligue **Alertas de limite (80% e 100%)** e use duas categorias sem despesas no mês, cada uma com limite fixo de R$ 100,00.
 
 | Cenário | Passos | Resultado esperado | Evidência |
 | --- | --- | --- | --- |
@@ -158,7 +158,7 @@ Anexe ao PR #118 um vídeo ou capturas de cada cenário. Registre modelo, versã
 
 Para conferir um limite percentual, use uma terceira categoria com limite de 20% e renda mensal de R$ 500,00. Registre R$ 80,00 em despesas vinculadas para obter um alerta de aproximação. Edite para R$ 100,01 para obter o alerta de ultrapassagem. Confira o limite de R$ 100,00 no texto.
 
-O app tem também o interruptor **Alertas de limite (80% e 100%)** em **Perfil → Notificações**. No código deste ZIP, a emissão do UC05 lê as preferências por tipo da tela **Preferências de alertas**. Registre separadamente no UC14 se desligar o interruptor do Perfil afeta os alertas na prática.
+O interruptor **Alertas de limite (80% e 100%)** do Perfil vale para a aproximação e a ultrapassagem. Ele começa desligado, e os avisos que ocorrerem com ele desligado não aparecem quando for ligado. A integração é conferida no roteiro do UC14.
 
 ## UC06 — Gerenciar categorias
 
@@ -321,7 +321,7 @@ Aparelho físico ou emulador (o Expo Go serve: o UC14 usa só permissões, sem p
 | 9 | Abrir e sair do Perfil sem tocar em nada | Nada é gravado | FA08 |
 | 10 | Conferir a lista | Não aparecem lembrete diário, mês sem movimentação, prazos de metas, atividade dos grupos nem saldo negativo | FA04, D25 |
 
-Para conferir a integração com o UC05, mantenha a permissão do sistema e as preferências por tipo do UC05 habilitadas. Use duas categorias novas, com limite de R$ 100,00. Cruze 80% em uma categoria com o interruptor **Alertas de limite (80% e 100%)** do Perfil ligado e na outra com ele desligado. O comportamento esperado para a integração é suprimir a segunda notificação. Se ela aparecer, registre falha na integração e guarde a evidência dos dois estados.
+Para conferir a integração com o UC05, mantenha a permissão do sistema habilitada. Use duas categorias novas, com limite de R$ 100,00. Cruze 80% em uma categoria com o interruptor **Alertas de limite (80% e 100%)** do Perfil ligado e na outra com ele desligado. A segunda notificação não deve aparecer, nem ao religar o interruptor. Se ela aparecer, registre a falha e guarde a evidência dos dois estados.
 
 ## UC15 — Conhecer o aplicativo pelo tutorial
 

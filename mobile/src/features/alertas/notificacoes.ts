@@ -1,7 +1,8 @@
 import { getDb } from '@/db/database';
 import { auth } from '@/lib/firebase';
 import { formatarBRL } from '@/features/receitas/money';
-import { lerPreferenciasAlertas, revalidarAlertaPendente, type Alerta } from './service';
+import { notificationPreferences, UID_LOCAL } from '@/features/notificacoes/preferencias';
+import { revalidarAlertaPendente, type Alerta } from './service';
 
 export interface NotificadorDeLimite {
   disponivel(): Promise<boolean>;
@@ -11,7 +12,19 @@ export interface NotificadorDeLimite {
 export async function emitirAlertasPendentes(notificador: NotificadorDeLimite): Promise<boolean> {
   const db = await getDb();
   const uid = auth.currentUser?.uid ?? null;
-  const preferencias = await lerPreferenciasAlertas(db);
+
+  // UC05 FA06: com o tipo "limite" desligado no Perfil (RF58), o aviso não fica guardado para depois.
+  const dono = notificationPreferences.donoAtual();
+  if (!(await notificationPreferences.listar(dono)).limite) {
+    // Enquanto a sessão ainda está sendo aberta, a preferência lida pode não ser a do dono dos avisos.
+    if (dono.uid !== (uid ?? UID_LOCAL)) return false;
+    await db.runAsync(
+      `DELETE FROM alertas WHERE emitido_em IS NULL
+         AND (proprietario_uid IS NULL OR proprietario_uid = ?)`,
+      [uid],
+    );
+    return false;
+  }
 
   const pendentes = await db.getAllAsync<Alerta>(
     `SELECT * FROM alertas WHERE emitido_em IS NULL
@@ -19,13 +32,13 @@ export async function emitirAlertasPendentes(notificador: NotificadorDeLimite): 
        ORDER BY periodo, ref_id, tipo`,
     [uid],
   );
-  const habilitados = pendentes.filter(({ tipo }) => preferencias[tipo]);
-  if (!habilitados.length || !(await notificador.disponivel())) return false;
+  if (!pendentes.length || !(await notificador.disponivel())) return false;
 
   let emitiu = false;
-  for (const { tipo, ref_id, periodo } of habilitados) {
+  for (const { tipo, ref_id, periodo } of pendentes) {
+    if (!(await notificationPreferences.isEnabled('limite', dono))) return emitiu;
     await db.withExclusiveTransactionAsync(async (tx) => {
-      if ((auth.currentUser?.uid ?? null) !== uid || !(await lerPreferenciasAlertas(tx))[tipo]) return;
+      if ((auth.currentUser?.uid ?? null) !== uid) return;
       const alerta = await tx.getFirstAsync<Alerta>(
         `SELECT * FROM alertas WHERE tipo = ? AND ref_id = ? AND periodo = ? AND emitido_em IS NULL
            AND (proprietario_uid IS NULL OR proprietario_uid = ?)`,

@@ -3,7 +3,9 @@ import { criarCategoria, editarCategoria, excluirCategoria, semearCategoriasPadr
 import { editarDespesa, excluirDespesa, registrarDespesa } from '@/features/despesas/service';
 import type { DespesaInput } from '@/features/despesas/types';
 import { editarReceita, registrarReceita } from '@/features/receitas/service';
-import { definirPreferenciaAlerta, type Alerta } from '@/features/alertas/service';
+import type { Alerta } from '@/features/alertas/service';
+import { definirSessao } from '@/features/conta/sessao';
+import { notificationPreferences } from '@/features/notificacoes/preferencias';
 import { emitirAlertasPendentes } from '@/features/alertas/notificacoes';
 import { instalarBanco, type BancoFalso } from '../helpers/fakeDb';
 import { input } from '../helpers/dados';
@@ -34,6 +36,7 @@ describe('UC05 — Monitorar limites de gastos', () => {
 
   beforeEach(async () => {
     banco = instalarBanco();
+    await notificationPreferences.definir('limite', true);
     categoriaId = await criarCategoria({ nome: 'Mercado', limite: { tipo: 'valor', valor: 10_000 } });
   });
 
@@ -162,21 +165,82 @@ describe('UC05 — Monitorar limites de gastos', () => {
     expect(alertas()).toEqual([]);
   });
 
-  it.each(['aproximacao', 'ultrapassagem'] as const)(
-    'mantém o cálculo com %s desativado e emite apenas o outro tipo',
-    async (desativado) => {
-      await definirPreferenciaAlerta(desativado, false);
+  describe('preferência "limite" do UC14 (RF58)', () => {
+    it('sem escolha gravada, começa desligada e não emite (D25)', async () => {
+      banco.sqlite.exec('DELETE FROM preferencias_notificacao');
+      const local = notificador();
+      await registrarDespesa(despesa(8000));
+      await expect(emitirAlertasPendentes(local)).resolves.toBe(false);
+      expect(local.emitir).not.toHaveBeenCalled();
+      expect(local.disponivel).not.toHaveBeenCalled();
+    });
+
+    it('desligada, vale para os dois tipos, mantém o consumo e não guarda avisos para depois (FA06)', async () => {
+      const local = notificador();
+      await notificationPreferences.definir('limite', false);
       await registrarDespesa(despesa(8000));
       await registrarDespesa(despesa(11000, { data: '2026-09-16' }));
-
-      const local = notificador();
       await emitirAlertasPendentes(local);
-      expect(alertas()).toHaveLength(2);
-      expect(alertas().find((alerta) => alerta.tipo === desativado)?.emitido_em).toBeNull();
-      expect(alertas().find((alerta) => alerta.tipo !== desativado)?.emitido_em).toEqual(expect.any(String));
+      expect(banco.despesas()).toHaveLength(2);
+
+      await notificationPreferences.definir('limite', true);
+      await emitirAlertasPendentes(local);
+      expect(local.emitir).not.toHaveBeenCalled();
+
+      // A escolha vale a partir da próxima avaliação.
+      await registrarDespesa(despesa(2001));
+      await emitirAlertasPendentes(local);
+      expect(local.emitir.mock.calls.map(([, titulo]) => titulo)).toEqual(ULTRAPASSADO);
+    });
+
+    it('a preferência "conquistas" não interfere nos avisos de limite', async () => {
+      const local = notificador();
+      await notificationPreferences.definir('conquistas', false);
+      await registrarDespesa(despesa(8000));
+      await emitirAlertasPendentes(local);
       expect(local.emitir).toHaveBeenCalledTimes(1);
-    },
-  );
+    });
+
+    it('desligada no meio da emissão, interrompe os avisos restantes', async () => {
+      const local = notificador();
+      await registrarDespesa(despesa(8000));
+      await registrarDespesa(despesa(8000, { data: '2026-09-16' }));
+      local.emitir.mockImplementationOnce(async () => {
+        await notificationPreferences.definir('limite', false);
+      });
+      await expect(emitirAlertasPendentes(local)).resolves.toBe(true);
+      expect(local.emitir).toHaveBeenCalledTimes(1);
+    });
+
+    it('usa a escolha do dono da sessão e não descarta avisos de outro dono (RNF03)', async () => {
+      const local = notificador();
+      await registrarDespesa(despesa(8000));
+      try {
+        definirSessao({ status: 'ativa', uid: 'ana', email: 'ana@exemplo.com' });
+        await emitirAlertasPendentes(local);
+        expect(local.emitir).not.toHaveBeenCalled();
+        expect(alertas()).toHaveLength(1);
+      } finally {
+        definirSessao({ status: 'sem-sessao' });
+      }
+      await emitirAlertasPendentes(local);
+      expect(local.emitir).toHaveBeenCalledTimes(1);
+    });
+
+    it('falha ao ler a preferência não emite nem descarta o aviso', async () => {
+      const local = notificador();
+      await registrarDespesa(despesa(8000));
+      const ler = jest.spyOn(notificationPreferences, 'listar').mockRejectedValueOnce(new Error('falha'));
+      try {
+        await expect(emitirAlertasPendentes(local)).rejects.toThrow('falha');
+      } finally {
+        ler.mockRestore();
+      }
+      expect(alertas()).toHaveLength(1);
+      await emitirAlertasPendentes(local);
+      expect(local.emitir).toHaveBeenCalledTimes(1);
+    });
+  });
 
   it('remove um alerta já emitido ao excluir a categoria', async () => {
     await registrarDespesa(despesa(8000));
