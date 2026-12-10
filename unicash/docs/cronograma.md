@@ -234,7 +234,7 @@ A equipe deve decidir se transporta a atividade
 ou adota uma tecnica reduzida, registrando
 a justificativa e as limitacoes metodologicas.
 
-A proposta de avaliação pós-disponibilização está na [seção 5.6](engenharia_de_requisitos.md#avaliacao-pos-disponibilizacao); ela foi aprovada pela cliente, conforme confirmação de Leonardo, mas sua execução permanece pendente e não substitui as técnicas previstas. O comprovante documental da aprovação deverá ser vinculado posteriormente.
+A proposta de avaliação pós-disponibilização está na [seção 5.6](engenharia_de_requisitos.md#avaliacao-pos-disponibilizacao); ela aguarda manifestação da cliente, e sua execução permanece pendente, condicionada à confirmação da proposta, ao recrutamento dos participantes e à definição das condições de avaliação. A proposta não substitui as técnicas previstas. O comprovante da manifestação da cliente será incorporado à documentação quando estiver disponível.
 
 A [R09](atas/posts/r09.md) registra demonstracao e feedback do aplicativo,
 mas nao substitui o diario financeiro, as entrevistas
@@ -438,4 +438,4 @@ A ausência de revisão formal registrada não prova que não tenha havido revis
 | 1.18 | 30/11/2026 | Atualiza incrementos, dependencias, capacidade do Timebox 5 e previsoes de ER (issue #97) | Evellyn Rocha |
 | 1.19 | 08/12/2026 | Registra o fechamento retrospectivo do Timebox 5 e a versao v1.0.0, distinguindo integracao, publicacao e homologacao (issue #160) | Leonardo Ramiro Alves de Oliveira |
 | 1.20 | 09/12/2026 | Atualiza as evidências de entrega e a verificação de revisão dos PRs, incluindo o levantamento complementar de PRs sem revisão formal (#73, #117, #126, #136, #139 e #153), registra a orientação de revisão antes do merge e complementa a #84 sem encerrá-la (issues #84 e #160) | Leonardo Ramiro Alves de Oliveira |
-| 1.21 | 08/12/2026 | Registra a síntese das técnicas de ER, a divergência de responsável pelo teste de protótipo, a aprovação da proposta de avaliação pós-disponibilização pela cliente e a conciliação de evidências posteriores (issue #161) | Leonardo Ramiro Alves de Oliveira |
+| 1.21 | 08/12/2026 | Registra a síntese das técnicas de ER, a divergência de responsável pelo teste de protótipo, a proposta de avaliação pós-disponibilização ainda aguardando manifestação da cliente e a conciliação de evidências posteriores (issue #161) | Leonardo Ramiro Alves de Oliveira |

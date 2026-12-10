@@ -107,7 +107,7 @@ Até esta versão, a equipe **não observou diretamente** estudantes universitá
 
 Esses registros sustentam decisões de escopo, como oferecer o uso sem conta e sem internet. Os testes de fluxo e as demonstrações da primeira versão registram comportamentos do aplicativo. O [retorno de Leinad após o envio do APK](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/171#issuecomment-7548556650) registra satisfação geral com a entrega. A observação direta do uso continuado, prevista a partir de técnicas como o [diário financeiro e a entrevista contextual](cronograma.md#tecnicas-de-er-previstas-no-processo), segue sem execução comprovada. A hipótese de quatro semanas permanece em aberto.
 
-Uma alternativa complementar, para depois da disponibilização do aplicativo, está na [proposta de avaliação pós-disponibilização](engenharia_de_requisitos.md#avaliacao-pos-disponibilizacao). A proposta foi aprovada pela cliente, conforme confirmação de Leonardo; a execução permanece pendente e não substitui o diário financeiro nem a entrevista contextual. O comprovante documental da aprovação deverá ser vinculado posteriormente.
+Uma alternativa complementar, para depois da disponibilização do aplicativo, está na [proposta de avaliação pós-disponibilização](engenharia_de_requisitos.md#avaliacao-pos-disponibilizacao). A equipe elaborou a proposta, que aguarda manifestação da cliente; a execução permanece pendente e não substitui o diário financeiro nem a entrevista contextual. O comprovante da manifestação da cliente será incorporado à documentação quando estiver disponível.
 
 ## 2.6 Viabilidade da Proposta
 
@@ -159,4 +159,4 @@ Os benefícios abaixo são resultados esperados do uso. A [evidência da v1.0.0]
 | 1.16 | 15/11/2026 | Retira os grupos do diferencial da primeira versão nos comparativos com Securo e Monekin e na conclusão da seção 2.5 e registra a base empírica da hipótese de valor do MVP (issue #16) | Bruno Duarte |
 | 1.17 | 17/11/2026 | Registra na seção 2.5 a observação direta de estudantes e famílias como pendência em aberto e remove da conclusão a menção aos grupos como diferencial (issue #16) | Bruno Duarte |
 | 1.18 | 09/12/2026 | Relaciona OE1 a OE4 à entrega da v1.0.0 e registra hipótese, protocolo e limites de privacidade e recuperação (issue #159). | Equipe UniCash |
-| 1.19 | 08/12/2026 | Liga a hipótese de valor do MVP à proposta de avaliação pós-disponibilização, registra a aprovação da proposta pela cliente, conforme informação de Leonardo, e mantém explícita a ausência de observação direta (issue #161) | Leonardo Ramiro Alves de Oliveira |
+| 1.19 | 08/12/2026 | Liga a hipótese de valor do MVP à proposta de avaliação pós-disponibilização, registra que a proposta aguarda manifestação da cliente e mantém explícita a ausência de observação direta (issue #161) | Leonardo Ramiro Alves de Oliveira |
