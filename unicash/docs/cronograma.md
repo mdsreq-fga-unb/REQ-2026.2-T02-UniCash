@@ -433,7 +433,7 @@ Esta seção registra a situação observada em **08/12/2026**, preservada como 
 | --- | --- |
 | 1. Fechamento efetivo do Timebox 5 | **Atendido**: fechamento retrospectivo documentado, com pendências preservadas. |
 | 2. Capacidade e responsabilidades | **Parcialmente atendido**: distribuição documentada e atribuições do GitHub atualizadas; horas, estimativas e revisores ainda não confirmados. |
-| 3. Priorização das pendências | **Atendido**: classificação histórica de 7 P0, 14 P1 e 20 P2 preservada; situação atual detalhada abaixo. |
+| 3. Priorização das pendências | **Atendido**: proposta de priorização técnica elaborada em 08/12/2026, com 7 P0, 14 P1 e 20 P2; distribuição original preservada e situação atual detalhada abaixo. |
 | 4. Dependências e testes integrados | **Parcialmente atendido**: matriz revisada; parte das evidências foi registrada, mas não há homologação por fluxo. |
 | 5. Destino das técnicas de ER | **Atendido**: técnicas preservadas; proposta de avaliação aguardando manifestação da cliente e não executada. |
 | 6. Critérios de entrada na implantação | **Atendido**: sete critérios reavaliados em 10/12; nenhum foi declarado integralmente comprovado sem ressalva. |
@@ -499,13 +499,29 @@ A tabela seguinte separa **capacidade confirmada** de **estimativa preliminar**.
 
 ### Priorização das pendências { #prioridades-0812 }
 
-A classificação abaixo é uma **proposta técnica de priorização para a implantação** e não substitui a classificação MoSCoW aprovada. Critérios: **P0** — risco de perda de dados, exposição de informações, corrupção ou cálculo financeiro materialmente incorreto; **P1** — falha funcional relevante no núcleo do MVP ou dependência necessária para validação; **P2** — apresentação, experiência, documentação e melhorias que não bloqueiam a operação essencial.
+**Origem da classificação.** A classificação P0/P1/P2 foi elaborada por Leonardo Ramiro Alves de Oliveira em 08/12/2026, no atendimento ao apontamento da [issue #172](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/issues/172) referente à priorização de falhas que afetem a integridade dos cálculos, a proteção e a perda de dados.
+
+Trata-se de uma proposta de priorização técnica construída a partir da análise das 41 issues relacionadas ao replanejamento, considerando suas descrições, os requisitos e decisões associados, as dependências entre casos de uso e os riscos para a implantação segura.
+
+Essa classificação foi registrada originalmente no [commit 4b4694a](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/commit/4b4694adf7cca4b186c90db2d7becefb75a7b371) do [PR #179](https://github.com/mdsreq-fga-unb/REQ-2026.2-T02-UniCash/pull/179). Ela não foi extraída de labels do GitHub, não substitui a priorização MoSCoW e não constitui uma classificação formalmente aprovada pela equipe ou pela cliente.
+
+Os quantitativos de 7 P0, 14 P1 e 20 P2 correspondem à contagem das issues individualmente classificadas nas tabelas desta seção.
+
+**Critérios adotados.**
+
+| Prioridade | Critério |
+| --- | --- |
+| **P0** | Risco de perda de dados, exposição de informações, corrupção ou cálculo financeiro materialmente incorreto. |
+| **P1** | Falha funcional relevante no núcleo do MVP ou dependência necessária para validação. |
+| **P2** | Apresentação, experiência, documentação e melhorias que não bloqueiam a operação essencial. |
+
+A classificação representa **criticidade técnica para a implantação** e não necessariamente prioridade acadêmica ou ordem definitiva de execução.
 
 A coluna **Dados reais** indica se a pendência impede uma avaliação segura com dados reais. “Parcial” significa que a avaliação controlada com dados fictícios pode ocorrer, mas o fluxo afetado não deve ser considerado validado para uso real.
 
-**Situação em 10/12/2026.** O conjunto relacionado ao replanejamento tem **41 issues** na classificação histórica: 7 P0, 14 P1 e 20 P2. A consulta recuperou todas as 41 issues. A classificação é preservada sem reclassificação.
+**Situação em 10/12/2026.** O conjunto relacionado ao replanejamento tem **41 issues** na classificação técnica proposta: 7 P0, 14 P1 e 20 P2. A consulta recuperou todas as 41 issues. A distribuição original da proposta é preservada sem reclassificação.
 
-| Prioridade histórica | Total | Encerradas | Correção em PR aberto | Demais issues abertas | Leitura |
+| Prioridade proposta | Total | Encerradas | Correção em PR aberto | Demais issues abertas | Leitura |
 | --- | --- | --- | --- | --- | --- |
 | **P0** | 7 | 4: #141, #142, #151 e #156 | 1: #143 no PR #188 | 2: #158 e #163 | Quatro P0 encerradas com alcance parcial; a correção de saldo está em PR, não integrada; duas P0 seguem abertas sem correção localizada. |
 | **P1** | 14 | 0 | 2: #140 no PR #187 e #148 no PR #189 | 12 | Nenhuma P1 encerrada; duas têm correção em branch e as demais seguem abertas. |
@@ -568,7 +584,7 @@ Os PRs #186 a #190 estão abertos, destinados à `main`, sem revisão formal reg
 
 **Leitura das prioridades.** As pendências P0 impedem a avaliação segura com dados reais no fluxo afetado. As P1 não impedem a operação local, mas bloqueiam a validação ou a homologação do fluxo afetado. As P2 não bloqueiam a operação essencial. A avaliação controlada com dados fictícios pode ocorrer sem conta e sem sincronização real, desde que os fluxos de #143 e #158 sejam corrigidos ou tenham seus resultados interpretados com essa limitação. Nenhuma issue aberta é automaticamente um defeito bloqueador: a tabela diferencia defeito, risco, evidência ausente, validação, limitação de escopo e documentação. As limitações de escopo já decididas — grupos, importação de extratos e backup por arquivo — permanecem fora do MVP por D09 e D23 e não foram reabertas nesta atualização.
 
-**Prioridade técnica e prioridade acadêmica.** A classificação P0/P1/P2 mede a **criticidade técnica para a implantação segura**. A **prioridade acadêmica da Unidade 4** é outra dimensão: uma issue documental classificada como P2 pode continuar obrigatória para o prazo de 10/12/2026. Não transportar automaticamente todas as P2 para o pós-projeto; o transporte de qualquer item depende da capacidade confirmada, do impacto, da priorização acordada e do registro da decisão correspondente.
+**Prioridade técnica e prioridade acadêmica.** A proposta P0/P1/P2 mede a **criticidade técnica para a implantação segura**. A **prioridade acadêmica da Unidade 4** é outra dimensão: uma issue documental classificada como P2 pode continuar obrigatória para o prazo de 10/12/2026. Não transportar automaticamente todas as P2 para o pós-projeto; o transporte de qualquer item depende da capacidade confirmada, do impacto, da priorização acordada e do registro da decisão correspondente.
 
 ### Dependências e testes integrados { #dependencias-testes-0812 }
 
@@ -661,7 +677,7 @@ O diagrama da linha do tempo no início desta página é **histórico** e foi pr
 - Não há exportação atual do Kanban; o WIP real e os revisores não estão confirmados.
 - Caio não foi incluído na distribuição; não há evidência de disponibilidade ou acordo.
 - A avaliação longitudinal de quatro semanas aguarda manifestação da cliente, não foi executada e não tem data de início confirmada.
-- A classificação P0/P1/P2 é técnica e não altera a classificação MoSCoW aprovada.
+- A proposta P0/P1/P2 é técnica e não altera a classificação MoSCoW aprovada.
 
 ## Histórico de versões
 
