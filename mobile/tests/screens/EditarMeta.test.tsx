@@ -12,14 +12,6 @@ import { router, useLocalSearchParams } from '../helpers/expoRouterMock';
 jest.mock('expo-router', () => require('../helpers/expoRouterMock'));
 jest.mock('react-native-safe-area-context', () => require('react-native-safe-area-context/jest/mock').default);
 jest.mock('@/features/receitas/sync', () => ({ sincronizarEmSegundoPlano: jest.fn() }));
-jest.mock('@/features/categorias/useCategoriasAtivas', () => ({
-  useCategoriasAtivas: () => ({
-    itens: [{ id: 'c1', nome: 'Mercado' }],
-    carregando: false,
-    erro: false,
-    recarregar: jest.fn(),
-  }),
-}));
 jest.mock('@/features/metas/service', () => ({
   ...jest.requireActual('@/features/metas/service'),
   buscarMeta: jest.fn(),
@@ -72,7 +64,6 @@ describe('Editar meta (UC12)', () => {
       tipo: 'investimento',
       valorAlvoCentavos: 100_000,
       prazo: '2027-12-31',
-      categoriaId: null,
       valorAcumuladoCentavos: null,
     });
     await waitFor(() => expect(router.dismissTo).toHaveBeenCalledWith('/metas'));

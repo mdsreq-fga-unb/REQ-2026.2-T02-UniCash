@@ -4,7 +4,7 @@ import { excluirMeta } from '@/features/metas/service';
 import * as hookModulo from '@/features/metas/useMetas';
 import type { useMeta } from '@/features/metas/useMetas';
 import { META_EXCLUIDA, consumirFeedback } from '@/features/metas/feedback';
-import { MSG_META } from '@/features/metas/validation';
+import { avisoMetaDeCategoria, MSG_META } from '@/features/metas/validation';
 import { router, useLocalSearchParams } from '../helpers/expoRouterMock';
 
 jest.mock('expo-router', () => require('../helpers/expoRouterMock'));
@@ -106,28 +106,21 @@ describe('Detalhe da meta (UC12)', () => {
     expect(screen.queryByText(/79,9%/)).toBeNull();
   });
 
-  it('meta de gasto sem categoria oferece correção', async () => {
+  it('meta de gasto informa que vale para o total de despesas', async () => {
+    usarMeta.mockReturnValue(retorno({ meta: { ...meta, tipo: 'gasto' } }));
+    await render(<DetalheMeta />);
+    expect(await screen.findByText(MSG_META.abrangenciaGasto)).toBeTruthy();
+    expect(screen.queryByText('Categoria')).toBeNull();
+  });
+
+  it('meta de gasto criada para uma categoria avisa que agora considera o total', async () => {
     usarMeta.mockReturnValue(
-      retorno({
-        meta: {
-          ...meta,
-          tipo: 'gasto',
-          categoria_id: null,
-          categoria_nome: null,
-        },
-        progresso: progresso({
-          tipo: 'gasto',
-          valorRealizadoCentavos: null,
-          valorRestanteCentavos: null,
-          percentual: null,
-          situacaoProgresso: 'indisponivel',
-          progressoIndisponivel: true,
-        }),
-      }),
+      retorno({ meta: { ...meta, tipo: 'gasto', categoria_id: 'c1', categoria_nome: 'Mercado' } }),
     );
     await render(<DetalheMeta />);
-    expect((await screen.findAllByText(MSG_META.categoriaRemovida)).length).toBeGreaterThan(0);
-    expect(screen.getByText('Corrigir categoria')).toBeTruthy();
+    expect(await screen.findByText(avisoMetaDeCategoria('Mercado'))).toBeTruthy();
+    expect(screen.queryByText(MSG_META.abrangenciaGasto)).toBeNull();
+    expect(screen.getByText('Editar meta')).toBeTruthy();
   });
 
   it('meta futura é exibida como ainda não iniciada, sem progresso artificial', async () => {

@@ -13,7 +13,6 @@ const form = (extra: Partial<FormMetaValores> = {}): FormMetaValores => ({
   tipo: 'gasto',
   valorAlvo: '1.234,56',
   prazo: '31/12/2027',
-  categoriaId: 'c1',
   valorAcumulado: '',
   ...extra,
 });
@@ -23,14 +22,13 @@ const input = (extra: Partial<MetaInput> = {}): MetaInput => ({
   tipo: 'gasto',
   valorAlvoCentavos: 100_000,
   prazo: '2027-01-31',
-  categoriaId: 'c1',
   valorAcumuladoCentavos: null,
   ...extra,
 });
 
 describe('validação de metas (UC12)', () => {
   describe('formulário', () => {
-    it('aceita gasto válido e converte valor, prazo e categoria', () => {
+    it('aceita gasto válido e converte valor e prazo, sem pedir categoria (RN22)', () => {
       const r = validarFormularioMeta(form());
       expect(r.erros).toEqual({});
       expect(r.dados).toEqual({
@@ -38,19 +36,17 @@ describe('validação de metas (UC12)', () => {
         tipo: 'gasto',
         valorAlvoCentavos: 123_456,
         prazo: '2027-12-31',
-        categoriaId: 'c1',
         valorAcumuladoCentavos: null,
       });
     });
 
     it('aceita investimento com valor acumulado zero', () => {
       const r = validarFormularioMeta(
-        form({ tipo: 'investimento', categoriaId: '', valorAcumulado: '0,00' }),
+        form({ tipo: 'investimento', valorAcumulado: '0,00' }),
       );
       expect(r.erros).toEqual({});
       expect(r.dados).toMatchObject({
         tipo: 'investimento',
-        categoriaId: null,
         valorAcumuladoCentavos: 0,
       });
     });
@@ -78,12 +74,6 @@ describe('validação de metas (UC12)', () => {
       expect(validarFormularioMeta(form({ objetivo: ok })).dados?.objetivo).toBe(ok);
       const r = validarFormularioMeta(form({ objetivo: '😀'.repeat(81) }));
       expect(r.erros.objetivo).toBe(MSG_META.objetivoLongo);
-    });
-
-    it('gasto exige categoria', () => {
-      const r = validarFormularioMeta(form({ categoriaId: '' }));
-      expect(r.erros.categoriaId).toBe(MSG_META.categoriaVazia);
-      expect(r.dados).toBeNull();
     });
 
     it('valor vazio', () => {
@@ -142,7 +132,7 @@ describe('validação de metas (UC12)', () => {
 
     it('investimento vazio significa não informado', () => {
       const r = validarFormularioMeta(
-        form({ tipo: 'investimento', categoriaId: '', valorAcumulado: '   ' }),
+        form({ tipo: 'investimento', valorAcumulado: '   ' }),
       );
       expect(r.dados?.valorAcumuladoCentavos).toBeNull();
     });
@@ -156,14 +146,12 @@ describe('validação de metas (UC12)', () => {
           tipo: 'gasto',
           valorAlvoCentavos: 500_000,
           prazo: '2027-01-31',
-          categoriaId: 'c1',
         }),
       ).toEqual({
         objetivo: 'Viagem',
         tipo: 'gasto',
         valorAlvoCentavos: 500_000,
         prazo: '2027-01-31',
-        categoriaId: 'c1',
         valorAcumuladoCentavos: null,
       });
     });
@@ -174,24 +162,17 @@ describe('validação de metas (UC12)', () => {
       ).toThrow(MSG_META.tipoImutavel);
     });
 
-    it('gasto exige categoria e não aceita acumulado', () => {
-      expect(() => validarDadosMeta(input({ categoriaId: null }))).toThrow(
-        MSG_META.categoriaVazia,
-      );
+    it('gasto não aceita acumulado', () => {
       expect(() =>
         validarDadosMeta(input({ valorAcumuladoCentavos: 0 })),
       ).toThrow(MSG_META.valorAcumuladoNaoSeAplica);
     });
 
-    it('investimento não aceita categoria e aceita acumulado zero', () => {
-      expect(() =>
-        validarDadosMeta(input({ tipo: 'investimento', categoriaId: 'c1' })),
-      ).toThrow(MSG_META.categoriaNaoSeAplica);
+    it('investimento aceita acumulado zero', () => {
       expect(
         validarDadosMeta(
           input({
             tipo: 'investimento',
-            categoriaId: null,
             valorAcumuladoCentavos: 0,
           }),
         ),

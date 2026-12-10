@@ -172,7 +172,7 @@ describe('Resumo financeiro (UC03)', () => {
         .run(dados);
     }
 
-    it('gasto soma apenas a categoria no mês, inclusive início e fim do período', async () => {
+    it('gasto soma todas as despesas do mês, inclusive início e fim do período (RN22)', async () => {
       inserirCategoria('c1');
       inserirCategoria('c2');
       inserirMeta();
@@ -181,7 +181,8 @@ describe('Resumo financeiro (UC03)', () => {
         ['d2', 2000, '2026-10-31', 'c1', null],
         ['d3', 9999, '2026-09-30', 'c1', null],
         ['d4', 9999, '2026-11-01', 'c1', null],
-        ['d5', 9999, '2026-10-10', 'c2', null],
+        ['d5', 400, '2026-10-10', 'c2', null],
+        ['d7', 50, '2026-10-10', null, null],
         ['d6', 9999, '2026-10-10', 'c1', '2026-10-11T00:00:00Z'],
       ] as const) {
         banco.sqlite
@@ -199,7 +200,7 @@ describe('Resumo financeiro (UC03)', () => {
         id: 'm1',
         tipo: 'gasto',
         alvoCentavos: 100_000,
-        realizadoCentavos: 3000,
+        realizadoCentavos: 3450,
         situacaoProgresso: 'dentro_do_limite',
         situacaoPrazo: 'em_vigor',
       });
@@ -219,27 +220,20 @@ describe('Resumo financeiro (UC03)', () => {
       expect((await progressoMetasDoMes(2026, 10)).map((m) => m.id)).toEqual(['m1']);
     });
 
-    it('categoria ausente ou excluída deixa o progresso indisponível', async () => {
-      inserirMeta({ id: 'sem-categoria', categoria_id: null });
-      const sem = (await progressoMetasDoMes(2026, 10)).find(
-        (m) => m.id === 'sem-categoria',
-      );
-      expect(sem).toMatchObject({
-        id: 'sem-categoria',
-        realizadoCentavos: null,
-        situacaoProgresso: 'indisponivel',
-      });
-
+    it('meta antiga com categoria excluída ou ausente também considera o total do mês', async () => {
+      banco.sqlite
+        .prepare(
+          `INSERT INTO despesas
+            (id, valor_centavos, data, titulo, categoria_id, sync_status, excluido_em, criado_em, atualizado_em)
+           VALUES ('d1', 1500, '2026-10-10', 'Despesa', NULL, 'sincronizado', NULL, 't', 't')`,
+        )
+        .run();
       inserirCategoria('c1', '2026-10-01T00:00:00Z');
       inserirMeta({ id: 'categoria-excluida', categoria_id: 'c1' });
-      const excluida = (await progressoMetasDoMes(2026, 10)).find(
-        (m) => m.id === 'categoria-excluida',
-      );
-      expect(excluida).toMatchObject({
-        id: 'categoria-excluida',
-        realizadoCentavos: null,
-        situacaoProgresso: 'indisponivel',
-      });
+      inserirMeta({ id: 'sem-categoria', categoria_id: null });
+
+      const metas = await progressoMetasDoMes(2026, 10);
+      expect(metas.map((m) => m.realizadoCentavos)).toEqual([1500, 1500]);
     });
 
     it('investimento aparece somente no mês corrente e distingue valor declarado', async () => {

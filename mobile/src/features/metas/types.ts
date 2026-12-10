@@ -36,7 +36,10 @@ export interface Meta {
    * criação válida permanecem nulos e têm o progresso indisponível.
    */
   inicio: string | null;
-  /** Categoria obrigatória para novas metas de gasto; nula em legados/investimentos. */
+  /**
+   * Vínculo das metas de gasto gravadas antes da RN22 atual. Não entra no cálculo
+   * e é retirado quando a meta é editada.
+   */
   categoria_id: string | null;
   /** Valor acumulado declarado pelo usuário; nulo significa "não informado". */
   valor_acumulado_centavos: number | null;
@@ -52,9 +55,8 @@ export interface Meta {
   campos_revisao: string;
   /** Snapshot remoto da última sincronização, usado no merge de três vias. */
   base_sincronizacao: string | null;
-  /** Presentes nas leituras que fazem join com o catálogo de categorias. */
+  /** Nome da categoria do vínculo antigo, presente só na consulta de uma meta. */
   categoria_nome?: string | null;
-  categoria_excluida_em?: string | null;
 }
 
 /** Dados já validados e normalizados, prontos para gravar. */
@@ -64,8 +66,6 @@ export interface MetaInput {
   valorAlvoCentavos: number;
   /** Data ISO AAAA-MM-DD. */
   prazo: string;
-  /** Obrigatória para meta de gasto; deve ser nula para investimento. */
-  categoriaId?: string | null;
   /** Opcional para investimento; zero é válido e nulo significa não informado. */
   valorAcumuladoCentavos?: number | null;
 }
@@ -77,8 +77,6 @@ export interface FormMetaValores {
   valorAlvo: string;
   /** Data no formato DD/MM/AAAA. */
   prazo: string;
-  /** Identificador da categoria selecionada para meta de gasto. */
-  categoriaId: string;
   /** Texto do valor acumulado de investimento; vazio significa não informado. */
   valorAcumulado: string;
 }
@@ -88,7 +86,6 @@ export type CampoMetaForm =
   | 'tipo'
   | 'valorAlvo'
   | 'prazo'
-  | 'categoriaId'
   | 'valorAcumulado';
 
 export type ErrosMetaForm = Partial<Record<CampoMetaForm, string>>;

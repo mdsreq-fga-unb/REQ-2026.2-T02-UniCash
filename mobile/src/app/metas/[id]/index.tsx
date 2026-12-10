@@ -8,7 +8,7 @@ import { CampoDinheiro } from '@/components/receitas/CampoDinheiro';
 import { OpcoesModal } from '@/components/receitas/OpcoesModal';
 import { useMeta, type ReferenciaMes } from '@/features/metas/useMetas';
 import { adicionarValorGuardado, excluirMeta } from '@/features/metas/service';
-import { EntradaMetaInvalida, MSG_META } from '@/features/metas/validation';
+import { avisoMetaDeCategoria, EntradaMetaInvalida, MSG_META } from '@/features/metas/validation';
 import { META_EXCLUIDA, setFeedback } from '@/features/metas/feedback';
 import { formatarPercentual, rotuloSync, rotuloTipoMeta } from '@/features/metas/formato';
 import {
@@ -124,11 +124,6 @@ export default function DetalheMeta() {
   }
 
   const pendente = meta.sync_status === 'pendente';
-  const semCategoria = meta.tipo === 'gasto' && !meta.categoria_id;
-  const categoriaExcluida = meta.categoria_excluida_em != null;
-  const categoriaIndisponivel =
-    meta.tipo === 'gasto' &&
-    (semCategoria || categoriaExcluida || !meta.categoria_nome);
   const indisponivel = !progresso || progresso.progressoIndisponivel;
   const situacaoPrazo =
     progresso?.situacaoPrazo ?? situacaoDoPrazo(meta.prazo, hojeISO());
@@ -187,19 +182,9 @@ export default function DetalheMeta() {
         </View>
 
         {meta.tipo === 'gasto' ? (
-          <View style={estilos.secao}>
-            <Text style={estilos.secaoTitulo}>Categoria</Text>
-            <Text style={estilos.textoSuave}>
-              {meta.categoria_nome
-                ? meta.categoria_nome
-                : semCategoria
-                  ? 'Não vinculada'
-                  : 'Categoria indisponível'}
-            </Text>
-            {categoriaIndisponivel ? (
-              <Text style={estilos.aviso}>{MSG_META.categoriaRemovida}</Text>
-            ) : null}
-          </View>
+          <Text style={estilos.aviso}>
+            {meta.categoria_nome ? avisoMetaDeCategoria(meta.categoria_nome) : MSG_META.abrangenciaGasto}
+          </Text>
         ) : null}
 
         {periodo ? (
@@ -247,9 +232,7 @@ export default function DetalheMeta() {
               <Text style={estilos.textoSuave}>
                 {meta.tipo === 'investimento'
                   ? MSG_META.valorNaoInformado
-                  : categoriaIndisponivel
-                    ? MSG_META.categoriaRemovida
-                    : 'Progresso indisponível para o período.'}
+                  : 'Progresso indisponível para o período.'}
               </Text>
               <Text style={estilos.textoSuave}>Valor realizado: indisponível</Text>
               <Text style={estilos.textoSuave}>Valor restante: indisponível</Text>
@@ -340,9 +323,7 @@ export default function DetalheMeta() {
           accessibilityRole="button"
         >
           <IconePrototipo nome="editarAcao" tamanho={14} />
-          <Text style={estilos.botaoTexto}>
-            {categoriaIndisponivel ? 'Corrigir categoria' : 'Editar meta'}
-          </Text>
+          <Text style={estilos.botaoTexto}>Editar meta</Text>
         </Pressable>
 
         <Pressable

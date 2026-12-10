@@ -28,14 +28,6 @@ export class MetaIndisponivel extends Error {
   }
 }
 
-/** Categoria escolhida para a meta não está ativa. */
-export class CategoriaMetaIndisponivel extends Error {
-  constructor() {
-    super(MSG_META.categoriaIndisponivel);
-    this.name = 'CategoriaMetaIndisponivel';
-  }
-}
-
 /** Falha ao ler da base local. */
 export class FalhaLeituraMeta extends Error {}
 
@@ -62,7 +54,6 @@ async function transacao<T>(fn: (tx: SQLiteDatabase) => Promise<T>): Promise<T> 
     return resultado;
   } catch (e) {
     if (e instanceof MetaIndisponivel) throw e;
-    if (e instanceof CategoriaMetaIndisponivel) throw e;
     if (e instanceof EntradaMetaInvalida) throw e;
     throw new FalhaPersistenciaMeta(String(e));
   }
@@ -76,19 +67,10 @@ async function leitura<T>(fn: (db: SQLiteDatabase) => Promise<T>): Promise<T> {
   }
 }
 
-async function exigirCategoriaAtiva(tx: SQLiteDatabase, categoriaId: string): Promise<void> {
-  const categoria = await tx.getFirstAsync<{ id: string }>(
-    'SELECT id FROM categorias WHERE id = ? AND excluido_em IS NULL',
-    [categoriaId],
-  );
-  if (!categoria) throw new CategoriaMetaIndisponivel();
-}
-
 /** Cria uma meta local; só resolve após o commit. */
 export async function criarMeta(input: MetaInput): Promise<string> {
   const id = await transacao(async (tx) => {
     const dados = validarDadosMeta(input);
-    if (dados.tipo === 'gasto') await exigirCategoriaAtiva(tx, dados.categoriaId!);
 
     const inicio = hojeISO();
     if (inicio > dados.prazo) throw new EntradaMetaInvalida(MSG_META.prazoAntesInicio);
@@ -100,11 +82,11 @@ export async function criarMeta(input: MetaInput): Promise<string> {
 
     await tx.runAsync(
       `INSERT INTO metas
-        (id, objetivo, tipo, valor_alvo_centavos, prazo, inicio, categoria_id,
+        (id, objetivo, tipo, valor_alvo_centavos, prazo, inicio,
          valor_acumulado_centavos, valor_acumulado_atualizado_em, sync_status,
          excluido_em, criado_em, atualizado_em, revisao, campos_revisao,
          base_sincronizacao)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'pendente', NULL, ?, ?, ?, ?, NULL)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pendente', NULL, ?, ?, ?, ?, NULL)`,
       [
         id,
         dados.objetivo,
@@ -112,7 +94,6 @@ export async function criarMeta(input: MetaInput): Promise<string> {
         dados.valorAlvoCentavos,
         dados.prazo,
         inicio,
-        dados.categoriaId,
         valorAcumulado,
         acumuladoAtualizadoEm,
         ts,
@@ -128,16 +109,13 @@ export async function criarMeta(input: MetaInput): Promise<string> {
   return id;
 }
 
-/** Lista metas ativas por prazo, com o nome da categoria quando houver. */
+/** Lista metas ativas por prazo. */
 export function listarMetas(): Promise<Meta[]> {
   return leitura(async (db) =>
     db.getAllAsync<Meta>(
-      `SELECT m.*, c.nome AS categoria_nome,
-              c.excluido_em AS categoria_excluida_em
-         FROM metas m
-         LEFT JOIN categorias c ON c.id = m.categoria_id
-        WHERE m.excluido_em IS NULL
-        ORDER BY m.prazo ASC, m.criado_em ASC, m.id ASC`,
+      `SELECT * FROM metas
+        WHERE excluido_em IS NULL
+        ORDER BY prazo ASC, criado_em ASC, id ASC`,
     ),
   );
 }
@@ -146,8 +124,7 @@ export function listarMetas(): Promise<Meta[]> {
 export function buscarMeta(id: string): Promise<Meta | null> {
   return leitura(async (db) =>
     db.getFirstAsync<Meta>(
-      `SELECT m.*, c.nome AS categoria_nome,
-              c.excluido_em AS categoria_excluida_em
+      `SELECT m.*, c.nome AS categoria_nome
          FROM metas m
          LEFT JOIN categorias c ON c.id = m.categoria_id
         WHERE m.id = ? AND m.excluido_em IS NULL`,
@@ -158,8 +135,8 @@ export function buscarMeta(id: string): Promise<Meta | null> {
 
 /**
  * Edita uma meta ativa e marca como pendente de sincronização.
- * O tipo é imutável. A categoria de gasto precisa estar ativa; o valor
- * acumulado de investimento pode ser nulo, zero, reduzido ou ampliado.
+ * O tipo é imutável. O valor acumulado de investimento pode ser nulo, zero,
+ * reduzido ou ampliado. O vínculo antigo com uma categoria é retirado.
  */
 export function editarMeta(id: string, input: MetaInput): Promise<void> {
   return atualizarMeta(id, () => input);
@@ -181,7 +158,6 @@ export function adicionarValorGuardado(id: string, centavos: number): Promise<vo
       tipo: atual.tipo,
       valorAlvoCentavos: atual.valor_alvo_centavos,
       prazo: atual.prazo,
-      categoriaId: atual.categoria_id,
       valorAcumuladoCentavos,
     };
   });
@@ -196,7 +172,6 @@ async function atualizarMeta(id: string, obterDados: (atual: Meta) => MetaInput)
     if (!atual) throw new MetaIndisponivel();
 
     const dados = validarDadosMeta(obterDados(atual), { tipoAtual: atual.tipo });
-    if (dados.tipo === 'gasto') await exigirCategoriaAtiva(tx, dados.categoriaId!);
 
     // Legado sem início: usa a data de criação quando válida; se nem ela
     // existir, a edição estabelece o início atual para permitir o cálculo.
@@ -221,7 +196,7 @@ async function atualizarMeta(id: string, obterDados: (atual: Meta) => MetaInput)
     }
     if (atual.prazo !== dados.prazo) mudancas.push('prazo');
     if (atual.inicio !== inicio) mudancas.push('inicio');
-    if (atual.categoria_id !== dados.categoriaId) mudancas.push('categoria_id');
+    if (atual.categoria_id !== null) mudancas.push('categoria_id');
     if (
       atual.valor_acumulado_centavos !== valorAcumulado
       || atual.valor_acumulado_atualizado_em !== acumuladoAtualizadoEm
@@ -237,7 +212,7 @@ async function atualizarMeta(id: string, obterDados: (atual: Meta) => MetaInput)
     await tx.runAsync(
       `UPDATE metas
           SET objetivo = ?, tipo = ?, valor_alvo_centavos = ?, prazo = ?,
-              inicio = ?, categoria_id = ?, valor_acumulado_centavos = ?,
+              inicio = ?, categoria_id = NULL, valor_acumulado_centavos = ?,
               valor_acumulado_atualizado_em = ?, sync_status = 'pendente',
               atualizado_em = ?, revisao = ?, campos_revisao = ?
         WHERE id = ? AND excluido_em IS NULL`,
@@ -247,7 +222,6 @@ async function atualizarMeta(id: string, obterDados: (atual: Meta) => MetaInput)
         dados.valorAlvoCentavos,
         dados.prazo,
         inicio,
-        dados.categoriaId,
         valorAcumulado,
         acumuladoAtualizadoEm,
         ts,
@@ -263,7 +237,7 @@ async function atualizarMeta(id: string, obterDados: (atual: Meta) => MetaInput)
 
 /**
  * Exclusão lógica (tombstone). Nenhuma tabela de lançamentos é tocada; a
- * associação entre metas e lançamentos é derivada da categoria e do período.
+ * associação entre metas e lançamentos é derivada do período.
  */
 export async function excluirMeta(id: string): Promise<void> {
   await transacao(async (tx) => {

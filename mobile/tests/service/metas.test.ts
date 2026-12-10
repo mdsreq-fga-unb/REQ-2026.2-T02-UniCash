@@ -1,6 +1,5 @@
 import { getDb } from '@/db/database';
 import {
-  CategoriaMetaIndisponivel,
   FalhaLeituraMeta,
   FalhaPersistenciaMeta,
   MetaIndisponivel,
@@ -20,7 +19,6 @@ const input = (extra: Partial<MetaInput> = {}): MetaInput => ({
   tipo: 'investimento',
   valorAlvoCentavos: 500_000,
   prazo: '2027-12-31',
-  categoriaId: null,
   valorAcumuladoCentavos: null,
   ...extra,
 });
@@ -75,41 +73,18 @@ describe('Serviço de metas (UC12)', () => {
       expect(m.valor_acumulado_atualizado_em).toBeTruthy();
     });
 
-    it('cria gasto somente com categoria ativa e sem valor acumulado', async () => {
-      criarCategoriaAtiva('c1', 'Mercado');
-      const id = await criarMeta(input({ tipo: 'gasto', categoriaId: 'c1' }));
-      expect(await buscarMeta(id)).toMatchObject({
-        tipo: 'gasto',
-        categoria_id: 'c1',
-        categoria_nome: 'Mercado',
-      });
+    it('cria gasto sem categoria e sem valor acumulado (RN22)', async () => {
+      const id = await criarMeta(input({ tipo: 'gasto' }));
+      expect(await buscarMeta(id)).toMatchObject({ tipo: 'gasto', categoria_id: null });
 
       await expect(
-        criarMeta(input({ tipo: 'gasto', categoriaId: null })),
-      ).rejects.toThrow(MSG_META.categoriaVazia);
-      await expect(
-        criarMeta(input({ tipo: 'gasto', categoriaId: 'inexistente' })),
-      ).rejects.toThrow(CategoriaMetaIndisponivel);
-      await expect(
-        criarMeta(
-          input({ tipo: 'gasto', categoriaId: 'c1', valorAcumuladoCentavos: 10 }),
-        ),
+        criarMeta(input({ tipo: 'gasto', valorAcumuladoCentavos: 10 })),
       ).rejects.toThrow(MSG_META.valorAcumuladoNaoSeAplica);
       expect(metas()).toHaveLength(1);
     });
 
-    it('aceita categoria padrão ativa', async () => {
-      criarCategoriaAtiva('c1', 'Alimentação', 1);
-      const id = await criarMeta(input({ tipo: 'gasto', categoriaId: 'c1' }));
-      expect(await buscarMeta(id)).toMatchObject({
-        categoria_id: 'c1',
-        categoria_nome: 'Alimentação',
-      });
-    });
-
     it('aceita os valores-limite e rejeita prazo anterior ao início', async () => {
-      criarCategoriaAtiva();
-      const idMin = await criarMeta(input({ tipo: 'gasto', categoriaId: 'c1', valorAlvoCentavos: 1 }));
+      const idMin = await criarMeta(input({ tipo: 'gasto', valorAlvoCentavos: 1 }));
       const idMax = await criarMeta(input({ valorAlvoCentavos: 99_999_999_999 }));
       expect((await buscarMeta(idMin))!.valor_alvo_centavos).toBe(1);
       expect((await buscarMeta(idMax))!.valor_alvo_centavos).toBe(99_999_999_999);
@@ -166,10 +141,8 @@ describe('Serviço de metas (UC12)', () => {
   });
 
   describe('editarMeta', () => {
-    it('altera objetivo, alvo, prazo e categoria sem mudar o tipo/start', async () => {
-      criarCategoriaAtiva('c1');
-      criarCategoriaAtiva('c2', 'Lazer');
-      const id = await criarMeta(input({ tipo: 'gasto', categoriaId: 'c1', objetivo: 'Antiga' }));
+    it('altera objetivo, alvo e prazo sem mudar o tipo/start', async () => {
+      const id = await criarMeta(input({ tipo: 'gasto', objetivo: 'Antiga' }));
       const antes = (await buscarMeta(id))!;
 
       await editarMeta(
@@ -177,7 +150,6 @@ describe('Serviço de metas (UC12)', () => {
         input({
           objetivo: 'Nova',
           tipo: 'gasto',
-          categoriaId: 'c2',
           valorAlvoCentavos: 1_000_000,
           prazo: '2028-06-30',
         }),
@@ -186,7 +158,6 @@ describe('Serviço de metas (UC12)', () => {
       expect(await buscarMeta(id)).toMatchObject({
         objetivo: 'Nova',
         tipo: 'gasto',
-        categoria_id: 'c2',
         valor_alvo_centavos: 1_000_000,
         prazo: '2028-06-30',
         inicio: antes.inicio,
@@ -199,7 +170,7 @@ describe('Serviço de metas (UC12)', () => {
       const antes = (await buscarMeta(id))!;
 
       await expect(
-        editarMeta(id, input({ tipo: 'gasto', categoriaId: 'c1' })),
+        editarMeta(id, input({ tipo: 'gasto' })),
       ).rejects.toThrow(MSG_META.tipoImutavel);
       expect(await buscarMeta(id)).toEqual(antes);
     });
@@ -240,40 +211,36 @@ describe('Serviço de metas (UC12)', () => {
       );
     });
 
-    it('meta de gasto legada sem categoria exige correção e deriva o início de criado_em', async () => {
+    function inserirMetaAntiga(id: string, categoriaId: string | null, inicio: string | null = '2026-01-10') {
       banco.sqlite
         .prepare(
           `INSERT INTO metas
             (id, objetivo, tipo, valor_alvo_centavos, prazo, inicio, categoria_id,
              valor_acumulado_centavos, valor_acumulado_atualizado_em, sync_status,
              excluido_em, criado_em, atualizado_em)
-           VALUES ('legada', 'Mercado', 'gasto', 100000, '2027-12-31', NULL, NULL,
+           VALUES (?, 'Mercado', 'gasto', 100000, '2027-12-31', ?, ?,
                    NULL, NULL, 'sincronizado', NULL, '2026-01-10T12:00:00.000Z', '2026-01-10T12:00:00.000Z')`,
         )
-        .run();
-      criarCategoriaAtiva('c1');
+        .run(id, inicio, categoriaId);
+    }
 
-      await expect(
-        editarMeta('legada', input({ tipo: 'gasto', categoriaId: null })),
-      ).rejects.toThrow(MSG_META.categoriaVazia);
-
-      await editarMeta('legada', input({ tipo: 'gasto', categoriaId: 'c1' }));
-      expect(await buscarMeta('legada')).toMatchObject({
-        categoria_id: 'c1',
-        inicio: '2026-01-10',
-      });
+    it('meta antiga sem início deriva a data de criação ao ser editada', async () => {
+      inserirMetaAntiga('antiga', null, null);
+      await editarMeta('antiga', input({ tipo: 'gasto' }));
+      expect((await buscarMeta('antiga'))!.inicio).toBe('2026-01-10');
     });
 
-    it('categoria inativa não é aceita na edição', async () => {
-      criarCategoriaAtiva('c1');
-      const id = await criarMeta(input({ tipo: 'gasto', categoriaId: 'c1' }));
-      banco.sqlite
-        .prepare("UPDATE categorias SET excluido_em = '2026-01-01T00:00:00Z' WHERE id = 'c1'")
-        .run();
+    it('meta antiga informa a categoria até ser editada, e a edição retira o vínculo', async () => {
+      criarCategoriaAtiva('c1', 'Mercado');
+      inserirMetaAntiga('antiga', 'c1');
+      const antes = (await buscarMeta('antiga'))!;
+      expect(antes).toMatchObject({ categoria_id: 'c1', categoria_nome: 'Mercado' });
 
-      await expect(
-        editarMeta(id, input({ tipo: 'gasto', categoriaId: 'c1' })),
-      ).rejects.toThrow(CategoriaMetaIndisponivel);
+      await editarMeta('antiga', input({ tipo: 'gasto' }));
+
+      const depois = (await buscarMeta('antiga'))!;
+      expect(depois).toMatchObject({ categoria_id: null, categoria_nome: null, sync_status: 'pendente' });
+      expect(JSON.parse(depois.campos_revisao).categoria_id).toBe(depois.revisao);
     });
 
     it('meta inexistente → MetaIndisponivel', async () => {
