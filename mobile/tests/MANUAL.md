@@ -156,6 +156,8 @@ Use um Android ou iPhone com o aplicativo carregado e as notificações autoriza
 
 Anexe ao PR #118 um vídeo ou capturas de cada cenário. Registre modelo, versão do sistema, versão do app ou commit testado e data. Na gravação offline, mostre o estado da conexão antes do lançamento e na emissão. Se testar a sincronização, use uma conta de teste confirmada, iniciada antes de desligar a rede.
 
+Para conferir uma meta de gasto, crie uma meta de R$ 100,00 e registre, com a data de hoje, despesas que somem R$ 80,00 e depois R$ 100,01, uma delas sem categoria. Os avisos começam com **Meta de gasto** e o objetivo da meta. Os avisos dos limites começam com **Categoria** e saem em separado.
+
 Para conferir um limite percentual, use uma terceira categoria com limite de 20% e renda mensal de R$ 500,00. Registre R$ 80,00 em despesas vinculadas para obter um alerta de aproximação. Edite para R$ 100,01 para obter o alerta de ultrapassagem. Confira o limite de R$ 100,00 no texto.
 
 O interruptor **Alertas de limite (80% e 100%)** do Perfil vale para a aproximação e a ultrapassagem. Ele começa desligado, e os avisos que ocorrerem com ele desligado não aparecem quando for ligado. A integração é conferida no roteiro do UC14.
@@ -297,7 +299,7 @@ Registre as evidências por cenário. A política de backup de 60 dias e o prazo
 4. **Cancelamento e exclusão.** Edite uma meta e cancele. Confira os dados anteriores. No detalhe, tente excluir e cancele a confirmação, depois repita e confirme. A meta sai da lista e os lançamentos continuam nas listas e nos totais. Se houver uma meta de gasto criada em uma versão anterior para uma categoria, confira no detalhe o aviso de que ela passou a considerar todas as despesas e que o aviso some depois de editar e salvar a meta.
 5. **Offline e restauração.** Com conta confirmada e envio ativo, crie ou edite uma meta em modo avião. Confira a pendência e o progresso local após reabrir. Reconecte, aguarde o envio e confira a recuperação em outra instalação da mesma conta. Se testar concorrência, edite objetivo e valor alvo em aparelhos diferentes enquanto estiverem offline, reconecte ambos e confira a convergência das duas alterações.
 
-As integrações de metas com o recálculo dos alertas/progresso de categorias (FA04 e FA07) e a mensagem de acesso negado no app (EX06) estão parciais nesta versão. Veja a [rastreabilidade do UC12](RASTREABILIDADE.md#8-uc12--gerenciar-metas-financeiras).
+A mensagem de acesso negado no app (EX06) está parcial nesta versão. Veja a [rastreabilidade do UC12](RASTREABILIDADE.md#8-uc12--gerenciar-metas-financeiras).
 
 ## UC13 — Conquistas
 

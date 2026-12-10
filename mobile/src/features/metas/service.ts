@@ -1,5 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 import { getDb } from '@/db/database';
+import { avisarAlertasPendentes } from '@/features/alertas/evento';
+import { comRecalculoDeAlertas } from '@/features/alertas/service';
 import { avisarMudancaLancamentos } from '@/features/conquistas/gatilhos';
 import { VALOR_MAXIMO_CENTAVOS } from '@/features/receitas/money';
 import { hojeISO } from '@/features/receitas/dates';
@@ -47,10 +49,11 @@ async function transacao<T>(fn: (tx: SQLiteDatabase) => Promise<T>): Promise<T> 
     const db = await getDb();
     let resultado!: T;
     await db.withExclusiveTransactionAsync(async (tx) => {
-      resultado = await fn(tx as unknown as SQLiteDatabase);
+      resultado = await comRecalculoDeAlertas(tx as unknown as SQLiteDatabase, 'metas', fn);
     });
     // UC13: uma meta alcançada ou desfeita muda selos e pontos; reavalia depois do commit.
     avisarMudancaLancamentos();
+    avisarAlertasPendentes();
     return resultado;
   } catch (e) {
     if (e instanceof MetaIndisponivel) throw e;

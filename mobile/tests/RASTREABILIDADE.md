@@ -616,7 +616,7 @@ Mesma cadeia: **requisito → fluxo → código → teste → resultado.** Camin
 | EX06 | Acesso a meta de outro usuário em B1, C1 ou D1 | "Você não tem acesso a esta meta." | `firestore.rules` (nega leitura/escrita por UID), `src/db/database.ts` (banco local separado por UID) | `tests/rules/firestore.rules.test.ts` (bloco "metas: acesso e validação"), `tests/db/metas.proprietario-uc10.test.ts` | **Parcial.** O isolamento e a negação na nuvem existem, mas a mensagem literal no app não está implementada; não há teste de tela para esse texto. |
 | EX07 | Falha na leitura local ou no cálculo do progresso (passo 2, B2) | "Não foi possível carregar as metas. Tente novamente." + ação "Tentar novamente" | `service.ts` (`FalhaLeituraMeta`), `useMetas.ts`, `src/app/metas/index.tsx`, `src/app/metas/[id]/index.tsx`, `src/app/metas/[id]/editar.tsx` | `tests/service/metas.test.ts` ("falha de leitura é explícita"), `tests/screens/ListaMetas.test.tsx` ("exibe falha de leitura…"), `tests/screens/DetalheMeta.test.tsx`, `tests/screens/EditarMeta.test.tsx` | Implementado/testado |
 
-Fluxos alternativos cobertos: FA01 (offline/pendente), FA02 ("Nenhuma meta"), FA03 (cancelamento), FA05 (investimento sem alerta), FA06 (restante zero), FA08 (prazo vencido). FA04 e FA07 dependem do recálculo real de UC05/UC09 e permanecem como integração parcial.
+Fluxos alternativos cobertos: FA01 (offline/pendente), FA02 ("Nenhuma meta"), FA03 (cancelamento), FA05 (investimento sem alerta), FA06 (restante zero), FA08 (prazo vencido). FA04 e FA07: os alertas das metas de gasto são recalculados na mesma transação (`tests/service/alertas-uc05.test.ts`, bloco "metas de gasto").
 
 ### 8.3. RN07 — merge por campo
 
@@ -660,7 +660,6 @@ Testes de convergência em `tests/service/metas.sync.test.ts`: dois bancos/dispo
 ### 8.6. Pendências
 
 - **EX06**: falta a mensagem literal no app e um caminho de tela que a exiba; o isolamento por UID e as Rules já negam o acesso.
-- **UC05/UC09**: `notificarAlteracaoMeta` avisa consumidores, mas não há recálculo transacional real de indicadores/alertas. Não declarar integração concluída.
 - **UC13**: fora do escopo.
 - **RN07 global**: a solução desta UC usa relógio lógico e base por registro; um contrato compartilhado para todas as UCs ainda depende de decisão da equipe.
 - **Rules**: precisam ser executadas no emulador/CI antes de publicar o PR.

@@ -7,8 +7,10 @@ export type TipoAlerta = 'aproximacao' | 'ultrapassagem';
 
 export interface Alerta {
   tipo: TipoAlerta;
+  /** Id da categoria ou da meta de gasto. */
   ref_id: string;
   periodo: string;
+  /** Nome da categoria ou objetivo da meta de gasto. */
   categoria_nome: string;
   gasto_centavos: number;
   limite_centavos: number;
@@ -16,7 +18,10 @@ export interface Alerta {
   proprietario_uid: string | null;
 }
 
+export type OrigemAlerta = 'categoria' | 'meta';
+
 interface Consumo {
+  origem: OrigemAlerta;
   ref_id: string;
   periodo: string;
   categoria_nome: string;
@@ -26,10 +31,14 @@ interface Consumo {
   renda_centavos: number;
 }
 
-type Escopo = 'despesas' | 'receitas' | 'categorias';
+type Escopo = 'despesas' | 'receitas' | 'categorias' | 'metas';
 type ReferenciaConsumo = Pick<Consumo, 'ref_id' | 'periodo'>;
 
+/** Consumo dos limites de categoria (RN14) e das metas de gasto (RN22), que são independentes (D31). */
 async function consumos(tx: SQLiteDatabase, escopo: Escopo, referencia?: ReferenciaConsumo) {
+  const filtro = (id: string, data: string) =>
+    (referencia ? `AND ${id} = ? AND substr(${data}, 1, 7) = ?` : '');
+  const alvo = referencia ? [referencia.ref_id, referencia.periodo] : [];
   return tx.getAllAsync<Consumo>(
     `WITH gastos AS (
        SELECT d.categoria_id, substr(d.data, 1, 7) AS periodo, SUM(d.valor_centavos) AS total
@@ -37,18 +46,26 @@ async function consumos(tx: SQLiteDatabase, escopo: Escopo, referencia?: Referen
          JOIN categorias c ON c.id = d.categoria_id
         WHERE d.excluido_em IS NULL AND c.excluido_em IS NULL AND c.limite_tipo IS NOT NULL
           AND (? <> 'receitas' OR c.limite_tipo = 'percentual_renda')
-          ${referencia ? 'AND d.categoria_id = ? AND substr(d.data, 1, 7) = ?' : ''}
+          ${filtro('d.categoria_id', 'd.data')}
         GROUP BY d.categoria_id, substr(d.data, 1, 7)
      ), rendas AS (
        SELECT substr(data, 1, 7) AS periodo, SUM(valor_centavos) AS total
          FROM receitas WHERE excluido_em IS NULL GROUP BY substr(data, 1, 7)
      )
-     SELECT c.id AS ref_id, g.periodo, c.nome AS categoria_nome, g.total AS gasto_centavos,
+     SELECT 'categoria' AS origem, c.id AS ref_id, g.periodo, c.nome AS categoria_nome, g.total AS gasto_centavos,
             c.limite_centavos, c.limite_percentual_centesimos, COALESCE(r.total, 0) AS renda_centavos
        FROM gastos g
        JOIN categorias c ON c.id = g.categoria_id
-       LEFT JOIN rendas r ON r.periodo = g.periodo AND c.limite_tipo = 'percentual_renda'`,
-    referencia ? [escopo, referencia.ref_id, referencia.periodo] : [escopo],
+       LEFT JOIN rendas r ON r.periodo = g.periodo AND c.limite_tipo = 'percentual_renda'
+     UNION ALL
+     SELECT 'meta', m.id, substr(d.data, 1, 7), m.objetivo, SUM(d.valor_centavos),
+            m.valor_alvo_centavos, NULL, 0
+       FROM metas m
+       JOIN despesas d ON d.excluido_em IS NULL AND d.data BETWEEN m.inicio AND m.prazo
+      WHERE m.excluido_em IS NULL AND m.tipo = 'gasto'
+        ${filtro('m.id', 'd.data')}
+      GROUP BY m.id, substr(d.data, 1, 7)`,
+    [escopo, ...alvo, ...alvo],
   );
 }
 
@@ -93,13 +110,14 @@ export async function revalidarAlertaPendente(tx: SQLiteDatabase, alerta: Alerta
   if (!atual || atual.faixa?.tipo !== alerta.tipo) return null;
 
   return {
+    origem: atual.consumo.origem,
     categoria_nome: atual.consumo.categoria_nome,
     gasto_centavos: atual.consumo.gasto_centavos,
     limite_centavos: atual.faixa.limite,
   };
 }
 
-/** Reavalia apenas as combinações categoria/mês que mudaram na operação. */
+/** Reavalia apenas as combinações de categoria ou meta de gasto e mês que mudaram na operação. */
 export async function comRecalculoDeAlertas<T>(
   tx: SQLiteDatabase,
   escopo: Escopo,

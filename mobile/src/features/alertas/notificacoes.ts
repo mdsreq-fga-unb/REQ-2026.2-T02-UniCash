@@ -57,7 +57,8 @@ export async function emitirAlertasPendentes(notificador: NotificadorDeLimite): 
       }
 
       const titulo = tipo === 'aproximacao' ? 'Limite de gastos próximo' : 'Limite de gastos ultrapassado';
-      const mensagem = `${atual.categoria_nome} (${periodo}): gasto de ${formatarBRL(atual.gasto_centavos)} de um limite de ${formatarBRL(atual.limite_centavos)}.`;
+      const sujeito = atual.origem === 'meta' ? 'Meta de gasto' : 'Categoria';
+      const mensagem = `${sujeito} ${atual.categoria_nome} (${periodo}): gasto de ${formatarBRL(atual.gasto_centavos)} de um limite de ${formatarBRL(atual.limite_centavos)}.`;
       await tx.runAsync(
         `UPDATE alertas SET categoria_nome = ?, gasto_centavos = ?, limite_centavos = ?,
            emitido_em = ?, proprietario_uid = COALESCE(proprietario_uid, ?)

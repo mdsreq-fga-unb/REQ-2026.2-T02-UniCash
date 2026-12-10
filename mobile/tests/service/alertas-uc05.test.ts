@@ -2,6 +2,8 @@ import { getDb } from '@/db/database';
 import { criarCategoria, editarCategoria, excluirCategoria, semearCategoriasPadrao } from '@/features/categorias/service';
 import { editarDespesa, excluirDespesa, registrarDespesa } from '@/features/despesas/service';
 import type { DespesaInput } from '@/features/despesas/types';
+import { criarMeta, editarMeta, excluirMeta } from '@/features/metas/service';
+import type { MetaInput } from '@/features/metas/types';
 import { editarReceita, registrarReceita } from '@/features/receitas/service';
 import type { Alerta } from '@/features/alertas/service';
 import { definirSessao } from '@/features/conta/sessao';
@@ -9,6 +11,7 @@ import { notificationPreferences } from '@/features/notificacoes/preferencias';
 import { emitirAlertasPendentes } from '@/features/alertas/notificacoes';
 import { instalarBanco, type BancoFalso } from '../helpers/fakeDb';
 import { input } from '../helpers/dados';
+import { fixarHoje, restaurarTempo } from '../helpers/tempo';
 
 describe('UC05 — Monitorar limites de gastos', () => {
   let banco: BancoFalso;
@@ -55,7 +58,7 @@ describe('UC05 — Monitorar limites de gastos', () => {
     expect(alertas()[1]).toMatchObject({ tipo: 'ultrapassagem', gasto_centavos: 10001 });
     await emitirAlertasPendentes(local);
     expect(local.emitir).toHaveBeenCalledTimes(2);
-    expect(local.emitir.mock.calls[0][2]).toContain('Mercado (2026-10)');
+    expect(local.emitir.mock.calls[0][2]).toContain('Categoria Mercado (2026-10)');
   });
 
   it('gera só ultrapassagem em um salto e emite de novo na nova travessia e no mês seguinte', async () => {
@@ -239,6 +242,125 @@ describe('UC05 — Monitorar limites de gastos', () => {
       expect(alertas()).toHaveLength(1);
       await emitirAlertasPendentes(local);
       expect(local.emitir).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('metas de gasto (RN03, RN22)', () => {
+    const meta = (extra: Partial<MetaInput> = {}): MetaInput => ({
+      objetivo: 'Economizar', tipo: 'gasto', valorAlvoCentavos: 10_000, prazo: '2026-12-15', ...extra,
+    });
+    const semCategoria = (valor: number, extra: Partial<DespesaInput> = {}) =>
+      despesa(valor, { categoriaId: null, ...extra });
+
+    beforeEach(() => fixarHoje('2026-10-10'));
+    afterEach(restaurarTempo);
+
+    it('avisa em 80% e acima de 100% do total de despesas, identificando a meta na mensagem', async () => {
+      const local = notificador();
+      const id = await criarMeta(meta());
+      await editarCategoria(categoriaId, { nome: 'Mercado', limite: null });
+      await registrarDespesa(despesa(5000));
+      await registrarDespesa(semCategoria(2999));
+      expect(alertas()).toEqual([]);
+
+      await registrarDespesa(semCategoria(1));
+      expect(alertas()).toEqual([expect.objectContaining({ tipo: 'aproximacao', ref_id: id, gasto_centavos: 8000 })]);
+      await registrarDespesa(semCategoria(2000));
+      expect(alertas()).toHaveLength(1);
+      await emitirAlertasPendentes(local);
+      await registrarDespesa(semCategoria(1));
+      await emitirAlertasPendentes(local);
+
+      expect(local.emitir.mock.calls.map(([, titulo]) => titulo)).toEqual([...PROXIMO, ...ULTRAPASSADO]);
+      expect(local.emitir.mock.calls[0][2]).toMatch(/^Meta de gasto Economizar \(2026-10\): gasto de R\$\s100,00 de um limite de R\$\s100,00\.$/);
+    });
+
+    it('a meta e a categoria avisam de forma independente', async () => {
+      const local = notificador();
+      await criarMeta(meta({ valorAlvoCentavos: 20_000 }));
+      await registrarDespesa(despesa(8000));
+      await registrarDespesa(semCategoria(8000));
+      await emitirAlertasPendentes(local);
+      expect(local.emitir.mock.calls.map(([, , mensagem]) => mensagem.split(' (')[0]).sort())
+        .toEqual(['Categoria Mercado', 'Meta de gasto Economizar']);
+    });
+
+    it('segue a regra de nova travessia e avalia cada mês em separado', async () => {
+      const local = notificador();
+      await criarMeta(meta());
+      await registrarDespesa(semCategoria(8000));
+      await registrarDespesa(semCategoria(8000, { data: '2026-11-05' }));
+      await emitirAlertasPendentes(local);
+      const { id } = banco.despesas()[0];
+      await editarDespesa(id, semCategoria(7000));
+      await editarDespesa(id, semCategoria(8000));
+      await emitirAlertasPendentes(local);
+      expect(local.emitir).toHaveBeenCalledTimes(3);
+    });
+
+    it('considera só as despesas dentro da vigência', async () => {
+      await criarMeta(meta());
+      await registrarDespesa(semCategoria(20_000, { data: '2026-10-09' }));
+      await registrarDespesa(semCategoria(20_000, { data: '2026-12-16' }));
+      expect(alertas()).toEqual([]);
+      await registrarDespesa(semCategoria(8000, { data: '2026-12-15' }));
+      expect(alertas()).toEqual([expect.objectContaining({ tipo: 'aproximacao', periodo: '2026-12', gasto_centavos: 8000 })]);
+    });
+
+    it('criar a meta ou mudar o valor alvo também provoca a travessia', async () => {
+      await registrarDespesa(semCategoria(8500));
+      const id = await criarMeta(meta());
+      expect(alertas().map((a) => a.tipo)).toEqual(['aproximacao']);
+      await editarMeta(id, meta({ valorAlvoCentavos: 8000 }));
+      expect(alertas()).toEqual([expect.objectContaining({ tipo: 'ultrapassagem', limite_centavos: 8000 })]);
+      await editarMeta(id, meta({ valorAlvoCentavos: 50_000 }));
+      expect(alertas()).toEqual([]);
+    });
+
+    it('mudar o prazo recalcula o consumo da vigência', async () => {
+      const id = await criarMeta(meta());
+      await registrarDespesa(semCategoria(9000, { data: '2026-12-10' }));
+      expect(alertas()).toHaveLength(1);
+      await editarMeta(id, meta({ prazo: '2026-12-01' }));
+      expect(alertas()).toEqual([]);
+    });
+
+    it('excluir a meta descarta os avisos ainda não apresentados e mantém as despesas', async () => {
+      const local = notificador();
+      const id = await criarMeta(meta());
+      await registrarDespesa(semCategoria(8000));
+      await excluirMeta(id);
+      await emitirAlertasPendentes(local);
+      expect(alertas()).toEqual([]);
+      expect(local.emitir).not.toHaveBeenCalled();
+      expect(banco.despesas()).toHaveLength(1);
+    });
+
+    it('descarta o aviso pendente de uma meta excluída em outro aparelho', async () => {
+      const local = notificador();
+      const id = await criarMeta(meta());
+      await registrarDespesa(semCategoria(8000));
+      banco.sqlite.prepare("UPDATE metas SET excluido_em = '2026-10-16' WHERE id = ?").run(id);
+      await emitirAlertasPendentes(local);
+      expect(local.emitir).not.toHaveBeenCalled();
+      expect(alertas()).toEqual([]);
+    });
+
+    it('metas de investimento e metas sem início não avisam', async () => {
+      await criarMeta(meta({ tipo: 'investimento', valorAcumuladoCentavos: 9000 }));
+      const id = await criarMeta(meta());
+      banco.sqlite.prepare('UPDATE metas SET inicio = NULL WHERE id = ?').run(id);
+      await registrarDespesa(semCategoria(8000));
+      expect(alertas()).toEqual([]);
+    });
+
+    it('com o tipo "limite" desligado, a meta não avisa', async () => {
+      const local = notificador();
+      await notificationPreferences.definir('limite', false);
+      await criarMeta(meta());
+      await registrarDespesa(semCategoria(8000));
+      await emitirAlertasPendentes(local);
+      expect(local.emitir).not.toHaveBeenCalled();
     });
   });
 

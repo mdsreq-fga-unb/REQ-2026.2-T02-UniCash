@@ -43,6 +43,7 @@ export async function sincronizarAlertas(sqlite: SQLiteDatabase, uid: string) {
     if (auth.currentUser?.uid !== uid || !auth.currentUser.emailVerified) return;
     const { tipo, ref_id, periodo, categoria_nome, gasto_centavos, limite_centavos, emitido_em } = alerta;
     const categoria = await sqlite.getFirstAsync<Categoria>('SELECT * FROM categorias WHERE id = ?', [ref_id]);
+    // Os avisos de metas de gasto ficam só no aparelho que os apresentou.
     if (!categoria || categoria.excluido_em) continue;
     const refRemota = docIdCategoriaRemota(categoria);
     const dados = { tipo, ref_id: refRemota, periodo, categoria_nome, gasto_centavos, limite_centavos, emitido_em };
