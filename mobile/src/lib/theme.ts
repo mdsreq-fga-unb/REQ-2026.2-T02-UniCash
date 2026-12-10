@@ -1,67 +1,63 @@
 /**
- * Tokens de cor semânticos — paleta "teal sóbrio" (evolução da Tesouraria Teal, RNF38).
+ * Tokens de cor semânticos da paleta Tesouraria Teal (RNF38).
  *
- * Regra: uma única cor de marca (teal), usada só onde há ação principal ou estado ativo;
- * a estrutura (textos, cartão de saldo, chips, superfícies) é grafite neutro. Receita e despesa
- * são as únicas outras cores, em tons fechados que não competem com o teal. Vermelho só em erro.
- *
- * Contrastes medidos sobre `fundo` (#FFFFFF), salvo indicação; todos atendem WCAG 2.2 AA.
- * - `primaria` é a cor de ação. Texto informativo usa `textoPrincipal/Secundario/Terciario`.
- * - `bordaControle` contorna campos e controles (≥ 3:1); `bordaSutil` é decorativa.
+ * As cores são as mesmas da versão 1.0 (teal #0E7490, marinho #082F49, azul-claro #BAE6FD,
+ * verde #1C873D e vermelho #CC2921). Os tokens só dão um papel a cada uma: ação, texto,
+ * superfície, borda e estado. Contrastes medidos sobre `fundo` (#FFFFFF); todos atendem WCAG AA.
  */
 export const cores = {
-  // Marca e ação (teal só aqui)
-  primaria: '#0F6E7A', // 5,95:1; texto inverso sobre ela: 5,95:1
-  primariaPressionada: '#0A4C55', // 8,28:1 sobre `primariaSuave`
-  primariaSuave: '#E4F0F1', // botão secundário tonal; `primaria` sobre ela: 5,11:1
-  primariaTom: '#E4F0F1', // indicador da aba ativa (decorativo; o ícone ativo é `primaria`)
-  secundaria: '#1E2326', // grafite: cartão de saldo e superfícies escuras
+  // Marca e ação
+  primaria: '#0E7490', // teal; 5,36:1
+  primariaPressionada: '#082F49', // marinho
+  primariaSuave: '#E0F2FE', // botão secundário tonal; `primaria` sobre ela: 4,67:1
+  primariaTom: '#BAE6FD', // indicador da aba ativa (decorativo)
+  secundaria: '#082F49', // marinho: cartão de saldo e superfícies escuras
 
   // Superfícies
   fundo: '#FFFFFF',
-  superficie: '#F6F7F8',
-  neutroSuave: '#EEF0F1', // chips e atalhos neutros; `textoPrincipal` sobre ela: 13,88:1
+  superficie: '#F0FDFF',
+  neutroSuave: '#E0F2FE', // chips e atalhos neutros
 
-  // Texto (grafite)
-  textoPrincipal: '#1E2326', // 15,87:1
-  textoSecundario: '#5A6268', // 5,79:1 sobre `superficie`
-  textoTerciario: '#697177', // 4,97:1 (4,63:1 sobre `superficie`): placeholder e metadados
+  // Texto
+  textoPrincipal: '#082F49', // marinho; 13,88:1
+  textoSecundario: '#475569', // 7,58:1 (7,29:1 sobre `superficie`)
+  textoTerciario: '#64748B', // 4,76:1: placeholder e metadados
   textoInverso: '#FFFFFF',
 
   // Bordas
-  bordaControle: '#697177', // 4,97:1
-  bordaSutil: '#E3E6E8', // decorativa
+  bordaControle: '#64748B', // 4,76:1 (WCAG 1.4.11)
+  bordaSutil: '#BAE6FD', // decorativa
 
   // Estados
-  sucesso: '#0F766E', // 5,47:1 (4,84:1 sobre `sucessoSuave`)
-  sucessoSuave: '#E6F4F2',
-  alerta: '#876200', // mostarda; 5,56:1 (5,09:1 sobre `alertaSuave`)
-  alertaSuave: '#FEF4DF',
-  erro: '#B42318', // vermelho só para erro e exclusão; 6,57:1 (5,92:1 sobre `erroSuave`)
-  erroSuave: '#FEF0EE',
-  info: '#0F6E7A',
-  infoSuave: '#E4F0F1', // `info` sobre ela: 5,11:1
+  sucesso: '#1C873D', // 4,58:1 (4,51:1 sobre `sucessoSuave`)
+  sucessoSuave: '#FBFEFC',
+  alerta: '#9A3412', // 7,31:1 (6,88:1 sobre `alertaSuave`)
+  alertaSuave: '#FFF7ED',
+  erro: '#CC2921', // 5,38:1
+  erroSuave: '#FEF2F2',
+  info: '#0E7490',
+  infoSuave: '#E0F2FE',
 
-  // Lançamentos: tons fechados que convivem com o teal da marca
-  receita: '#0F766E', // verde-petróleo; 5,47:1 (4,84:1 sobre `receitaSuave`)
-  receitaSuave: '#E6F4F2',
-  despesa: '#B4472E', // terracota; 5,41:1 (4,74:1 sobre `despesaSuave`)
-  despesaSuave: '#FBEDE9',
+  // Lançamentos
+  receita: '#1C873D', // verde
+  receitaSuave: '#FBFEFC',
+  despesa: '#CC2921', // vermelho
+  despesaSuave: '#FEF2F2',
 
-  // Gráficos e progresso (componentes de UI, ≥ 3:1)
-  graficoReceita: '#0F766E', // = receita
-  graficoDespesa: '#B4472E', // = despesa
-  trilha: '#D3D8DB', // `primaria` sobre ela: 4,14:1; `receita`: 3,81:1
+  // Gráficos e progresso
+  graficoReceita: '#22C55E',
+  graficoDespesa: '#082F49',
+  trilha: '#BAE6FD',
 
-  // Véu atrás de modais e folhas inferiores (grafite translúcido)
-  veu: 'rgba(30,35,38,0.55)',
+  // Véu atrás de modais e folhas inferiores (marinho translúcido)
+  veu: 'rgba(8,47,73,0.55)',
 
-  // Sobre a superfície escura `secundaria` (cartão de saldo, grafite)
-  sobreEscuro: '#FFFFFF', // 15,87:1
-  sobreEscuroSuave: '#C8CDD0', // 9,90:1; 7,97:1 sobre `sobreEscuroCartao`
-  sobreEscuroCartao: 'rgba(255,255,255,0.08)', // resulta em ~#2E3336
-  receitaSobreEscuro: '#7FD8CC', // 9,52:1; 7,67:1 sobre `sobreEscuroCartao`
-  despesaSobreEscuro: '#FFAE96', // 8,87:1; 7,15:1 sobre `sobreEscuroCartao`
+  // Sobre a superfície escura `secundaria` (marinho)
+  sobreEscuro: '#FFFFFF', // 13,88:1
+  sobreEscuroSuave: '#BAE6FD', // 10,46:1
+  sobreEscuroCartao: 'rgba(255,255,255,0.08)',
+  receitaSobreEscuro: '#86EFAC', // 9,88:1
+  despesaSobreEscuro: '#FCA5A5', // 7,31:1
 };
 
 /**
@@ -101,8 +97,8 @@ export const paletaCategorias = {
  * Fita de cada marco de conquista (UC13): identifica o tipo de selo; o metal indica o nível.
  */
 export const paletaConquistas = {
-  'no-verde': { fita: '#0F766E' }, // verde-petróleo de `sucesso`
-  'primeira-meta': { fita: '#1E2326' }, // grafite da estrutura
+  'no-verde': { fita: '#1C873D' }, // verde de `sucesso`
+  'primeira-meta': { fita: '#082F49' }, // marinho da estrutura
 };
 
 /**
@@ -116,8 +112,7 @@ export const paletaMedalhas = {
 };
 
 /**
- * Identidade de cada tipo de lançamento: receita no teal da marca, despesa no laranja complementar.
- * Texto `forte` sobre `suave`: receita 4,85:1, despesa 4,69:1; texto inverso sobre `forte` ≥ 5:1.
+ * Identidade de cada tipo de lançamento: receita em verde e despesa em vermelho, como na versão 1.0.
  */
 export const identidadeLancamento = {
   despesa: { forte: cores.despesa, suave: cores.despesaSuave },
